@@ -82,9 +82,9 @@ const faqs = [
       "There is a classroom because you need a clear sequence. But the product is the full operating environment around it: the 21-day build, Launch Gate, weekly calls, store reviews, troubleshooting, community and AI tools you use while executing.",
   },
   {
-    question: "What does the $750 entry fee cover?",
+    question: "What does the monthly fee cover?",
     answer:
-      "It covers the front-loaded setup and onboarding into the build system. The ongoing $750 monthly membership covers continued access to the classroom, community, weekly support, reviews and the evolving Ecom SA toolset.",
+      "The $45 / R750 monthly membership covers the 21-day build system, classroom, community, weekly support, store reviews and the evolving Ecom SA AI toolset.",
   },
   {
     question: "Does AI build and run everything for me?",
@@ -142,8 +142,8 @@ export default function Home() {
     offers: {
       "@type": "Offer",
       priceCurrency: "USD",
-      price: "750",
-      description: "$750 entry fee, then $750 per month",
+      price: "45",
+      description: "$45 per month / R750 per month",
       url: SKOOL_URL,
     },
   };
@@ -206,9 +206,9 @@ export default function Home() {
               </a>
             </div>
             <div className="price-line" aria-label="Program pricing">
-              <span>$750 <small>entry</small></span>
+              <span>$45 <small>per month</small></span>
               <i aria-hidden="true" />
-              <span>$750 <small>per month</small></span>
+              <span>R750 <small>per month</small></span>
               <i aria-hidden="true" />
               <span><small>Built for</small> South Africa</span>
             </div>
@@ -430,9 +430,9 @@ export default function Home() {
             <p className="eyebrow eyebrow-light">Radical transparency</p>
             <h2>Yes. We make money when you join.</h2>
             <p className="transparency-lead">
-              This is a business. You pay us a $750 entry fee and $750 a month
-              because we believe the structure, access, tools and support are
-              worth paying for. We are not going to pretend otherwise.
+              This is a business. You pay us $45 / R750 per month because we
+              believe the structure, access, tools and support are worth paying
+              for. We are not going to pretend otherwise.
             </p>
             <div className="transparency-rule" />
             <p>
@@ -468,9 +468,9 @@ export default function Home() {
               <b>ONE SERIOUS SEAT</b>
             </div>
             <div className="price-block">
-              <div><small>Once-off entry</small><strong><sup>$</sup>750</strong></div>
+              <div><small>Monthly membership</small><strong><sup>$</sup>45<em>/mo</em></strong></div>
               <i />
-              <div><small>Ongoing membership</small><strong><sup>$</sup>750<em>/mo</em></strong></div>
+              <div><small>South African price</small><strong><sup>R</sup>750<em>/mo</em></strong></div>
             </div>
             <ul>
               <li>21-day guided store build</li>
@@ -518,7 +518,7 @@ export default function Home() {
           />
           <p>THE NEXT COHORT STARTS WITH ONE DECISION.</p>
           <h2>Stop watching people build.<br /><em>Build yours.</em></h2>
-          <p className="final-lead">$750 once-off entry + $750/month. Join through the official Ecom SA Skool.</p>
+          <p className="final-lead">$45/month / R750/month. Join through the official Ecom SA Skool.</p>
           <SkoolLink className="button button-primary final-button">
             Enter the Ecom SA build room <span aria-hidden="true">↗</span>
           </SkoolLink>
@@ -537,7 +537,7 @@ export default function Home() {
       </footer>
 
       <div className="mobile-join">
-        <div><strong>$750 entry</strong><span>+ $750/month</span></div>
+        <div><strong>$45/month</strong><span>R750/month</span></div>
         <SkoolLink className="mobile-join-link">Join on Skool ↗</SkoolLink>
       </div>
     </main>
