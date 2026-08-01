@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Ecom SA — Build the store. Get real help.",
+  title: "Ecom SA. Your first sale in 21 days, enforced.",
   description:
-    "South Africa's AI-powered ecommerce mentorship: a structured 21-day store build, real reviews, weekly support and practical AI tools.",
+    "AI builds your store, we inspect it before ads go on, and your numbers get reviewed live every Wednesday. Built for South African operators. $45 / R750 per month.",
   keywords: [
     "ecom SA",
     "South Africa ecommerce",
@@ -17,15 +17,15 @@ export const metadata: Metadata = {
     apple: "/favicon.png",
   },
   openGraph: {
-    title: "Ecom SA — Build the store. Get real help.",
+    title: "Ecom SA. Your first sale in 21 days, enforced.",
     description:
-      "A structured 21-day ecommerce build with real mentorship and AI leverage, built for South Africa.",
+      "AI builds your store. We inspect it before ads go on. Your numbers get reviewed live every Wednesday.",
     images: [
       {
-        url: "/images/ecom-sa-social-card.png",
+        url: "/og.png",
         width: 1536,
         height: 1024,
-        alt: "Ecom SA - Build the store. Get real help.",
+        alt: "Ecom SA. Your first sale in 21 days, enforced.",
       },
     ],
     type: "website",
@@ -34,10 +34,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ecom SA — Build the store. Get real help.",
+    title: "Ecom SA. Your first sale in 21 days, enforced.",
     description:
-      "A structured 21-day ecommerce build with real mentorship and AI leverage, built for South Africa.",
-    images: ["/images/ecom-sa-social-card.png"],
+      "AI builds your store. We inspect it before ads go on. Your numbers get reviewed live every Wednesday.",
+    images: ["/og.png"],
   },
 };
 

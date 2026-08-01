@@ -31,16 +31,16 @@ test("server-renders the Ecom SA conversion page", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Ecom SA — Build the store\. Get real help\.<\/title>/i);
-  assert.match(html, /Build the store\./);
-  assert.match(html, /Launch the ads\./);
-  assert.match(html, /Get real help\./);
-  assert.match(html, /\$45\/month/);
-  assert.match(html, /R750\/month/);
+  assert.match(html, /<title>Ecom SA\. Your first sale in 21 days, enforced\.<\/title>/i);
+  assert.match(html, /pre-built store/i);
+  assert.match(html, /You got a template/i);
+  assert.match(html, /Start the 21 days/);
+  assert.match(html, /\$45/);
+  assert.match(html, /R750/);
   assert.doesNotMatch(html, /entry fee/i);
-  assert.match(html, /21-day guided store build/);
-  assert.match(html, /Radical transparency/);
-  assert.match(html, /ecom-sa-social-card\.png/);
+  assert.match(html, /Launch Gate/);
+  assert.match(html, /Yes, we make money when you join/);
+  assert.match(html, /og\.png/);
 });
 
 test("routes every external conversion link to the official Skool", async () => {
@@ -59,10 +59,9 @@ test("keeps the offer grounded in execution and real support", async () => {
   const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
 
   assert.match(page, /Launch Gate/);
-  assert.match(page, /Weekly calls/);
-  assert.match(page, /Store reviews/);
-  assert.match(page, /22 working prompts/);
-  assert.match(page, /36 practical prompts/);
-  assert.match(page, /AI as leverage, not as a substitute for judgement/);
-  assert.match(page, /No honest operator can remove those realities/);
+  assert.match(page, /Wednesday ad-account reviews/);
+  assert.match(page, /29-lesson Meta Ads Course/);
+  assert.match(page, /36 Build-the-Store AI prompts/);
+  assert.match(page, /No income or revenue guarantee/);
+  assert.match(page, /applicable consumer law/);
 });
