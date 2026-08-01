@@ -1,45 +1,43 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "ecom SA — AI commerce, built for South Africa",
+  title: "Ecom SA — Build the store. Get real help.",
   description:
-    "Build and run your online store with an AI team for product discovery, Shopify, creative, ads, numbers and operations—built for South Africa.",
+    "South Africa's AI-powered ecommerce mentorship: a structured 21-day store build, real reviews, weekly support and practical AI tools.",
   keywords: [
     "ecom SA",
     "South Africa ecommerce",
     "AI store builder",
     "Shopify South Africa",
-    "AI ecommerce platform",
+    "ecommerce mentorship South Africa",
   ],
   icons: {
     icon: "/favicon.png",
     apple: "/favicon.png",
   },
   openGraph: {
-    title: "ecom SA — Let AI lift the load",
+    title: "Ecom SA — Build the store. Get real help.",
     description:
-      "South Africa's AI commerce operating system—from first product to final parcel.",
+      "A structured 21-day ecommerce build with real mentorship and AI leverage, built for South Africa.",
+    images: [
+      {
+        url: "/images/ecom-sa-social-card.png",
+        width: 1536,
+        height: 1024,
+        alt: "Ecom SA - Build the store. Get real help.",
+      },
+    ],
     type: "website",
     locale: "en_ZA",
     siteName: "ecom SA",
   },
   twitter: {
-    card: "summary",
-    title: "ecom SA — Let AI lift the load",
+    card: "summary_large_image",
+    title: "Ecom SA — Build the store. Get real help.",
     description:
-      "South Africa's AI commerce operating system—from first product to final parcel.",
+      "A structured 21-day ecommerce build with real mentorship and AI leverage, built for South Africa.",
+    images: ["/images/ecom-sa-social-card.png"],
   },
 };
 
@@ -50,9 +48,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-ZA">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
