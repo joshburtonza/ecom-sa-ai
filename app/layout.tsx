@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ecom-sa-ai.joshuaza.chatgpt.site"),
+  metadataBase: new URL("https://ecoma.store"),
   title: "Ecom SA. Your first sale in 21 days, enforced.",
   description:
     "AI builds your store, we inspect it before ads go on, and your numbers get reviewed live every Wednesday. Built for South African operators. $45 / R750 per month.",
@@ -17,10 +17,14 @@ export const metadata: Metadata = {
     icon: "/favicon.png",
     apple: "/favicon.png",
   },
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Ecom SA. Your first sale in 21 days, enforced.",
     description:
       "AI builds your store. We inspect it before ads go on. Your numbers get reviewed live every Wednesday.",
+    url: "/",
     images: [
       {
         url: "/og.png",
