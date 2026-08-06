@@ -3,14 +3,22 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const skoolUrl = "https://www.skool.com/amalfi-skool-3671/about";
+const storeCheckout =
+  "https://www.done4u-ecomm.co.za/cart/47961809584291:1";
+const completeCheckout =
+  "https://www.done4u-ecomm.co.za/cart/47961809649827:1";
+const adsCheckout =
+  "https://www.done4u-ecomm.co.za/checkouts/cn/hWNFLZd3OVMHPzZigfFmIR7L/en-za?_r=AQABIBv2wl2O0WghOUcZqeGCSdoFe_m6dYu11FdliRNlyjE&amp;cart_link_id=C5qAHWZ2";
+const adsCheckoutAlt =
+  "https://www.done4u-ecomm.co.za/checkouts/cn/hWNFLZd3OVMHPzZigfFmIR7L/en-za?_r=AQABDeb-Ks4iOOCvCLVLaZ2_beUjURqoER2UQJkhVxjRUfM&amp;cart_link_id=cRQAyoez";
 
-async function render() {
+async function render(pathname = "/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request("http://localhost/", {
+    new Request(`http://localhost${pathname}`, {
       headers: { accept: "text/html" },
     }),
     {
@@ -46,7 +54,7 @@ test("server-renders the Ecom SA conversion page", async () => {
 test("routes every external conversion link to the official Skool", async () => {
   const response = await render();
   const html = await response.text();
-  const externalHrefs = [...html.matchAll(/href="(https?:\/\/[^"]+)"/g)].map(
+  const externalHrefs = [...html.matchAll(/<a[^>]+href="(https?:\/\/[^"]+)"/g)].map(
     (match) => match[1],
   );
 
@@ -64,4 +72,40 @@ test("keeps the offer grounded in execution and real support", async () => {
   assert.match(page, /36 Build-the-Store AI prompts/);
   assert.match(page, /No income or revenue guarantee/);
   assert.match(page, /applicable consumer law/);
+});
+
+test("integrates Done For You as an internal upsell", async () => {
+  const response = await render();
+  const html = await response.text();
+
+  assert.match(html, /Optional execution upgrade/i);
+  assert.match(html, /Explore Done For You/i);
+  assert.match(html, /href="\/done-for-you"/i);
+  assert.match(html, /R1,999 once-off/i);
+});
+
+test("renders the branded Done For You landing page", async () => {
+  const response = await render("/done-for-you");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(html, /<title>ECOM SA Done For You \| Your Shopify store built in 5 days<\/title>/i);
+  assert.match(html, /Skip the setup wall/i);
+  assert.match(html, /Own the finished store/i);
+  assert.match(html, /<small>R<\/small><strong>1,999<\/strong>/i);
+  assert.match(html, /<small>R<\/small><strong>4,999<\/strong>/i);
+  assert.match(html, /<small>R<\/small><strong>1,000<\/strong>/i);
+  assert.match(html, /No revenue promise/i);
+  assert.match(html, /fulfilled by Done4U E-Commerce/i);
+  assert.match(html, /done-for-you-og\.png/i);
+});
+
+test("routes each Done For You offer to the matching Shopify purchase flow", async () => {
+  const response = await render("/done-for-you");
+  const html = await response.text();
+
+  assert.match(html, new RegExp(storeCheckout.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.match(html, new RegExp(completeCheckout.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.match(html, new RegExp(adsCheckout.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.match(html, new RegExp(adsCheckoutAlt.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
 });

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ecom-sa-ai.joshuaza.chatgpt.site"),
   title: "Ecom SA. Your first sale in 21 days, enforced.",
   description:
     "AI builds your store, we inspect it before ads go on, and your numbers get reviewed live every Wednesday. Built for South African operators. $45 / R750 per month.",

@@ -156,6 +156,7 @@ export default function Home() {
           <a href="#system">The 21 days</a>
           <a href="#ai">AI advantage</a>
           <a href="#pricing">Membership</a>
+          <a href="/done-for-you">Done For You</a>
         </nav>
         <SkoolLink className="nav-cta">
           Start the 21 days <Arrow />
@@ -451,6 +452,30 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="home-dfy-upsell">
+        <div className="site-shell home-dfy-layout">
+          <div className="home-dfy-copy">
+            <p className="eyebrow eyebrow-light">Optional execution upgrade</p>
+            <h2>Do not want to build the store yourself?</h2>
+            <p>
+              Keep the ECOM SA operating system. Hand the technical build to a
+              South African operator. Your finished Shopify store is built,
+              checked and transferred into your name in five days.
+            </p>
+            <a className="button button-primary" href="/done-for-you">
+              Explore Done For You <Arrow />
+            </a>
+          </div>
+          <div className="home-dfy-ledger" aria-label="Done For You offer summary">
+            <div className="home-dfy-ledger-head"><span>EXECUTION DESK</span><b>OPTIONAL</b></div>
+            <div><span>DELIVERY TARGET</span><strong>5 days</strong></div>
+            <div><span>OWNERSHIP</span><strong>Transferred to you</strong></div>
+            <div><span>STARTING PRICE</span><strong>R1,999 once-off</strong></div>
+            <p>Membership teaches the operation. Done For You removes the setup wall.</p>
+          </div>
+        </div>
+      </section>
+
       <section className="qualifier">
         <div className="site-shell qualifier-layout">
           <span>FAIR WARNING</span>
@@ -530,7 +555,10 @@ export default function Home() {
             <span>ECOM <b>SA</b></span>
           </a>
           <p>AI-powered ecommerce, built for South Africa.</p>
-          <SkoolLink className="footer-link">Official Skool <Arrow /></SkoolLink>
+          <div className="footer-actions">
+            <a href="/done-for-you">Done For You</a>
+            <SkoolLink className="footer-link">Official Skool <Arrow /></SkoolLink>
+          </div>
         </div>
       </footer>
 
