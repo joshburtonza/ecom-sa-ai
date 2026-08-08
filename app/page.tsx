@@ -173,21 +173,21 @@ export default function Home() {
               AI-powered ecommerce, built for South Africa
             </p>
             <h1 id="hero-title">
-              You paid for a<br />
-              <span>“pre-built store.”</span><br />
-              You got a template.
+              Yes, we make money<br />
+              when you join.<br />
+              <span>That’s the best news on this page.</span>
             </h1>
             <p className="hero-lead">
-              You paid for suppliers. Ads. Mentorship. You waited for the part
-              where somebody helped you make a sale. We know the one. Ecom SA
-              is the room built for what should have happened next.
+              We bill monthly. You can cancel future billing in two clicks. So
+              the only way we keep earning is if staying keeps being worth it
+              and your store keeps moving forward.
             </p>
             <div className="hero-actions">
               <SkoolLink className="button button-primary">
                 Start the 21 days <Arrow />
               </SkoolLink>
-              <a className="button button-secondary" href="#truth">
-                Why we admit the money <span aria-hidden="true">↓</span>
+              <a className="button button-secondary" href="#system">
+                See how it works <span aria-hidden="true">↓</span>
               </a>
             </div>
             <div className="hero-price">

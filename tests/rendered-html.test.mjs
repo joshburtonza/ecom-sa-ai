@@ -40,8 +40,11 @@ test("server-renders the Ecom SA conversion page", async () => {
 
   const html = await response.text();
   assert.match(html, /<title>Ecom SA\. Your first sale in 21 days, enforced\.<\/title>/i);
-  assert.match(html, /pre-built store/i);
-  assert.match(html, /You got a template/i);
+  assert.match(
+    html,
+    /<h1 id="hero-title">Yes, we make money<br\/>when you join\.<br\/><span>That’s the best news on this page\.<\/span><\/h1>/i,
+  );
+  assert.match(html, /the only way we keep earning/i);
   assert.match(html, /Start the 21 days/);
   assert.match(html, /\$45/);
   assert.match(html, /R750/);
