@@ -1,6 +1,10 @@
 import Image from "next/image";
 
 const SKOOL_URL = "https://www.skool.com/amalfi-skool-3671/about";
+const ECOM_TEAM_WHATSAPP =
+  "https://wa.me/27812705358?text=Hey%2C%20I%20need%20to%20make%20money%2C%20Can%20EcomSA%20help%20me%3F";
+const STUDENT_WHATSAPP =
+  "https://wa.me/27718979280?text=Hey%2C%20Are%20you%20a%20student%2C%20%20I%20need%20to%20make%20money%2C%20Can%20EcomSA%20help%20me%3F";
 
 const recognition = [
   {
@@ -234,6 +238,40 @@ export default function Home() {
             <span>29 META LESSONS</span><i />
             <span>WEDNESDAY REVIEWS</span><i />
             <span>SA OPERATORS</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="contact-proof" aria-labelledby="contact-proof-title">
+        <div className="site-shell contact-proof-layout">
+          <div className="contact-proof-copy">
+            <p>NO FORM. NO SALES REP.</p>
+            <h2 id="contact-proof-title">Talk to someone real before you join.</h2>
+          </div>
+          <div className="contact-proof-actions">
+            <a href="tel:+27812705358">
+              <span>01 / OWNER</span>
+              <strong>Phone the owner</strong>
+              <small>081 270 5358 ↗</small>
+            </a>
+            <a
+              href={ECOM_TEAM_WHATSAPP}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>02 / TEAM</span>
+              <strong>WhatsApp the ECOM team</strong>
+              <small>Open WhatsApp ↗</small>
+            </a>
+            <a
+              href={STUDENT_WHATSAPP}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>03 / STUDENT</span>
+              <strong>Message a student</strong>
+              <small>Ask them directly ↗</small>
+            </a>
           </div>
         </div>
       </section>

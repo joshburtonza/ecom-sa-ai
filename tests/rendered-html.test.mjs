@@ -3,6 +3,10 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 const skoolUrl = "https://www.skool.com/amalfi-skool-3671/about";
+const teamWhatsAppUrl =
+  "https://wa.me/27812705358?text=Hey%2C%20I%20need%20to%20make%20money%2C%20Can%20EcomSA%20help%20me%3F";
+const studentWhatsAppUrl =
+  "https://wa.me/27718979280?text=Hey%2C%20Are%20you%20a%20student%2C%20%20I%20need%20to%20make%20money%2C%20Can%20EcomSA%20help%20me%3F";
 const storeCheckout =
   "https://www.done4u-ecomm.co.za/cart/47961809584291:1";
 const completeCheckout =
@@ -64,7 +68,7 @@ test("server-renders the Ecom SA conversion page", async () => {
   );
 });
 
-test("routes every external conversion link to the official Skool", async () => {
+test("routes every external conversion and contact link to an approved destination", async () => {
   const response = await render();
   const html = await response.text();
   const externalHrefs = [...html.matchAll(/<a[^>]+href="(https?:\/\/[^"]+)"/g)].map(
@@ -72,8 +76,24 @@ test("routes every external conversion link to the official Skool", async () => 
   );
 
   assert.ok(externalHrefs.length >= 5);
-  assert.deepEqual(new Set(externalHrefs), new Set([skoolUrl]));
+  assert.deepEqual(
+    new Set(externalHrefs),
+    new Set([skoolUrl, teamWhatsAppUrl, studentWhatsAppUrl]),
+  );
   assert.doesNotMatch(html, /mailto:/i);
+});
+
+test("offers direct owner, team and student contact routes", async () => {
+  const response = await render();
+  const html = await response.text();
+
+  assert.match(html, /Talk to someone real before you join/i);
+  assert.match(html, /href="tel:\+27812705358"/i);
+  assert.match(html, /Phone the owner/i);
+  assert.match(html, /WhatsApp the ECOM team/i);
+  assert.match(html, /Message a student/i);
+  assert.ok(html.includes(teamWhatsAppUrl));
+  assert.ok(html.includes(studentWhatsAppUrl));
 });
 
 test("keeps the offer grounded in execution and real support", async () => {
