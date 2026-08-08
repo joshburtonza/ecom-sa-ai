@@ -49,6 +49,11 @@ test("server-renders the Ecom SA conversion page", async () => {
   assert.match(html, /Launch Gate/);
   assert.match(html, /Yes, we make money when you join/);
   assert.match(html, /og\.png/);
+  assert.match(html, /src="\/images\/skool-source\/ecom-sa-icon\.jpg"/i);
+  assert.doesNotMatch(
+    html,
+    /\/_vinext\/image\?url=%2Fimages%2Fskool-source%2Fecom-sa-icon\.jpg/i,
+  );
 });
 
 test("routes every external conversion link to the official Skool", async () => {
@@ -98,6 +103,11 @@ test("renders the branded Done For You landing page", async () => {
   assert.match(html, /No revenue promise/i);
   assert.match(html, /fulfilled by Done4U E-Commerce/i);
   assert.match(html, /done-for-you-og\.png/i);
+  assert.match(html, /src="\/images\/skool-source\/ecom-sa-icon\.jpg"/i);
+  assert.doesNotMatch(
+    html,
+    /\/_vinext\/image\?url=%2Fimages%2Fskool-source%2Fecom-sa-icon\.jpg/i,
+  );
 });
 
 test("routes each Done For You offer to the matching Shopify purchase flow", async () => {

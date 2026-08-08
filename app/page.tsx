@@ -148,6 +148,7 @@ export default function Home() {
             width={36}
             height={36}
             priority
+            unoptimized
           />
           <span>ECOM <b>SA</b></span>
         </a>
@@ -533,6 +534,7 @@ export default function Home() {
             alt="Ecom SA"
             width={72}
             height={72}
+            unoptimized
           />
           <p>YOUR NEXT WEDNESDAY REVIEW COULD HAVE YOUR STORE ON IT.</p>
           <h2>
@@ -551,7 +553,7 @@ export default function Home() {
       <footer>
         <div className="site-shell footer-layout">
           <a className="brand" href="#top" aria-label="Ecom SA home">
-            <Image src="/images/skool-source/ecom-sa-icon.jpg" alt="" width={32} height={32} />
+            <Image src="/images/skool-source/ecom-sa-icon.jpg" alt="" width={32} height={32} unoptimized />
             <span>ECOM <b>SA</b></span>
           </a>
           <p>AI-powered ecommerce, built for South Africa.</p>

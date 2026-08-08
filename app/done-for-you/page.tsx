@@ -158,6 +158,7 @@ export default function DoneForYouPage() {
             width={36}
             height={36}
             priority
+            unoptimized
           />
           <span>ECOM <b>SA</b></span>
         </a>
@@ -413,7 +414,7 @@ export default function DoneForYouPage() {
       <section className="dfy-final">
         <div className="final-grid" aria-hidden="true" />
         <div className="site-shell dfy-final-inner">
-          <Image src="/images/skool-source/ecom-sa-icon.jpg" alt="ECOM SA" width={68} height={68} />
+          <Image src="/images/skool-source/ecom-sa-icon.jpg" alt="ECOM SA" width={68} height={68} unoptimized />
           <p>THE TUTORIAL TAB CAN STAY CLOSED.</p>
           <h2>Send the product.<br /><em>Get the finished store.</em></h2>
           <div className="dfy-final-actions">
@@ -426,7 +427,7 @@ export default function DoneForYouPage() {
       <footer>
         <div className="site-shell footer-layout">
           <a className="brand" href="/" aria-label="ECOM SA home">
-            <Image src="/images/skool-source/ecom-sa-icon.jpg" alt="" width={32} height={32} />
+            <Image src="/images/skool-source/ecom-sa-icon.jpg" alt="" width={32} height={32} unoptimized />
             <span>ECOM <b>SA</b></span>
           </a>
           <p>Done For You is fulfilled by Done4U E-Commerce.</p>
