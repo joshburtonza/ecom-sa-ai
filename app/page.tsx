@@ -173,14 +173,14 @@ export default function Home() {
               The AI ecommerce operating system for South Africa
             </p>
             <h1 id="hero-title">
-              AI builds the store.<br />
-              Operators check it.<br />
-              <span>You launch in 21 days.</span>
+              Can you make your first sale<br />
+              in 7 days?<br />
+              <span>Yes.</span>
             </h1>
             <p className="hero-lead">
-              Product direction, Shopify build, copy, creatives and Meta Ads.
-              AI does the heavy lifting. We inspect every step before you spend
-              a rand, then review the numbers with you live every Wednesday.
+              Will we guarantee it? No. We’ll give you the store-building AI,
+              system and live operator support to take a legitimate shot. Then
+              we work the numbers with you for the full 21-day build.
             </p>
             <div className="hero-actions">
               <SkoolLink className="button button-primary">

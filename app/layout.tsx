@@ -3,9 +3,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ecomsa.store"),
-  title: "Ecom SA | AI builds the store. You launch in 21 days.",
+  title: "Ecom SA | Can you make your first sale in 7 days?",
   description:
-    "AI helps build your Shopify store, product copy, creatives and ads. Real operators inspect every step before you spend. Built for South Africa. $45 / R750 per month.",
+    "It is possible, not guaranteed. Get store-building AI, a 21-day operating system and live operator support built for South Africa. $45 / R750 per month.",
   keywords: [
     "ecom SA",
     "South Africa ecommerce",
@@ -21,16 +21,16 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "AI builds the store. You launch in 21 days.",
+    title: "Can you make your first sale in 7 days? Yes.",
     description:
-      "Product direction, Shopify build, copy, creatives and ads—with real operators checking every step.",
+      "Not a guarantee. Store-building AI, a 21-day system and live operator support give you a legitimate shot.",
     url: "/",
     images: [
       {
         url: "/og.png",
         width: 1536,
         height: 1024,
-        alt: "Ecom SA. Your first sale in 21 days, enforced.",
+        alt: "Can you make your first sale in 7 days? Ecom SA.",
       },
     ],
     type: "website",
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI builds the store. You launch in 21 days.",
+    title: "Can you make your first sale in 7 days? Yes.",
     description:
-      "Product direction, Shopify build, copy, creatives and ads—with real operators checking every step.",
+      "Not a guarantee. Store-building AI, a 21-day system and live operator support give you a legitimate shot.",
     images: ["/og.png"],
   },
 };

@@ -41,14 +41,15 @@ test("server-renders the Ecom SA conversion page", async () => {
   const html = await response.text();
   assert.match(
     html,
-    /<title>Ecom SA \| AI builds the store\. You launch in 21 days\.<\/title>/i,
+    /<title>Ecom SA \| Can you make your first sale in 7 days\?<\/title>/i,
   );
   assert.match(
     html,
-    /<h1 id="hero-title">AI builds the store\.<br\/>Operators check it\.<br\/><span>You launch in 21 days\.<\/span><\/h1>/i,
+    /<h1 id="hero-title">Can you make your first sale<br\/>in 7 days\?<br\/><span>Yes\.<\/span><\/h1>/i,
   );
-  assert.match(html, /AI does the heavy lifting/i);
-  assert.match(html, /review the numbers with you live every Wednesday/i);
+  assert.match(html, /Will we guarantee it\? No\./i);
+  assert.match(html, /take a legitimate shot/i);
+  assert.match(html, /full 21-day build/i);
   assert.match(html, /Start my 21-day build/);
   assert.match(html, /\$45/);
   assert.match(html, /R750/);
