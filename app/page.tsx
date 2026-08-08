@@ -160,7 +160,7 @@ export default function Home() {
           <a href="/done-for-you">Done For You</a>
         </nav>
         <SkoolLink className="nav-cta">
-          Start the 21 days <Arrow />
+          Start my 21-day build <Arrow />
         </SkoolLink>
       </header>
 
@@ -170,21 +170,21 @@ export default function Home() {
           <div className="hero-copy">
             <p className="eyebrow eyebrow-light">
               <span className="live-dot" />
-              AI-powered ecommerce, built for South Africa
+              The AI ecommerce operating system for South Africa
             </p>
             <h1 id="hero-title">
-              Yes, we make money<br />
-              when you join.<br />
-              <span>That’s the best news on this page.</span>
+              AI builds the store.<br />
+              Operators check it.<br />
+              <span>You launch in 21 days.</span>
             </h1>
             <p className="hero-lead">
-              We bill monthly. You can cancel future billing in two clicks. So
-              the only way we keep earning is if staying keeps being worth it
-              and your store keeps moving forward.
+              Product direction, Shopify build, copy, creatives and Meta Ads.
+              AI does the heavy lifting. We inspect every step before you spend
+              a rand, then review the numbers with you live every Wednesday.
             </p>
             <div className="hero-actions">
               <SkoolLink className="button button-primary">
-                Start the 21 days <Arrow />
+                Start my 21-day build <Arrow />
               </SkoolLink>
               <a className="button button-secondary" href="#system">
                 See how it works <span aria-hidden="true">↓</span>
@@ -543,7 +543,7 @@ export default function Home() {
           </h2>
           <div className="final-actions">
             <SkoolLink className="button button-primary final-button">
-              Start the 21 days <Arrow />
+              Start my 21-day build <Arrow />
             </SkoolLink>
             <span>$45 / R750 per month</span>
           </div>
@@ -566,7 +566,7 @@ export default function Home() {
 
       <div className="mobile-join">
         <div><strong>$45 / R750</strong><span>per month</span></div>
-        <SkoolLink className="mobile-join-link">Start the 21 days ↗</SkoolLink>
+        <SkoolLink className="mobile-join-link">Start my 21-day build ↗</SkoolLink>
       </div>
     </main>
   );

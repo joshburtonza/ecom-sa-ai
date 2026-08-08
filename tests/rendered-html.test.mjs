@@ -39,13 +39,17 @@ test("server-renders the Ecom SA conversion page", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Ecom SA\. Your first sale in 21 days, enforced\.<\/title>/i);
   assert.match(
     html,
-    /<h1 id="hero-title">Yes, we make money<br\/>when you join\.<br\/><span>That’s the best news on this page\.<\/span><\/h1>/i,
+    /<title>Ecom SA \| AI builds the store\. You launch in 21 days\.<\/title>/i,
   );
-  assert.match(html, /the only way we keep earning/i);
-  assert.match(html, /Start the 21 days/);
+  assert.match(
+    html,
+    /<h1 id="hero-title">AI builds the store\.<br\/>Operators check it\.<br\/><span>You launch in 21 days\.<\/span><\/h1>/i,
+  );
+  assert.match(html, /AI does the heavy lifting/i);
+  assert.match(html, /review the numbers with you live every Wednesday/i);
+  assert.match(html, /Start my 21-day build/);
   assert.match(html, /\$45/);
   assert.match(html, /R750/);
   assert.doesNotMatch(html, /entry fee/i);
