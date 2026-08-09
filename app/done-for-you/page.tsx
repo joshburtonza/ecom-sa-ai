@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import ProductNav from "../product-nav";
 
 const STORE_CHECKOUT =
   "https://www.done4u-ecomm.co.za/cart/47961809584291:1";
@@ -162,12 +163,7 @@ export default function DoneForYouPage() {
           />
           <span>ECOM <b>SA</b></span>
         </a>
-        <nav className="desktop-nav" aria-label="Done For You navigation">
-          <a href="#how">How it works</a>
-          <a href="#packages">Packages</a>
-          <a href="#scope">Honest scope</a>
-          <a href="/">Membership</a>
-        </nav>
+        <ProductNav current="done4u" />
         <a className="nav-cta" href="#packages">
           Choose your build <span aria-hidden="true">↓</span>
         </a>

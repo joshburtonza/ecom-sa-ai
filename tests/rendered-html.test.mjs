@@ -68,6 +68,28 @@ test("server-renders the Ecom SA conversion page", async () => {
   );
 });
 
+test("shows the Membership, Done4U and Webinars navigation across the site", async () => {
+  const pages = [
+    { path: "/", current: "Membership" },
+    { path: "/done-for-you", current: "Done4U" },
+    { path: "/webinars", current: "Webinars" },
+  ];
+
+  for (const page of pages) {
+    const response = await render(page.path);
+    const html = await response.text();
+
+    assert.match(html, /aria-label="ECOM SA services"/i);
+    assert.match(html, /<a[^>]+href="\/"[^>]*>Membership<\/a>/i);
+    assert.match(html, /<a[^>]+href="\/done-for-you"[^>]*>Done4U<\/a>/i);
+    assert.match(html, /<a[^>]+href="\/webinars"[^>]*>Webinars<\/a>/i);
+    assert.match(
+      html,
+      new RegExp(`aria-current="page">${page.current}<\\/a>`, "i"),
+    );
+  }
+});
+
 test("routes every external conversion and contact link to an approved destination", async () => {
   const response = await render();
   const html = await response.text();
@@ -188,6 +210,23 @@ test("renders the branded Done For You landing page", async () => {
     html,
     /\/_vinext\/image\?url=%2Fimages%2Fskool-source%2Fecom-sa-icon\.jpg/i,
   );
+});
+
+test("renders a functional webinar hub without inventing a date", async () => {
+  const response = await render("/webinars");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(
+    html,
+    /<title>ECOM SA Webinars \| Watch the work happen live<\/title>/i,
+  );
+  assert.match(html, /See the work/i);
+  assert.match(html, /Build live/i);
+  assert.match(html, /DATE ANNOUNCEMENT PENDING/i);
+  assert.match(html, /No fake countdown/i);
+  assert.match(html, /Get webinar access/i);
+  assert.match(html, /Ask about the next session/i);
 });
 
 test("routes each Done For You offer to the matching Shopify purchase flow", async () => {

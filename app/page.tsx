@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ProductNav from "./product-nav";
 
 const SKOOL_URL = "https://www.skool.com/amalfi-skool-3671/about";
 const ECOM_TEAM_WHATSAPP =
@@ -156,13 +157,7 @@ export default function Home() {
           />
           <span>ECOM <b>SA</b></span>
         </a>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="#truth">The truth</a>
-          <a href="#system">The 21 days</a>
-          <a href="#ai">AI advantage</a>
-          <a href="#pricing">Membership</a>
-          <a href="/done-for-you">Done For You</a>
-        </nav>
+        <ProductNav current="membership" />
         <SkoolLink className="nav-cta">
           Start my 21-day build <Arrow />
         </SkoolLink>
