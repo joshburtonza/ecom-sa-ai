@@ -196,11 +196,11 @@ export default function Home() {
             </div>
             <p className="hero-contact-label">Talk to someone real before you join.</p>
             <div className="hero-contact-actions" aria-label="Contact Ecom SA">
-              <a className="button button-secondary" href="tel:+27812705358">
+              <a className="button button-primary" href="tel:+27812705358">
                 Phone the owner <Arrow />
               </a>
               <a
-                className="button button-secondary"
+                className="button button-primary"
                 href={ECOM_TEAM_WHATSAPP}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -208,7 +208,7 @@ export default function Home() {
                 WhatsApp the ECOM team <Arrow />
               </a>
               <a
-                className="button button-secondary"
+                className="button button-primary"
                 href={STUDENT_WHATSAPP}
                 target="_blank"
                 rel="noopener noreferrer"

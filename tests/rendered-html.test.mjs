@@ -89,6 +89,7 @@ test("offers direct owner, team and student contact routes", async () => {
   const primaryHeroCtaIndex = html.indexOf('class="button button-primary"');
   const contactActionsIndex = html.indexOf('class="hero-contact-actions"');
   const signalRailIndex = html.indexOf('class="signal-rail"');
+  const heroHtml = html.slice(primaryHeroCtaIndex, signalRailIndex);
 
   assert.match(html, /Talk to someone real before you join/i);
   assert.match(html, /href="tel:\+27812705358"/i);
@@ -99,6 +100,14 @@ test("offers direct owner, team and student contact routes", async () => {
   assert.ok(html.includes(studentWhatsAppUrl));
   assert.ok(contactActionsIndex > primaryHeroCtaIndex);
   assert.ok(contactActionsIndex < signalRailIndex);
+  assert.equal(
+    [...heroHtml.matchAll(/class="button button-primary"/g)].length,
+    4,
+  );
+  assert.match(
+    heroHtml,
+    /class="button button-secondary" href="#system">See how it works/i,
+  );
   assert.doesNotMatch(html, /class="contact-proof"/i);
 });
 

@@ -90,6 +90,8 @@ button, input { font: inherit; }
 .button:hover, .button:focus-visible { transform: translateY(-2px); }
 .button-primary { color: var(--black); background: var(--acid); }
 .button-primary:hover, .button-primary:focus-visible { background: var(--acid-bright); }
+.hero .button-primary { box-shadow: 0 0 0 1px rgba(168,237,67,.18), 0 0 18px rgba(168,237,67,.34), 0 8px 28px rgba(0,0,0,.25); }
+.hero .button-primary:hover, .hero .button-primary:focus-visible { box-shadow: 0 0 0 1px rgba(201,255,118,.34), 0 0 27px rgba(168,237,67,.54), 0 12px 34px rgba(0,0,0,.3); }
 .button-secondary { color: rgba(255,255,255,.72); border-color: rgba(255,255,255,.17); background: rgba(255,255,255,.04); }
 .button-secondary:hover, .button-secondary:focus-visible { color: white; border-color: rgba(255,255,255,.3); }
 .hero-contact-label { margin: 18px 0 9px; color: rgba(255,255,255,.36); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
