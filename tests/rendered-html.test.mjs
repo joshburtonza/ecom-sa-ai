@@ -114,9 +114,16 @@ test("offers direct owner, team and student contact routes", async () => {
 test("places the optimized Ecom SA intro video in the hero", async () => {
   const response = await render();
   const html = await response.text();
+  const css = await readFile(
+    new URL("../app/globals.css", import.meta.url),
+    "utf8",
+  );
   const video = await stat(
     new URL("../public/videos/ecom-sa-intro.mp4", import.meta.url),
   );
+  const leadIndex = html.indexOf('class="hero-lead"');
+  const videoIndex = html.indexOf('class="hero-video-card"');
+  const actionsIndex = html.indexOf('class="hero-actions"');
 
   assert.match(html, /class="hero-video-card"/i);
   assert.match(html, /poster="\/videos\/ecom-sa-intro-poster\.jpg"/i);
@@ -127,6 +134,16 @@ test("places the optimized Ecom SA intro video in the hero", async () => {
   assert.match(html, /autoplay=""/i);
   assert.match(html, /muted=""/i);
   assert.match(html, /controls=""/i);
+  assert.ok(videoIndex > leadIndex);
+  assert.ok(videoIndex < actionsIndex);
+  assert.match(
+    css,
+    /grid-template-areas:\s*"copy video"\s*"conversion video"/i,
+  );
+  assert.match(
+    css,
+    /grid-template-areas:\s*"copy"\s*"video"\s*"conversion"/i,
+  );
   assert.ok(video.size > 1_000_000);
   assert.ok(video.size < 30_000_000);
 });

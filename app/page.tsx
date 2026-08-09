@@ -186,6 +186,34 @@ export default function Home() {
               system and live operator support to take a legitimate shot. Then
               we work the numbers with you for the full 21-day build.
             </p>
+          </div>
+
+          <aside className="hero-video-card" aria-label="Watch the Ecom SA introduction">
+            <div className="hero-video-frame">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                preload="metadata"
+                poster="/videos/ecom-sa-intro-poster.jpg"
+                aria-label="Ecom SA introduction video"
+              >
+                <source src="/videos/ecom-sa-intro.mp4" type="video/mp4" />
+                Your browser does not support embedded video.
+              </video>
+            </div>
+            <div className="hero-video-meta">
+              <p><span className="live-dot" /> WATCH BEFORE YOU JOIN</p>
+              <div>
+                <strong>A straight 3-minute introduction.</strong>
+                <small>Unmute to hear the full story.</small>
+              </div>
+            </div>
+          </aside>
+
+          <div className="hero-conversion">
             <div className="hero-actions">
               <SkoolLink className="button button-primary">
                 Start my 21-day build <Arrow />
@@ -224,31 +252,6 @@ export default function Home() {
               <p>Cancel future billing any time</p>
             </div>
           </div>
-
-          <aside className="hero-video-card" aria-label="Watch the Ecom SA introduction">
-            <div className="hero-video-frame">
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                controls
-                preload="metadata"
-                poster="/videos/ecom-sa-intro-poster.jpg"
-                aria-label="Ecom SA introduction video"
-              >
-                <source src="/videos/ecom-sa-intro.mp4" type="video/mp4" />
-                Your browser does not support embedded video.
-              </video>
-            </div>
-            <div className="hero-video-meta">
-              <p><span className="live-dot" /> WATCH BEFORE YOU JOIN</p>
-              <div>
-                <strong>A straight 3-minute introduction.</strong>
-                <small>Unmute to hear the full story.</small>
-              </div>
-            </div>
-          </aside>
         </div>
         <div className="signal-rail">
           <div className="site-shell">
