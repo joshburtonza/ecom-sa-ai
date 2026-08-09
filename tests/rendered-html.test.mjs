@@ -204,6 +204,11 @@ test("renders the branded Done For You landing page", async () => {
   assert.match(html, /<small>R<\/small><strong>1,000<\/strong>/i);
   assert.match(html, /No revenue promise/i);
   assert.match(html, /fulfilled by Done4U E-Commerce/i);
+  assert.match(html, /Done4U builds the store/i);
+  assert.match(html, /ECOM SA helps you operate it/i);
+  assert.match(html, /Add ECOM SA to my build/i);
+  assert.match(html, /\$45 \/ R750/i);
+  assert.match(html, /href="https:\/\/www\.skool\.com\/amalfi-skool-3671\/about"/i);
   assert.match(html, /done-for-you-og\.png/i);
   assert.match(html, /src="\/images\/skool-source\/ecom-sa-icon\.jpg"/i);
   assert.doesNotMatch(

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import ProductNav from "../product-nav";
 
+const SKOOL_URL = "https://www.skool.com/amalfi-skool-3671/about";
 const STORE_CHECKOUT =
   "https://www.done4u-ecomm.co.za/cart/47961809584291:1";
 const COMPLETE_CHECKOUT =
@@ -372,6 +373,50 @@ export default function DoneForYouPage() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="dfy-membership-loop section-pad" aria-labelledby="dfy-membership-title">
+        <div className="site-shell dfy-membership-loop-layout">
+          <div className="dfy-membership-copy">
+            <p className="eyebrow eyebrow-light">The handover is not the finish line</p>
+            <h2 id="dfy-membership-title">
+              Done4U builds the store.<br />
+              <em>ECOM SA helps you operate it.</em>
+            </h2>
+            <p>
+              A finished Shopify store does not choose the next product, read
+              your ad data or tell you what to fix. Let Done4U remove the setup
+              wall. Add ECOM SA for the 21-day system, AI tools, reviews and
+              operator community that come after the handover.
+            </p>
+          </div>
+
+          <aside className="dfy-membership-card" aria-label="ECOM SA membership offer">
+            <div className="dfy-membership-card-top">
+              <span>ONGOING OPERATING LAYER</span>
+              <b>OPTIONAL</b>
+            </div>
+            <div className="dfy-membership-price">
+              <strong>$45 / R750</strong>
+              <span>per month</span>
+            </div>
+            <ul>
+              <li>The enforced 21-day launch path</li>
+              <li>36 store-building AI prompts</li>
+              <li>Meta Ads training and account reviews</li>
+              <li>South African operator community</li>
+            </ul>
+            <a
+              className="button button-primary dfy-membership-button"
+              href={SKOOL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Add ECOM SA to my build <span aria-hidden="true">↗</span>
+            </a>
+            <small>Separate monthly membership. Cancel future billing any time.</small>
+          </aside>
         </div>
       </section>
 
