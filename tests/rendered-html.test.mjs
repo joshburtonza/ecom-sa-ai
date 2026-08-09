@@ -266,3 +266,19 @@ test("routes each Done For You offer to the matching Shopify purchase flow", asy
   assert.match(html, new RegExp(adsCheckout.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.match(html, new RegExp(adsCheckoutAlt.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
 });
+
+test("enforces a consistent mobile type and spacing system", async () => {
+  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+  const mobile = css.slice(css.indexOf("@media (max-width: 720px)"));
+
+  assert.match(mobile, /--mobile-type-min:\s*16px/i);
+  assert.match(mobile, /--mobile-section-space:\s*80px/i);
+  assert.match(mobile, /--mobile-block-space:\s*40px/i);
+  assert.match(
+    mobile,
+    /\.hero h1,\s*\.webinar-copy h1,\s*\.dfy-hero-copy h1\s*\{[^}]*font-size:\s*clamp\(52px,\s*14\.4vw,\s*60px\)/i,
+  );
+  assert.match(mobile, /font-size:\s*var\(--mobile-type-min\)\s*!important/i);
+  assert.match(mobile, /\.mobile-join\s*\{[^}]*min-height:\s*68px/is);
+  assert.match(mobile, /\.dfy-mobile-cta\s*\{[^}]*min-height:\s*68px/is);
+});

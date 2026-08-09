@@ -625,26 +625,31 @@ footer { padding: 35px 0; color: white; border-top: 1px solid var(--line-dark); 
 }
 
 @media (max-width: 720px) {
-  :root { --shell: min(100% - 36px, 1320px); }
-  .section-pad { padding: 90px 0; }
-  .site-header { height: 76px; }
-  .brand span { font-size: 13px; }
-  .nav-cta { padding: 10px 12px; font-size: 9px; }
-  .product-nav { top: 76px; }
-  .product-nav a { padding: 8px 10px; font-size: 8px; }
+  :root {
+    --shell: min(100% - 36px, 1320px);
+    --mobile-type-min: 16px;
+    --mobile-section-space: 80px;
+    --mobile-block-space: 40px;
+  }
+  .section-pad { padding: var(--mobile-section-space) 0; }
+  .site-header { height: 80px; }
+  .brand span { font-size: var(--mobile-type-min); }
+  .nav-cta { min-height: 48px; padding: 10px 14px; gap: 8px; font-size: var(--mobile-type-min); }
+  .product-nav { top: 88px; }
+  .product-nav a { display: flex; align-items: center; min-height: 44px; padding: 10px 13px; font-size: var(--mobile-type-min); }
   .hero { min-height: 0; }
-  .hero-layout { gap: 28px; min-height: 0; padding-top: 133px; padding-bottom: 70px; }
-  .hero h1 { font-size: clamp(52px, 15vw, 71px); }
+  .hero-layout { gap: var(--mobile-block-space); min-height: 0; padding-top: 166px; padding-bottom: 80px; }
+  .hero h1, .webinar-copy h1, .dfy-hero-copy h1 { font-size: clamp(52px, 14.4vw, 60px); line-height: .92; letter-spacing: -.068em; }
   .hero-lead { font-size: 16px; }
   .hero-actions { flex-direction: column; align-items: stretch; }
-  .button { width: 100%; }
+  .button { width: 100%; min-height: 54px; font-size: var(--mobile-type-min); }
   .hero-price { gap: 11px; }
   .hero-price p, .hero-price > i:last-of-type { display: none; }
   .hero-video-card { padding: 7px; border-radius: 14px; transform: none; }
   .hero-video-frame { border-radius: 9px; }
   .hero-video-meta > div { display: grid; gap: 5px; }
   .signal-rail > div { justify-content: flex-start; gap: 18px; overflow: hidden; white-space: nowrap; }
-  .signal-rail i:nth-of-type(n+3), .signal-rail span:nth-of-type(n+4) { display: none; }
+  .signal-rail i:nth-of-type(n+2), .signal-rail span:nth-of-type(n+3) { display: none; }
   .hero-contact-actions { grid-template-columns: 1fr; }
   .hero-contact-menu > div { grid-template-columns: 1fr; }
   .route-choice-heading h2, .compact-system-heading h2 { font-size: 50px; }
@@ -652,15 +657,14 @@ footer { padding: 35px 0; color: white; border-top: 1px solid var(--line-dark); 
   .route-choice-grid { margin-top: 45px; }
   .route-card { min-height: 410px; padding: 24px; }
   .route-card h3 { margin-top: 38px; font-size: 48px; }
-  .route-card-top { font-size: 7px; }
+  .route-card-top { flex-wrap: wrap; font-size: var(--mobile-type-min); line-height: 1.4; }
   .compact-system-layout { margin-top: 45px; }
   .compact-phase-list article { grid-template-columns: 32px 1fr; min-height: 0; }
   .compact-phase-list article > b { grid-column: 2; justify-self: start; align-self: auto; }
   .compact-detail-grid details > div { padding-left: 22px; }
   .compact-feature-list { grid-template-columns: 1fr; }
   .webinar-hero { min-height: 0; }
-  .webinar-hero-layout { gap: 42px; min-height: 0; padding-top: 158px; padding-bottom: 80px; }
-  .webinar-copy h1 { font-size: 56px; }
+  .webinar-hero-layout { gap: var(--mobile-block-space); min-height: 0; padding-top: 166px; padding-bottom: 80px; }
   .webinar-lead { font-size: 16px; }
   .webinar-actions { flex-direction: column; }
   .webinar-docket { padding: 20px; }
@@ -718,8 +722,7 @@ footer { padding: 35px 0; color: white; border-top: 1px solid var(--line-dark); 
   .home-dfy-layout { gap: 60px; }
   .home-dfy-copy h2 { font-size: 53px; }
   .dfy-hero { min-height: 0; }
-  .dfy-hero-layout { gap: 62px; min-height: 0; padding-top: 132px; padding-bottom: 70px; }
-  .dfy-hero-copy h1 { font-size: clamp(57px, 16vw, 74px); }
+  .dfy-hero-layout { gap: var(--mobile-block-space); min-height: 0; padding-top: 166px; padding-bottom: 80px; }
   .dfy-hero-lead { font-size: 16px; }
   .dfy-proof-line { flex-wrap: wrap; }
   .dfy-work-order { padding: 20px; transform: none; }
@@ -753,21 +756,22 @@ footer { padding: 35px 0; color: white; border-top: 1px solid var(--line-dark); 
   .dfy-final h2 { font-size: 59px; }
   .dfy-final-actions { flex-direction: column; width: 100%; }
   .dfy-final-actions .button { width: 100%; }
-  .dfy-mobile-cta { position: fixed; z-index: 110; right: 10px; bottom: 10px; left: 10px; display: flex; justify-content: space-between; align-items: center; padding: 9px 9px 9px 14px; color: white; border: 1px solid rgba(255,255,255,.14); border-radius: 15px; background: rgba(7,9,7,.94); box-shadow: 0 18px 50px rgba(0,0,0,.42); backdrop-filter: blur(18px); }
+  .dfy-mobile-cta { position: fixed; z-index: 110; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); left: 10px; display: flex; justify-content: space-between; align-items: center; min-height: 68px; padding: 9px 9px 9px 16px; color: white; border: 1px solid rgba(255,255,255,.14); border-radius: 15px; background: rgba(7,9,7,.94); box-shadow: 0 18px 50px rgba(0,0,0,.42); backdrop-filter: blur(18px); }
   .dfy-mobile-cta > div { display: grid; gap: 1px; }
-  .dfy-mobile-cta strong { font-size: 11px; }
-  .dfy-mobile-cta span { color: rgba(255,255,255,.4); font-size: 8px; }
-  .dfy-mobile-cta > a { padding: 11px 13px; color: var(--black); background: var(--acid); border-radius: 9px; font-size: 9px; font-weight: 800; }
+  .dfy-mobile-cta strong { font-size: var(--mobile-type-min); }
+  .dfy-mobile-cta span { color: rgba(255,255,255,.55); font-size: var(--mobile-type-min); }
+  .dfy-mobile-cta > a { display: flex; align-items: center; min-height: 50px; padding: 11px 14px; color: var(--black); background: var(--acid); border-radius: 9px; font-size: var(--mobile-type-min); font-weight: 800; }
   .mobile-join {
     position: fixed;
     z-index: 100;
     right: 10px;
-    bottom: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
     left: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 9px 9px 9px 14px;
+    min-height: 68px;
+    padding: 9px 9px 9px 16px;
     color: white;
     border: 1px solid rgba(255,255,255,.14);
     border-radius: 15px;
@@ -776,9 +780,88 @@ footer { padding: 35px 0; color: white; border-top: 1px solid var(--line-dark); 
     backdrop-filter: blur(18px);
   }
   .mobile-join > div { display: grid; gap: 1px; }
-  .mobile-join strong { font-size: 11px; }
-  .mobile-join span { color: rgba(255,255,255,.4); font-size: 8px; }
-  .mobile-join-link { padding: 11px 13px; color: var(--black); background: var(--acid); border-radius: 9px; font-size: 9px; font-weight: 800; }
+  .mobile-join strong { font-size: var(--mobile-type-min); }
+  .mobile-join span { color: rgba(255,255,255,.55); font-size: var(--mobile-type-min); }
+  .mobile-join-link { display: flex; align-items: center; min-height: 50px; padding: 11px 14px; color: var(--black); background: var(--acid); border-radius: 9px; font-size: var(--mobile-type-min); font-weight: 800; }
+
+  /* Mobile readability floor: informational copy and controls never drop below 16px. */
+  .eyebrow,
+  .hero-price span,
+  .hero-price p,
+  .hero-video-meta p,
+  .hero-video-meta strong,
+  .hero-video-meta small,
+  .signal-rail span,
+  .hero-contact-menu summary,
+  .hero-contact-menu > div a,
+  .route-card > p,
+  .route-card li,
+  .compact-system-heading > p:last-child,
+  .compact-phase-list article > span,
+  .compact-phase-list small,
+  .compact-phase-list p,
+  .compact-phase-list article > b,
+  .price-card-top,
+  .price-card > p:first-of-type,
+  .price-pair small,
+  .per-month,
+  .price-card li,
+  .price-card .legal-line,
+  .compact-detail-grid summary,
+  .compact-detail-grid summary span,
+  .compact-detail-grid p,
+  .footer-layout > p,
+  .footer-link,
+  .footer-actions a,
+  .webinar-docket-top,
+  .webinar-status small,
+  .webinar-docket > p,
+  .webinar-docket-foot,
+  .webinar-heading > p:last-child,
+  .webinar-grid article > span,
+  .webinar-grid p,
+  .dfy-proof-line span,
+  .dfy-order-head,
+  .dfy-order-row > span,
+  .dfy-order-row > strong,
+  .dfy-order-row > b,
+  .dfy-order-total small,
+  .dfy-work-order > p,
+  .dfy-section-heading > p:last-child,
+  .dfy-friction-grid span,
+  .dfy-friction-grid p,
+  .dfy-route-cards span,
+  .dfy-route-cards p,
+  .dfy-route-cards a,
+  .dfy-process-grid article > span,
+  .dfy-process-grid p,
+  .dfy-process-grid b,
+  .dfy-operator-layout > div:first-child > p:last-child,
+  .dfy-operator-ledger span,
+  .dfy-operator-ledger p,
+  .dfy-package-ribbon,
+  .dfy-package-top span,
+  .dfy-package-top b,
+  .dfy-package-card > p,
+  .dfy-price span,
+  .dfy-package-card li,
+  .dfy-ads-strip span,
+  .dfy-ads-strip p,
+  .dfy-ads-price small,
+  .dfy-ads-price span,
+  .dfy-included > div > span,
+  .dfy-included b,
+  .dfy-membership-card-top,
+  .dfy-membership-price span,
+  .dfy-membership-card li,
+  .dfy-membership-card > small,
+  .dfy-scope-list article > span,
+  .dfy-scope-list p,
+  .dfy-final-inner > p,
+  .dfy-final-actions > a:last-child {
+    font-size: var(--mobile-type-min) !important;
+    line-height: 1.55;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
