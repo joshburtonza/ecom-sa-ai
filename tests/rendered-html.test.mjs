@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
 const skoolUrl = "https://www.skool.com/amalfi-skool-3671/about";
@@ -109,6 +109,26 @@ test("offers direct owner, team and student contact routes", async () => {
     /class="button button-secondary" href="#system">See how it works/i,
   );
   assert.doesNotMatch(html, /class="contact-proof"/i);
+});
+
+test("places the optimized Ecom SA intro video in the hero", async () => {
+  const response = await render();
+  const html = await response.text();
+  const video = await stat(
+    new URL("../public/videos/ecom-sa-intro.mp4", import.meta.url),
+  );
+
+  assert.match(html, /class="hero-video-card"/i);
+  assert.match(html, /poster="\/videos\/ecom-sa-intro-poster\.jpg"/i);
+  assert.match(
+    html,
+    /<source src="\/videos\/ecom-sa-intro\.mp4" type="video\/mp4"/i,
+  );
+  assert.match(html, /autoplay=""/i);
+  assert.match(html, /muted=""/i);
+  assert.match(html, /controls=""/i);
+  assert.ok(video.size > 1_000_000);
+  assert.ok(video.size < 30_000_000);
 });
 
 test("keeps the offer grounded in execution and real support", async () => {

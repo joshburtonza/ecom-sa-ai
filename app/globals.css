@@ -103,23 +103,16 @@ button, input { font: inherit; }
 .hero-price span, .hero-price p { margin: 0; color: rgba(255,255,255,.36); font-size: 9px; }
 .hero-price > i { width: 1px; height: 30px; background: rgba(255,255,255,.12); }
 
-.receipt-card { position: relative; justify-self: end; width: min(100%, 470px); padding: 26px; color: var(--ink); border: 1px solid rgba(255,255,255,.2); border-radius: 4px; background: #efede2; box-shadow: 0 45px 120px rgba(0,0,0,.48); transform: rotate(1.4deg); }
-.receipt-card::before, .receipt-card::after { position: absolute; left: 0; width: 100%; height: 10px; background: radial-gradient(circle at 5px -2px, transparent 6px, #efede2 6.5px) 0 0/12px 12px repeat-x; content: ""; }
-.receipt-card::before { top: -7px; transform: rotate(180deg); }
-.receipt-card::after { bottom: -7px; }
-.receipt-top { display: flex; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px dashed rgba(0,0,0,.32); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8px; letter-spacing: .12em; }
-.receipt-top b { color: var(--green); }
-.receipt-row { display: grid; grid-template-columns: 1fr 18px 1fr; gap: 10px; align-items: center; padding: 22px 0; border-bottom: 1px dashed rgba(0,0,0,.2); }
-.receipt-row > span { color: var(--green); text-align: center; }
-.receipt-row div { display: grid; gap: 5px; }
-.receipt-row small { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 7px; letter-spacing: .1em; }
-.receipt-row strong { font-size: 12px; line-height: 1.25; }
-.receipt-row > div:last-child strong { text-decoration: line-through; text-decoration-color: #b9463b; }
-.receipt-total { display: flex; justify-content: space-between; align-items: baseline; padding: 28px 0 18px; }
-.receipt-total span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
-.receipt-total strong { color: #b9463b; font-size: 50px; letter-spacing: -.07em; }
-.receipt-stamp { width: max-content; margin: 5px auto 20px; padding: 10px 15px; color: #a13b32; border: 3px solid #a13b32; border-radius: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 18px; font-weight: 900; letter-spacing: .08em; transform: rotate(-5deg); opacity: .8; }
-.receipt-card > p { margin: 0; padding-top: 18px; border-top: 1px dashed rgba(0,0,0,.32); color: var(--green); font-size: 14px; font-weight: 800; text-align: center; }
+.hero-video-card { position: relative; justify-self: end; width: min(100%, 530px); padding: 10px; overflow: hidden; border: 1px solid rgba(168,237,67,.26); border-radius: 18px; background: linear-gradient(145deg, rgba(255,255,255,.1), rgba(255,255,255,.025)); box-shadow: 0 0 0 1px rgba(168,237,67,.06), 0 0 38px rgba(168,237,67,.14), 0 42px 100px rgba(0,0,0,.5); transform: rotate(.65deg); }
+.hero-video-card::before { position: absolute; z-index: 1; top: 0; left: 15%; width: 70%; height: 1px; background: linear-gradient(90deg, transparent, var(--acid), transparent); box-shadow: 0 0 18px var(--acid); content: ""; }
+.hero-video-frame { position: relative; overflow: hidden; aspect-ratio: 16/9; border-radius: 11px; background: #020302; }
+.hero-video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-video-meta { display: grid; gap: 13px; padding: 17px 11px 9px; }
+.hero-video-meta p { display: flex; align-items: center; gap: 9px; margin: 0; color: var(--acid); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8px; font-weight: 800; letter-spacing: .11em; }
+.hero-video-meta p .live-dot { flex: 0 0 auto; width: 6px; height: 6px; }
+.hero-video-meta > div { display: flex; justify-content: space-between; gap: 20px; align-items: baseline; }
+.hero-video-meta strong { font-size: 15px; letter-spacing: -.025em; }
+.hero-video-meta small { color: rgba(255,255,255,.38); font-size: 9px; white-space: nowrap; }
 .signal-rail { border-top: 1px solid rgba(255,255,255,.08); background: rgba(0,0,0,.18); }
 .signal-rail > div { display: flex; justify-content: space-between; align-items: center; min-height: 65px; }
 .signal-rail span { color: rgba(255,255,255,.42); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8px; font-weight: 750; letter-spacing: .1em; }
@@ -465,7 +458,7 @@ footer { padding: 35px 0; color: white; border-top: 1px solid var(--line-dark); 
   .desktop-nav { display: none; }
   .site-header { grid-template-columns: 1fr 1fr; }
   .hero-layout { grid-template-columns: 1fr; padding-top: 155px; }
-  .receipt-card { justify-self: start; }
+  .hero-video-card { justify-self: start; }
   .recognition-heading, .system-heading { grid-template-columns: 1fr; gap: 25px; }
   .recognition-grid { grid-template-columns: repeat(2, 1fr); }
   .recognition-grid article:nth-child(2) { border-right: 0; }
@@ -511,9 +504,9 @@ footer { padding: 35px 0; color: white; border-top: 1px solid var(--line-dark); 
   .button { width: 100%; }
   .hero-price { gap: 11px; }
   .hero-price p, .hero-price > i:last-of-type { display: none; }
-  .receipt-card { padding: 20px; transform: none; }
-  .receipt-row { padding: 17px 0; }
-  .receipt-row strong { font-size: 10px; }
+  .hero-video-card { padding: 7px; border-radius: 14px; transform: none; }
+  .hero-video-frame { border-radius: 9px; }
+  .hero-video-meta > div { display: grid; gap: 5px; }
   .signal-rail > div { justify-content: flex-start; gap: 18px; overflow: hidden; white-space: nowrap; }
   .signal-rail i:nth-of-type(n+3), .signal-rail span:nth-of-type(n+4) { display: none; }
   .hero-contact-actions { grid-template-columns: 1fr; }

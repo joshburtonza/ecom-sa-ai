@@ -225,32 +225,29 @@ export default function Home() {
             </div>
           </div>
 
-          <aside className="receipt-card" aria-label="What course buyers were promised and what arrived">
-            <div className="receipt-top">
-              <span>THE COURSE RECEIPT</span>
-              <b>SA / 2026</b>
+          <aside className="hero-video-card" aria-label="Watch the Ecom SA introduction">
+            <div className="hero-video-frame">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                preload="metadata"
+                poster="/videos/ecom-sa-intro-poster.jpg"
+                aria-label="Ecom SA introduction video"
+              >
+                <source src="/videos/ecom-sa-intro.mp4" type="video/mp4" />
+                Your browser does not support embedded video.
+              </video>
             </div>
-            <div className="receipt-row">
-              <div><small>PROMISED</small><strong>Pre-built store</strong></div>
-              <span>→</span>
-              <div><small>ARRIVED</small><strong>Recycled template</strong></div>
+            <div className="hero-video-meta">
+              <p><span className="live-dot" /> WATCH BEFORE YOU JOIN</p>
+              <div>
+                <strong>A straight 3-minute introduction.</strong>
+                <small>Unmute to hear the full story.</small>
+              </div>
             </div>
-            <div className="receipt-row">
-              <div><small>PROMISED</small><strong>Private suppliers</strong></div>
-              <span>→</span>
-              <div><small>ARRIVED</small><strong>AliExpress links</strong></div>
-            </div>
-            <div className="receipt-row">
-              <div><small>PROMISED</small><strong>Done-for-you ads</strong></div>
-              <span>→</span>
-              <div><small>ARRIVED</small><strong>“Boost this post”</strong></div>
-            </div>
-            <div className="receipt-total">
-              <span>TOTAL SALES</span>
-              <strong>R0</strong>
-            </div>
-            <div className="receipt-stamp">NOT GOOD ENOUGH</div>
-            <p>We built Ecom SA for the rest.</p>
           </aside>
         </div>
         <div className="signal-rail">
