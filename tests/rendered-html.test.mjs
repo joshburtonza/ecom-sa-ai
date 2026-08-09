@@ -109,7 +109,7 @@ test("offers direct owner, team and student contact routes", async () => {
   const response = await render();
   const html = await response.text();
   const primaryHeroCtaIndex = html.indexOf('class="button button-primary"');
-  const contactActionsIndex = html.indexOf('class="hero-contact-actions"');
+  const contactMenuIndex = html.indexOf('class="hero-contact-menu"');
   const signalRailIndex = html.indexOf('class="signal-rail"');
   const heroHtml = html.slice(primaryHeroCtaIndex, signalRailIndex);
 
@@ -120,17 +120,33 @@ test("offers direct owner, team and student contact routes", async () => {
   assert.match(html, /Message a student/i);
   assert.ok(html.includes(teamWhatsAppUrl));
   assert.ok(html.includes(studentWhatsAppUrl));
-  assert.ok(contactActionsIndex > primaryHeroCtaIndex);
-  assert.ok(contactActionsIndex < signalRailIndex);
+  assert.ok(contactMenuIndex > primaryHeroCtaIndex);
+  assert.ok(contactMenuIndex < signalRailIndex);
   assert.equal(
     [...heroHtml.matchAll(/class="button button-primary"/g)].length,
-    4,
+    1,
   );
   assert.match(
     heroHtml,
-    /class="button button-secondary" href="#system">See how it works/i,
+    /class="button button-secondary" href="#choose">Choose my route/i,
   );
+  assert.match(heroHtml, /<details class="hero-contact-menu">/i);
+  assert.doesNotMatch(heroHtml, /<details class="hero-contact-menu" open/i);
   assert.doesNotMatch(html, /class="contact-proof"/i);
+});
+
+test("keeps the main decision path to three concise sections", async () => {
+  const response = await render();
+  const html = await response.text();
+
+  assert.equal([...html.matchAll(/<section\b/g)].length, 3);
+  assert.match(html, /<section class="hero"/i);
+  assert.match(html, /<section class="route-choice section-pad"/i);
+  assert.match(html, /<section class="compact-system section-pad"/i);
+  assert.match(html, /One goal\. Two honest routes\./i);
+  assert.match(html, /Know what happens next\./i);
+  assert.doesNotMatch(html, /class="manifesto section-pad"/i);
+  assert.doesNotMatch(html, /class="recognition section-pad"/i);
 });
 
 test("places the optimized Ecom SA intro video in the hero", async () => {

@@ -7,94 +7,39 @@ const ECOM_TEAM_WHATSAPP =
 const STUDENT_WHATSAPP =
   "https://wa.me/27718979280?text=Hey%2C%20Are%20you%20a%20student%2C%20%20I%20need%20to%20make%20money%2C%20Can%20EcomSA%20help%20me%3F";
 
-const recognition = [
+const phases = [
   {
     number: "01",
-    title: "The course was a Google Drive folder.",
-    body: "The information was technically there. The person who sold it disappeared the moment your store did not convert.",
+    label: "DAYS 01–07",
+    title: "Build your store with AI",
+    body: "You use the guided prompts to shape the product maths, offer, copy, Shopify structure, payments and delivery.",
+    outcome: "STORE LIVE",
   },
   {
     number: "02",
-    title: "The community died in a month.",
-    body: "A launch-week flood of introductions, then silence when you needed someone to look at the actual problem.",
+    label: "DAYS 08–14",
+    title: "Pass the Launch Gate",
+    body: "We inspect trust, margins, tracking, mobile checkout and the offer before you put money into traffic.",
+    outcome: "READY TO LAUNCH",
   },
   {
     number: "03",
-    title: "The mentor said, ‘keep testing.’",
-    body: "Nobody opened your store, your offer or your ad account. Generic advice was easier than doing the work with you.",
-  },
-  {
-    number: "04",
-    title: "The store went live to the sound of nothing.",
-    body: "You spent more money driving traffic to a setup nobody inspected, then got told to go back and watch the videos again.",
+    label: "DAYS 15–21",
+    title: "Read the numbers",
+    body: "Bring the store and Meta Ads data into the room. We identify what to kill, fix or test next.",
+    outcome: "FIRST-SALE TARGET",
   },
 ];
 
-const weeks = [
-  {
-    label: "WEEK 01",
-    title: "Build your store with AI",
-    body: "You work through the Build-the-Store prompts in Claude or ChatGPT. Product maths, positioning, copy, Shopify structure, payments and delivery are handled with you in one guided sequence.",
-    outcome: "STORE LIVE BY SUNDAY",
-  },
-  {
-    label: "WEEK 02",
-    title: "Pass the Launch Gate",
-    body: "Before one rand goes into ads, we inspect the pixel, payment flow, offer, margins, trust and mobile checkout. Nothing switches on until the avoidable leaks are fixed.",
-    outcome: "APPROVED TO LAUNCH",
-  },
-  {
-    label: "WEEK 03",
-    title: "Chase the first sale",
-    body: "Monday targets. Wednesday account reviews. Friday receipts. We read your actual numbers in plain language and tell you what to kill, scale or fix next.",
-    outcome: "FIRST-SALE TARGET: 21 DAYS",
-  },
-];
-
-const offerItems = [
+const membershipFeatures = [
   "The enforced 21-day path",
   "36 Build-the-Store AI prompts",
   "29-lesson Meta Ads Course",
   "Launch Gate store inspection",
-  "The working Prompt Vault",
-  "The Content Engine",
-  "Monday targets and Friday receipts",
   "Wednesday ad-account reviews",
   "PayFast, couriers and rand budgets",
-  "Private operator community",
-];
-
-const faqs = [
-  {
-    question: "How is this different from the course that burnt me?",
-    answer:
-      "They sold you lessons and wished you luck. We put a deadline around the work, inspect your setup before ads go live and review your actual store and ad account every week. The classroom is only one part of the room.",
-  },
-  {
-    question: "I work full time. Do I have enough time?",
-    answer:
-      "The program is designed around roughly 90 focused minutes a night. AI handles the blank page and repetitive drafting, while the cadence gives you the next single action. You still need to protect the time and do the work.",
-  },
-  {
-    question: "What if I do not make a sale in 21 days?",
-    answer:
-      "There are no income guarantees. The 21 days is a target and operating deadline, not a promise of revenue. If you do not sell, you bring the evidence into the Wednesday review so we can identify the next constraint instead of leaving you to guess alone.",
-  },
-  {
-    question: "Why should I trust you over the last course?",
-    answer:
-      "Do not trust claims. Inspect the operating model. Current store decisions, winning days and losing days are broken down in the classroom. You can cancel future billing without a phone call, which means we have to keep earning the right to stay on your bank statement.",
-  },
-  {
-    question: "Why are payments non-refundable?",
-    answer:
-      "Access to the digital classroom and copyable resources unlocks when you join. Payments are therefore non-refundable except where applicable consumer law requires otherwise. You can cancel future billing at any time through Skool.",
-  },
-  {
-    question: "I am not technical. Can I still do this?",
-    answer:
-      "Yes. The setup path assumes no coding experience. If you can follow a checklist, copy and paste, make decisions and act on feedback, you have the technical foundation required.",
-  },
+  "Private South African operator community",
+  "Cancel future billing through Skool",
 ];
 
 function SkoolLink({
@@ -126,7 +71,7 @@ export default function Home() {
     "@type": "EducationalOccupationalProgram",
     name: "Ecom SA",
     description:
-      "A 21-day AI-powered ecommerce build program and ongoing operator community for South Africans.",
+      "A 21-day AI-guided ecommerce build program and ongoing operator community for South Africans.",
     provider: { "@type": "Organization", name: "Ecom SA" },
     areaServed: "ZA",
     offers: {
@@ -139,7 +84,7 @@ export default function Home() {
   };
 
   return (
-    <main id="top">
+    <main className="concise-home" id="top">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -213,30 +158,8 @@ export default function Home() {
               <SkoolLink className="button button-primary">
                 Start my 21-day build <Arrow />
               </SkoolLink>
-              <a className="button button-secondary" href="#system">
-                See how it works <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-            <p className="hero-contact-label">Talk to someone real before you join.</p>
-            <div className="hero-contact-actions" aria-label="Contact Ecom SA">
-              <a className="button button-primary" href="tel:+27812705358">
-                Phone the owner <Arrow />
-              </a>
-              <a
-                className="button button-primary"
-                href={ECOM_TEAM_WHATSAPP}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp the ECOM team <Arrow />
-              </a>
-              <a
-                className="button button-primary"
-                href={STUDENT_WHATSAPP}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Message a student <Arrow />
+              <a className="button button-secondary" href="#choose">
+                Choose my route <span aria-hidden="true">↓</span>
               </a>
             </div>
             <div className="hero-price">
@@ -246,329 +169,169 @@ export default function Home() {
               <i />
               <p>Cancel future billing any time</p>
             </div>
+            <details className="hero-contact-menu">
+              <summary>Talk to someone real before you join <span aria-hidden="true">+</span></summary>
+              <div>
+                <a href="tel:+27812705358">Phone the owner <Arrow /></a>
+                <a href={ECOM_TEAM_WHATSAPP} target="_blank" rel="noopener noreferrer">
+                  WhatsApp the ECOM team <Arrow />
+                </a>
+                <a href={STUDENT_WHATSAPP} target="_blank" rel="noopener noreferrer">
+                  Message a student <Arrow />
+                </a>
+              </div>
+            </details>
           </div>
         </div>
         <div className="signal-rail">
           <div className="site-shell">
-            <span>36 STORE PROMPTS</span><i />
-            <span>LAUNCH GATE</span><i />
-            <span>29 META LESSONS</span><i />
-            <span>WEDNESDAY REVIEWS</span><i />
-            <span>SA OPERATORS</span>
+            <span>AI-GUIDED BUILD</span><i />
+            <span>LIVE REVIEWS</span><i />
+            <span>R750 / MONTH</span><i />
+            <span>DONE4U OPTION</span><i />
+            <span>BUILT FOR SA</span>
           </div>
         </div>
       </section>
 
-      <section className="recognition section-pad">
+      <section className="route-choice section-pad" id="choose">
         <div className="site-shell">
-          <div className="section-heading recognition-heading">
-            <p className="eyebrow">Recognition before another promise</p>
-            <h2>How much have you already paid to <em>not</em> make a sale?</h2>
+          <div className="route-choice-heading">
+            <p className="eyebrow">One goal. Two honest routes.</p>
+            <h2>Choose who does the technical build.</h2>
             <p>
-              You are not lazy and you are not stupid. You bought self-study
-              from people whose job finished the moment your card cleared.
+              The destination is the same: a store you own and can operate.
+              The difference is where the setup work sits.
             </p>
           </div>
-          <div className="recognition-grid">
-            {recognition.map((item) => (
-              <article key={item.number}>
-                <span>{item.number}</span>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </article>
-            ))}
-          </div>
-          <div className="recognition-close">
-            <span>THE OLD ANSWER</span>
-            <s>Watch the videos again.</s>
-            <i aria-hidden="true">→</i>
-            <span>THE ECOM SA ANSWER</span>
-            <strong>Open the store. Find the constraint. Fix it together.</strong>
+
+          <div className="route-choice-grid">
+            <article className="route-card route-card-membership">
+              <div className="route-card-top"><span>ROUTE 01</span><b>MEMBERSHIP</b></div>
+              <h3>You build it.<br />We guide you.</h3>
+              <p>
+                AI prompts, the 21-day operating path, inspections, Meta Ads
+                training and live reviews for <strong>R750 / $45 per month.</strong>
+              </p>
+              <ul>
+                <li>You own every decision</li>
+                <li>We help you read what happens next</li>
+              </ul>
+              <SkoolLink className="button button-primary route-button">
+                Start with ECOM SA <Arrow />
+              </SkoolLink>
+            </article>
+
+            <article className="route-card route-card-done4u">
+              <div className="route-card-top"><span>ROUTE 02 / OPTIONAL EXECUTION UPGRADE</span><b>DONE4U</b></div>
+              <h3>They build it.<br />You own it.</h3>
+              <p>
+                Done4U is a separate optional execution service. A fulfilment
+                team handles the technical Shopify build, checks it and transfers
+                it to you from <strong>R1,999 once-off.</strong>
+              </p>
+              <ul>
+                <li>Five-day delivery target</li>
+                <li>Add ECOM SA afterwards to operate it</li>
+              </ul>
+              <a className="button route-button route-done4u-button" href="/done-for-you">
+                Explore Done For You <Arrow />
+              </a>
+            </article>
           </div>
         </div>
       </section>
 
-      <section className="manifesto section-pad" id="truth">
-        <div className="site-shell manifesto-layout">
-          <div className="manifesto-index">
-            <span>01 / THE BUSINESS MODEL</span>
-            <p>THE QUIET PART<br />OUT LOUD</p>
-          </div>
-          <div className="manifesto-copy">
-            <p className="eyebrow eyebrow-light">
-              “If you make money in ecom, why sell a course?”
-            </p>
-            <h2>Yes, we make money when you join.</h2>
-            <p className="manifesto-lead">
-              We want your $45 or R750 a month. We want thousands of members.
-              We are not pretending this is charity.
-            </p>
-            <p>
-              Now look at what that means. You can cancel future billing any
-              month without a phone call or guilt trip. So we have to keep
-              earning the right to stay on your bank statement. Staying must
-              keep being worth it, which means the tools, feedback and room
-              around your store must keep moving you forward.
-            </p>
-            <p>
-              A normal course gets paid once, on the day you believe the sales
-              page. After that, your results become your problem. We get judged
-              again every month. Your progress is our proof. Your referrals are
-              our growth. Your cancellation is our failure to stay useful.
-            </p>
-            <blockquote>
-              Everything you assume about course sellers is true. We built the
-              one where the incentives work in your favour.
-            </blockquote>
-          </div>
-        </div>
-        <div className="site-shell maths-row" aria-label="Ecom SA subscription model">
-          <div><small>YOU PAY</small><strong>$45 / R750</strong><span>monthly membership</span></div>
-          <b>+</b>
-          <div><small>WE DELIVER</small><strong>Every month</strong><span>tools, reviews, support</span></div>
-          <b>=</b>
-          <div className="maths-result"><small>THE ALIGNMENT</small><strong>Stay useful or lose the member.</strong></div>
-        </div>
-      </section>
-
-      <section className="system section-pad" id="system">
+      <section className="compact-system section-pad" id="system">
         <div className="site-shell">
-          <div className="section-heading system-heading">
-            <p className="eyebrow">The operating mechanism</p>
-            <h2>Three weeks. Not because it is easy. Because deadlines with witnesses work.</h2>
+          <div className="compact-system-heading">
+            <p className="eyebrow eyebrow-light">The 21-day operating mechanism</p>
+            <h2>Know what happens next.</h2>
+            <p>
+              One guided sequence from blank page to a live store, then real
+              numbers instead of guesswork. A finished store does not operate itself,
+              so we stay for the decisions after launch.
+            </p>
           </div>
-          <div className="week-grid">
-            {weeks.map((week, index) => (
-              <article className="week-card" key={week.label}>
-                <div className="week-number">0{index + 1}</div>
-                <p>{week.label}</p>
-                <h3>{week.title}</h3>
-                <div className="week-line" />
-                <p className="week-body">{week.body}</p>
-                <strong>{week.outcome}</strong>
-              </article>
-            ))}
-          </div>
-          <div className="cadence">
-            <div><span>MON</span><strong>Targets</strong><p>Post the one outcome that matters this week.</p></div>
-            <i />
-            <div><span>WED</span><strong>Account review</strong><p>Read the actual store and ad numbers together.</p></div>
-            <i />
-            <div><span>FRI</span><strong>Receipts</strong><p>Show the evidence. Keep, kill or fix the next move.</p></div>
-          </div>
-        </div>
-      </section>
 
-      <section className="ai-section section-pad" id="ai">
-        <div className="site-shell ai-layout">
-          <div className="ai-copy">
-            <p className="eyebrow">AI with a job to do</p>
-            <h2>You do not need to become a media buyer after work.</h2>
-            <p className="ai-lead">
-              There is a 29-lesson Meta ads course in the classroom. We hope
-              you rarely need it. The course is the manual in the cubbyhole.
-            </p>
-            <p>
-              The working product is simpler. Paste your numbers into the Ecom
-              SA prompts and use Claude or ChatGPT to understand what is
-              working, what is dying and what deserves action before tomorrow.
-              Store copy, advert angles, content calendars and supplier
-              messages work the same way.
-            </p>
-            <strong>AI does the heavy lifting. You make the decisions.</strong>
-          </div>
-          <div className="ai-console" aria-label="Illustration of an Ecom SA AI campaign review">
-            <div className="console-top">
-              <div><i /><i /><i /></div>
-              <span>ECOM SA / CAMPAIGN REVIEW</span>
-              <b>LIVE INPUT</b>
-            </div>
-            <div className="console-input">
-              <small>YOUR NUMBERS</small>
-              <div className="metric-row">
-                <div><span>SPEND</span><strong>R500</strong></div>
-                <div><span>CLICKS</span><strong>84</strong></div>
-                <div><span>ORDERS</span><strong>0</strong></div>
-              </div>
-            </div>
-            <div className="console-analysis">
-              <div className="analysis-label"><span>ANALYSIS</span><b>14:32</b></div>
-              <h3>Your advert is getting attention. The store is losing the decision.</h3>
-              <div className="action-row"><span>01</span><p><strong>Keep</strong> the current creative running.</p><b>KEEP</b></div>
-              <div className="action-row"><span>02</span><p><strong>Fix</strong> the offer above the fold.</p><b>FIX</b></div>
-              <div className="action-row"><span>03</span><p><strong>Review</strong> mobile checkout before more spend.</p><b>GATE</b></div>
-            </div>
-            <div className="console-prompt"><span>&gt;</span><p>Paste the next result. Make the next decision.</p><b>↵</b></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="proof section-pad" id="proof">
-        <div className="site-shell proof-layout">
-          <div className="proof-copy">
-            <p className="eyebrow eyebrow-light">Live operating proof</p>
-            <h2>Watch us run our own money, including the losing days.</h2>
-            <p>
-              No screenshots from a different economy. Current store decisions,
-              rand budgets, PayFast settlements and South African courier
-              realities get broken down inside the classroom.
-            </p>
-            <p>
-              There are no income guarantees. Anyone guaranteeing income is
-              selling certainty they do not own. The promise here is narrower:
-              you will have a process for knowing where you stand and what to
-              inspect next.
-            </p>
-          </div>
-          <div className="proof-ledger">
-            <div className="ledger-head"><span>OPERATING LEDGER</span><b>CURRENT / SA</b></div>
-            <div><span>THE WINNING DAYS</span><strong>Shown</strong><i /></div>
-            <div><span>THE LOSING DAYS</span><strong>Shown</strong><i /></div>
-            <div><span>AD ACCOUNT DECISIONS</span><strong>Explained</strong><i /></div>
-            <div><span>LOCAL OPERATIONS</span><strong>Included</strong><i /></div>
-            <p>Proof belongs in the operating room, with context.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="offer section-pad" id="pricing">
-        <div className="site-shell offer-layout">
-          <div className="offer-copy">
-            <p className="eyebrow">Everything unlocks when you join</p>
-            <h2>One membership. The full operating room.</h2>
-            <p>
-              Curriculum for the sequence. AI for the heavy lifting. Humans
-              for the judgement calls. A cadence that refuses to let another
-              month disappear into saved videos.
-            </p>
-            <div className="offer-list">
-              {offerItems.map((item, index) => (
-                <div key={item}><span>{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong></div>
+          <div className="compact-system-layout">
+            <div className="compact-phase-list">
+              {phases.map((phase) => (
+                <article key={phase.number}>
+                  <span>{phase.number}</span>
+                  <div>
+                    <small>{phase.label}</small>
+                    <h3>{phase.title}</h3>
+                    <p>{phase.body}</p>
+                  </div>
+                  <b>{phase.outcome}</b>
+                </article>
               ))}
             </div>
-          </div>
-          <aside className="price-card">
-            <div className="price-card-top"><span>ECOM SA MEMBERSHIP</span><b>MONTHLY</b></div>
-            <p>Join the room. Start at day one.</p>
-            <div className="price-pair">
-              <div><small>USD</small><strong><sup>$</sup>45</strong></div>
-              <i />
-              <div><small>ZAR</small><strong><sup>R</sup>750</strong></div>
-            </div>
-            <span className="per-month">PER MONTH</span>
-            <SkoolLink className="button button-primary price-button">
-              Join Ecom SA <Arrow />
-            </SkoolLink>
-            <ul>
-              <li>Cancel future billing through Skool</li>
-              <li>Digital access unlocks immediately</li>
-              <li>No income or revenue guarantee</li>
-              <li>Business expenses are separate</li>
-            </ul>
-            <p className="legal-line">
-              Payments are non-refundable except where applicable consumer law
-              requires otherwise. Shopify, domains, advertising, products,
-              payment fees and couriers are separate costs.
-            </p>
-          </aside>
-        </div>
-      </section>
 
-      <section className="home-dfy-upsell">
-        <div className="site-shell home-dfy-layout">
-          <div className="home-dfy-copy">
-            <p className="eyebrow eyebrow-light">Optional execution upgrade</p>
-            <h2>Do not want to build the store yourself?</h2>
-            <p>
-              Keep ECOM SA as the operating system that helps you run the
-              business. Done4U is a separate optional execution service: a
-              South African operator builds, checks and transfers the Shopify
-              store into your name in five days.
-            </p>
-            <a className="button button-primary" href="/done-for-you">
-              Explore Done For You <Arrow />
-            </a>
+            <aside className="price-card compact-price-card">
+              <div className="price-card-top"><span>ECOM SA MEMBERSHIP</span><b>MONTHLY</b></div>
+              <p>Join the room. Start at day one.</p>
+              <div className="price-pair">
+                <div><small>USD</small><strong><sup>$</sup>45</strong></div>
+                <i />
+                <div><small>ZAR</small><strong><sup>R</sup>750</strong></div>
+              </div>
+              <span className="per-month">PER MONTH</span>
+              <SkoolLink className="button button-primary price-button">
+                Join Ecom SA <Arrow />
+              </SkoolLink>
+              <ul>
+                <li>Cancel future billing through Skool</li>
+                <li>Digital access unlocks immediately</li>
+                <li>No income or revenue guarantee</li>
+                <li>Done4U remains a separate service</li>
+              </ul>
+              <p className="legal-line">
+                Digital payments are non-refundable except where applicable consumer law requires otherwise.
+              </p>
+            </aside>
           </div>
-          <div className="home-dfy-ledger" aria-label="Done For You offer summary">
-            <div className="home-dfy-ledger-head"><span>EXECUTION DESK</span><b>OPTIONAL</b></div>
-            <div><span>DELIVERY TARGET</span><strong>5 days</strong></div>
-            <div><span>OWNERSHIP</span><strong>Transferred to you</strong></div>
-            <div><span>STARTING PRICE</span><strong>R1,999 once-off</strong></div>
-            <p>ECOM SA helps you build and operate. Done4U can handle the technical build for you.</p>
-          </div>
-        </div>
-      </section>
 
-      <section className="qualifier">
-        <div className="site-shell qualifier-layout">
-          <span>FAIR WARNING</span>
-          <p>
-            This is a fast-paced program. We expect hard work and quick
-            decisions because the deadline is real. If you want a course to
-            collect, save your money. If you want to build and operate your
-            store with guidance, come in.
-          </p>
-        </div>
-      </section>
-
-      <section className="south-africa section-pad">
-        <div className="flag-bars" aria-hidden="true"><i /><i /><i /></div>
-        <div className="site-shell sa-layout">
-          <p className="eyebrow eyebrow-light">Built for the country we are in</p>
-          <div className="sa-stat">
-            <strong>32.7%</strong>
-            <span>national unemployment</span>
-          </div>
-          <div className="sa-stat">
-            <strong>60.9%</strong>
-            <span>unemployment among ages 15 to 24</span>
-          </div>
-          <p className="sa-source">Stats SA, Quarterly Labour Force Survey, Q1 2026</p>
-          <h2>A finished store does not operate itself. That is exactly why we built a room that helps you make the next decision.</h2>
-        </div>
-      </section>
-
-      <section className="faq section-pad" id="faq">
-        <div className="site-shell faq-layout">
-          <div className="faq-heading">
-            <p className="eyebrow">Before you put money down</p>
-            <h2>Clear answers. No sales-call fog.</h2>
-          </div>
-          <div className="faq-list">
-            {faqs.map((faq, index) => (
-              <details key={faq.question} open={index === 0}>
-                <summary>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  {faq.question}
-                  <b aria-hidden="true">+</b>
-                </summary>
-                <p>{faq.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="final-cta">
-        <div className="final-grid" aria-hidden="true" />
-        <div className="site-shell final-inner">
-          <Image
-            src="/images/skool-source/ecom-sa-icon.jpg"
-            alt="Ecom SA"
-            width={72}
-            height={72}
-            unoptimized
-          />
-          <p>YOUR NEXT WEDNESDAY REVIEW COULD HAVE YOUR STORE ON IT.</p>
-          <h2>
-            In three weeks you can have a store in market,
-            <em> or another month of scrolling.</em>
-          </h2>
-          <div className="final-actions">
-            <SkoolLink className="button button-primary final-button">
-              Start my 21-day build <Arrow />
-            </SkoolLink>
-            <span>$45 / R750 per month</span>
+          <div className="compact-detail-grid" aria-label="More ECOM SA details">
+            <details>
+              <summary><span>01</span>Why this is not another course <b aria-hidden="true">+</b></summary>
+              <div>
+                <h3>Yes, we make money when you join.</h3>
+                <p>
+                  We get judged again every month. If the tools, reviews and
+                  community stop being useful, you can cancel future billing.
+                  That keeps our incentives tied to your progress rather than a
+                  once-off course sale.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary><span>02</span>Everything included <b aria-hidden="true">+</b></summary>
+              <div className="compact-feature-list">
+                {membershipFeatures.map((feature) => <p key={feature}>{feature}</p>)}
+              </div>
+            </details>
+            <details>
+              <summary><span>03</span>Can I do this after work? <b aria-hidden="true">+</b></summary>
+              <div>
+                <h3>Plan for roughly 90 focused minutes a night.</h3>
+                <p>
+                  AI handles the blank page and repetitive drafting. You still
+                  need to protect the time, make decisions and act on feedback.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary><span>04</span>What makes this South African? <b aria-hidden="true">+</b></summary>
+              <div>
+                <h3>Local operations, not imported theatre.</h3>
+                <p>
+                  Rand budgets, PayFast, local couriers, mobile-first checkout
+                  realities and South African operators are built into the room.
+                </p>
+              </div>
+            </details>
           </div>
         </div>
       </section>
@@ -579,9 +342,10 @@ export default function Home() {
             <Image src="/images/skool-source/ecom-sa-icon.jpg" alt="" width={32} height={32} unoptimized />
             <span>ECOM <b>SA</b></span>
           </a>
-          <p>AI-powered ecommerce, built for South Africa.</p>
+          <p>AI-guided ecommerce, built for South Africa.</p>
           <div className="footer-actions">
-            <a href="/done-for-you">Done For You</a>
+            <a href="/done-for-you">Done4U</a>
+            <a href="/webinars">Webinars</a>
             <SkoolLink className="footer-link">Official Skool <Arrow /></SkoolLink>
           </div>
         </div>
