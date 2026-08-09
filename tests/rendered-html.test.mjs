@@ -86,6 +86,9 @@ test("routes every external conversion and contact link to an approved destinati
 test("offers direct owner, team and student contact routes", async () => {
   const response = await render();
   const html = await response.text();
+  const primaryHeroCtaIndex = html.indexOf('class="button button-primary"');
+  const contactActionsIndex = html.indexOf('class="hero-contact-actions"');
+  const signalRailIndex = html.indexOf('class="signal-rail"');
 
   assert.match(html, /Talk to someone real before you join/i);
   assert.match(html, /href="tel:\+27812705358"/i);
@@ -94,6 +97,9 @@ test("offers direct owner, team and student contact routes", async () => {
   assert.match(html, /Message a student/i);
   assert.ok(html.includes(teamWhatsAppUrl));
   assert.ok(html.includes(studentWhatsAppUrl));
+  assert.ok(contactActionsIndex > primaryHeroCtaIndex);
+  assert.ok(contactActionsIndex < signalRailIndex);
+  assert.doesNotMatch(html, /class="contact-proof"/i);
 });
 
 test("keeps the offer grounded in execution and real support", async () => {

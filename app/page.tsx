@@ -194,6 +194,28 @@ export default function Home() {
                 See how it works <span aria-hidden="true">↓</span>
               </a>
             </div>
+            <p className="hero-contact-label">Talk to someone real before you join.</p>
+            <div className="hero-contact-actions" aria-label="Contact Ecom SA">
+              <a className="button button-secondary" href="tel:+27812705358">
+                Phone the owner <Arrow />
+              </a>
+              <a
+                className="button button-secondary"
+                href={ECOM_TEAM_WHATSAPP}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp the ECOM team <Arrow />
+              </a>
+              <a
+                className="button button-secondary"
+                href={STUDENT_WHATSAPP}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Message a student <Arrow />
+              </a>
+            </div>
             <div className="hero-price">
               <div><strong>$45</strong><span>per month</span></div>
               <i />
@@ -238,40 +260,6 @@ export default function Home() {
             <span>29 META LESSONS</span><i />
             <span>WEDNESDAY REVIEWS</span><i />
             <span>SA OPERATORS</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="contact-proof" aria-labelledby="contact-proof-title">
-        <div className="site-shell contact-proof-layout">
-          <div className="contact-proof-copy">
-            <p>NO FORM. NO SALES REP.</p>
-            <h2 id="contact-proof-title">Talk to someone real before you join.</h2>
-          </div>
-          <div className="contact-proof-actions">
-            <a href="tel:+27812705358">
-              <span>01 / OWNER</span>
-              <strong>Phone the owner</strong>
-              <small>081 270 5358 ↗</small>
-            </a>
-            <a
-              href={ECOM_TEAM_WHATSAPP}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>02 / TEAM</span>
-              <strong>WhatsApp the ECOM team</strong>
-              <small>Open WhatsApp ↗</small>
-            </a>
-            <a
-              href={STUDENT_WHATSAPP}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>03 / STUDENT</span>
-              <strong>Message a student</strong>
-              <small>Ask them directly ↗</small>
-            </a>
           </div>
         </div>
       </section>
