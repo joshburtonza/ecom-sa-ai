@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://ecomsa.store"),
   title: "Ecom SA | Can you make your first sale in 7 days?",
   description:
-    "It is possible, not guaranteed. Get store-building AI, a 21-day operating system and live operator support built for South Africa. $45 / R750 per month.",
+    "It is possible, not guaranteed. Build with AI guidance, a 21-day operating system and live operator support made for South Africa. $45 / R750 per month.",
   keywords: [
     "ecom SA",
     "South Africa ecommerce",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Can you make your first sale in 7 days? Yes.",
     description:
-      "Not a guarantee. Store-building AI, a 21-day system and live operator support give you a legitimate shot.",
+      "Not a guarantee. AI-guided store building, a 21-day system and live operator support give you a legitimate shot.",
     url: "/",
     images: [
       {
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Can you make your first sale in 7 days? Yes.",
     description:
-      "Not a guarantee. Store-building AI, a 21-day system and live operator support give you a legitimate shot.",
+      "Not a guarantee. AI-guided store building, a 21-day system and live operator support give you a legitimate shot.",
     images: ["/og.png"],
   },
 };

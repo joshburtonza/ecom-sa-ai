@@ -33,8 +33,8 @@ const recognition = [
 const weeks = [
   {
     label: "WEEK 01",
-    title: "AI builds your store",
-    body: "Paste the Build-the-Store prompts into Claude or ChatGPT. Product maths, positioning, copy, Shopify structure, payments and delivery get handled in one guided sequence.",
+    title: "Build your store with AI",
+    body: "You work through the Build-the-Store prompts in Claude or ChatGPT. Product maths, positioning, copy, Shopify structure, payments and delivery are handled with you in one guided sequence.",
     outcome: "STORE LIVE BY SUNDAY",
   },
   {
@@ -177,9 +177,9 @@ export default function Home() {
               <span>Yes.</span>
             </h1>
             <p className="hero-lead">
-              Will we guarantee it? No. We’ll give you the store-building AI,
-              system and live operator support to take a legitimate shot. Then
-              we work the numbers with you for the full 21-day build.
+              Will we guarantee it? No. We’ll give you an AI-guided build
+              system and live operator support so you can take a legitimate
+              shot. Then we work the numbers with you through the full 21-day build.
             </p>
           </div>
 
@@ -480,9 +480,10 @@ export default function Home() {
             <p className="eyebrow eyebrow-light">Optional execution upgrade</p>
             <h2>Do not want to build the store yourself?</h2>
             <p>
-              Keep the ECOM SA operating system. Hand the technical build to a
-              South African operator. Your finished Shopify store is built,
-              checked and transferred into your name in five days.
+              Keep ECOM SA as the operating system that helps you run the
+              business. Done4U is a separate optional execution service: a
+              South African operator builds, checks and transfers the Shopify
+              store into your name in five days.
             </p>
             <a className="button button-primary" href="/done-for-you">
               Explore Done For You <Arrow />
@@ -493,7 +494,7 @@ export default function Home() {
             <div><span>DELIVERY TARGET</span><strong>5 days</strong></div>
             <div><span>OWNERSHIP</span><strong>Transferred to you</strong></div>
             <div><span>STARTING PRICE</span><strong>R1,999 once-off</strong></div>
-            <p>Membership teaches the operation. Done For You removes the setup wall.</p>
+            <p>ECOM SA helps you build and operate. Done4U can handle the technical build for you.</p>
           </div>
         </div>
       </section>
@@ -504,7 +505,8 @@ export default function Home() {
           <p>
             This is a fast-paced program. We expect hard work and quick
             decisions because the deadline is real. If you want a course to
-            collect, save your money. If you want a store to build, come in.
+            collect, save your money. If you want to build and operate your
+            store with guidance, come in.
           </p>
         </div>
       </section>
@@ -522,7 +524,7 @@ export default function Home() {
             <span>unemployment among ages 15 to 24</span>
           </div>
           <p className="sa-source">Stats SA, Quarterly Labour Force Survey, Q1 2026</p>
-          <h2>Nobody is coming to build your store for you. That is exactly why we built a room that will build it with you.</h2>
+          <h2>A finished store does not operate itself. That is exactly why we built a room that helps you make the next decision.</h2>
         </div>
       </section>
 

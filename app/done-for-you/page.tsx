@@ -182,9 +182,9 @@ export default function DoneForYouPage() {
               <span>Own the finished store.</span>
             </h1>
             <p className="dfy-hero-lead">
-              You do not need another 40-hour tutorial. Send us the product.
-              Get a professional Shopify store, built properly and transferred
-              into your name in five days.
+              You do not need another 40-hour tutorial. Send the Done4U
+              fulfilment team the product. Get a professional Shopify store,
+              built properly and transferred into your name in five days.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#packages">
@@ -292,7 +292,7 @@ export default function DoneForYouPage() {
           </div>
           <div className="dfy-process-grid">
             <article><span>01</span><h3>Send the product</h3><p>Share the product, niche or rough idea. If you are unsure, the team can give you input before the final call.</p><b>YOUR DECISION</b></article>
-            <article><span>02</span><h3>We build the store</h3><p>Design, copy, product visuals, trust pages, mobile layout and checkout styling are handled as one complete build.</p><b>OUR WORK</b></article>
+            <article><span>02</span><h3>Done4U builds the store</h3><p>Design, copy, product visuals, trust pages, mobile layout and checkout styling are handled as one complete build.</p><b>THEIR WORK</b></article>
             <article><span>03</span><h3>You get the keys</h3><p>The finished Shopify store is transferred into your name. You own it and operate it however you choose.</p><b>YOUR ASSET</b></article>
           </div>
         </div>
@@ -403,7 +403,7 @@ export default function DoneForYouPage() {
             </div>
             <ul>
               <li>The enforced 21-day launch path</li>
-              <li>36 store-building AI prompts</li>
+              <li>36 AI-guided store prompts</li>
               <li>Meta Ads training and account reviews</li>
               <li>South African operator community</li>
             </ul>

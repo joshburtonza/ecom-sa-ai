@@ -173,6 +173,11 @@ test("places the optimized Ecom SA intro video in the hero", async () => {
 test("keeps the offer grounded in execution and real support", async () => {
   const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
 
+  assert.match(page, /Build your store with AI/);
+  assert.match(page, /Done4U is a separate optional execution service/);
+  assert.match(page, /A finished store does not operate itself/);
+  assert.doesNotMatch(page, /AI builds your store/);
+  assert.doesNotMatch(page, /Nobody is coming to build your store for you/);
   assert.match(page, /Launch Gate/);
   assert.match(page, /Wednesday ad-account reviews/);
   assert.match(page, /29-lesson Meta Ads Course/);
@@ -206,6 +211,8 @@ test("renders the branded Done For You landing page", async () => {
   assert.match(html, /fulfilled by Done4U E-Commerce/i);
   assert.match(html, /Done4U builds the store/i);
   assert.match(html, /ECOM SA helps you operate it/i);
+  assert.match(html, /Done4U fulfilment team/i);
+  assert.match(html, /Done4U builds the store/i);
   assert.match(html, /Add ECOM SA to my build/i);
   assert.match(html, /\$45 \/ R750/i);
   assert.match(html, /href="https:\/\/www\.skool\.com\/amalfi-skool-3671\/about"/i);
