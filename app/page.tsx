@@ -345,7 +345,7 @@ export default function Home() {
           <p>AI-guided ecommerce, built for South Africa.</p>
           <div className="footer-actions">
             <a href="/done-for-you">Done4U</a>
-            <a href="/webinars">Webinars</a>
+            <a href="/masterminds">Masterminds</a>
             <SkoolLink className="footer-link">Official Skool <Arrow /></SkoolLink>
           </div>
         </div>

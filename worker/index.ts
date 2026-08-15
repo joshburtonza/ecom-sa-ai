@@ -2,6 +2,12 @@
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
 
+// ── ESA Mastermind funnel proxy ─────────────────────────────────────────────
+// The booking funnel is a separate Next.js app (clients/ecom-sa/funnel)
+// deployed on Vercel with basePath "/mastermind", so /mastermind/* paths pass
+// through unchanged. This constant is the funnel's production origin.
+const FUNNEL_ORIGIN = "https://esa-funnel.vercel.app";
+
 interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
@@ -28,6 +34,36 @@ interface ExecutionContext {
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+
+    // The Webinars section is now Masterminds — keep old links alive.
+    if (url.pathname === "/webinars" || url.pathname.startsWith("/webinars/")) {
+      return Response.redirect(new URL("/masterminds", url.origin).toString(), 301);
+    }
+
+    // /mastermind and everything under it belongs to the ESA booking funnel,
+    // not to this site — proxy it to the funnel origin before the vinext
+    // handler can 404 it. Method, headers and body stream pass through;
+    // the response comes back as-is (no header rewriting, no caching layer
+    // — fetch() never caches POSTs, and redirect: "manual" hands the
+    // funnel's redirects straight back to the browser).
+    if (url.pathname === "/mastermind" || url.pathname.startsWith("/mastermind/")) {
+      const target = new URL(url.pathname + url.search, FUNNEL_ORIGIN);
+      const headers = new Headers(request.headers);
+      // Tell the funnel which public host it is being served as…
+      headers.set("x-forwarded-host", "ecomsa.store");
+      // …and which visitor this really is (Cloudflare's edge IP would
+      // otherwise be all the funnel sees).
+      const clientIp = request.headers.get("cf-connecting-ip");
+      if (clientIp) headers.set("x-real-ip", clientIp);
+      return fetch(
+        new Request(target.toString(), {
+          method: request.method,
+          headers,
+          body: request.body,
+          redirect: "manual",
+        }),
+      );
+    }
 
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
