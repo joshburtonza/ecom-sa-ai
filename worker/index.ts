@@ -7,6 +7,7 @@ import handler from "vinext/server/app-router-entry";
 // deployed on Vercel with basePath "/mastermind", so /mastermind/* paths pass
 // through unchanged. This constant is the funnel's production origin.
 const FUNNEL_ORIGIN = "https://esa-funnel.vercel.app";
+const CANONICAL_ORIGIN = "https://ecomsa.store";
 
 interface Env {
   ASSETS: Fetcher;
@@ -35,6 +36,18 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
+    // Keep every public page on the branded domain while preserving its route.
+    const isLocalDevelopment =
+      url.hostname === "localhost" ||
+      url.hostname === "127.0.0.1" ||
+      url.hostname === "[::1]";
+    if (!isLocalDevelopment && url.origin !== CANONICAL_ORIGIN) {
+      return Response.redirect(
+        new URL(url.pathname + url.search, CANONICAL_ORIGIN).toString(),
+        308,
+      );
+    }
+
     // The Webinars section is now Masterminds — keep old links alive.
     if (url.pathname === "/webinars" || url.pathname.startsWith("/webinars/")) {
       return Response.redirect(new URL("/masterminds", url.origin).toString(), 301);
@@ -50,7 +63,7 @@ const worker = {
       const target = new URL(url.pathname + url.search, FUNNEL_ORIGIN);
       const headers = new Headers(request.headers);
       // Tell the funnel which public host it is being served as…
-      headers.set("x-forwarded-host", "ecomsa.store");
+      headers.set("x-forwarded-host", new URL(CANONICAL_ORIGIN).host);
       // …and which visitor this really is (Cloudflare's edge IP would
       // otherwise be all the funnel sees).
       const clientIp = request.headers.get("cf-connecting-ip");

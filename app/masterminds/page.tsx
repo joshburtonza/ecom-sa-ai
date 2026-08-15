@@ -12,6 +12,21 @@ export const metadata: Metadata = {
   description:
     "Live South African ecommerce masterminds covering store builds, offers, Meta Ads and real operator questions. R399 a seat, booked online.",
   alternates: { canonical: "/masterminds" },
+  openGraph: {
+    title: "ECOM SA Masterminds | Watch the work happen live",
+    description:
+      "Live South African ecommerce masterminds covering store builds, offers, Meta Ads and real operator questions. R399 a seat, booked online.",
+    url: "/masterminds",
+    type: "website",
+    locale: "en_ZA",
+    siteName: "ECOM SA",
+  },
+  twitter: {
+    card: "summary",
+    title: "ECOM SA Masterminds | Watch the work happen live",
+    description:
+      "Live South African ecommerce masterminds covering store builds, offers, Meta Ads and real operator questions. R399 a seat, booked online.",
+  },
 };
 
 const agenda = [

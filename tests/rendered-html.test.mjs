@@ -16,13 +16,13 @@ const adsCheckout =
 const adsCheckoutAlt =
   "https://www.done4u-ecomm.co.za/checkouts/cn/hWNFLZd3OVMHPzZigfFmIR7L/en-za?_r=AQABDeb-Ks4iOOCvCLVLaZ2_beUjURqoER2UQJkhVxjRUfM&amp;cart_link_id=cRQAyoez";
 
-async function render(pathname = "/") {
+async function render(pathname = "/", origin = "http://localhost") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request(`http://localhost${pathname}`, {
+    new Request(`${origin}${pathname}`, {
       headers: { accept: "text/html" },
     }),
     {
@@ -68,11 +68,11 @@ test("server-renders the Ecom SA conversion page", async () => {
   );
 });
 
-test("shows the Membership, Done4U and Webinars navigation across the site", async () => {
+test("shows the Membership, Done4U and Masterminds navigation across the site", async () => {
   const pages = [
     { path: "/", current: "Membership" },
     { path: "/done-for-you", current: "Done4U" },
-    { path: "/webinars", current: "Webinars" },
+    { path: "/masterminds", current: "Masterminds" },
   ];
 
   for (const page of pages) {
@@ -82,7 +82,7 @@ test("shows the Membership, Done4U and Webinars navigation across the site", asy
     assert.match(html, /aria-label="ECOM SA services"/i);
     assert.match(html, /<a[^>]+href="\/"[^>]*>Membership<\/a>/i);
     assert.match(html, /<a[^>]+href="\/done-for-you"[^>]*>Done4U<\/a>/i);
-    assert.match(html, /<a[^>]+href="\/webinars"[^>]*>Webinars<\/a>/i);
+    assert.match(html, /<a[^>]+href="\/masterminds"[^>]*>Masterminds<\/a>/i);
     assert.match(
       html,
       new RegExp(`aria-current="page">${page.current}<\\/a>`, "i"),
@@ -240,21 +240,36 @@ test("renders the branded Done For You landing page", async () => {
   );
 });
 
-test("renders a functional webinar hub without inventing a date", async () => {
-  const response = await render("/webinars");
+test("renders the Masterminds hub with the correct canonical route", async () => {
+  const response = await render("/masterminds");
   assert.equal(response.status, 200);
 
   const html = await response.text();
   assert.match(
     html,
-    /<title>ECOM SA Webinars \| Watch the work happen live<\/title>/i,
+    /<title>ECOM SA Masterminds \| Watch the work happen live<\/title>/i,
   );
+  assert.match(html, /<link rel="canonical" href="https:\/\/ecomsa\.store\/masterminds"\/>/i);
+  assert.match(html, /<meta property="og:url" content="https:\/\/ecomsa\.store\/masterminds"\/>/i);
   assert.match(html, /See the work/i);
   assert.match(html, /Build live/i);
-  assert.match(html, /DATE ANNOUNCEMENT PENDING/i);
-  assert.match(html, /No fake countdown/i);
-  assert.match(html, /Get webinar access/i);
+  assert.match(html, /DATE AND SEATS ON THE BOOKING PAGE/i);
+  assert.match(html, /No fake countdown here/i);
+  assert.match(html, /Book the next Mastermind, R399/i);
   assert.match(html, /Ask about the next session/i);
+});
+
+test("keeps alternate public hosts on the canonical domain and route", async () => {
+  const response = await render(
+    "/mastermind/checkout?seat=1",
+    "https://ecom-sa-ai.joshuaza.chatgpt.site",
+  );
+
+  assert.equal(response.status, 308);
+  assert.equal(
+    response.headers.get("location"),
+    "https://ecomsa.store/mastermind/checkout?seat=1",
+  );
 });
 
 test("routes each Done For You offer to the matching Shopify purchase flow", async () => {
