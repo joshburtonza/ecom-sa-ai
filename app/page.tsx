@@ -126,6 +126,10 @@ export default function Home() {
               system and live operator support so you can take a legitimate
               shot. Then we work the numbers with you through the full 21-day build.
             </p>
+            <p className="hero-registration">
+              <span aria-hidden="true">✓</span>
+              South Africa’s only CIPC-registered ecommerce community.
+            </p>
           </div>
 
           <aside className="hero-video-card" aria-label="Watch the Ecom SA introduction">

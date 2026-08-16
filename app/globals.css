@@ -91,6 +91,8 @@ button, input { font: inherit; }
 .hero h1 { max-width: 840px; margin: 0; font-size: clamp(60px, 7.4vw, 114px); font-weight: 620; letter-spacing: -.078em; line-height: .91; }
 .hero h1 span { color: var(--acid); font-style: italic; font-weight: 520; }
 .hero-lead { max-width: 680px; margin: 34px 0 0; color: rgba(255,255,255,.62); font-size: clamp(17px, 1.55vw, 21px); line-height: 1.56; letter-spacing: -.018em; }
+.hero-registration { display: inline-flex; align-items: center; gap: 10px; margin: 22px 0 0; padding: 10px 14px; color: var(--acid); border: 1px solid rgba(168,237,67,.28); border-radius: 999px; background: rgba(168,237,67,.06); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 800; letter-spacing: .06em; line-height: 1.4; text-transform: uppercase; }
+.hero-registration span { display: grid; width: 18px; height: 18px; place-items: center; color: var(--black); border-radius: 50%; background: var(--acid); font-family: system-ui, sans-serif; font-size: 12px; line-height: 1; }
 .hero-actions { display: flex; gap: 12px; margin-top: 36px; }
 .button { display: inline-flex; justify-content: center; align-items: center; gap: 28px; min-height: 51px; padding: 0 20px; border: 1px solid transparent; border-radius: 10px; font-size: 12px; font-weight: 800; transition: transform 160ms ease, background 160ms ease, border-color 160ms ease; }
 .button:hover, .button:focus-visible { transform: translateY(-2px); }
@@ -641,6 +643,8 @@ footer { padding: 35px 0; color: white; border-top: 1px solid var(--line-dark); 
   .hero-layout { gap: var(--mobile-block-space); min-height: 0; padding-top: 166px; padding-bottom: 80px; }
   .hero h1, .webinar-copy h1, .dfy-hero-copy h1 { font-size: clamp(52px, 14.4vw, 60px); line-height: .92; letter-spacing: -.068em; }
   .hero-lead { font-size: 16px; }
+  .hero-registration { align-items: flex-start; border-radius: 14px; font-size: 16px; letter-spacing: .025em; }
+  .hero-registration span { flex: 0 0 18px; margin-top: 2px; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .button { width: 100%; min-height: 54px; font-size: var(--mobile-type-min); }
   .hero-price { gap: 11px; }

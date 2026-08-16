@@ -55,6 +55,10 @@ test("server-renders the Ecom SA conversion page", async () => {
   assert.match(html, /take a legitimate shot/i);
   assert.match(html, /full 21-day build/i);
   assert.match(html, /Start my 21-day build/);
+  assert.match(
+    html,
+    /South Africa’s only CIPC-registered ecommerce community\./i,
+  );
   assert.match(html, /\$45/);
   assert.match(html, /R750/);
   assert.doesNotMatch(html, /entry fee/i);
