@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   verification: {
     other: {
-      "facebook-domain-verification": "0msmmw8u8vxii73lodsezg77r9om7b",
+      "facebook-domain-verification": "0msmmw8u8vxii731odsezg77r9om7b",
     },
   },
   openGraph: {

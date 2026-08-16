@@ -49,7 +49,7 @@ test("server-renders the Ecom SA conversion page", async () => {
   );
   assert.match(
     html,
-    /<meta name="facebook-domain-verification" content="0msmmw8u8vxii73lodsezg77r9om7b"\/>/i,
+    /<meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b"\/>/i,
   );
   assert.match(
     html,
