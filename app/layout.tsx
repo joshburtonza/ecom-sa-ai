@@ -20,6 +20,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  verification: {
+    other: {
+      "facebook-domain-verification": "0msmmw8u8vxii73lodsezg77r9om7b",
+    },
+  },
   openGraph: {
     title: "Can you make your first sale in 7 days? Yes.",
     description:

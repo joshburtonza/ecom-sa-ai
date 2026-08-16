@@ -49,6 +49,10 @@ test("server-renders the Ecom SA conversion page", async () => {
   );
   assert.match(
     html,
+    /<meta name="facebook-domain-verification" content="0msmmw8u8vxii73lodsezg77r9om7b"\/>/i,
+  );
+  assert.match(
+    html,
     /<h1 id="hero-title">Can you make your first sale<br\/>in 7 days\?<br\/><span>Yes\.<\/span><\/h1>/i,
   );
   assert.match(html, /Will we guarantee it\? No\./i);
