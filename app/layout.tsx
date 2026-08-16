@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import MetaPixel from "./meta-pixel";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ecomsa.store"),
@@ -58,7 +59,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-ZA">
-      <body>{children}</body>
+      <body>
+        <MetaPixel />
+        {children}
+      </body>
     </html>
   );
 }
