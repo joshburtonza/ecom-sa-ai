@@ -53,13 +53,16 @@ const worker = {
       return Response.redirect(new URL("/masterminds", url.origin).toString(), 301);
     }
 
-    // /mastermind and everything under it belongs to the ESA booking funnel,
-    // not to this site — proxy it to the funnel origin before the vinext
-    // handler can 404 it. Method, headers and body stream pass through;
-    // the response comes back as-is (no header rewriting, no caching layer
-    // — fetch() never caches POSTs, and redirect: "manual" hands the
-    // funnel's redirects straight back to the browser).
-    if (url.pathname === "/mastermind" || url.pathname.startsWith("/mastermind/")) {
+    // Serve the Mastermind landing page from this site while preserving the
+    // separate booking funnel for checkout and its supporting routes.
+    if (url.pathname === "/mastermind") {
+      return env.ASSETS.fetch(
+        new Request(new URL("/mastermind/index.html", request.url)),
+      );
+    }
+
+    // The booking funnel remains responsible for checkout and related routes.
+    if (url.pathname.startsWith("/mastermind/")) {
       const target = new URL(url.pathname + url.search, FUNNEL_ORIGIN);
       const headers = new Headers(request.headers);
       // Tell the funnel which public host it is being served as…
