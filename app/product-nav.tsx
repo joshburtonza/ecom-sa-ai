@@ -1,7 +1,7 @@
 const destinations = [
   { id: "membership", label: "Membership", href: "/" },
   { id: "done4u", label: "Done4U", href: "/done-for-you" },
-  { id: "masterminds", label: "Masterminds", href: "/masterminds" },
+  { id: "masterminds", label: "Masterminds", href: "/mastermind" },
 ] as const;
 
 export default function ProductNav({

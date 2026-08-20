@@ -80,7 +80,6 @@ test("shows the Membership, Done4U and Masterminds navigation across the site", 
   const pages = [
     { path: "/", current: "Membership" },
     { path: "/done-for-you", current: "Done4U" },
-    { path: "/masterminds", current: "Masterminds" },
   ];
 
   for (const page of pages) {
@@ -90,7 +89,7 @@ test("shows the Membership, Done4U and Masterminds navigation across the site", 
     assert.match(html, /aria-label="ECOM SA services"/i);
     assert.match(html, /<a[^>]+href="\/"[^>]*>Membership<\/a>/i);
     assert.match(html, /<a[^>]+href="\/done-for-you"[^>]*>Done4U<\/a>/i);
-    assert.match(html, /<a[^>]+href="\/masterminds"[^>]*>Masterminds<\/a>/i);
+    assert.match(html, /<a[^>]+href="\/mastermind"[^>]*>Masterminds<\/a>/i);
     assert.match(
       html,
       new RegExp(`aria-current="page">${page.current}<\\/a>`, "i"),
@@ -248,23 +247,10 @@ test("renders the branded Done For You landing page", async () => {
   );
 });
 
-test("renders the Masterminds hub with the correct canonical route", async () => {
+test("sends the Masterminds route to the live Mastermind page", async () => {
   const response = await render("/masterminds");
-  assert.equal(response.status, 200);
-
-  const html = await response.text();
-  assert.match(
-    html,
-    /<title>ECOM SA Masterminds \| Watch the work happen live<\/title>/i,
-  );
-  assert.match(html, /<link rel="canonical" href="https:\/\/ecomsa\.store\/masterminds"\/>/i);
-  assert.match(html, /<meta property="og:url" content="https:\/\/ecomsa\.store\/masterminds"\/>/i);
-  assert.match(html, /See the work/i);
-  assert.match(html, /Build live/i);
-  assert.match(html, /DATE AND SEATS ON THE BOOKING PAGE/i);
-  assert.match(html, /No fake countdown here/i);
-  assert.match(html, /Book the next Mastermind, R399/i);
-  assert.match(html, /Ask about the next session/i);
+  assert.equal(response.status, 308);
+  assert.equal(response.headers.get("location"), "http://localhost/mastermind");
 });
 
 test("keeps alternate public hosts on the canonical domain and route", async () => {
