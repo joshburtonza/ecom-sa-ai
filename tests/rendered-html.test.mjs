@@ -65,6 +65,9 @@ test("server-renders the Ecom SA conversion page", async () => {
   );
   assert.match(html, /\$45/);
   assert.match(html, /R750/);
+  assert.match(html, /Treat month one as a R750 test/i);
+  assert.match(html, /cancel before month two/i);
+  assert.match(html, /The first month remains paid/i);
   assert.doesNotMatch(html, /entry fee/i);
   assert.match(html, /Launch Gate/);
   assert.match(html, /Yes, we make money when you join/);

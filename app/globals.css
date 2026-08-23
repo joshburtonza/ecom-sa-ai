@@ -253,6 +253,8 @@ button, input { font: inherit; }
 .price-pair strong { display: block; margin-top: 4px; font-size: clamp(56px, 5vw, 74px); font-weight: 570; letter-spacing: -.075em; }
 .price-pair sup { color: var(--acid); font-size: 19px; vertical-align: top; }
 .per-month { display: block; margin: 12px 0 28px; color: rgba(255,255,255,.32); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 8px; letter-spacing: .12em; }
+.price-card .first-month-note { margin: 0 0 20px; padding: 14px 15px; color: rgba(255,255,255,.58); border: 1px solid rgba(168,237,67,.24); border-radius: 11px; background: rgba(168,237,67,.055); font-size: 10px; line-height: 1.58; }
+.price-card .first-month-note strong { display: block; margin-bottom: 3px; color: var(--acid); font-size: 11px; }
 .price-button { width: 100%; }
 .price-card ul { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 18px; margin: 27px 0 0; padding: 25px 0; border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); list-style: none; }
 .price-card li { position: relative; padding-left: 16px; color: rgba(255,255,255,.46); font-size: 9px; line-height: 1.45; }

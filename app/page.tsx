@@ -282,6 +282,11 @@ export default function Home() {
                 <div><small>ZAR</small><strong><sup>R</sup>750</strong></div>
               </div>
               <span className="per-month">PER MONTH</span>
+              <p className="first-month-note">
+                <strong>Treat month one as a R750 test.</strong>
+                If we do not give you enough value to stay, cancel before month
+                two. The first month remains paid.
+              </p>
               <SkoolLink className="button button-primary price-button">
                 Join Ecom SA <Arrow />
               </SkoolLink>
