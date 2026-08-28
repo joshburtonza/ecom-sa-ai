@@ -124,8 +124,8 @@ export default function Home() {
                 <span className="hero-accent">Yes.</span>
               </span>
               <span className="mobile-hero-content">
-                Build your first online store<br />
-                in <span className="hero-accent">21 days.</span>
+                You could make your<br />
+                first online sale in <span className="hero-accent">7 days.</span>
               </span>
             </h1>
             <p className="hero-lead">
