@@ -114,18 +114,36 @@ export default function Home() {
           <div className="hero-copy">
             <p className="eyebrow eyebrow-light">
               <span className="live-dot" />
-              The AI ecommerce operating system for South Africa
+              <span className="desktop-hero-content">The AI ecommerce operating system for South Africa</span>
+              <span className="mobile-hero-content">For South Africans starting ecommerce</span>
             </p>
             <h1 id="hero-title">
-              Can you make your first sale<br />
-              in 7 days?<br />
-              <span>Yes.</span>
+              <span className="desktop-hero-content">
+                Can you make your first sale<br />
+                in 7 days?<br />
+                <span className="hero-accent">Yes.</span>
+              </span>
+              <span className="mobile-hero-content">
+                Build your first online store<br />
+                in <span className="hero-accent">21 days.</span>
+              </span>
             </h1>
             <p className="hero-lead">
-              Will we guarantee it? No. We’ll give you an AI-guided build
-              system and live operator support so you can take a legitimate
-              shot. Then we work the numbers with you through the full 21-day build.
+              <span className="desktop-hero-content">
+                Will we guarantee it? No. We’ll give you an AI-guided build
+                system and live operator support so you can take a legitimate
+                shot. Then we work the numbers with you through the full 21-day build.
+              </span>
+              <span className="mobile-hero-content">
+                We guide you step by step with AI tools, store checks and live
+                help from real ecommerce operators.
+              </span>
             </p>
+            <div className="mobile-hero-facts" aria-label="Membership summary">
+              <div><strong>R750</strong><span>per month</span></div>
+              <div><strong>21 days</strong><span>guided build</span></div>
+              <div><strong>Live help</strong><span>when you get stuck</span></div>
+            </div>
             <p className="hero-registration">
               <span aria-hidden="true">✓</span>
               South Africa’s only CIPC-registered ecommerce community.
@@ -160,10 +178,15 @@ export default function Home() {
           <div className="hero-conversion">
             <div className="hero-actions">
               <SkoolLink className="button button-primary">
-                Start my 21-day build <Arrow />
+                <span className="desktop-hero-content">Start my 21-day build</span>
+                <span className="mobile-hero-content">Start with Ecom SA</span>
+                <Arrow />
               </SkoolLink>
-              <a className="button button-secondary" href="#choose">
+              <a className="button button-secondary desktop-hero-action" href="#choose">
                 Choose my route <span aria-hidden="true">↓</span>
+              </a>
+              <a className="button button-secondary mobile-hero-action" href="/done-for-you">
+                I want my store built for me <Arrow />
               </a>
             </div>
             <div className="hero-price">
@@ -361,8 +384,8 @@ export default function Home() {
       </footer>
 
       <div className="mobile-join">
-        <div><strong>$45 / R750</strong><span>per month</span></div>
-        <SkoolLink className="mobile-join-link">Start my 21-day build ↗</SkoolLink>
+        <div><strong>R750 / month</strong><span>21-day guided build</span></div>
+        <SkoolLink className="mobile-join-link">Start now ↗</SkoolLink>
       </div>
     </main>
   );
