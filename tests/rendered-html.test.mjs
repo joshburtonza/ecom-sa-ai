@@ -16,19 +16,21 @@ const adsCheckout =
 const adsCheckoutAlt =
   "https://www.done4u-ecomm.co.za/checkouts/cn/hWNFLZd3OVMHPzZigfFmIR7L/en-za?_r=AQABDeb-Ks4iOOCvCLVLaZ2_beUjURqoER2UQJkhVxjRUfM&amp;cart_link_id=cRQAyoez";
 
-async function render(pathname = "/", origin = "http://localhost") {
+async function render(pathname = "/", origin = "http://localhost", options = {}) {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
     new Request(`${origin}${pathname}`, {
+      method: options.method ?? "GET",
       headers: { accept: "text/html" },
     }),
     {
       ASSETS: {
         fetch: async () => new Response("Not found", { status: 404 }),
       },
+      ...options.env,
     },
     {
       waitUntil() {},
@@ -53,7 +55,11 @@ test("server-renders the Ecom SA conversion page", async () => {
   );
   assert.match(
     html,
-    /<h1 id="hero-title">Can you make your first sale<br\/>in 7 days\?<br\/><span>Yes\.<\/span><\/h1>/i,
+    /<span class="desktop-hero-content">Can you make your first sale<br\/>in 7 days\?<br\/><span class="hero-accent">Yes\.<\/span><\/span>/i,
+  );
+  assert.match(
+    html,
+    /<span class="mobile-hero-content">You could make your<br\/>first online sale in <span class="hero-accent">7 days\.<\/span><\/span>/i,
   );
   assert.match(html, /Will we guarantee it\? No\./i);
   assert.match(html, /take a legitimate shot/i);
@@ -138,7 +144,7 @@ test("offers direct owner, team and student contact routes", async () => {
   );
   assert.match(
     heroHtml,
-    /class="button button-secondary" href="#choose">Choose my route/i,
+    /class="button button-secondary desktop-hero-action" href="#choose">Choose my route/i,
   );
   assert.match(heroHtml, /<details class="hero-contact-menu">/i);
   assert.doesNotMatch(heroHtml, /<details class="hero-contact-menu" open/i);
@@ -269,6 +275,74 @@ test("keeps alternate public hosts on the canonical domain and route", async () 
   );
 });
 
+test("creates a secure R399 Yoco checkout for the Mastermind", async () => {
+  const originalFetch = globalThis.fetch;
+  let capturedRequest;
+
+  globalThis.fetch = async (input, init) => {
+    capturedRequest = { input, init };
+    return Response.json({
+      redirectUrl: "https://c.yoco.com/checkout/test-checkout",
+    });
+  };
+
+  try {
+    const response = await render("/mastermind/checkout", "http://localhost", {
+      env: { YOCO_SECRET_KEY: "sk_test_example" },
+    });
+
+    assert.equal(response.status, 303);
+    assert.equal(
+      response.headers.get("location"),
+      "https://c.yoco.com/checkout/test-checkout",
+    );
+    assert.equal(capturedRequest.input, "https://payments.yoco.com/api/checkouts");
+    assert.equal(capturedRequest.init.method, "POST");
+    assert.equal(capturedRequest.init.headers.authorization, "Bearer sk_test_example");
+
+    const body = JSON.parse(capturedRequest.init.body);
+    assert.equal(body.amount, 39_900);
+    assert.equal(body.currency, "ZAR");
+    assert.equal(body.successUrl, "https://ecomsa.store/mastermind/payment-success");
+    assert.equal(body.cancelUrl, "https://ecomsa.store/mastermind?payment=cancelled");
+    assert.equal(body.failureUrl, "https://ecomsa.store/mastermind?payment=failed");
+    assert.equal(body.metadata.product, "Ecom SA Mastermind");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("does not create a Yoco checkout for a health-check request", async () => {
+  const originalFetch = globalThis.fetch;
+  let called = false;
+  globalThis.fetch = async () => {
+    called = true;
+    return new Response();
+  };
+
+  try {
+    const response = await render("/mastermind/checkout", "http://localhost", {
+      method: "HEAD",
+      env: { YOCO_SECRET_KEY: "sk_test_example" },
+    });
+
+    assert.equal(response.status, 204);
+    assert.equal(called, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("keeps Mastermind access pending until payment is confirmed", async () => {
+  const response = await render("/mastermind/payment-success");
+  const html = await response.text();
+
+  assert.equal(response.status, 200);
+  assert.match(html, /We are confirming your payment/i);
+  assert.doesNotMatch(html, /payment confirmed/i);
+  assert.doesNotMatch(html, /access granted/i);
+});
+
 test("routes each Done For You offer to the matching Shopify purchase flow", async () => {
   const response = await render("/done-for-you");
   const html = await response.text();
@@ -288,7 +362,11 @@ test("enforces a consistent mobile type and spacing system", async () => {
   assert.match(mobile, /--mobile-block-space:\s*40px/i);
   assert.match(
     mobile,
-    /\.hero h1,\s*\.webinar-copy h1,\s*\.dfy-hero-copy h1\s*\{[^}]*font-size:\s*clamp\(52px,\s*14\.4vw,\s*60px\)/i,
+    /\.hero h1\s*\{[^}]*font-size:\s*clamp\(46px,\s*13\.3vw,\s*58px\)/i,
+  );
+  assert.match(
+    mobile,
+    /\.webinar-copy h1,\s*\.dfy-hero-copy h1\s*\{[^}]*font-size:\s*clamp\(52px,\s*14\.4vw,\s*60px\)/i,
   );
   assert.match(mobile, /font-size:\s*var\(--mobile-type-min\)\s*!important/i);
   assert.match(mobile, /\.mobile-join\s*\{[^}]*min-height:\s*68px/is);

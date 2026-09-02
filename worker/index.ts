@@ -8,10 +8,13 @@ import handler from "vinext/server/app-router-entry";
 // through unchanged. This constant is the funnel's production origin.
 const FUNNEL_ORIGIN = "https://esa-funnel.vercel.app";
 const CANONICAL_ORIGIN = "https://ecomsa.store";
+const YOCO_CHECKOUT_URL = "https://payments.yoco.com/api/checkouts";
+const MASTERMIND_PRICE_CENTS = 39_900;
 
 interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
+  YOCO_SECRET_KEY?: string;
   IMAGES: {
     input(stream: ReadableStream): {
       transform(options: Record<string, unknown>): {
@@ -24,6 +27,148 @@ interface Env {
 interface ExecutionContext {
   waitUntil(promise: Promise<unknown>): void;
   passThroughOnException(): void;
+}
+
+function paymentStatusPage(title: string, message: string, status = 200): Response {
+  return new Response(
+    `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>${title} | Ecom SA Mastermind</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #050505; color: #fff; font: 16px/1.5 Arial, sans-serif; }
+      main { width: min(560px, 100%); padding: 36px; border: 1px solid #333; border-radius: 18px; background: #111; }
+      h1 { margin: 0 0 12px; font-size: clamp(30px, 7vw, 48px); line-height: 1; }
+      p { margin: 0 0 24px; color: #d5d5d5; }
+      a { display: inline-block; padding: 14px 20px; border-radius: 10px; background: #a8ff00; color: #050505; font-weight: 800; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>${title}</h1>
+      <p>${message}</p>
+      <a href="/mastermind">Back to Mastermind</a>
+    </main>
+  </body>
+</html>`,
+    {
+      status,
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+      },
+    },
+  );
+}
+
+async function createMastermindCheckout(request: Request, env: Env): Promise<Response> {
+  if (request.method === "HEAD") {
+    return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
+  }
+
+  if (request.method !== "GET") {
+    return new Response("Method not allowed", {
+      status: 405,
+      headers: { allow: "GET, HEAD", "cache-control": "no-store" },
+    });
+  }
+
+  if (!env.YOCO_SECRET_KEY) {
+    return paymentStatusPage(
+      "Checkout is temporarily unavailable",
+      "Please return to the Mastermind page and try again shortly.",
+      503,
+    );
+  }
+
+  const checkoutReference = crypto.randomUUID();
+  let yocoResponse: Response;
+
+  try {
+    yocoResponse = await fetch(YOCO_CHECKOUT_URL, {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${env.YOCO_SECRET_KEY}`,
+        "content-type": "application/json",
+        "idempotency-key": checkoutReference,
+      },
+      body: JSON.stringify({
+        amount: MASTERMIND_PRICE_CENTS,
+        currency: "ZAR",
+        successUrl: `${CANONICAL_ORIGIN}/mastermind/payment-success`,
+        cancelUrl: `${CANONICAL_ORIGIN}/mastermind?payment=cancelled`,
+        failureUrl: `${CANONICAL_ORIGIN}/mastermind?payment=failed`,
+        clientReferenceId: checkoutReference,
+        metadata: {
+          product: "Ecom SA Mastermind",
+          price: "R399 once-off",
+        },
+      }),
+    });
+  } catch {
+    return paymentStatusPage(
+      "Yoco checkout could not open",
+      "Please return to the Mastermind page and try again.",
+      502,
+    );
+  }
+
+  if (!yocoResponse.ok) {
+    console.error("Yoco checkout creation failed", yocoResponse.status);
+    return paymentStatusPage(
+      "Yoco checkout could not open",
+      "Please return to the Mastermind page and try again.",
+      502,
+    );
+  }
+
+  let checkout: { redirectUrl?: unknown };
+  try {
+    checkout = (await yocoResponse.json()) as { redirectUrl?: unknown };
+  } catch {
+    return paymentStatusPage(
+      "Yoco checkout could not open",
+      "Please return to the Mastermind page and try again.",
+      502,
+    );
+  }
+
+  if (typeof checkout.redirectUrl !== "string") {
+    return paymentStatusPage(
+      "Yoco checkout could not open",
+      "Please return to the Mastermind page and try again.",
+      502,
+    );
+  }
+
+  let redirectUrl: URL;
+  try {
+    redirectUrl = new URL(checkout.redirectUrl);
+  } catch {
+    return paymentStatusPage(
+      "Yoco checkout could not open",
+      "Please return to the Mastermind page and try again.",
+      502,
+    );
+  }
+  const isYocoCheckout =
+    redirectUrl.protocol === "https:" &&
+    (redirectUrl.hostname === "yoco.com" || redirectUrl.hostname.endsWith(".yoco.com"));
+
+  if (!isYocoCheckout) {
+    return paymentStatusPage(
+      "Yoco checkout could not open",
+      "Please return to the Mastermind page and try again.",
+      502,
+    );
+  }
+
+  return Response.redirect(redirectUrl.toString(), 303);
 }
 
 // Image security config. SVG sources with .svg extension auto-skip the
@@ -58,6 +203,17 @@ const worker = {
     if (url.pathname === "/mastermind") {
       return env.ASSETS.fetch(
         new Request(new URL("/mastermind/index.html", request.url)),
+      );
+    }
+
+    if (url.pathname === "/mastermind/checkout") {
+      return createMastermindCheckout(request, env);
+    }
+
+    if (url.pathname === "/mastermind/payment-success") {
+      return paymentStatusPage(
+        "Thank you",
+        "Yoco has returned you to Ecom SA. We are confirming your payment and will send your Mastermind details shortly.",
       );
     }
 
