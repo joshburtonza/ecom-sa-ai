@@ -288,7 +288,17 @@ test("serves one automatically dated Mastermind page on both route forms", async
     assert.match(html, /data-session-date-short/i);
     assert.match(html, /data-session-date-long/i);
     assert.match(html, /data-cutoff-date/i);
-    assert.match(html, /At 22:00 SAST every Tuesday/i);
+    assert.match(html, /Next live masterclass/i);
+    assert.match(html, /Booking closes in/i);
+    assert.match(html, /Tuesday 22:00 SAST\. Miss the cutoff and this date is locked\./i);
+    assert.match(
+      html,
+      /In two live hours, we show you what to sell, where to get it, what it costs and what to do first/i,
+    );
+    assert.doesNotMatch(html, /class="chips"/i);
+    assert.doesNotMatch(html, /class="facts"/i);
+    assert.ok(html.indexOf('class="deadline"') < html.indexOf("<h1>"));
+    assert.ok(html.indexOf('class="deadline"') < html.indexOf('class="cta esa-cta"'));
     assert.match(html, /setInterval\(tick, 1000\)/i);
     assert.doesNotMatch(html, /20 August|Thu 20 Aug|19 August|2026-08-19/i);
   }
