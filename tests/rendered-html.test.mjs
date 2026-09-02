@@ -262,6 +262,69 @@ test("sends the Masterminds route to the live Mastermind page", async () => {
   assert.equal(response.headers.get("location"), "http://localhost/mastermind");
 });
 
+test("serves one automatically dated Mastermind page on both route forms", async () => {
+  const page = await readFile(
+    new URL("../public/mastermind/page.txt", import.meta.url),
+    "utf8",
+  );
+
+  for (const pathname of ["/mastermind", "/mastermind/"]) {
+    const response = await render(pathname, "http://localhost", {
+      env: {
+        ASSETS: {
+          fetch: async (request) => {
+            assert.equal(new URL(request.url).pathname, "/mastermind/page.txt");
+            return new Response(page, {
+              headers: { "content-type": "text/plain; charset=utf-8" },
+            });
+          },
+        },
+      },
+    });
+
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
+    const html = await response.text();
+    assert.match(html, /data-session-date-short/i);
+    assert.match(html, /data-session-date-long/i);
+    assert.match(html, /data-cutoff-date/i);
+    assert.match(html, /At 22:00 SAST every Tuesday/i);
+    assert.match(html, /setInterval\(tick, 1000\)/i);
+    assert.doesNotMatch(html, /20 August|Thu 20 Aug|19 August|2026-08-19/i);
+  }
+});
+
+test("rolls Mastermind bookings forward at Tuesday 22:00 SAST", async () => {
+  const page = await readFile(
+    new URL("../public/mastermind/page.txt", import.meta.url),
+    "utf8",
+  );
+  const scheduleSource = page.match(
+    /var HOUR =[\s\S]*?return \{session:session, cutoff:cutoff\};\s*\}/,
+  );
+  assert.ok(scheduleSource, "weekly schedule function should be present");
+
+  const scheduleAt = Function(`${scheduleSource[0]}; return scheduleAt;`)();
+  const sastDate = (timestamp) =>
+    new Date(timestamp + 2 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+  const beforeCutoff = scheduleAt(Date.parse("2026-09-08T21:59:59+02:00"));
+  assert.equal(sastDate(beforeCutoff.session), "2026-09-09");
+  assert.equal(
+    beforeCutoff.cutoff,
+    Date.parse("2026-09-08T22:00:00+02:00"),
+  );
+
+  const atCutoff = scheduleAt(Date.parse("2026-09-08T22:00:00+02:00"));
+  assert.equal(sastDate(atCutoff.session), "2026-09-16");
+
+  const onWednesday = scheduleAt(Date.parse("2026-09-09T00:00:00+02:00"));
+  assert.equal(sastDate(onWednesday.session), "2026-09-16");
+
+  const afterWednesday = scheduleAt(Date.parse("2026-09-10T12:00:00+02:00"));
+  assert.equal(sastDate(afterWednesday.session), "2026-09-16");
+});
+
 test("keeps alternate public hosts on the canonical domain and route", async () => {
   const response = await render(
     "/mastermind/checkout?seat=1",

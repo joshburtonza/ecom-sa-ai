@@ -171,6 +171,22 @@ async function createMastermindCheckout(request: Request, env: Env): Promise<Res
   return Response.redirect(redirectUrl.toString(), 303);
 }
 
+async function serveMastermindPage(request: Request, env: Env): Promise<Response> {
+  const assetUrl = new URL("/mastermind/page.txt", request.url);
+  const assetResponse = await env.ASSETS.fetch(new Request(assetUrl, { method: "GET" }));
+  if (!assetResponse.ok) return assetResponse;
+
+  const headers = new Headers(assetResponse.headers);
+  headers.set("content-type", "text/html; charset=utf-8");
+  headers.set("cache-control", "public, max-age=300");
+  headers.delete("content-disposition");
+
+  return new Response(request.method === "HEAD" ? null : assetResponse.body, {
+    status: assetResponse.status,
+    headers,
+  });
+}
+
 // Image security config. SVG sources with .svg extension auto-skip the
 // optimization endpoint on the client side (served directly, no proxy).
 // To route SVGs through the optimizer (with security headers), set
@@ -198,12 +214,10 @@ const worker = {
       return Response.redirect(new URL("/masterminds", url.origin).toString(), 301);
     }
 
-    // Serve the Mastermind landing page from this site while preserving the
-    // separate booking funnel for checkout and its supporting routes.
-    if (url.pathname === "/mastermind") {
-      return env.ASSETS.fetch(
-        new Request(new URL("/mastermind/index.html", request.url)),
-      );
+    // Serve both URL forms from this deployment so the live schedule and
+    // booking cutoff cannot drift from a separately hosted copy.
+    if (url.pathname === "/mastermind" || url.pathname === "/mastermind/") {
+      return serveMastermindPage(request, env);
     }
 
     if (url.pathname === "/mastermind/checkout") {

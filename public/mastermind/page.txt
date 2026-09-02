@@ -94,10 +94,13 @@ html,body{margin:0;padding:0;background:#000}
 #esa-mc .under b{color:var(--grn)}
 
 /* ---- countdown ---- */
+#esa-mc .deadline{margin-top:22px}
+#esa-mc .deadline .label{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--sub)}
 #esa-mc .cd{display:flex;gap:8px;margin-top:22px}
 #esa-mc .cd div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 0;min-width:62px;text-align:center}
 #esa-mc .cd span{display:block;font-family:var(--disp);font-size:21px;color:var(--grn);line-height:1}
 #esa-mc .cd em{display:block;font-style:normal;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-top:5px}
+#esa-mc .deadline .note{max-width:620px;margin-top:10px;color:var(--mut);font-size:12px;line-height:1.45}
 
 /* ---- video ---- */
 #esa-mc .vid{position:relative;aspect-ratio:16/9;background:var(--card);border:1px solid var(--line);
@@ -215,7 +218,8 @@ html,body{margin:0;padding:0;background:#000}
   #esa-mc .fact .v{font-size:13px;margin-top:4px}
   #esa-mc .fact .s{font-size:10px}
   #esa-mc .hero .cta{margin-top:18px;padding:16px 20px}
-  #esa-mc .cd{gap:6px;margin-top:16px}
+  #esa-mc .deadline{margin-top:16px}
+  #esa-mc .cd{gap:6px;margin-top:9px}
   #esa-mc .cd div{min-width:0;flex:1;padding:7px 0}
   #esa-mc .cd span{font-size:18px}
 }
@@ -239,18 +243,23 @@ html,body{margin:0;padding:0;background:#000}
       </div>
 
       <div class="facts">
-        <div class="fact"><div class="l">Date</div><div class="v">Thu 20 Aug</div><div class="s">2026</div></div>
-        <div class="fact"><div class="l">Time</div><div class="v">19:00 &ndash; 21:00</div><div class="s">2 hours &middot; CAT</div></div>
+        <div class="fact"><div class="l">Your date</div><div class="v" data-session-date-short>Next Wednesday</div><div class="s" data-session-year>Date updates automatically</div></div>
+        <div class="fact"><div class="l">Time</div><div class="v">19:00 &ndash; 21:00</div><div class="s">2 hours &middot; SAST</div></div>
         <div class="fact"><div class="l">Price</div><div class="v">R399</div><div class="s">once off</div></div>
       </div>
 
       <a class="cta esa-cta">Claim your seat &mdash; R399</a>
-      <p class="under">Only <b>100 seats</b> on the live call &middot; Booking closes <b>19 August</b></p>
+      <p class="under">Only <b>100 seats</b> for <b data-session-date-long>the next Wednesday</b> &middot; Booking closes <b data-cutoff-date>Tuesday at 22:00 SAST</b></p>
 
-      <div class="cd" id="esa-cd">
-        <div><span data-d>&ndash;</span><em>Days</em></div>
-        <div><span data-h>&ndash;</span><em>Hours</em></div>
-        <div><span data-m>&ndash;</span><em>Mins</em></div>
+      <div class="deadline">
+        <p class="label">Bookings for this Wednesday close in</p>
+        <div class="cd" id="esa-cd" role="timer" aria-label="Time remaining until bookings close">
+          <div><span data-d>&ndash;</span><em>Days</em></div>
+          <div><span data-h>&ndash;</span><em>Hours</em></div>
+          <div><span data-m>&ndash;</span><em>Mins</em></div>
+          <div><span data-s>&ndash;</span><em>Secs</em></div>
+        </div>
+        <p class="note">At 22:00 SAST every Tuesday, bookings automatically move to the following Wednesday.</p>
       </div>
     </div>
   </section>
@@ -406,7 +415,7 @@ html,body{margin:0;padding:0;background:#000}
         <details><summary>What exactly happens on the call?</summary>
           <p>Two hours, live on Zoom. Roughly 85 minutes of teaching &mdash; how e-commerce works, your first framework, and sourcing &mdash; then members walking through their own Shopify dashboards and taking your questions. We finish on time.</p></details>
         <details><summary>What if I can't make it live?</summary>
-          <p>There's no replay &mdash; this session is live only, on purpose. The showcases and the Q&amp;A are the value, and they only happen in the room. If you can't make the 20th, rather catch the next one than pay for a night you'll miss.</p></details>
+          <p>There's no replay &mdash; this session is live only, on purpose. The showcases and the Q&amp;A are the value, and they only happen in the room. If you can't make your booked Wednesday, rather catch the following session than pay for a night you'll miss.</p></details>
         <details><summary>Do I need money to start after this?</summary>
           <p>Yes, a small amount. We'll be specific on the call rather than vague about it now. Less than most people expect, and more than zero.</p></details>
         <details><summary>Is this just a pitch for something more expensive?</summary>
@@ -424,14 +433,14 @@ html,body{margin:0;padding:0;background:#000}
       <h2>Within two hours you can<br>actually <span class="g">know what to do</span></h2>
       <p class="lede" style="margin-left:auto;margin-right:auto">Not more content. A sequence, a plan, and people you can ask.</p>
       <a class="cta esa-cta">Claim your seat &mdash; R399</a>
-      <p class="under">Thursday 20 August 2026 &middot; 19:00 &ndash; 21:00 CAT &middot; <b>100 seats</b> &middot; Booking closes 19 August</p>
+      <p class="under"><b data-session-date-long>Next Wednesday</b> &middot; 19:00 &ndash; 21:00 SAST &middot; <b>100 seats</b> &middot; Booking closes <b data-cutoff-date>Tuesday at 22:00 SAST</b></p>
     </div>
   </section>
 
 
   <!-- sticky bar, phones only -->
   <div class="sticky">
-    <div class="t"><b>R399 &middot; Thu 20 Aug</b>19:00&ndash;21:00 &middot; 100 seats</div>
+    <div class="t"><b>R399 &middot; <span data-session-date-short>Next Wednesday</span></b>19:00&ndash;21:00 SAST &middot; 100 seats</div>
     <a class="cta esa-cta">Claim my seat</a>
   </div>
 </div>
@@ -451,19 +460,77 @@ html,body{margin:0;padding:0;background:#000}
   var vid = document.getElementById('esa-vid');
   if (vid) { vid.src = root.getAttribute('data-video'); }
 
-  /* real countdown to a real deadline - booking closes end of 19 Aug 2026 SAST (UTC+2) */
-  var deadline = new Date('2026-08-19T23:59:59+02:00').getTime();
+  /* Weekly SAST schedule: the nearest Wednesday stays bookable until
+     Tuesday at 22:00. At that exact cutoff it rolls forward by one week. */
+  var HOUR = 60 * 60 * 1000;
+  var DAY = 24 * HOUR;
+  var SAST_OFFSET = 2 * HOUR;
+  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var SHORT_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  function scheduleAt(now){
+    var sast = new Date(now + SAST_OFFSET);
+    var year = sast.getUTCFullYear();
+    var month = sast.getUTCMonth();
+    var dayOfMonth = sast.getUTCDate();
+    var daysUntilWednesday = (3 - sast.getUTCDay() + 7) % 7;
+    var session = Date.UTC(year, month, dayOfMonth + daysUntilWednesday) - SAST_OFFSET;
+    var cutoff = session - (2 * HOUR);
+
+    if(now >= cutoff){
+      session += 7 * DAY;
+      cutoff += 7 * DAY;
+    }
+
+    return {session:session, cutoff:cutoff};
+  }
+
+  function sastParts(timestamp){
+    var date = new Date(timestamp + SAST_OFFSET);
+    return {
+      weekday:DAYS[date.getUTCDay()],
+      day:date.getUTCDate(),
+      month:MONTHS[date.getUTCMonth()],
+      shortMonth:SHORT_MONTHS[date.getUTCMonth()],
+      year:date.getUTCFullYear()
+    };
+  }
+
+  function writeAll(selector, value){
+    Array.prototype.forEach.call(root.querySelectorAll(selector), function(node){
+      node.textContent = value;
+    });
+  }
+
   var cd = document.getElementById('esa-cd');
+  var renderedSession = 0;
+
+  function renderSchedule(schedule){
+    var session = sastParts(schedule.session);
+    var cutoff = sastParts(schedule.cutoff);
+    writeAll('[data-session-date-short]', 'Wed ' + session.day + ' ' + session.shortMonth);
+    writeAll('[data-session-date-long]', session.weekday + ' ' + session.day + ' ' + session.month + ' ' + session.year);
+    writeAll('[data-session-year]', String(session.year));
+    writeAll('[data-cutoff-date]', cutoff.weekday + ' ' + cutoff.day + ' ' + cutoff.month + ' at 22:00 SAST');
+    renderedSession = schedule.session;
+  }
+
   function tick(){
-    var left = deadline - Date.now();
-    if(left <= 0){ cd.style.display = 'none'; return; }
+    var now = Date.now();
+    var schedule = scheduleAt(now);
+    if(schedule.session !== renderedSession) renderSchedule(schedule);
+    var left = Math.max(0, schedule.cutoff - now);
     var d = Math.floor(left/86400000),
         h = Math.floor(left/3600000)%24,
-        m = Math.floor(left/60000)%60;
+        m = Math.floor(left/60000)%60,
+        s = Math.floor(left/1000)%60;
     cd.querySelector('[data-d]').textContent = d;
-    cd.querySelector('[data-h]').textContent = h;
-    cd.querySelector('[data-m]').textContent = m;
+    cd.querySelector('[data-h]').textContent = String(h).padStart(2,'0');
+    cd.querySelector('[data-m]').textContent = String(m).padStart(2,'0');
+    cd.querySelector('[data-s]').textContent = String(s).padStart(2,'0');
+    cd.setAttribute('aria-label', d + ' days, ' + h + ' hours and ' + m + ' minutes until bookings close');
   }
-  tick(); setInterval(tick, 30000);
+  tick(); setInterval(tick, 1000);
 })();
 </script>
