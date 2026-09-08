@@ -1,6 +1,7 @@
 /** Cloudflare Worker entry point for the vinext-starter template. */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
+import { handlePayments, type PaymentEnv } from './payments';
 
 // ── ESA Mastermind funnel proxy ─────────────────────────────────────────────
 // The booking funnel is a separate Next.js app (clients/ecom-sa/funnel)
@@ -11,7 +12,8 @@ const CANONICAL_ORIGIN = "https://ecomsa.store";
 const YOCO_CHECKOUT_URL = "https://payments.yoco.com/api/checkouts";
 const MASTERMIND_PRICE_CENTS = 39_900;
 
-interface Env {
+interface Env extends PaymentEnv {
+  ESA_REVAMP_ENABLED?: string;
   ASSETS: Fetcher;
   DB: D1Database;
   YOCO_SECRET_KEY?: string;
@@ -210,6 +212,26 @@ const worker = {
     }
 
     // The Webinars section is now Masterminds — keep old links alive.
+    if (url.pathname.startsWith('/api/payments/')) {
+      return handlePayments(request, env);
+    }
+
+    if (env.ESA_REVAMP_ENABLED === 'true') {
+      const pages: Record<string,string> = {'/':'home','/mastermind/':'mastermind','/community/':'community','/done-for-you':'done-for-you','/contact/':'contact','/terms/':'terms',
+        '/checkout/mastermind/':'checkout-mastermind','/checkout/community/':'checkout-community','/checkout/mentorship/':'checkout-mentorship','/checkout/store/':'checkout-store','/checkout/complete/':'checkout-complete','/checkout/ads/':'checkout-ads'};
+      const aliases: Record<string,string> = {'/mastermind':'/mastermind/','/masterminds':'/mastermind/','/masterminds/':'/mastermind/','/webinars':'/mastermind/','/webinars/':'/mastermind/','/membership':'/community/','/community':'/community/','/done-for-you/':'/done-for-you','/contact':'/contact/','/terms':'/terms/','/mastermind/checkout':'/checkout/mastermind/'};
+      if (aliases[url.pathname]) return Response.redirect(new URL(aliases[url.pathname]+url.search,url.origin).href,308);
+      const page=pages[url.pathname];
+      if (page) {
+        if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405});
+        const asset=await env.ASSETS.fetch(new Request(new URL('/esa/'+page+'.txt',request.url)));
+        const headers=new Headers(asset.headers);headers.set('content-type','text/html; charset=utf-8');headers.set('cache-control','no-store');headers.delete('content-disposition');
+        return new Response(request.method==='HEAD'?null:asset.body,{status:asset.status,headers});
+      }
+      if(url.pathname.startsWith('/esa/'))return env.ASSETS.fetch(request);
+      if(url.pathname==='/sitemap.xml')return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(pages).filter(p=>!p.startsWith('/checkout/')).map(p=>'<url><loc>https://ecomsa.store'+p+'</loc></url>').join('')+'</urlset>',{headers:{'content-type':'application/xml'}});
+    }
+
     if (url.pathname === "/webinars" || url.pathname.startsWith("/webinars/")) {
       return Response.redirect(new URL("/masterminds", url.origin).toString(), 301);
     }
