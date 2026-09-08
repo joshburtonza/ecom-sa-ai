@@ -3,7 +3,7 @@ import "./globals.css";
 import MetaPixel from "./meta-pixel";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ecomsa.store"),
+  metadataBase: new URL("https://joinecomsa.co.za"),
   title: "Ecom SA | Can you make your first sale in 7 days?",
   description:
     "It is possible, not guaranteed. Build with AI guidance, a 21-day operating system and live operator support made for South Africa. $45 / R750 per month.",

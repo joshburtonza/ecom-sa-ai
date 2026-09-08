@@ -344,7 +344,7 @@ test("keeps alternate public hosts on the canonical domain and route", async () 
   assert.equal(response.status, 308);
   assert.equal(
     response.headers.get("location"),
-    "https://ecomsa.store/mastermind/checkout?seat=1",
+    "https://joinecomsa.co.za/mastermind/checkout?seat=1",
   );
 });
 
@@ -376,9 +376,9 @@ test("creates a secure R399 Yoco checkout for the Mastermind", async () => {
     const body = JSON.parse(capturedRequest.init.body);
     assert.equal(body.amount, 39_900);
     assert.equal(body.currency, "ZAR");
-    assert.equal(body.successUrl, "https://ecomsa.store/mastermind/payment-success");
-    assert.equal(body.cancelUrl, "https://ecomsa.store/mastermind?payment=cancelled");
-    assert.equal(body.failureUrl, "https://ecomsa.store/mastermind?payment=failed");
+    assert.equal(body.successUrl, "https://joinecomsa.co.za/mastermind/payment-success");
+    assert.equal(body.cancelUrl, "https://joinecomsa.co.za/mastermind?payment=cancelled");
+    assert.equal(body.failureUrl, "https://joinecomsa.co.za/mastermind?payment=failed");
     assert.equal(body.metadata.product, "Ecom SA Mastermind");
   } finally {
     globalThis.fetch = originalFetch;

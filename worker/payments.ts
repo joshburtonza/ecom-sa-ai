@@ -1,6 +1,7 @@
 // Prepared for the approved revamp. Existing /mastermind/checkout is unchanged.
 // Keys stay in runtime secrets. No success redirect can mark an order paid.
 import { resolveWebhookSecret, setupPayments } from './payment-setup.ts';
+import { PRIMARY_ORIGIN, isSalesOrigin } from './site-origins.ts';
 export interface PaymentEnv {
   DB?: any;
   YOCO_SECRET_KEY?: string;
@@ -42,13 +43,15 @@ export function paymentSchedule(now = Date.now()) {
   if (now >= session - 7200000) session += 7 * 86400000;
   return { session: new Date(session).toISOString(), cutoff: session - 7200000 };
 }
-function settings(env: PaymentEnv) {
+function settings(env: PaymentEnv, requestOrigin: string) {
   const mode = env.ESA_PAYMENTS_MODE;
-  const origin = env.ESA_PAYMENT_ORIGIN || 'https://ecomsa.store';
+  const configuredOrigin = env.ESA_PAYMENT_ORIGIN || PRIMARY_ORIGIN;
+  // Yoco must return to the host that owns this browser's checkout cookie.
+  const origin = isSalesOrigin(requestOrigin) ? requestOrigin : configuredOrigin;
   const validMode = mode === 'test' || mode === 'live';
   const configured = !!(validMode && env.DB && env.YOCO_WEBHOOK_SECRET && env.ESA_TERMS_VERSION &&
     env.YOCO_SECRET_KEY?.startsWith(mode === 'live' ? 'sk_live_' : 'sk_test_') &&
-    (mode !== 'live' || (origin === 'https://ecomsa.store' && !env.ESA_TERMS_VERSION.startsWith('draft'))));
+    (mode !== 'live' || (isSalesOrigin(configuredOrigin) && isSalesOrigin(requestOrigin) && !env.ESA_TERMS_VERSION.startsWith('draft'))));
   return { mode, origin, configured };
 }
 export async function verifyYoco(raw: string, headers: Headers, secret: string, now: number) {
@@ -85,7 +88,7 @@ export async function handlePayments(request: Request, env: PaymentEnv, send = f
   const url = new URL(request.url), path = url.pathname;
   if (path === '/api/payments/setup') return setupPayments(request,env,send);
   env = await resolveWebhookSecret(env);
-  const { mode, origin, configured } = settings(env);
+  const { mode, origin, configured } = settings(env, url.origin);
   const owner = request.headers.get('cookie')?.match(/(?:^|;\s*)esa_checkout=([^;]+)/)?.[1];
   const validOwner = !!owner && uuid.test(owner);
   if (path === '/api/payments/config' && request.method === 'GET') {

@@ -11,7 +11,7 @@ test('Public revamp routes return the approved content with working internal des
     assert.ok(!html.includes('DRAFT DISCLOSURES'),path);assert.ok(!html.includes('PROPOSAL · NOT LIVE'),path);
     assert.ok(!html.includes('href="#checkout-'),path);assert.ok(!html.includes('/esa//esa/'),path);
     assert.match(html,/facebook-domain-verification/);assert.match(html,/src="\/esa\/app.js"/);
-    assert.match(html,new RegExp('https://ecomsa.store'+path.replaceAll('/','\\/')));
+    assert.match(html,new RegExp('https://joinecomsa.co.za'+path.replaceAll('/','\\/')));
   }
   const home=await(await request('/')).text();assert.match(home,/Community <em>wins/);assert.match(home,/Stop trying to/);assert.match(home,/\/esa\/media\/ecom-sa-intro.mp4/);
 });

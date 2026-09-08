@@ -2,13 +2,14 @@
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
 import { handlePayments, type PaymentEnv } from './payments';
+import { PRIMARY_ORIGIN, isSalesOrigin } from './site-origins';
 
 // ── ESA Mastermind funnel proxy ─────────────────────────────────────────────
 // The booking funnel is a separate Next.js app (clients/ecom-sa/funnel)
 // deployed on Vercel with basePath "/mastermind", so /mastermind/* paths pass
 // through unchanged. This constant is the funnel's production origin.
 const FUNNEL_ORIGIN = "https://esa-funnel.vercel.app";
-const CANONICAL_ORIGIN = "https://ecomsa.store";
+const CANONICAL_ORIGIN = PRIMARY_ORIGIN;
 const YOCO_CHECKOUT_URL = "https://payments.yoco.com/api/checkouts";
 const MASTERMIND_PRICE_CENTS = 39_900;
 
@@ -89,6 +90,8 @@ async function createMastermindCheckout(request: Request, env: Env): Promise<Res
   }
 
   const checkoutReference = crypto.randomUUID();
+  const requestOrigin = new URL(request.url).origin;
+  const checkoutOrigin = isSalesOrigin(requestOrigin) ? requestOrigin : CANONICAL_ORIGIN;
   let yocoResponse: Response;
 
   try {
@@ -102,9 +105,9 @@ async function createMastermindCheckout(request: Request, env: Env): Promise<Res
       body: JSON.stringify({
         amount: MASTERMIND_PRICE_CENTS,
         currency: "ZAR",
-        successUrl: `${CANONICAL_ORIGIN}/mastermind/payment-success`,
-        cancelUrl: `${CANONICAL_ORIGIN}/mastermind?payment=cancelled`,
-        failureUrl: `${CANONICAL_ORIGIN}/mastermind?payment=failed`,
+        successUrl: `${checkoutOrigin}/mastermind/payment-success`,
+        cancelUrl: `${checkoutOrigin}/mastermind?payment=cancelled`,
+        failureUrl: `${checkoutOrigin}/mastermind?payment=failed`,
         clientReferenceId: checkoutReference,
         metadata: {
           product: "Ecom SA Mastermind",
@@ -204,7 +207,7 @@ const worker = {
       url.hostname === "localhost" ||
       url.hostname === "127.0.0.1" ||
       url.hostname === "[::1]";
-    if (!isLocalDevelopment && url.origin !== CANONICAL_ORIGIN) {
+    if (!isLocalDevelopment && !isSalesOrigin(url.origin)) {
       return Response.redirect(
         new URL(url.pathname + url.search, CANONICAL_ORIGIN).toString(),
         308,
@@ -229,7 +232,7 @@ const worker = {
         return new Response(request.method==='HEAD'?null:asset.body,{status:asset.status,headers});
       }
       if(url.pathname.startsWith('/esa/'))return env.ASSETS.fetch(request);
-      if(url.pathname==='/sitemap.xml')return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(pages).filter(p=>!p.startsWith('/checkout/')).map(p=>'<url><loc>https://ecomsa.store'+p+'</loc></url>').join('')+'</urlset>',{headers:{'content-type':'application/xml'}});
+      if(url.pathname==='/sitemap.xml')return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(pages).filter(p=>!p.startsWith('/checkout/')).map(p=>'<url><loc>'+CANONICAL_ORIGIN+p+'</loc></url>').join('')+'</urlset>',{headers:{'content-type':'application/xml'}});
     }
 
     if (url.pathname === "/webinars" || url.pathname.startsWith("/webinars/")) {
