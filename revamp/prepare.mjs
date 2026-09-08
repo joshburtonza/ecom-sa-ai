@@ -30,6 +30,7 @@ for(const [route,path] of Object.entries(paths)){
   let html=shell.replace('<main id="content" tabindex="-1"></main>',`<main id="content" tabindex="-1">${body}</main>`);
   html=html.replaceAll('assets/','/esa/assets/').replaceAll('media/','/esa/media/').replaceAll('/esa//esa/','/esa/');
   html=html.replace(/href="#([a-z-]+)"/g,(match,key)=>paths[key]?`href="${paths[key]}"`:match);
+  if(route==='home')html=html.replace('<a class="header-cta" href="/mastermind/">Start here <span>↗</span></a>','<a class="header-cta" href="/checkout/community/">Get Community Access <span>↗</span></a>');
   html=html.replace('Ecom SA · Revamp proposal',`Ecom SA · ${route==='home'?'Start something of your own':route.replaceAll('-',' ')}`);
   html=html.replace('</head>',`<link rel="canonical" href="https://ecomsa.store${path}"><link rel="icon" href="/favicon.png"><meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b"><meta property="og:image" content="https://ecomsa.store/og.png">${route.startsWith('checkout-')?'<meta name="robots" content="noindex,nofollow">':''}</head>`);
   assert.ok(!html.includes('PROPOSAL · NOT LIVE'));assert.ok(!html.includes('DRAFT DISCLOSURES'));

@@ -13,7 +13,21 @@ test('Public revamp routes return the approved content with working internal des
     assert.match(html,/facebook-domain-verification/);assert.match(html,/src="\/esa\/app.js"/);
     assert.match(html,new RegExp('https://ecomsa.store'+path.replaceAll('/','\\/')));
   }
-  const home=await(await request('/')).text();assert.match(home,/Community <em>wins/);assert.match(home,/Tired of just/);assert.match(home,/\/esa\/media\/ecom-sa-intro.mp4/);
+  const home=await(await request('/')).text();assert.match(home,/Community <em>wins/);assert.match(home,/Stop trying to/);assert.match(home,/\/esa\/media\/ecom-sa-intro.mp4/);
+});
+test('Homepage prioritises R849 community without changing the Mastermind ad destination',async()=>{
+  const home=await(await request('/')).text();
+  assert.match(home,/<a class="header-cta" href="\/checkout\/community\/">Get Community Access/);
+  assert.match(home,/Get Community Access — R849/);
+  assert.match(home,/Not ready\? Start with a live Mastermind — R399/);
+  assert.match(home,/href="\/done-for-you">Build My Store/);
+  const hero=home.slice(home.indexOf('<section class="hero hero-home">'),home.indexOf('<div class="slim-strip">'));
+  assert.ok(hero.indexOf('Get Community Access — R849')<hero.indexOf('Mastermind — R399'));
+  assert.match(hero,/href="\/checkout\/community\/"/);
+  const mastermind=await(await request('/mastermind/')).text();
+  assert.match(mastermind,/href="\/checkout\/mastermind\/"/);
+  const js=await(await request('/esa/app.js')).text();
+  assert.ok(js.includes("home:['R849 once off','Get Community Access','checkout-community']"));
 });
 test('Historical links preserve campaign parameters and route to the new Mastermind',async()=>{
   for(const path of ['/mastermind','/masterminds','/webinars']){
