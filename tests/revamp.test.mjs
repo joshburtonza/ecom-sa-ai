@@ -36,6 +36,14 @@ test('Historical links preserve campaign parameters and route to the new Masterm
   assert.equal((await request('/','POST')).status,405);
   assert.equal((await request('/','HEAD')).status,200);
 });
+test('Homepage offers direct WhatsApp and a call to the existing owner number',async()=>{
+  const home=await(await request('/')).text();
+  const match=home.match(/class="cta secondary whatsapp-direct" href="([^"]+)"/);
+  assert.ok(match);const url=new URL(match[1]);assert.equal(url.origin,'https://wa.me');assert.equal(url.pathname,'/27812705358');
+  assert.equal(url.searchParams.get('text'),'Hi Joshua, I saw Ecom SA and want to start an online store. Can we chat?');
+  assert.match(home,/Chat with me on WhatsApp/);assert.match(home,/href="tel:\+27812705358"/);assert.match(home,/081 270 5358/);
+  assert.ok(home.indexOf('Get Community Access — R849')<home.indexOf('Chat with me on WhatsApp'));
+});
 test('Both checkouts are real Yoco forms, not simulations; public assets contain no invites',async()=>{
   for(const [path,price]of [['/checkout/mastermind/','R399'],['/checkout/community/','R849']]){
     const html=await(await request(path)).text();assert.ok(html.includes(price));assert.match(html,/Continue to Yoco/);assert.match(html,/purchase-consent/);assert.ok(!html.includes('Simulate the next step'));
