@@ -2,6 +2,7 @@
 // Keys stay in runtime secrets. No success redirect can mark an order paid.
 import { resolveWebhookSecret, setupPayments } from './payment-setup.ts';
 import { PRIMARY_ORIGIN, isSalesOrigin } from './site-origins.ts';
+import { handleSync, syncPaidOrder } from './member-sync.ts';
 export interface PaymentEnv {
   DB?: any;
   YOCO_SECRET_KEY?: string;
@@ -15,6 +16,7 @@ export interface PaymentEnv {
   ESA_PAYMENT_SETUP_TOKEN?: string;
   ESA_PAYMENT_SETUP_EXPIRES?: string;
   ESA_CHECKOUTS_PAUSED?: string;
+  ESA_MEMBER_SYNC_KEY?: string;
 }
 const products = {
   mastermind: { amount: 39900, name: 'Ecom SA Mastermind' },
@@ -86,6 +88,7 @@ async function limitedBody(request: Request, max: number) {
 }
 export async function handlePayments(request: Request, env: PaymentEnv, send = fetch, now = Date.now()): Promise<Response> {
   const url = new URL(request.url), path = url.pathname;
+  if(path === '/api/payments/member-sync') return handleSync(request,env);
   if (path === '/api/payments/setup') return setupPayments(request,env,send);
   env = await resolveWebhookSecret(env);
   const { mode, origin, configured } = settings(env, url.origin);
@@ -117,6 +120,7 @@ export async function handlePayments(request: Request, env: PaymentEnv, send = f
       db.prepare("UPDATE esa_payment_orders SET state = 'paid', payment_id = ?, paid_at = COALESCE(paid_at, ?), fulfilment = CASE WHEN state = 'paid' THEN fulfilment ELSE ? END WHERE id = ? AND (payment_id IS NULL OR payment_id = ?)")
         .bind(p.id, now, late ? 'review-session' : 'pending', order.id, p.id),
     ]);
+    if(!await syncPaidOrder(env,order.id,send))return error('Payment recorded; access delivery will retry',503);
     return json({ received: true });
   }
   if (path === '/api/payments/status' && request.method === 'GET') {
@@ -143,10 +147,13 @@ export async function handlePayments(request: Request, env: PaymentEnv, send = f
   if (input.acceptTerms !== true || input.termsVersion !== env.ESA_TERMS_VERSION) return error('Please read and accept the current terms');
   if (!uuid.test(input.requestId || '')) return error('Invalid request ID');
   if (typeof input.email !== 'string' || input.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) return error('Enter a valid email address');
+  if(typeof input.name!=='string'||input.name.trim().length<2||input.name.length>100||/[\x00-\x1f\x7f]/.test(input.name))return error('Enter your full name');
+  if(input.whatsapp!==undefined&&(typeof input.whatsapp!=='string'||input.whatsapp.length>25||(input.whatsapp.trim()&&!/^\+?[0-9 ()-]{7,25}$/.test(input.whatsapp.trim()))))return error('Enter a valid WhatsApp number or leave it blank');
   const product = products[input.product as keyof typeof products];
   const orderId = input.requestId;
   let order = await db.prepare('SELECT * FROM esa_payment_orders WHERE id = ?').bind(orderId).first();
   if (order && (order.owner !== owner || order.product !== input.product || order.mode !== mode || order.terms_version !== env.ESA_TERMS_VERSION || order.email !== input.email.trim().toLowerCase())) return error('Checkout request changed. Reload and try again.', 409);
+  if(order?.buyer_name && (order.buyer_name!==input.name.trim() || (order.whatsapp||'')!==(input.whatsapp?.trim()||'')))return error('Buyer details changed. Reload checkout and try again.',409);
   if (order?.state === 'paid') return json({ orderId, paid: true });
   if (order?.product === 'mastermind' && now >= Date.parse(order.session) - 7200000) return error('Booking has closed for that Wednesday. Reload to book the next session.', 409);
   if (order?.redirect_url) return json({ orderId, redirectUrl: order.redirect_url });
@@ -159,8 +166,8 @@ export async function handlePayments(request: Request, env: PaymentEnv, send = f
     const body = JSON.stringify({ amount: product.amount, currency: 'ZAR', clientReferenceId: orderId,
       successUrl: `${origin}/#payment-return-${orderId}`, cancelUrl: `${origin}/#payment-cancelled-${orderId}`, failureUrl: `${origin}/#payment-failed-${orderId}`,
       metadata: { orderId, product: input.product, name: product.name, session, termsVersion: env.ESA_TERMS_VERSION } });
-    await db.prepare("INSERT OR IGNORE INTO esa_payment_orders (id, owner, product, email, amount, mode, session, terms_version, accepted_at, created_at, state, request_json, fulfilment) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, 'unpaid')")
-      .bind(orderId, owner, input.product, input.email.trim().toLowerCase(), product.amount, mode, session, env.ESA_TERMS_VERSION, now, now, body).run();
+    await db.prepare("INSERT OR IGNORE INTO esa_payment_orders (id, owner, product, email, amount, mode, session, terms_version, accepted_at, created_at, state, request_json, fulfilment, buyer_name, whatsapp) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, 'unpaid', ?, ?)")
+      .bind(orderId, owner, input.product, input.email.trim().toLowerCase(), product.amount, mode, session, env.ESA_TERMS_VERSION, now, now, body,input.name.trim(),input.whatsapp?.trim()||null).run();
     order = await db.prepare('SELECT * FROM esa_payment_orders WHERE id = ?').bind(orderId).first();
     if (order.owner !== owner || order.product !== input.product || order.email !== input.email.trim().toLowerCase()) return error('Checkout conflict', 409);
   }

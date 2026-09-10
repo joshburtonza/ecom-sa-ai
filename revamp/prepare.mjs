@@ -16,7 +16,7 @@ app=app.replaceAll("'assets/","'/esa/assets/").replaceAll('"assets/','"/esa/asse
 const boot="window.addEventListener('hashchange',render);render();setInterval(tick,1000);";
 assert.ok(app.endsWith(boot+'\n')||app.endsWith(boot));app=app.slice(0,app.lastIndexOf(boot));
 const overrides=readFileSync(new URL('production.js',import.meta.url),'utf8');
-const payment=read('payments.js').replace('PAYMENT PREVIEW · LIVE PAYMENTS DISABLED','SECURE YOCO CHECKOUT');
+const payment=readFileSync(new URL('payments.js',import.meta.url),'utf8').replace('PAYMENT PREVIEW · LIVE PAYMENTS DISABLED','SECURE YOCO CHECKOUT');
 const program=payment+'\n'+app+'\n'+overrides;
 const pixel=`\nif(!window.fbq){const n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments);};if(!window._fbq)window._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];const script=document.createElement('script');script.async=true;script.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(script);n('init','2082331702411905');n('track','PageView');}`;
 writeFileSync(new URL('app.js',dest),program+'\n'+boot+pixel);

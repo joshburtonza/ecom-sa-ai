@@ -15,6 +15,13 @@
       "when": 1788886608817,
       "tag": "0001_rare_deathstrike",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1789022204439,
+      "tag": "0002_classy_whirlwind",
+      "breakpoints": true
     }
   ]
 }
