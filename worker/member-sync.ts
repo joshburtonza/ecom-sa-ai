@@ -14,7 +14,9 @@ export async function authenticated(request: Request, raw: string, secret?: stri
 }
 export async function postSigned(url: string, body: unknown, secret: string, send=fetch) {
   const raw=JSON.stringify(body),stamp=String(Date.now());
-  return send(url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),headers:{'content-type':'application/json','x-esa-time':stamp,'x-esa-signature':await signature(secret,new URL(url).pathname,stamp,raw)},body:raw});
+  // Workers supports manual/follow only. Callers reject non-OK responses;
+  // manual preserves that refusal without forwarding signed data.
+  return send(url,{method:'POST',redirect:'manual',signal:AbortSignal.timeout(15000),headers:{'content-type':'application/json','x-esa-time':stamp,'x-esa-signature':await signature(secret,new URL(url).pathname,stamp,raw)},body:raw});
 }
 export async function syncPaidOrder(env: any, id: string, send=fetch) {
   if(!env.ESA_MEMBER_SYNC_KEY)return false;
