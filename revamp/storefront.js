@@ -125,11 +125,17 @@ function storefrontHtml(html) {
     .replace(/(<summary>)([^<]*R849[^<]*)(<\/summary>)/g, '$1<span>$2</span>$3')
     .replaceAll('R849', priceSpan('community'));
 }
+function heroMembershipSummary() {
+  const copy = BUY_COPY.community;
+  const groups = [...copy.sections, {title:'Also included', items:copy.bonuses}];
+  return `<aside class="hero-membership-summary" aria-labelledby="hero-benefits-title"><h2 id="hero-benefits-title">Everything you get</h2>${groups.map(group => `<div class="hero-benefit-group"><h3>${escapeCopy(group.title)}</h3><ul>${group.items.map(item => `<li><span>${escapeCopy(item.label)}</span><strong>Included</strong></li>`).join('')}</ul></div>`).join('')}<div class="hero-benefit-total"><span>Your membership</span><strong>${priceSpan('community')} <small>once off</small></strong></div></aside>`;
+}
 function homepageMembershipStack() {
   return `<section class="section membership-inclusions" aria-labelledby="membership-inclusions-title"><div class="wrap membership-inclusions-inner"><p class="eyebrow">Included with ESA membership</p><h2 id="membership-inclusions-title">Everything you get<br>when you join ESA.</h2><p class="lead">The lessons to build your store. The tools to run it. The people to ask when you get stuck.</p>${valueStack('community')}<div class="membership-stack-join"><div class="offer-price"><strong>${priceSpan('community')}</strong><span>once off. No monthly membership fee.</span></div>${cta('Get Community Access', 'checkout-community')}<p class="fine">Mastermind sessions, Done4U services and personal mentorship are separate. Shopify, products and ad spend are extra.</p></div></div></section>`;
 }
 const previousHome = pages.home;
 pages.home = () => storefrontHtml(previousHome())
+  .replace(introVideo(), `<div class="hero-right-column">${introVideo()}${heroMembershipSummary()}</div>`)
   .replace('<p class="fine">Pay once.', priceRise() + '<p class="fine">Pay once.')
   .replace('<div class="slim-strip">', homepageMembershipStack() + '<div class="slim-strip">')
   .replace('<div class="price"><span data-tier-price="community">', '<div class="price"><del data-previous-price hidden></del><span data-tier-price="community">');

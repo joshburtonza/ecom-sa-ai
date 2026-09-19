@@ -9,6 +9,15 @@ const context = vm.createContext({pages:{home:()=>'',terms:()=>''},render(){},BU
 vm.runInContext(source, context);
 const run = expression => JSON.parse(JSON.stringify(vm.runInContext(expression, context)));
 
+test('hero lists every membership benefit under the video and removes only the Mastermind offer card', () => {
+  const html=readFileSync(new URL('../public/esa/home.txt',import.meta.url),'utf8');
+  const summary=html.slice(html.indexOf('<aside class="hero-membership-summary"'),html.indexOf('<div class="hero-benefit-total">'));
+  assert.equal((summary.match(/<strong>Included<\/strong>/g)||[]).length,14);
+  assert.match(html,/<div class="hero-right-column"><aside class="intro-video-card"/);
+  assert.doesNotMatch(html,/WANT A SMALLER FIRST STEP|Start with a Mastermind\./);
+  assert.match(html,/href="\/mastermind\/"/);
+});
+
 test('homepage stacks every membership benefit and bonus with no invented savings', () => {
   const html=readFileSync(new URL('../public/esa/home.txt',import.meta.url),'utf8');
   const section=html.slice(html.indexOf('<section class="section membership-inclusions"'),html.indexOf('<div class="slim-strip">'));
