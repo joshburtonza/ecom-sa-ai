@@ -59,6 +59,25 @@
 [data-tier-price] { display: inline; }
 .cta > .price-label { font: inherit; line-height: inherit; }
 .route-card .price del { font-size: 22px; margin-right: 12px; color: #b5beb3; }
+.membership-inclusions { background: #fff; color: #18231b; }
+.membership-inclusions-inner { max-width: 900px; }
+.membership-inclusions h2 { font-size: 48px; line-height: 1.05; letter-spacing: 0; margin-bottom: 20px; }
+.membership-inclusions > .wrap > .lead { font-size: 18px; line-height: 1.6; max-width: 670px; margin-bottom: 32px; }
+.membership-inclusions .value-group { grid-template-columns: 1fr; gap: 0; padding: 26px 0; }
+.membership-inclusions .value-group h3 { font-size: 24px; margin-bottom: 20px; }
+.membership-inclusions .value-items { gap: 16px; }
+.membership-inclusions .value-items li { position: relative; padding-left: 30px; }
+.membership-inclusions .value-items li::before { content: '\2713'; position: absolute; left: 0; top: 0; color: #2b733c; font-size: 20px; font-weight: 800; line-height: 1.3; }
+.membership-inclusions .value-items strong { font-size: 17px; line-height: 1.4; }
+.membership-inclusions .value-items p { margin-top: 3px; color: #50604c; }
+.membership-stack-join { padding-top: 4px; }
+.membership-stack-join .offer-price { margin-top: 0; }
+.membership-stack-join .cta { margin: 10px 0 4px; }
+.membership-stack-join .fine { max-width: 640px; }
+@media(max-width: 700px) {
+  .membership-inclusions h2 { font-size: 36px; }
+  .membership-stack-join .cta { width: 100%; }
+}
 @media(max-width: 800px) {
   .member-checkout-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .member-payment-form { position: static; padding: 22px; }

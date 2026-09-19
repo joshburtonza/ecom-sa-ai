@@ -9,6 +9,20 @@ const context = vm.createContext({pages:{home:()=>'',terms:()=>''},render(){},BU
 vm.runInContext(source, context);
 const run = expression => JSON.parse(JSON.stringify(vm.runInContext(expression, context)));
 
+test('homepage stacks every membership benefit and bonus with no invented savings', () => {
+  const html=readFileSync(new URL('../public/esa/home.txt',import.meta.url),'utf8');
+  const section=html.slice(html.indexOf('<section class="section membership-inclusions"'),html.indexOf('<div class="slim-strip">'));
+  assert.ok(section.length>0);
+  for(const item of [...copy.community.sections.flatMap(s=>s.items),...copy.community.bonuses]) {
+    assert.ok(section.includes(vm.runInContext(`escapeCopy(${JSON.stringify(item.label)})`,context)),item.label);
+    assert.ok(section.includes(vm.runInContext(`escapeCopy(${JSON.stringify(item.detail)})`,context)),item.label);
+  }
+  assert.match(section,/data-tier-price="community"/);
+  assert.match(section,/href="\/checkout\/community\/"/);
+  assert.match(section,/R2,500/);assert.match(section,/R4,999/);
+  assert.match(section,/Done4U services and personal mentorship are separate/);
+});
+
 test('homepage prioritises the video poster and metadata without autoplay', () => {
   const html=readFileSync(new URL('../public/esa/home.txt',import.meta.url),'utf8');
   assert.match(html,/<link rel="preload" as="image" href="\/esa\/media\/ecom-sa-intro-poster.jpg" fetchpriority="high">/);
