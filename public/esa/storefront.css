@@ -7,8 +7,7 @@
 .offer-price del { font-size: 22px; color: #687369; }
 .offer-price span { font-size: inherit; }
 .offer-price > span { font-size: 15px; }
-.price-rise { color: #245c30; font-size: 16px; font-weight: 700; margin: 12px 0 20px; }
-.hero .price-rise { color: #a9ef80; }
+.price-rise, .hero .price-rise { color: #10120f; background: #c5f631; font-size: 24px; font-weight: 800; line-height: 1.3; letter-spacing: 0; padding: 16px 20px; margin: 18px 0 24px; max-width: 530px; border-left: 5px solid #fff; }
 .hero .offer-price del { color: #b5beb3; }
 .offer-details { max-width: 960px; }
 .offer-details > h2 { max-width: 760px; }
@@ -69,6 +68,7 @@
   .offer-heading h1 { font-size: 44px; }
 }
 @media(max-width: 380px) {
+  .price-rise, .hero .price-rise { font-size: 21px; padding: 14px 16px; }
   .checkout-details h1, .offer-heading h1 { font-size: 32px; }
   .member-payment-form { padding: 16px; }
 }

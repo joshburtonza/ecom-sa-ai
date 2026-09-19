@@ -9,6 +9,14 @@ const context = vm.createContext({pages:{home:()=>'',terms:()=>''},render(){},BU
 vm.runInContext(source, context);
 const run = expression => JSON.parse(JSON.stringify(vm.runInContext(expression, context)));
 
+test('homepage prioritises the video poster and metadata without autoplay', () => {
+  const html=readFileSync(new URL('../public/esa/home.txt',import.meta.url),'utf8');
+  assert.match(html,/<link rel="preload" as="image" href="\/esa\/media\/ecom-sa-intro-poster.jpg" fetchpriority="high">/);
+  assert.ok(html.indexOf('rel="preload"')<html.indexOf('<body>'));
+  assert.match(html,/<video[^>]+preload="metadata"/);
+  assert.doesNotMatch(html,/<video[^>]+autoplay/);
+});
+
 test('membership step copy rolls over exactly at midnight SAST and uses actual previous prices', () => {
   for (const [date, amount, previous, next] of [
     ['2026-09-30T21:59:59Z',84900,null,'Going up to R1,049 on 1 October.'],
