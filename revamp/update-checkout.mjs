@@ -20,7 +20,7 @@ for(const route of Object.keys(paths)){
  let html=readFileSync(file,'utf8');
  assert.match(html,/<main id="content"/);
  html=html.replace(/(<main id="content"[^>]*>)[\s\S]*?(<\/main>)/,(_m,a,b)=>a+body+b);
- html=html.replaceAll('R1,999','R2,500').replace(/src="\/esa\/app.js(?:\?[^"]*)?"/g,'src="/esa/app.js?v=20260919-price-video"');
+ html=html.replaceAll('R1,999','R2,500').replace(/src="\/esa\/app.js(?:\?[^"]*)?"/g,'src="/esa/app.js?v=20260919-home-cleanup"');
  html=html.replace(/href="\/esa\/storefront.css(?:\?[^"]*)?"/g,'href="/esa/storefront.css?v=20260919-price-notice"');
  if(!html.includes('/esa/storefront.css'))html=html.replace('</head>','<link rel="stylesheet" href="/esa/storefront.css?v=20260919-price-notice"></head>');
  if(route==='home'&&!html.includes('rel="preload" as="image"'))html=html.replace('<meta name="viewport"','<link rel="preload" as="image" href="/esa/media/ecom-sa-intro-poster.jpg" fetchpriority="high"><meta name="viewport"');

@@ -13,4 +13,4 @@
 
     <p class="notice">Ad spend is billed by the platform directly and is not included here.</p></div><a class="cta " href="/checkout/ads/">Continue to checkout<span aria-hidden="true">↗</span></a></div></section></main>
 <footer><a class="wordmark" href="/">ECOM<span>SA</span><sup>↗</sup></a><p>Build something of your own.<br><span>South African e-commerce education & support.</span></p><div><a href="/contact/">Ask a question</a><a href="/terms/">Terms & costs</a></div><small>Ecom SA · South African e-commerce education &amp; support.</small></footer>
-<div id="mobile-action" class="mobile-action"></div><script src="/esa/app.js?v=20260919-price-video"></script></body></html>
+<div id="mobile-action" class="mobile-action"></div><script src="/esa/app.js?v=20260919-home-cleanup"></script></body></html>

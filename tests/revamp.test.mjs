@@ -10,7 +10,7 @@ test('Public revamp routes return the approved content with working internal des
     const html=await response.text();assert.equal((html.match(/<h1[ >]/g)||[]).length,1,path);
     assert.ok(!html.includes('DRAFT DISCLOSURES'),path);assert.ok(!html.includes('PROPOSAL · NOT LIVE'),path);
     assert.ok(!html.includes('href="#checkout-'),path);assert.ok(!html.includes('/esa//esa/'),path);
-    assert.match(html,/facebook-domain-verification/);assert.match(html,/src="\/esa\/app.js\?v=20260919-price-video"/);
+    assert.match(html,/facebook-domain-verification/);assert.match(html,/src="\/esa\/app.js\?v=20260919-home-cleanup"/);
     assert.match(html,new RegExp('https://joinecomsa.co.za'+path.replaceAll('/','\\/')));
   }
   const home=await(await request('/')).text();assert.match(home,/Community <em>wins/);assert.match(home,/Stop trying to/);assert.match(home,/\/esa\/media\/ecom-sa-intro-light.mp4/);assert.match(home,/poster="\/esa\/media\/ecom-sa-intro-poster.jpg"/);assert.doesNotMatch(home,/<video[^>]*autoplay/);
@@ -19,10 +19,11 @@ test('Homepage uses live community pricing without changing the Mastermind ad de
   const home=await(await request('/')).text();
   assert.match(home,/<a class="header-cta" href="\/checkout\/community\/">Get Community Access/);
   assert.match(home,/Get Community Access — <span data-tier-price="community">/);
-  assert.match(home,/Not ready\? Start with a live Mastermind — R399/);
+  assert.doesNotMatch(home,/Not ready\? Start with a live Mastermind/);
   assert.match(home,/href="\/done-for-you">Build My Store/);
   const hero=home.slice(home.indexOf('<section class="hero hero-home">'),home.indexOf('<div class="slim-strip">'));
-  assert.ok(hero.indexOf('Get Community Access — <span')>=0);assert.ok(hero.indexOf('Get Community Access — <span')<hero.indexOf('Mastermind — R399'));
+  assert.ok(hero.indexOf('Get Community Access — <span')>=0);
+  assert.doesNotMatch(hero,/Beginner-friendly lessons|WhatsApp \+ Discord access|South African community|class="micro-row"/);
   assert.match(hero,/href="\/checkout\/community\/"/);
   const mastermind=await(await request('/mastermind/')).text();
   assert.match(mastermind,/href="\/checkout\/mastermind\/"/);
