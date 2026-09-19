@@ -15,12 +15,12 @@ const ADS_CHECKOUT_ALT =
 export const metadata: Metadata = {
   title: "ECOM SA Done For You | Your Shopify store built in 5 days",
   description:
-    "Skip the technical setup. Get a complete Shopify store built, transferred into your name and delivered in 5 days. From R1,999 once-off.",
+    "Skip the technical setup. Get a complete Shopify store built, transferred into your name and delivered in 5 days. From R2,500 once-off.",
   alternates: { canonical: "/done-for-you" },
   openGraph: {
     title: "Done for you. Your store, built in 5 days.",
     description:
-      "A complete South African Shopify store, built and transferred into your name. From R1,999 once-off.",
+      "A complete South African Shopify store, built and transferred into your name. From R2,500 once-off.",
     url: "/done-for-you",
     images: [
       {
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Done for you. Your store, built in 5 days.",
-    description: "A complete Shopify store from R1,999 once-off.",
+    description: "A complete Shopify store from R2,500 once-off.",
     images: ["/images/done-for-you-og.png"],
   },
 };
@@ -124,7 +124,7 @@ export default function DoneForYouPage() {
           "@type": "Offer",
           name: "The Store",
           priceCurrency: "ZAR",
-          price: "1999",
+          price: "2500",
           url: STORE_CHECKOUT,
         },
         {
@@ -277,7 +277,7 @@ export default function DoneForYouPage() {
             <article>
               <span>ROUTE 02 / ONCE-OFF</span>
               <h3>Have it built for you</h3>
-              <p>A finished store in your name, from R1,999 once-off.</p>
+              <p>A finished store in your name, from R2,500 once-off.</p>
               <a href="#packages">Choose the build ↓</a>
             </article>
           </div>
@@ -331,7 +331,7 @@ export default function DoneForYouPage() {
             <article className="dfy-package-card">
               <div className="dfy-package-top"><span>OPTION 01</span><b>THE STORE</b></div>
               <p>A complete professional Shopify store built around your product and handed over to you.</p>
-              <div className="dfy-price"><small>R</small><strong>1,999</strong><span>once-off</span></div>
+              <div className="dfy-price"><small>R</small><strong>2,500</strong><span>once-off</span></div>
               <ul>
                 {buildItems.map((item) => <li key={item}>{item}</li>)}
               </ul>
@@ -477,7 +477,7 @@ export default function DoneForYouPage() {
       </footer>
 
       <div className="dfy-mobile-cta">
-        <div><strong>From R1,999</strong><span>once-off</span></div>
+        <div><strong>From R2,500</strong><span>once-off</span></div>
         <a href="#packages">Choose your build ↓</a>
       </div>
     </main>

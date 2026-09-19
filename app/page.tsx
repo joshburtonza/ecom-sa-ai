@@ -255,7 +255,7 @@ export default function Home() {
               <p>
                 Done4U is a separate optional execution service. A fulfilment
                 team handles the technical Shopify build, checks it and transfers
-                it to you from <strong>R1,999 once-off.</strong>
+                it to you from <strong>R2,500 once-off.</strong>
               </p>
               <ul>
                 <li>Five-day delivery target</li>

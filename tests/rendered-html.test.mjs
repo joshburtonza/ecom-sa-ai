@@ -225,7 +225,7 @@ test("integrates Done For You as an internal upsell", async () => {
   assert.match(html, /Optional execution upgrade/i);
   assert.match(html, /Explore Done For You/i);
   assert.match(html, /href="\/done-for-you"/i);
-  assert.match(html, /R1,999 once-off/i);
+  assert.match(html, /R2,500 once-off/i);
 });
 
 test("renders the branded Done For You landing page", async () => {
@@ -236,7 +236,7 @@ test("renders the branded Done For You landing page", async () => {
   assert.match(html, /<title>ECOM SA Done For You \| Your Shopify store built in 5 days<\/title>/i);
   assert.match(html, /Skip the setup wall/i);
   assert.match(html, /Own the finished store/i);
-  assert.match(html, /<small>R<\/small><strong>1,999<\/strong>/i);
+  assert.match(html, /<small>R<\/small><strong>2,500<\/strong>/i);
   assert.match(html, /<small>R<\/small><strong>4,999<\/strong>/i);
   assert.match(html, /<small>R<\/small><strong>1,000<\/strong>/i);
   assert.match(html, /No revenue promise/i);

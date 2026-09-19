@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+
+const source = readFileSync(new URL('../revamp/storefront.js', import.meta.url), 'utf8');
+const copy = JSON.parse(readFileSync(new URL('../revamp/buy-copy.json', import.meta.url), 'utf8'));
+const context = vm.createContext({pages:{home:()=>'',terms:()=>''},render(){},BUY_COPY:copy});
+vm.runInContext(source, context);
+const run = expression => JSON.parse(JSON.stringify(vm.runInContext(expression, context)));
+
+test('membership step copy rolls over exactly at midnight SAST and uses actual previous prices', () => {
+  for (const [date, amount, previous, next] of [
+    ['2026-09-30T21:59:59Z',84900,null,'Going up to R1,049 on 1 October.'],
+    ['2026-09-30T22:00:00Z',104900,84900,'Going up to R1,249 on 1 November.'],
+    ['2026-10-31T22:00:00Z',124900,104900,'Going up to R1,449 on 1 December.'],
+    ['2026-11-30T22:00:00Z',144900,124900,''],
+  ]) assert.deepEqual(run(`membershipPriceContext(${amount},Date.parse('${date}'))`), {previous,next});
+  assert.deepEqual(run("membershipPriceContext(84900,Date.parse('2026-10-02'))"), {previous:null,next:''});
+});
+
+test('catalog and discount quotes accept valid integer cents and reject unavailable prices', () => {
+  assert.deepEqual(run('normaliseQuote({products:[{tier:"store",amount:250000}]},"store")'), {amount:250000,listAmount:250000,discount:null});
+  assert.equal(run('normaliseQuote({amount:74900,list_amount:84900,discount:{code:"SAVE",saved:10000}},"community")').amount,74900);
+  for (const data of ['{available:false}', '{amount:0}', '{amount:100.5}', '{amount:100,list_amount:50}', '{products:[{tier:"ads",amount:100000}]}']) {
+    assert.throws(()=>vm.runInContext(`normaliseQuote(${data},"store")`,context));
+  }
+});
+
+test('all four offer tiers include every approved section, item and bonus', () => {
+  for(const tier of ['community','store','complete','ads']) {
+    const html=vm.runInContext(`valueStack('${tier}')`, context);
+    for(const section of copy[tier].sections) {
+      assert.ok(html.includes(section.title));
+      for(const item of section.items) assert.ok(html.includes(vm.runInContext(`escapeCopy(${JSON.stringify(item.label)})`,context)));
+    }
+    for(const item of copy[tier].bonuses || []) assert.ok(html.includes(item.label));
+  }
+});

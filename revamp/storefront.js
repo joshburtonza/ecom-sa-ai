@@ -1,0 +1,180 @@
+// Published storefronts share pricing and checkout with the members application.
+const MEMBERS_BUY_URL = 'https://members.joinecomsa.co.za/api/buy';
+const rand = cents => 'R' + (cents / 100).toLocaleString('en-ZA', {minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2}).replace(/\s/g, ',');
+const escapeCopy = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const priceSpan = tier => `<span data-tier-price="${tier}">Checking price</span>`;
+const priceRise = () => '<p class="price-rise" data-price-rise hidden></p>';
+
+function membershipPriceContext(amount, now = Date.now()) {
+  const steps = [
+    {at: -Infinity, amount: 84900},
+    {at: Date.parse('2026-10-01T00:00:00+02:00'), amount: 104900, label: '1 October'},
+    {at: Date.parse('2026-11-01T00:00:00+02:00'), amount: 124900, label: '1 November'},
+    {at: Date.parse('2026-12-01T00:00:00+02:00'), amount: 144900, label: '1 December'},
+  ];
+  const index = steps.findLastIndex(step => now >= step.at);
+  // The schedule never sets the charge or contradicts the API's current price.
+  if (steps[index].amount !== amount) return {previous: null, next: ''};
+  return {previous: index > 0 ? steps[index - 1].amount : null,
+    next: steps[index + 1] ? `Going up to ${rand(steps[index + 1].amount)} on ${steps[index + 1].label}.` : ''};
+}
+
+function normaliseQuote(data, tier) {
+  if (data.available === false) throw new Error('Secure checkout is temporarily unavailable.');
+  const product = data.products?.find(item => item.tier === tier);
+  const amount = product ? product.amount : data.amount;
+  const listAmount = product ? product.amount : (data.list_amount ?? amount);
+  if (!Number.isSafeInteger(amount) || amount <= 0 || !Number.isSafeInteger(listAmount) || listAmount < amount) {
+    throw new Error('We could not confirm the price. Please try again.');
+  }
+  return {amount, listAmount, discount: data.discount || null};
+}
+
+async function memberQuote(tier, code = '') {
+  const response = await fetch(`${MEMBERS_BUY_URL}?tier=${encodeURIComponent(tier)}&code=${encodeURIComponent(code)}`, {
+    cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(12000),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'We could not confirm the price. Please try again.');
+  return normaliseQuote(data, tier);
+}
+
+function valueStack(tier) {
+  const copy = BUY_COPY[tier];
+  const items = list => `<ul class="value-items">${list.map(item => `<li><strong>${escapeCopy(item.label)}</strong>${item.detail ? `<p>${escapeCopy(item.detail)}</p>` : ''}</li>`).join('')}</ul>`;
+  return `<div class="value-stack">${copy.sections.map(section => `<section class="value-group"><h3>${escapeCopy(section.title)}</h3>${items(section.items)}</section>`).join('')}
+    ${copy.bonuses ? `<section class="value-group"><h3>Also included</h3>${items(copy.bonuses)}</section>` : ''}
+    ${copy.compare ? `<section class="value-compare"><h3>${escapeCopy(copy.compare.title)}</h3>${copy.compare.rows.map(row => `<div class="value-comparison"><div><strong>${escapeCopy(row.label)}</strong>${row.detail ? `<p>${escapeCopy(row.detail)}</p>` : ''}</div><strong>${escapeCopy(row.amount)}</strong></div>`).join('')}${copy.compare.footer ? `<p class="comparison-footer">${escapeCopy(copy.compare.footer).replace('R849', priceSpan('community'))}</p>` : ''}</section>` : ''}
+    ${copy.note ? `<p class="notice">${escapeCopy(copy.note)}</p>` : ''}</div>`;
+}
+
+function memberOffer(tier = 'community') {
+  const copy = BUY_COPY[tier];
+  return `<section class="hero compact-hero"><div class="wrap offer-heading"><p class="eyebrow">Ecom SA · ${escapeCopy(copy.eyebrow)}</p><h1>${escapeCopy(copy.headline)}</h1><div class="offer-price"><del data-previous-price hidden></del><strong>${priceSpan(tier)}</strong><span>once off</span></div>${tier === 'community' ? priceRise() : ''}<p class="lead">${escapeCopy(copy.blurb)}</p>${cta('Continue to checkout', 'checkout-' + tier)}<p class="fine">One payment. Shopify, products and ad spend are extra.</p></div></section><section class="section"><div class="wrap offer-details">${valueStack(tier)}</div></section>${closing('Ready for your next step?', 'Choose your purchase. Your running costs remain separate.', 'Continue to checkout', 'checkout-' + tier)}`;
+}
+
+function storefrontDoneForYou() {
+  return `<section class="hero compact-hero"><div class="wrap offer-heading"><p class="eyebrow">Ecom SA · Done4U E-Commerce</p><h1>Your store.<br><em>Built and handed over.</em></h1><p class="lead">Choose the store build, add the launch creative, or get help launching ads on the store you already own.</p><div class="offer-options">${['store','complete','ads'].map(tier => `<a href="/checkout/${tier}/"><span>${escapeCopy(BUY_COPY[tier].eyebrow)}</span><strong>${priceSpan(tier)}</strong><span>View what is included ↗</span></a>`).join('')}</div><p class="fine">One payment per service. Community access, Shopify and advertising spend are separate.</p></div></section>${['store','complete','ads'].map(tier => `<section class="section service-section"><div class="wrap offer-details"><p class="eyebrow">${escapeCopy(BUY_COPY[tier].eyebrow)}</p><h2>${escapeCopy(BUY_COPY[tier].headline)}</h2><div class="offer-price"><strong>${priceSpan(tier)}</strong><span>once off</span></div><p class="lead">${escapeCopy(BUY_COPY[tier].blurb)}</p>${valueStack(tier)}${cta('Continue to checkout','checkout-'+tier)}</div></section>`).join('')}`;
+}
+
+function memberCheckout(tier) {
+  const copy = BUY_COPY[tier];
+  return `<section class="checkout member-checkout"><div class="wrap member-checkout-grid"><div class="checkout-details"><a class="text-link" href="${tier === 'community' ? '/community/' : '/done-for-you'}">← Back to the offer</a><p class="eyebrow">Ecom SA · ${escapeCopy(copy.eyebrow)}</p><h1>${escapeCopy(copy.headline)}</h1><div class="offer-price"><del data-previous-price hidden></del><strong>${priceSpan(tier)}</strong><span>once off</span></div>${tier === 'community' ? priceRise() : ''}<p class="lead">${escapeCopy(copy.blurb)}</p><details class="checkout-inclusions"><summary>Everything included</summary>${valueStack(tier)}</details></div><form class="member-payment-form" data-member-tier="${tier}"><h2>Your details</h2><label class="payment-email" for="payment-name">Full name<input id="payment-name" name="buyer_name" type="text" autocomplete="name" maxlength="100" minlength="2" required placeholder="Your full name"></label><label class="payment-email" for="payment-email">Email<input id="payment-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>${tier === 'community' ? '<p class="fine">Use this email to sign into your dashboard after purchase.</p>' : ''}<label class="payment-email" for="payment-whatsapp">WhatsApp number (optional)<input id="payment-whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="25" placeholder="+27"></label><p class="fine">For purchase and access support only. Not marketing consent.</p><label class="payment-email" for="payment-code">Discount code (optional)</label><div class="discount-control"><input id="payment-code" name="code" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" data-apply-code>Apply</button></div><p class="discount-status" role="status" data-discount-status></p><div class="summary-row"><span>Total · ZAR</span><strong data-checkout-total>Checking price</strong></div>${purchaseDisclosure()}<p id="payment-message" role="status">Checking secure checkout availability…</p><button id="member-pay" class="cta full" type="submit" disabled>Continue to Yoco ${arrow}</button><p class="fine">Card details are entered securely on Yoco. You will return to the Ecom SA members site after payment.</p></form></div></section>`;
+}
+
+async function setupMemberCheckout() {
+  const form = document.querySelector('[data-member-tier]');
+  if (!form) return;
+  const tier = form.dataset.memberTier, pay = form.querySelector('#member-pay');
+  const code = form.querySelector('#payment-code'), apply = form.querySelector('[data-apply-code]');
+  const message = form.querySelector('#payment-message'), discountStatus = form.querySelector('[data-discount-status]');
+  const total = form.querySelector('[data-checkout-total]');
+  let quote = null, pricedCode = '', busy = false, request = 0;
+  const enteredCode = () => code.value.trim().toUpperCase();
+  const sync = () => {pay.disabled = busy || !quote || enteredCode() !== pricedCode || !form.checkValidity(); apply.disabled = busy;};
+  const refreshQuote = async () => {
+    const id = ++request, requestedCode = enteredCode();
+    quote = null; sync(); total.textContent = 'Checking price'; discountStatus.textContent = '';
+    try {
+      const next = await memberQuote(tier, requestedCode);
+      if (id !== request || !form.isConnected || requestedCode !== enteredCode()) return null;
+      quote = next; pricedCode = requestedCode;
+      total.textContent = rand(next.amount);
+      discountStatus.textContent = next.discount ? `${next.discount.label || next.discount.code}: ${rand(next.listAmount - next.amount)} saved.` : requestedCode ? 'No discount was applied.' : '';
+      message.textContent = 'One payment. No subscription.';
+      return next;
+    } catch (error) {
+      if (id === request && form.isConnected) {message.textContent = error.message || 'Checkout is unavailable. Please try again.'; total.textContent = 'Price unavailable';}
+      return null;
+    } finally {if (id === request) sync();}
+  };
+  form.addEventListener('input', () => {if (enteredCode() !== pricedCode) {quote = null; total.textContent = 'Apply code to confirm total'; discountStatus.textContent = ''; } sync();});
+  form.addEventListener('change', sync);
+  apply.addEventListener('click', refreshQuote);
+  code.addEventListener('keydown', event => {if (event.key === 'Enter') {event.preventDefault(); refreshQuote();}});
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (pay.disabled || !form.reportValidity()) return;
+    const displayedAmount = quote.amount;
+    busy = true; sync();
+    // Reconfirm the displayed total before creating a checkout at a date boundary.
+    const fresh = await refreshQuote();
+    if (!fresh || fresh.amount !== displayedAmount) {
+      if (fresh) message.textContent = 'The price has changed. Review the new total, then continue.';
+      busy = false; sync(); return;
+    }
+    if (!form.isConnected || !form.reportValidity()) {busy = false; sync(); return;}
+    message.textContent = 'Opening secure Yoco checkout…';
+    try {
+      const response = await fetch(MEMBERS_BUY_URL, {method:'POST', credentials:'omit', headers:{'Content-Type':'application/json'}, signal:AbortSignal.timeout(20000), body:JSON.stringify({
+        tier, buyer_name:form.elements.buyer_name.value.trim(), email:form.elements.email.value.trim(), whatsapp:form.elements.whatsapp.value.trim(), code:pricedCode,
+      })});
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Checkout could not open. Please try again.');
+      const destination = new URL(data.redirectUrl);
+      if (destination.protocol !== 'https:' || !['c.yoco.com','pay.yoco.com'].includes(destination.hostname) || destination.username || destination.password || destination.port) throw new Error('Unexpected checkout destination.');
+      if (form.isConnected) window.location.assign(destination.href);
+    } catch (error) {message.textContent = error.message || 'Checkout could not open. Please try again.'; busy = false; sync();}
+  });
+  await refreshQuote();
+}
+
+function storefrontHtml(html) {
+  return html
+    .replace(/(<a class="cta[^"]*"[^>]*>)([^<]*R849[^<]*)/g, '$1<span class="price-label">$2</span>')
+    .replace(/(<summary>)([^<]*R849[^<]*)(<\/summary>)/g, '$1<span>$2</span>$3')
+    .replaceAll('R849', priceSpan('community'));
+}
+const previousHome = pages.home;
+pages.home = () => storefrontHtml(previousHome())
+  .replace('<p class="fine">Pay once.', priceRise() + '<p class="fine">Pay once.')
+  .replace('<div class="price"><span data-tier-price="community">', '<div class="price"><del data-previous-price hidden></del><span data-tier-price="community">');
+pages.community = () => memberOffer('community');
+pages['done-for-you'] = storefrontDoneForYou;
+const previousTerms = pages.terms;
+pages.terms = () => storefrontHtml(previousTerms());
+
+let priceRefreshTimer;
+async function setupStorefrontPrices() {
+  clearTimeout(priceRefreshTimer);
+  const nodes = [...document.querySelectorAll('[data-tier-price]')];
+  if (!nodes.length) return;
+  try {
+    const response = await fetch(MEMBERS_BUY_URL, {cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(12000)});
+    if (!response.ok) throw new Error('Price unavailable');
+    const catalog = await response.json();
+    for (const tier of new Set(nodes.map(node => node.dataset.tierPrice))) {
+      const price = normaliseQuote(catalog, tier);
+      nodes.filter(node => node.dataset.tierPrice === tier && node.isConnected).forEach(node => {node.textContent = rand(price.amount);});
+      if (tier === 'community' && nodes.some(node => node.isConnected && node.dataset.tierPrice === tier)) {
+        const context = membershipPriceContext(price.amount);
+        document.querySelectorAll('[data-price-rise]').forEach(node => {node.textContent = context.next; node.hidden = !context.next;});
+        if (document.querySelector('.hero-home') || document.querySelector('.offer-heading')?.textContent.includes('MEMBERSHIP') || document.querySelector('[data-member-tier="community"]')) {
+          document.querySelectorAll('[data-previous-price]').forEach(node => {node.hidden = !context.previous; node.textContent = context.previous ? rand(context.previous) : '';});
+        }
+      }
+    }
+  } catch {
+    nodes.filter(node => node.isConnected).forEach(node => {node.textContent = 'Price unavailable';});
+    document.querySelectorAll('[data-price-rise], [data-previous-price]').forEach(node => {node.hidden = true;});
+  }
+  if (nodes.some(node => node.isConnected)) priceRefreshTimer = setTimeout(setupStorefrontPrices, 60000);
+}
+
+function introVideo() {return `<aside class="intro-video-card" aria-label="Joshua's Ecom SA introduction"><div class="video-heading"><p class="eyebrow">Hear it from Joshua</p><span>3 min 12 sec</span></div><div class="video-shell"><video controls playsinline preload="none" poster="/esa/media/ecom-sa-intro-poster.jpg" width="960" height="540" aria-label="Ecom SA introduction with Joshua" data-intro-video><source src="/esa/media/ecom-sa-intro-light.mp4" type="video/mp4">Your browser does not support embedded video. <a href="/esa/media/ecom-sa-intro-light.mp4">Open the video</a>.</video></div><div class="video-caption"><strong>The person behind Ecom SA.</strong><button type="button" class="video-sound" data-video-sound>Play Joshua's introduction ↗</button><span data-video-status role="status" hidden></span></div></aside>`;}
+function setupIntroVideo() {
+  const video = document.querySelector('[data-intro-video]'), button = document.querySelector('[data-video-sound]'), status = document.querySelector('[data-video-status]');
+  if (!video || !button) return;
+  const sync = () => {button.textContent = video.paused ? "Play Joshua's introduction ↗" : 'Pause introduction';};
+  video.addEventListener('play', sync); video.addEventListener('pause', sync);
+  video.addEventListener('error', () => {status.hidden = false; status.textContent = 'The video could not load. Please try again.';});
+  button.addEventListener('click', () => {if (video.paused) video.play().catch(() => {status.hidden = false; status.textContent = 'Press play on the video to try again.';}); else video.pause();});
+}
+
+const beforeStorefrontRender = render;
+render = function() {
+  beforeStorefrontRender();
+  mobileAction.innerHTML = storefrontHtml(mobileAction.innerHTML);
+  setupMemberCheckout();
+  setupStorefrontPrices();
+};

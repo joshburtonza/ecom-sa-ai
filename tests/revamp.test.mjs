@@ -10,19 +10,19 @@ test('Public revamp routes return the approved content with working internal des
     const html=await response.text();assert.equal((html.match(/<h1[ >]/g)||[]).length,1,path);
     assert.ok(!html.includes('DRAFT DISCLOSURES'),path);assert.ok(!html.includes('PROPOSAL · NOT LIVE'),path);
     assert.ok(!html.includes('href="#checkout-'),path);assert.ok(!html.includes('/esa//esa/'),path);
-    assert.match(html,/facebook-domain-verification/);assert.match(html,/src="\/esa\/app.js"/);
+    assert.match(html,/facebook-domain-verification/);assert.match(html,/src="\/esa\/app.js\?v=20260919-storefront"/);
     assert.match(html,new RegExp('https://joinecomsa.co.za'+path.replaceAll('/','\\/')));
   }
-  const home=await(await request('/')).text();assert.match(home,/Community <em>wins/);assert.match(home,/Stop trying to/);assert.match(home,/\/esa\/media\/ecom-sa-intro.mp4/);
+  const home=await(await request('/')).text();assert.match(home,/Community <em>wins/);assert.match(home,/Stop trying to/);assert.match(home,/\/esa\/media\/ecom-sa-intro-light.mp4/);assert.match(home,/poster="\/esa\/media\/ecom-sa-intro-poster.jpg"/);assert.doesNotMatch(home,/<video[^>]*autoplay/);
 });
-test('Homepage prioritises R849 community without changing the Mastermind ad destination',async()=>{
+test('Homepage uses live community pricing without changing the Mastermind ad destination',async()=>{
   const home=await(await request('/')).text();
   assert.match(home,/<a class="header-cta" href="\/checkout\/community\/">Get Community Access/);
-  assert.match(home,/Get Community Access — R849/);
+  assert.match(home,/Get Community Access — <span data-tier-price="community">/);
   assert.match(home,/Not ready\? Start with a live Mastermind — R399/);
   assert.match(home,/href="\/done-for-you">Build My Store/);
   const hero=home.slice(home.indexOf('<section class="hero hero-home">'),home.indexOf('<div class="slim-strip">'));
-  assert.ok(hero.indexOf('Get Community Access — R849')<hero.indexOf('Mastermind — R399'));
+  assert.ok(hero.indexOf('Get Community Access — <span')>=0);assert.ok(hero.indexOf('Get Community Access — <span')<hero.indexOf('Mastermind — R399'));
   assert.match(hero,/href="\/checkout\/community\/"/);
   const mastermind=await(await request('/mastermind/')).text();
   assert.match(mastermind,/href="\/checkout\/mastermind\/"/);
@@ -42,10 +42,10 @@ test('Homepage offers direct WhatsApp and a call to the existing owner number',a
   assert.ok(match);const url=new URL(match[1]);assert.equal(url.origin,'https://wa.me');assert.equal(url.pathname,'/27812705358');
   assert.equal(url.searchParams.get('text'),'Hi Joshua, I saw Ecom SA and want to start an online store. Can we chat?');
   assert.match(home,/Chat with me on WhatsApp/);assert.match(home,/href="tel:\+27812705358"/);assert.match(home,/081 270 5358/);
-  assert.ok(home.indexOf('Get Community Access — R849')<home.indexOf('Chat with me on WhatsApp'));
+  assert.ok(home.indexOf('Get Community Access — <span')<home.indexOf('Chat with me on WhatsApp'));
 });
 test('Both checkouts are real Yoco forms, not simulations; public assets contain no invites',async()=>{
-  for(const [path,price]of [['/checkout/mastermind/','R399'],['/checkout/community/','R849']]){
+  for(const [path,price]of [['/checkout/mastermind/','R399'],['/checkout/community/','data-member-tier="community"'],['/checkout/store/','data-member-tier="store"'],['/checkout/complete/','data-member-tier="complete"'],['/checkout/ads/','data-member-tier="ads"']]){
     const html=await(await request(path)).text();assert.ok(html.includes(price));assert.match(html,/Continue to Yoco/);assert.match(html,/purchase-consent/);assert.ok(!html.includes('Simulate the next step'));
   }
   const js=await(await request('/esa/app.js')).text();assert.match(js,/2082331702411905/);assert.ok(!js.includes('MGrmXHGJmk'));assert.ok(!js.includes('KGxjgExeOGJ0vsmQngdFlE'));
