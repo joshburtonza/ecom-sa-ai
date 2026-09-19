@@ -154,7 +154,7 @@ function setupMemberWins(){
   viewport.addEventListener('scroll',settled,{passive:true});
   viewport.addEventListener('scrollend',recenter);
   window.addEventListener('resize',resize);
-  let paused=!!motion?.matches,hovered=false,visible=true,opener=null;
+  let paused=!!motion?.matches||window.matchMedia('(max-width: 700px)').matches,hovered=false,visible=true,opener=null;
   const sync=()=>{toggle.textContent=paused?'Play':'Pause';toggle.setAttribute('aria-label',paused?'Start automatic rotation':'Pause automatic rotation');viewport.setAttribute('aria-live',paused?'polite':'off');};
   const pause=()=>{paused=true;sync();};
   const move=(direction=1)=>{
@@ -457,11 +457,64 @@ function setupIntroVideo() {
 }
 
 const beforeStorefrontRender = render;
+let mobileLayoutCleanup = () => {};
+function setupMobileLayout() {
+  mobileLayoutCleanup();
+  const phone = window.matchMedia('(max-width: 700px)');
+  const update = () => {
+    const hero = document.querySelector('.hero-home');
+    const wins = document.querySelector('[data-wins]');
+    if (hero && wins) {
+      if (phone.matches) hero.after(wins);
+      else hero.before(wins);
+    }
+    document.querySelectorAll('.value-group, .hero-benefit-group').forEach(group => {
+      const existing = group.querySelector(':scope > details.mobile-benefit-group');
+      if (phone.matches && !existing) {
+        const heading = group.querySelector(':scope > h3');
+        if (!heading) return;
+        const details = document.createElement('details');
+        details.className = 'mobile-benefit-group';
+        const summary = document.createElement('summary');
+        summary.append(heading);
+        details.append(summary, ...group.childNodes);
+        group.append(details);
+      } else if (!phone.matches && existing) {
+        const summary = existing.querySelector('summary');
+        group.append(...summary.childNodes);
+        summary.remove();
+        group.append(...existing.childNodes);
+        existing.remove();
+      }
+    });
+    document.querySelectorAll('.site-header nav a').forEach(link => {
+      link.dataset.fullLabel ||= link.textContent;
+      const labels = {'/mastermind/':'Mastermind','/community/':'Membership','/done-for-you':'Store build'};
+      link.textContent = phone.matches ? labels[link.pathname] || link.dataset.fullLabel : link.dataset.fullLabel;
+    });
+    const header = document.querySelector('.header-cta');
+    if (hero && header?.firstChild?.nodeType === Node.TEXT_NODE) {
+      header.dataset.fullLabel ||= header.firstChild.textContent;
+      header.firstChild.textContent = phone.matches ? 'Join ESA ' : header.dataset.fullLabel;
+    }
+  };
+  update();
+  phone.addEventListener('change', update);
+  const visible = new Set();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {if (entry.intersectionRatio >= .5) visible.add(entry.target); else visible.delete(entry.target);});
+    mobileAction.classList.toggle('is-redundant', visible.size > 0);
+  }, {threshold:[0,.5,1]});
+  const target = mobileAction.querySelector('a')?.pathname;
+  if (target) document.querySelectorAll('main a.cta').forEach(link => {if(link.pathname === target) observer.observe(link);});
+  mobileLayoutCleanup = () => {phone.removeEventListener('change',update);observer.disconnect();mobileAction.classList.remove('is-redundant');};
+}
 render = function() {
   beforeStorefrontRender();
   mobileAction.innerHTML = storefrontHtml(mobileAction.innerHTML);
   setupMemberCheckout();
   setupStorefrontPrices();
+  setupMobileLayout();
 };
 
 window.addEventListener('hashchange',render);render();setInterval(tick,1000);

@@ -13,4 +13,6 @@ Community, Store, Complete and Ads read prices and submit to the members `/api/b
 
 The introduction uses `ecom-sa-intro-light.mp4`, a poster and explicit playback. The old video remains available for historical links.
 
+Phone layouts use `public/esa/mobile.css`. `setupMobileLayout` moves the homepage introduction before results, turns benefit groups into native disclosures below 700px, and restores the full desktop layout at larger widths without rerendering forms. The join bar yields to an equivalent visible CTA, open dialogs and focused inputs. Results start paused on phones and with reduced-motion preferences.
+
 Review-permission outreach is not part of this deployment. No new testimonials were taken from community messages.

@@ -1,0 +1,93 @@
+/* Phone-first reading and touch behavior; desktop presentation is preserved. */
+.skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; padding: 0; top: 0; }
+@media (max-width: 700px) {
+  html { scroll-padding-top: 16px; scroll-padding-bottom: 100px; }
+  body { -webkit-text-size-adjust: 100%; }
+  h1, h2, h3, .eyebrow, .label, .wordmark { letter-spacing: 0; }
+  .wrap { width: calc(100% - 32px); }
+  .site-header { padding: 14px 16px 8px; gap: 12px; }
+  .wordmark { font-size: 24px; }
+  .header-cta { min-height: 44px; font-size: 13px; gap: 10px; padding: 10px 12px; }
+  .site-header nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); width: 100%; gap: 4px; padding: 0; }
+  .site-header nav a { min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 14px; text-align: center; }
+  .hero, .event-hero { padding: 28px 0 32px; }
+  .hero-home .hero-grid, .event-hero .hero-grid { gap: 28px; }
+  .hero h1, .hero-home h1, .event-hero h1 { font-size: 46px; line-height: 1.02; overflow-wrap: anywhere; }
+  .checkout h1, .checkout-details h1, .audit h1 { font-size: 34px; line-height: 1.1; overflow-wrap: anywhere; }
+  .hero .offer-heading h1 { font-size: 40px; }
+  h2, .section-head h2, .closing h2, .proof h2, .membership-inclusions h2 { font-size: 34px; line-height: 1.1; }
+  h3, .step h3, .route-card h3 { font-size: 26px; line-height: 1.15; }
+  .hero .eyebrow { font-size: 11px; line-height: 1.5; margin-bottom: 16px; gap: 7px; flex-wrap: wrap; }
+  .hero .lead, .lead, .membership-inclusions > .wrap > .lead { font-size: 16px; line-height: 1.6; }
+  .section { padding: 32px 0; }
+  .price-rise, .hero .price-rise { font-size: 22px; line-height: 1.35; margin: 20px 0; }
+  .fine, .hero .fine, .member-payment-form .fine { font-size: 14px !important; line-height: 1.55 !important; }
+  .cta, .hero .cta { min-height: 48px; font-size: 15px; gap: 14px; padding: 14px 16px; white-space: normal; }
+  .cta:hover { transform: none; }
+  .home-offers .route-card { display: flex; flex-direction: column; }
+  .home-offers .route-card .cta { width: 100%; }
+  .direct-call, .text-link { min-height: 44px; display: inline-flex; align-items: center; }
+  .video-heading { padding: 14px; gap: 8px; }
+  .video-heading .eyebrow { margin: 0; font-size: 11px; }
+  .video-heading > span { font-size: 12px; }
+  .video-caption { padding: 14px; }
+  .video-sound { min-height: 44px; font-size: 14px; }
+  .intro-video-card { box-shadow: none; }
+  .hero-membership-summary { padding: 18px; }
+  .hero-membership-summary h2 { font-size: 28px; margin-bottom: 12px; }
+  .hero-benefit-group + .hero-benefit-group { margin-top: 0; }
+  .hero-benefit-group li { font-size: 15px; line-height: 1.5; gap: 10px; }
+  .hero-benefit-group li strong { font-size: 13px; }
+  .value-group, .membership-inclusions .value-group, .checkout-details .value-group { display: block; padding: 0; }
+  .mobile-benefit-group > summary { min-height: 52px; padding: 16px 0; gap: 14px; cursor: pointer; align-items: center; }
+  .mobile-benefit-group > summary h3, .membership-inclusions .mobile-benefit-group h3 { margin: 0; font-size: 22px; line-height: 1.2; }
+  .mobile-benefit-group > summary::after { flex: 0 0 20px; font-size: 24px; line-height: 1; }
+  .mobile-benefit-group[open] > summary::after { content: '\2212'; }
+  .mobile-benefit-group > ul { padding-bottom: 20px; }
+  .value-items p, .value-comparison p, .membership-inclusions .value-items p { font-size: 15px; line-height: 1.6; }
+  .value-comparison { font-size: 15px; gap: 12px; }
+  .value-compare { padding: 22px 0; }
+  .offer-options { margin-top: 24px; }
+  .offer-options a { padding: 18px 0; gap: 8px; }
+  .offer-options span { font-size: 14px; }
+  .member-checkout { padding: 24px 0 36px; }
+  .member-checkout-grid { gap: 20px; }
+  .checkout-details .text-link { margin-top: 0; }
+  .checkout-details .eyebrow { margin-top: 20px; }
+  .checkout-details h1 { margin: 16px 0; }
+  .checkout-details .lead { font-size: 16px; }
+  .checkout-inclusions { margin: 20px 0 0; }
+  .member-payment-form, .checkout-box { padding: 18px; box-shadow: none; }
+  .member-payment-form .payment-email { font-size: 15px; }
+  input, select, textarea, .member-payment-form input { font-size: 16px; min-height: 48px; }
+  input[type=checkbox], .member-payment-form input[type=checkbox] { min-height: 22px; width: 22px; height: 22px; }
+  .purchase-consent, .member-payment-form .purchase-consent { min-height: 48px; font-size: 15px; line-height: 1.55; }
+  .discount-control button { min-height: 48px; }
+  .mobile-action { padding: 10px 16px max(10px,env(safe-area-inset-bottom)); gap: 10px; background: #10120f; }
+  .mobile-action > .cta { max-width: 68%; font-size: 14px; min-height: 48px; }
+  .mobile-action strong { font-size: 14px; }
+  .mobile-action.is-redundant, body:has(input:focus) .mobile-action, body:has(dialog[open]) .mobile-action { visibility: hidden; pointer-events: none; }
+  .wins-top { align-items: flex-start; flex-wrap: wrap; }
+  .wins-top h2 { font-size: 28px; }
+  .wins-controls button { min-width: 44px; min-height: 44px; }
+  .win-card { flex-basis: min(275px, calc(100vw - 48px)); }
+  .wins-bottom p, .win-dialog > p { font-size: 13px; }
+  .win-dialog { max-width: calc(100% - 24px); max-height: calc(100dvh - 24px); padding: 12px; }
+  .win-dialog-top { gap: 12px; }
+  footer { padding: 28px 16px calc(110px + env(safe-area-inset-bottom)); gap: 18px; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .audit .wrap { text-align: left; }
+  .audit h2 { font-size: 27px; line-height: 1.2; margin: 28px 0 12px; }
+  .audit p { font-size: 16px; line-height: 1.65; }
+}
+@media (max-width: 360px) {
+  .header-cta { font-size: 12px; padding-inline: 10px; }
+  .wordmark { font-size: 22px; }
+  .hero h1, .hero-home h1, .event-hero h1 { font-size: 40px; }
+  .hero .offer-heading h1 { font-size: 36px; }
+  .hero-membership-summary, .member-payment-form, .checkout-box { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
