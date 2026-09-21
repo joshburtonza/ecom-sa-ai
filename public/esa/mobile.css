@@ -1,5 +1,6 @@
 /* Phone-first reading and touch behavior; desktop presentation is preserved. */
 .skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; padding: 0; top: 0; }
+.benefit-preview { display: none; }
 @media (max-width: 700px) {
   html { scroll-padding-top: 16px; scroll-padding-bottom: 100px; }
   body { -webkit-text-size-adjust: 100%; }
@@ -33,6 +34,14 @@
   .video-caption { padding: 14px; }
   .video-sound { min-height: 44px; font-size: 14px; }
   .intro-video-card { box-shadow: none; }
+  /* Full benefit details follow the videos; don't repeat the desktop summary. */
+  .hero-home .hero-membership-summary { display: none; }
+  .hero-home + .membership-inclusions { padding-top: 28px; }
+  .hero-home .direct-contact { margin-top: 20px; }
+  .hero-home .direct-contact .cta { background: transparent; border-color: transparent; padding: 0; min-height: 44px; }
+  .hero-home .direct-contact .direct-call { margin-top: 4px; }
+  .hero-home .lead { margin-block: 18px; }
+  .hero-home .hero-right-column { gap: 20px; }
   .hero-membership-summary { padding: 18px; }
   .hero-membership-summary h2 { font-size: 28px; margin-bottom: 12px; }
   .hero-benefit-group + .hero-benefit-group { margin-top: 0; }
@@ -41,10 +50,18 @@
   .value-group, .membership-inclusions .value-group, .checkout-details .value-group { display: block; padding: 0; }
   .mobile-benefit-group > summary { min-height: 52px; padding: 16px 0; gap: 14px; cursor: pointer; align-items: center; }
   .mobile-benefit-group > summary h3, .membership-inclusions .mobile-benefit-group h3 { margin: 0; font-size: 22px; line-height: 1.2; }
+  .benefit-summary-label { flex: 1; min-width: 0; }
+  .mobile-benefit-group .benefit-preview { display: block; margin: 6px 0 0; font-size: 14px; line-height: 1.5; font-weight: 400; }
+  .value-items li { padding-block: 14px; }
+  .value-items li > strong { font-size: 16px; line-height: 1.4; }
+  .value-items li > p { margin-top: 5px; }
   .mobile-benefit-group > summary::after { flex: 0 0 20px; font-size: 24px; line-height: 1; }
   .mobile-benefit-group[open] > summary::after { content: '\2212'; }
   .mobile-benefit-group > ul { padding-bottom: 20px; }
-  .value-items p, .value-comparison p, .membership-inclusions .value-items p { font-size: 15px; line-height: 1.6; }
+  .value-compare:has(.mobile-benefit-group) { padding: 0; }
+  .value-compare .mobile-benefit-group > summary h3 { font-size: 22px; margin: 0; }
+  .value-compare .comparison-footer { padding-bottom: 20px; }
+  .value-items p, .value-comparison p, .membership-inclusions .value-items p { font-size: 16px; line-height: 1.6; }
   .value-comparison { font-size: 15px; gap: 12px; }
   .value-compare { padding: 22px 0; }
   .offer-options { margin-top: 24px; }
@@ -79,6 +96,12 @@
   .audit .wrap { text-align: left; }
   .audit h2 { font-size: 27px; line-height: 1.2; margin: 28px 0 12px; }
   .audit p { font-size: 16px; line-height: 1.65; }
+  .section-head { gap: 12px; margin-bottom: 24px; }
+  .section-head p, .step p, .split-copy p, .route-card p, .closing p, .faq p, .checkout-box > p { font-size: 16px; line-height: 1.6; }
+  .faq summary { font-size: 17px; line-height: 1.45; padding-block: 18px; }
+  .audit .wrap, .offer-details, .offer-heading { max-width: 65ch; }
+  .audit p + p { margin-top: 12px; }
+  .value-comparison > strong { white-space: nowrap; }
 }
 @media (max-width: 360px) {
   .header-cta { font-size: 12px; padding-inline: 10px; }

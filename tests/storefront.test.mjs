@@ -72,6 +72,7 @@ test('all four offer tiers include every approved section, item and bonus', () =
     const html=vm.runInContext(`valueStack('${tier}')`, context);
     for(const section of copy[tier].sections) {
       assert.ok(html.includes(section.title));
+      assert.ok(section.summary && html.includes(vm.runInContext(`escapeCopy(${JSON.stringify(section.summary)})`,context)));
       for(const item of section.items) assert.ok(html.includes(vm.runInContext(`escapeCopy(${JSON.stringify(item.label)})`,context)));
     }
     for(const item of copy[tier].bonuses || []) assert.ok(html.includes(item.label));

@@ -42,8 +42,8 @@ async function memberQuote(tier, code = '') {
 function valueStack(tier) {
   const copy = BUY_COPY[tier];
   const items = list => `<ul class="value-items">${list.map(item => `<li><strong>${escapeCopy(item.label)}</strong>${item.detail ? `<p>${escapeCopy(item.detail)}</p>` : ''}</li>`).join('')}</ul>`;
-  return `<div class="value-stack">${copy.sections.map(section => `<section class="value-group"><h3>${escapeCopy(section.title)}</h3>${items(section.items)}</section>`).join('')}
-    ${copy.bonuses ? `<section class="value-group"><h3>Also included</h3>${items(copy.bonuses)}</section>` : ''}
+  return `<div class="value-stack">${copy.sections.map(section => `<section class="value-group"><h3>${escapeCopy(section.title)}</h3><p class="benefit-preview">${escapeCopy(section.summary || '')}</p>${items(section.items)}</section>`).join('')}
+    ${copy.bonuses ? `<section class="value-group"><h3>Member extras</h3><p class="benefit-preview">Progress tracking and member connections</p>${items(copy.bonuses)}</section>` : ''}
     ${copy.compare ? `<section class="value-compare"><h3>${escapeCopy(copy.compare.title)}</h3>${copy.compare.rows.map(row => `<div class="value-comparison"><div><strong>${escapeCopy(row.label)}</strong>${row.detail ? `<p>${escapeCopy(row.detail)}</p>` : ''}</div><strong>${escapeCopy(row.amount)}</strong></div>`).join('')}${copy.compare.footer ? `<p class="comparison-footer">${escapeCopy(copy.compare.footer).replace('R849', priceSpan('community'))}</p>` : ''}</section>` : ''}
     ${copy.note ? `<p class="notice">${escapeCopy(copy.note)}</p>` : ''}</div>`;
 }
@@ -131,10 +131,11 @@ function heroMembershipSummary() {
   return `<aside class="hero-membership-summary" aria-labelledby="hero-benefits-title"><h2 id="hero-benefits-title">Everything you get</h2>${groups.map(group => `<div class="hero-benefit-group"><h3>${escapeCopy(group.title)}</h3><ul>${group.items.map(item => `<li><span>${escapeCopy(item.label)}</span><strong>Included</strong></li>`).join('')}</ul></div>`).join('')}<div class="hero-benefit-total"><span>Your membership</span><strong>${priceSpan('community')} <small>once off</small></strong></div></aside>`;
 }
 function homepageMembershipStack() {
-  return `<section class="section membership-inclusions" aria-labelledby="membership-inclusions-title"><div class="wrap membership-inclusions-inner"><p class="eyebrow">Included with ESA membership</p><h2 id="membership-inclusions-title">Everything you get<br>when you join ESA.</h2><p class="lead">The lessons to build your store. The tools to run it. The people to ask when you get stuck.</p>${valueStack('community')}<div class="membership-stack-join"><div class="offer-price"><strong>${priceSpan('community')}</strong><span>once off. No monthly membership fee.</span></div>${cta('Get Community Access', 'checkout-community')}<p class="fine">Mastermind sessions, Done4U services and personal mentorship are separate. Shopify, products and ad spend are extra.</p></div></div></section>`;
+  return `<section class="section membership-inclusions" aria-labelledby="membership-inclusions-title"><div class="wrap membership-inclusions-inner"><p class="eyebrow">Included with ESA membership</p><h2 id="membership-inclusions-title">Everything you get.</h2><p class="lead">Lessons, store tools and support. All included in one membership.</p>${valueStack('community')}<div class="membership-stack-join"><div class="offer-price"><strong>${priceSpan('community')}</strong><span>once off. No monthly membership fee.</span></div>${cta('Get Community Access', 'checkout-community')}<p class="fine">Mastermind sessions, Done4U services and personal mentorship are separate. Shopify, products and ad spend are extra.</p></div></div></section>`;
 }
 const previousHome = pages.home;
 pages.home = () => storefrontHtml(previousHome())
+  .replace('You want to start an online store. But every video gives you another answer. Get a clear build plan, store lessons, AI prompts, Meta Ads training and a community to share questions with.', 'Start your online store with a clear plan, practical lessons and a South African community to ask for help.')
   .replace(introVideo(), `<div class="hero-right-column">${introVideo()}${southAfricaVideo()}${heroMembershipSummary()}</div>`)
   .replace('<p class="fine">Pay once.', priceRise() + '<p class="fine">Pay once.')
   .replace('<div class="slim-strip">', homepageMembershipStack() + '<div class="slim-strip">')
@@ -210,11 +211,12 @@ function setupMobileLayout() {
   const update = () => {
     const hero = document.querySelector('.hero-home');
     const wins = document.querySelector('[data-wins]');
+    const inclusions = document.querySelector('.membership-inclusions');
     if (hero && wins) {
-      if (phone.matches) hero.after(wins);
+      if (phone.matches && inclusions) inclusions.after(wins);
       else hero.before(wins);
     }
-    document.querySelectorAll('.value-group, .hero-benefit-group').forEach(group => {
+    document.querySelectorAll('.value-group, .hero-benefit-group, .value-compare').forEach(group => {
       const existing = group.querySelector(':scope > details.mobile-benefit-group');
       if (phone.matches && !existing) {
         const heading = group.querySelector(':scope > h3');
@@ -222,12 +224,17 @@ function setupMobileLayout() {
         const details = document.createElement('details');
         details.className = 'mobile-benefit-group';
         const summary = document.createElement('summary');
-        summary.append(heading);
+        const label = document.createElement('span');
+        label.className = 'benefit-summary-label';
+        label.append(heading);
+        const preview = group.querySelector(':scope > .benefit-preview');
+        if (preview) label.append(preview);
+        summary.append(label);
         details.append(summary, ...group.childNodes);
         group.append(details);
       } else if (!phone.matches && existing) {
         const summary = existing.querySelector('summary');
-        group.append(...summary.childNodes);
+        group.append(...summary.querySelector('.benefit-summary-label').childNodes);
         summary.remove();
         group.append(...existing.childNodes);
         existing.remove();

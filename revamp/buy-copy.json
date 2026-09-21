@@ -1,61 +1,64 @@
 {
   "community": {
     "eyebrow": "MEMBERSHIP",
-    "headline": "Everything you need to run a store that actually sells",
-    "blurb": "One payment. Not a subscription — you pay once and it stays yours. The rooms, the lessons, the tooling and the people who have already done it.",
+    "headline": "Build your store. Get support.",
+    "blurb": "Store-building lessons, business tools and a community to ask for help. Pay once. No monthly membership fee.",
     "sections": [
       {
-        "title": "The academy",
+        "title": "Store-building lessons",
+        "summary": "AI setup, conversion and growth",
         "items": [
           {
             "label": "AI Store Setup",
-            "detail": "Build the store itself, start to finish, using AI to do the heavy lifting."
+            "detail": "Build your store step by step with AI."
           },
           {
             "label": "Build a Store That Converts",
-            "detail": "Product pages, pricing and checkout — the parts that decide whether traffic turns into money."
+            "detail": "Improve product pages, pricing and checkout."
           },
           {
             "label": "Sales and Scaling",
-            "detail": "What to do once the first orders land, and how to not break it while growing."
+            "detail": "Plan your next steps after the first orders."
           },
           {
-            "label": "17 lessons, watchable on your phone",
-            "detail": "Every new lesson lands in your account as it is made. No extra charge, ever."
+            "label": "17 lessons + new releases",
+            "detail": "Watch on your phone. New lessons are added to your account at no extra charge."
           }
         ]
       },
       {
-        "title": "The workspace",
+        "title": "Store management tools",
+        "summary": "Orders, stock, analytics and ads",
         "items": [
           {
-            "label": "Your store connected to a live dashboard",
-            "detail": "Orders, revenue and products pulled straight from Shopify. 14 stores are running on it now."
+            "label": "Live Shopify dashboard",
+            "detail": "Your orders, revenue and products in one place."
           },
           {
             "label": "Store analytics",
-            "detail": "What sold, what did not, and which products are actually carrying the store."
+            "detail": "See what sells and which products perform."
           },
           {
             "label": "Stock and fulfilment boards",
-            "detail": "What to reorder and what still has to go out the door, in one place."
+            "detail": "Track what to reorder and what still needs shipping."
           },
           {
             "label": "Performance tracking",
-            "detail": "Your numbers over time, so a good week and a lucky day stop looking the same."
+            "detail": "Compare your store's numbers over time."
           },
           {
             "label": "Ad Studio",
-            "detail": "Get your ad creative reviewed before you spend money putting it in front of people."
+            "detail": "Get feedback on ad creative before you spend."
           }
         ]
       },
       {
-        "title": "The room",
+        "title": "Community and support",
+        "summary": "Questions, feedback and member results",
         "items": [
           {
             "label": "The community channels",
-            "detail": "Where the work gets checked by people doing the same thing this week."
+            "detail": "Share your work and get feedback from other members."
           },
           {
             "label": "Direct access for questions",
@@ -63,7 +66,7 @@
           },
           {
             "label": "The live sales board",
-            "detail": "Real revenue from real member stores. Nothing on it is a screenshot."
+            "detail": "See live member-store revenue. Sales are not profit or guaranteed results."
           }
         ]
       }
@@ -71,39 +74,40 @@
     "bonuses": [
       {
         "label": "The momentum board",
-        "detail": "Your progress tracked against the room, so consistency is visible instead of imagined."
+        "detail": "Track your progress alongside other members."
       },
       {
         "label": "Members directory",
-        "detail": "The other people building right now — suppliers, partners, and people a step ahead of you."
+        "detail": "Find other members, potential partners and suppliers."
       }
     ],
     "compare": {
-      "title": "What this costs the other way",
+      "title": "Prefer a done-for-you service?",
       "rows": [
         {
           "label": "Paying us to build one store for you",
           "amount": "R2,500",
-          "detail": "Our Done4U Store Build. Real price, on this site."
+          "detail": "A separate service, not included in membership."
         },
         {
           "label": "Paying us to build it and make the ad creative",
           "amount": "R4,999"
         }
       ],
-      "footer": "Membership teaches you to do it yourself, as many times as you like, for R849 once."
+      "footer": "Membership is the learn-it-yourself option: R849 once off. Store builds are separate."
     }
   },
   "store": {
     "eyebrow": "DONE FOR YOU",
     "headline": "Your store, built and handed over",
-    "blurb": "This is the money you would otherwise spend learning what does not work. A finished, conversion-ready store in your name, built on the same structure the stores on our sales board run on.",
+    "blurb": "A Shopify store built in your own account, with products, payments and shipping set up. Includes a handover walkthrough.",
     "sections": [
       {
-        "title": "The build",
+        "title": "The store build",
+        "summary": "Pages, products, payments and shipping",
         "items": [
           {
-            "label": "A complete Shopify store, start to finish",
+            "label": "Complete Shopify store",
             "detail": "Theme, structure, navigation and pages. Not a template with your logo on it."
           },
           {
@@ -111,17 +115,18 @@
             "detail": "Descriptions written to sell, not copied from the supplier."
           },
           {
-            "label": "Payments, shipping and checkout configured",
+            "label": "Payments, shipping and checkout",
             "detail": "Tested with a real transaction before it reaches you."
           },
           {
-            "label": "Built to convert on a phone first",
-            "detail": "Which is where nearly all of your traffic will actually be."
+            "label": "Mobile-first layout",
+            "detail": "Product pages and checkout designed for phone shoppers."
           }
         ]
       },
       {
-        "title": "The handover",
+        "title": "Ownership and handover",
+        "summary": "Your account, dashboard and walkthrough",
         "items": [
           {
             "label": "Your own Shopify account",
@@ -132,7 +137,7 @@
             "detail": "Your numbers track from day one instead of starting blind."
           },
           {
-            "label": "A walkthrough of what was built and why",
+            "label": "Store walkthrough",
             "detail": "So you can change it yourself without breaking it."
           }
         ]
@@ -144,7 +149,7 @@
         {
           "label": "Add the launch creative",
           "amount": "R4,999",
-          "detail": "Store plus the ad assets to put in front of buyers — better value than buying them apart."
+          "detail": "Choose the Complete package for the store and launch creative."
         },
         {
           "label": "Add launch ads",
@@ -156,14 +161,15 @@
   },
   "complete": {
     "eyebrow": "DONE FOR YOU — COMPLETE",
-    "headline": "The store, plus the creative to launch it",
-    "blurb": "A store with nothing running to it is half an asset. This is the full build plus the ad creative to put in front of buyers, so the thing you paid for starts earning instead of sitting.",
+    "headline": "Your store + launch creative",
+    "blurb": "The Shopify store build, product ad creative and a launch plan. Your store and accounts stay yours. Ad spend is extra.",
     "sections": [
       {
         "title": "Everything in the Store Build",
+        "summary": "Shopify setup, handover and dashboard",
         "items": [
           {
-            "label": "The complete Shopify store, built and handed over",
+            "label": "Complete Shopify store + handover",
             "detail": "Products, payments, shipping and checkout, tested and in your own account."
           },
           {
@@ -174,28 +180,29 @@
       },
       {
         "title": "Plus the creative",
+        "summary": "Ad assets, copy and a launch plan",
         "items": [
           {
-            "label": "Launch creative made for your products",
+            "label": "Product launch creative",
             "detail": "Ad assets built to stop the scroll, not stock images with text on them."
           },
           {
-            "label": "Ad copy and angles written to your market",
+            "label": "Ad copy for your market",
             "detail": "South African buyers, South African pricing, South African objections."
           },
           {
-            "label": "Campaign structure set up the way we run ours",
+            "label": "Campaign structure",
             "detail": "So the budget goes where it can actually learn."
           },
           {
-            "label": "A launch plan you can follow without guessing",
+            "label": "Step-by-step launch plan",
             "detail": "What to turn on, what to watch, and when to change something."
           }
         ]
       }
     ],
     "compare": {
-      "title": "What the parts cost separately",
+      "title": "Other service options",
       "rows": [
         {
           "label": "Done4U Store Build",
@@ -206,31 +213,32 @@
           "amount": "R1,000"
         }
       ],
-      "footer": "Bought together as the Complete build, with the creative included, for R4,999."
+      "footer": "The Complete package includes the store and launch creative for R4,999. These are separate service options, not a savings comparison."
     }
   },
   "ads": {
     "eyebrow": "LAUNCH ADS",
-    "headline": "Put real traffic in front of a real store",
-    "blurb": "The step that turns a finished store into a trading one. We build and launch the campaigns so your first buyers arrive while the store is still new.",
+    "headline": "Launch ads for your store",
+    "blurb": "Campaign setup, creative, tracking checks and handover on your own ad account. Advertising spend is paid separately.",
     "sections": [
       {
         "title": "What we do",
+        "summary": "Campaigns, creative, tracking and handover",
         "items": [
           {
-            "label": "Campaigns built and launched on your ad account",
+            "label": "Campaign setup and launch",
             "detail": "Your account, your data, your audiences. You keep all of it."
           },
           {
-            "label": "Creative and copy set live for you",
+            "label": "Ad creative and copy",
             "detail": "Written and built for the products you are actually selling."
           },
           {
-            "label": "Tracking checked end to end before spend starts",
-            "detail": "A pixel that fires wrong turns a whole budget into guesswork. We check it first."
+            "label": "Tracking checks",
+            "detail": "We check tracking before advertising spend starts."
           },
           {
-            "label": "Handover notes so you can run it yourself after",
+            "label": "Campaign handover notes",
             "detail": "What each campaign is for and what to do when the numbers move."
           }
         ]
