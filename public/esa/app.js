@@ -410,7 +410,7 @@ function homepageMembershipStack() {
 }
 const previousHome = pages.home;
 pages.home = () => storefrontHtml(previousHome())
-  .replace(introVideo(), `<div class="hero-right-column">${introVideo()}${heroMembershipSummary()}</div>`)
+  .replace(introVideo(), `<div class="hero-right-column">${introVideo()}${southAfricaVideo()}${heroMembershipSummary()}</div>`)
   .replace('<p class="fine">Pay once.', priceRise() + '<p class="fine">Pay once.')
   .replace('<div class="slim-strip">', homepageMembershipStack() + '<div class="slim-strip">')
   .replace('<div class="price"><span data-tier-price="community">', '<div class="price"><del data-previous-price hidden></del><span data-tier-price="community">');
@@ -447,6 +447,27 @@ async function setupStorefrontPrices() {
 }
 
 function introVideo() {return `<aside class="intro-video-card" aria-label="Joshua's Ecom SA introduction"><div class="video-heading"><p class="eyebrow">Hear it from Joshua</p><span>3 min 12 sec</span></div><div class="video-shell"><video controls playsinline preload="metadata" poster="/esa/media/ecom-sa-intro-poster.jpg" width="960" height="540" aria-label="Ecom SA introduction with Joshua" data-intro-video><source src="/esa/media/ecom-sa-intro-light.mp4" type="video/mp4">Your browser does not support embedded video. <a href="/esa/media/ecom-sa-intro-light.mp4">Open the video</a>.</video></div><div class="video-caption"><strong>The person behind Ecom SA.</strong><button type="button" class="video-sound" data-video-sound>Play Joshua's introduction ↗</button><span data-video-status role="status" hidden></span></div></aside>`;}
+function southAfricaVideo() {
+  return `<aside class="intro-video-card" aria-label="E-commerce in South Africa video"><div class="video-heading"><p class="eyebrow">E-commerce in South Africa</p><span>7 min 12 sec</span></div><div class="video-shell"><video controls playsinline preload="none" poster="/esa/media/ecommerce-south-africa-poster.jpg" width="960" height="540" aria-label="E-commerce in South Africa" data-south-africa-video><source src="/esa/media/ecommerce-south-africa.mp4" type="video/mp4">Your browser does not support embedded video. <a href="/esa/media/ecommerce-south-africa.mp4">Open the video</a>.</video></div><div class="video-caption"><button type="button" class="video-sound" data-south-africa-play>Play video ↗</button><span data-south-africa-status role="status" hidden></span></div></aside>`;
+}
+function setupSouthAfricaVideo() {
+  const video = document.querySelector('[data-south-africa-video]');
+  if (!video) return;
+  const button = document.querySelector('[data-south-africa-play]');
+  const status = document.querySelector('[data-south-africa-status]');
+  const sync = () => {button.textContent = video.paused ? 'Play video ↗' : 'Pause video';};
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  video.addEventListener('error', () => {status.hidden = false; status.textContent = 'The video could not load. Please try again.';});
+  button.addEventListener('click', () => {
+    if (video.paused) video.play().catch(() => {status.hidden = false; status.textContent = 'Press play on the video to try again.';});
+    else video.pause();
+  });
+  const players = [...document.querySelectorAll('.hero-right-column video')];
+  players.forEach(player => player.addEventListener('play', () => {
+    players.forEach(other => {if (other !== player) other.pause();});
+  }));
+}
 function setupIntroVideo() {
   const video = document.querySelector('[data-intro-video]'), button = document.querySelector('[data-video-sound]'), status = document.querySelector('[data-video-status]');
   if (!video || !button) return;
@@ -515,6 +536,7 @@ render = function() {
   setupMemberCheckout();
   setupStorefrontPrices();
   setupMobileLayout();
+  setupSouthAfricaVideo();
 };
 
 window.addEventListener('hashchange',render);render();setInterval(tick,1000);

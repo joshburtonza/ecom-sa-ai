@@ -9,6 +9,15 @@ const context = vm.createContext({pages:{home:()=>'',terms:()=>''},render(){},BU
 vm.runInContext(source, context);
 const run = expression => JSON.parse(JSON.stringify(vm.runInContext(expression, context)));
 
+test('second homepage video sits between the introduction and benefits, without autoplay or preload', () => {
+  const html=readFileSync(new URL('../public/esa/home.txt',import.meta.url),'utf8');
+  assert.equal((html.match(/<video /g)||[]).length,2);
+  assert.ok(html.indexOf('data-intro-video')<html.indexOf('data-south-africa-video'));
+  assert.ok(html.indexOf('data-south-africa-video')<html.indexOf('hero-membership-summary'));
+  assert.match(html,/<video controls playsinline preload="none" poster="\/esa\/media\/ecommerce-south-africa-poster.jpg"[^>]*data-south-africa-video/);
+  assert.doesNotMatch(html,/<video[^>]*autoplay/);
+});
+
 test('hero lists every membership benefit under the video and removes only the Mastermind offer card', () => {
   const html=readFileSync(new URL('../public/esa/home.txt',import.meta.url),'utf8');
   const summary=html.slice(html.indexOf('<aside class="hero-membership-summary"'),html.indexOf('<div class="hero-benefit-total">'));
