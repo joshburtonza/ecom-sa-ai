@@ -210,12 +210,6 @@ function setupMobileLayout() {
   const phone = window.matchMedia('(max-width: 700px)');
   const update = () => {
     const hero = document.querySelector('.hero-home');
-    const wins = document.querySelector('[data-wins]');
-    const inclusions = document.querySelector('.membership-inclusions');
-    if (hero && wins) {
-      if (phone.matches && inclusions) inclusions.after(wins);
-      else hero.before(wins);
-    }
     document.querySelectorAll('.value-group, .hero-benefit-group, .value-compare').forEach(group => {
       const existing = group.querySelector(':scope > details.mobile-benefit-group');
       if (phone.matches && !existing) {
