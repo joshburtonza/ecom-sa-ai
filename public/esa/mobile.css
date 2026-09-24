@@ -1,6 +1,12 @@
 /* Phone-first reading and touch behavior; desktop presentation is preserved. */
 .skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; padding: 0; top: 0; }
 .benefit-preview { display: none; }
+.express-option { border-block: 1px solid #91a077; padding: 22px 0; margin: 24px 0; }
+.express-option h3 { font-size: 26px; line-height: 1.2; margin-bottom: 12px; letter-spacing: 0; }
+.express-option p + p { margin-top: 12px; }
+.express-option input { flex: 0 0 22px; }
+.express-option .purchase-consent { align-items: flex-start; }
+.express-option .text-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: 12px; }
 @media (max-width: 700px) {
   html { scroll-padding-top: 16px; scroll-padding-bottom: 100px; }
   body { -webkit-text-size-adjust: 100%; }

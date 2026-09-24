@@ -273,6 +273,7 @@ function terms(){return `<section class="audit"><div class="wrap center">
   <p>Done4U E-Commerce fulfils these services with payment through the Ecom SA members checkout: store R2,500; store plus launch creative R4,999; launch ads R1,000.</p>
   <p>The five-day target begins after payment and a complete brief. Shopify, domains, paid apps, products, fulfilment and advertising spend are extra. Community access is not included.</p>
   <h2>Refunds and acceptance</h2>
+  <p>The optional express upgrade costs R1,000 extra on the Store Build or Complete package. The Shopify store is delivered within six hours after payment is verified and working Shopify collaborator access and a complete brand/product brief have been received. Arrange access immediately after payment; do not send passwords or login codes. The six-hour deadline covers the Shopify store only, not launch creative, advertising or other services.</p>
   <p><strong>No refunds, except where required by law.</strong> There is no money-back or earnings guarantee. This policy does not limit your statutory consumer rights or remedies for non-performance, defective services or misrepresentation.</p>
   <p>Read these terms before paying. You must accept these terms before continuing; completing payment confirms your purchase on those terms.</p>
   <h2>Results and running costs</h2>
@@ -356,35 +357,46 @@ function memberOffer(tier = 'community') {
   return `<section class="hero compact-hero"><div class="wrap offer-heading"><p class="eyebrow">Ecom SA · ${escapeCopy(copy.eyebrow)}</p><h1>${escapeCopy(copy.headline)}</h1><div class="offer-price"><del data-previous-price hidden></del><strong>${priceSpan(tier)}</strong><span>once off</span></div>${tier === 'community' ? priceRise() : ''}<p class="lead">${escapeCopy(copy.blurb)}</p>${cta('Continue to checkout', 'checkout-' + tier)}<p class="fine">One payment. Shopify, products and ad spend are extra.</p></div></section><section class="section"><div class="wrap offer-details">${valueStack(tier)}</div></section>${closing('Ready for your next step?', 'Choose your purchase. Your running costs remain separate.', 'Continue to checkout', 'checkout-' + tier)}`;
 }
 
+function expressDetails(tier, checkout = false) {
+  if (!['store','complete'].includes(tier)) return '';
+  const terms = 'The 6-hour window starts after verified payment, working Shopify collaborator access and your complete brand/product brief. Arrange access immediately after payment. Never send passwords or login codes. Shopify store only; launch creative and ads are not accelerated.';
+  return checkout
+    ? `<div class="express-option"><label class="purchase-consent"><input type="checkbox" name="express" data-express><span><strong>Add 6-hour Shopify delivery — R1,000 extra</strong></span></label><p class="fine">${terms}</p></div>`
+    : `<div class="express-option"><h3>Need your Shopify store in 6 hours?</h3><p>Add express delivery for <strong>R1,000 once off</strong>. Optional on this package.</p><p class="fine">${terms}</p><a class="text-link" href="/checkout/${tier}/?express=1">Choose express delivery ↗</a></div>`;
+}
+
 function storefrontDoneForYou() {
-  return `<section class="hero compact-hero"><div class="wrap offer-heading"><p class="eyebrow">Ecom SA · Done4U E-Commerce</p><h1>Your store.<br><em>Built and handed over.</em></h1><p class="lead">Choose the store build, add the launch creative, or get help launching ads on the store you already own.</p><div class="offer-options">${['store','complete','ads'].map(tier => `<a href="/checkout/${tier}/"><span>${escapeCopy(BUY_COPY[tier].eyebrow)}</span><strong>${priceSpan(tier)}</strong><span>View what is included ↗</span></a>`).join('')}</div><p class="fine">One payment per service. Community access, Shopify and advertising spend are separate.</p></div></section>${['store','complete','ads'].map(tier => `<section class="section service-section"><div class="wrap offer-details"><p class="eyebrow">${escapeCopy(BUY_COPY[tier].eyebrow)}</p><h2>${escapeCopy(BUY_COPY[tier].headline)}</h2><div class="offer-price"><strong>${priceSpan(tier)}</strong><span>once off</span></div><p class="lead">${escapeCopy(BUY_COPY[tier].blurb)}</p>${valueStack(tier)}${cta('Continue to checkout','checkout-'+tier)}</div></section>`).join('')}`;
+  return `<section class="hero compact-hero"><div class="wrap offer-heading"><p class="eyebrow">Ecom SA · Done4U E-Commerce</p><h1>Your store.<br><em>Built and handed over.</em></h1><p class="lead">Choose the store build, add the launch creative, or get help launching ads on the store you already own.</p><div class="offer-options">${['store','complete','ads'].map(tier => `<a href="/checkout/${tier}/"><span>${escapeCopy(BUY_COPY[tier].eyebrow)}</span><strong>${priceSpan(tier)}</strong><span>View what is included ↗</span></a>`).join('')}</div><p class="fine">One payment per service. Community access, Shopify and advertising spend are separate.</p></div></section>${['store','complete','ads'].map(tier => `<section class="section service-section"><div class="wrap offer-details"><p class="eyebrow">${escapeCopy(BUY_COPY[tier].eyebrow)}</p><h2>${escapeCopy(BUY_COPY[tier].headline)}</h2><div class="offer-price"><strong>${priceSpan(tier)}</strong><span>once off</span></div><p class="lead">${escapeCopy(BUY_COPY[tier].blurb)}</p>${valueStack(tier)}${expressDetails(tier)}${cta('Continue to checkout','checkout-'+tier)}</div></section>`).join('')}`;
 }
 
 function memberCheckout(tier) {
   const copy = BUY_COPY[tier];
-  return `<section class="checkout member-checkout"><div class="wrap member-checkout-grid"><div class="checkout-details"><a class="text-link" href="${tier === 'community' ? '/community/' : '/done-for-you'}">← Back to the offer</a><p class="eyebrow">Ecom SA · ${escapeCopy(copy.eyebrow)}</p><h1>${escapeCopy(copy.headline)}</h1><div class="offer-price"><del data-previous-price hidden></del><strong>${priceSpan(tier)}</strong><span>once off</span></div>${tier === 'community' ? priceRise() : ''}<p class="lead">${escapeCopy(copy.blurb)}</p><details class="checkout-inclusions"><summary>Everything included</summary>${valueStack(tier)}</details></div><form class="member-payment-form" data-member-tier="${tier}"><h2>Your details</h2><label class="payment-email" for="payment-name">Full name<input id="payment-name" name="buyer_name" type="text" autocomplete="name" maxlength="100" minlength="2" required placeholder="Your full name"></label><label class="payment-email" for="payment-email">Email<input id="payment-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>${tier === 'community' ? '<p class="fine">Use this email to sign into your dashboard after purchase.</p>' : ''}<label class="payment-email" for="payment-whatsapp">WhatsApp number (optional)<input id="payment-whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="25" placeholder="+27"></label><p class="fine">For purchase and access support only. Not marketing consent.</p><label class="payment-email" for="payment-code">Discount code (optional)</label><div class="discount-control"><input id="payment-code" name="code" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" data-apply-code>Apply</button></div><p class="discount-status" role="status" data-discount-status></p><div class="summary-row"><span>Total · ZAR</span><strong data-checkout-total>Checking price</strong></div>${purchaseDisclosure()}<p id="payment-message" role="status">Checking secure checkout availability…</p><button id="member-pay" class="cta full" type="submit" disabled>Continue to Yoco ${arrow}</button><p class="fine">Card details are entered securely on Yoco. You will return to the Ecom SA members site after payment.</p></form></div></section>`;
+  return `<section class="checkout member-checkout"><div class="wrap member-checkout-grid"><div class="checkout-details"><a class="text-link" href="${tier === 'community' ? '/community/' : '/done-for-you'}">← Back to the offer</a><p class="eyebrow">Ecom SA · ${escapeCopy(copy.eyebrow)}</p><h1>${escapeCopy(copy.headline)}</h1><div class="offer-price"><del data-previous-price hidden></del><strong>${priceSpan(tier)}</strong><span>once off</span></div>${tier === 'community' ? priceRise() : ''}<p class="lead">${escapeCopy(copy.blurb)}</p><details class="checkout-inclusions"><summary>Everything included</summary>${valueStack(tier)}</details></div><form class="member-payment-form" data-member-tier="${tier}"><h2>Your details</h2>${expressDetails(tier, true)}<label class="payment-email" for="payment-name">Full name<input id="payment-name" name="buyer_name" type="text" autocomplete="name" maxlength="100" minlength="2" required placeholder="Your full name"></label><label class="payment-email" for="payment-email">Email<input id="payment-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>${tier === 'community' ? '<p class="fine">Use this email to sign into your dashboard after purchase.</p>' : ''}<label class="payment-email" for="payment-whatsapp">WhatsApp number (optional)<input id="payment-whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="25" placeholder="+27"></label><p class="fine">For purchase and access support only. Not marketing consent.</p><label class="payment-email" for="payment-code">Discount code (optional)</label><div class="discount-control"><input id="payment-code" name="code" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" data-apply-code>Apply</button></div><p class="discount-status" role="status" data-discount-status></p><div class="summary-row"><span>Total · ZAR</span><strong data-checkout-total>Checking price</strong></div>${purchaseDisclosure()}<p id="payment-message" role="status">Checking secure checkout availability…</p><button id="member-pay" class="cta full" type="submit" disabled>Continue to Yoco ${arrow}</button><p class="fine">Card details are entered securely on Yoco. You will return to the Ecom SA members site after payment.</p></form></div></section>`;
 }
 
 async function setupMemberCheckout() {
   const form = document.querySelector('[data-member-tier]');
   if (!form) return;
-  const tier = form.dataset.memberTier, pay = form.querySelector('#member-pay');
+  const baseTier = form.dataset.memberTier, pay = form.querySelector('#member-pay');
   const code = form.querySelector('#payment-code'), apply = form.querySelector('[data-apply-code]');
   const message = form.querySelector('#payment-message'), discountStatus = form.querySelector('[data-discount-status]');
   const total = form.querySelector('[data-checkout-total]');
-  let quote = null, pricedCode = '', busy = false, request = 0;
+  const express = form.querySelector('[data-express]');
+  if (express) express.checked = new URLSearchParams(location.search).get('express') === '1';
+  const selectedTier = () => baseTier + (express?.checked ? '-express' : '');
+  let quote = null, pricedCode = '', pricedTier = '', busy = false, request = 0;
   const enteredCode = () => code.value.trim().toUpperCase();
-  const sync = () => {pay.disabled = busy || !quote || enteredCode() !== pricedCode || !form.checkValidity(); apply.disabled = busy;};
+  const sync = () => {pay.disabled = busy || !quote || enteredCode() !== pricedCode || selectedTier() !== pricedTier || !form.checkValidity(); apply.disabled = busy; if (express) express.disabled = busy;};
   const refreshQuote = async () => {
-    const id = ++request, requestedCode = enteredCode();
+    const id = ++request, requestedCode = enteredCode(), tier = selectedTier();
     quote = null; sync(); total.textContent = 'Checking price'; discountStatus.textContent = '';
     try {
       const next = await memberQuote(tier, requestedCode);
-      if (id !== request || !form.isConnected || requestedCode !== enteredCode()) return null;
-      quote = next; pricedCode = requestedCode;
+      if (id !== request || !form.isConnected || requestedCode !== enteredCode() || tier !== selectedTier()) return null;
+      quote = next; pricedCode = requestedCode; pricedTier = tier;
       total.textContent = rand(next.amount);
       discountStatus.textContent = next.discount ? `${next.discount.label || next.discount.code}: ${rand(next.listAmount - next.amount)} saved.` : requestedCode ? 'No discount was applied.' : '';
-      message.textContent = 'One payment. No subscription.';
+      message.textContent = express?.checked ? 'Includes 6-hour Shopify delivery. One payment.' : 'One payment. No subscription.';
       return next;
     } catch (error) {
       if (id === request && form.isConnected) {message.textContent = error.message || 'Checkout is unavailable. Please try again.'; total.textContent = 'Price unavailable';}
@@ -393,6 +405,7 @@ async function setupMemberCheckout() {
   };
   form.addEventListener('input', () => {if (enteredCode() !== pricedCode) {quote = null; total.textContent = 'Apply code to confirm total'; discountStatus.textContent = ''; } sync();});
   form.addEventListener('change', sync);
+  express?.addEventListener('change', refreshQuote);
   apply.addEventListener('click', refreshQuote);
   code.addEventListener('keydown', event => {if (event.key === 'Enter') {event.preventDefault(); refreshQuote();}});
   form.addEventListener('submit', async event => {
@@ -410,7 +423,7 @@ async function setupMemberCheckout() {
     message.textContent = 'Opening secure Yoco checkout…';
     try {
       const response = await fetch(MEMBERS_BUY_URL, {method:'POST', credentials:'omit', headers:{'Content-Type':'application/json'}, signal:AbortSignal.timeout(20000), body:JSON.stringify({
-        tier, buyer_name:form.elements.buyer_name.value.trim(), email:form.elements.email.value.trim(), whatsapp:form.elements.whatsapp.value.trim(), code:pricedCode,
+        tier:pricedTier, buyer_name:form.elements.buyer_name.value.trim(), email:form.elements.email.value.trim(), whatsapp:form.elements.whatsapp.value.trim(), code:pricedCode,
       })});
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Checkout could not open. Please try again.');
