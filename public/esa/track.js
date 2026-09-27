@@ -24,6 +24,11 @@
   // stays off; everything else below still runs.
   var CLARITY_ID = '';
 
+  // TikTok pixel id (Ads Manager > Tools > Events > Web events). Public, not a
+  // secret. Empty = TikTok stays off. The purchase itself is reported from the
+  // members site's payment-received page, which carries the same id.
+  var TIKTOK_PIXEL_ID = 'DASHA9RC77U5PB60C50G';
+
   // --------------------------------------------------------------------------
   // Plumbing
 
@@ -47,6 +52,12 @@
     }
     if (++flushTries < 50) setTimeout(flush, 100);
   })();
+
+  // TikTok standard events. Loaded below; calls before the loader finishes are
+  // queued by TikTok's own stub.
+  function tt(name, params) {
+    try { if (TIKTOK_PIXEL_ID && window.ttq) window.ttq.track(name, params || {}); } catch (e) {}
+  }
 
   function clarity() {
     try { if (typeof window.clarity === 'function') window.clarity.apply(null, arguments); }
@@ -89,6 +100,10 @@
     var params = { content_name: page, content_category: 'offer' };
     if (OFFER_VALUE[page]) { params.value = OFFER_VALUE[page]; params.currency = 'ZAR'; }
     fb('track', 'ViewContent', params);
+    tt('ViewContent', {
+      contents: [{ content_id: page, content_type: 'product', content_name: page }],
+      value: OFFER_VALUE[page] || 0, currency: 'ZAR',
+    });
     clarity('set', 'offer_viewed', page);
   });
 
@@ -120,6 +135,9 @@
     formStarted = true;
     var tier = form.getAttribute('data-member-tier') || '';
     fb('trackCustom', 'CheckoutFormStart', { content_name: tier });
+    // TikTok has no server-side checkout event to collide with (unlike Meta,
+    // see above), so its standard InitiateCheckout fires here, at real intent.
+    tt('InitiateCheckout', { contents: [{ content_id: tier, content_type: 'product', content_name: tier }], currency: 'ZAR' });
     clarity('event', 'checkout_form_start');
   }), true);
 
@@ -148,6 +166,7 @@
     if (!whatsapp && !phone) return;
     var channel = whatsapp ? 'whatsapp' : 'phone';
     fb('track', 'Contact', { content_name: channel, content_category: pageName() });
+    tt('Contact', { contents: [{ content_id: channel, content_type: 'product', content_name: pageName() }] });
     clarity('event', channel + '_click');
     // Keep the full recording of every session that reaches out. These are the
     // sessions worth watching back, and Clarity otherwise samples.
@@ -280,6 +299,28 @@
       y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
     })(window, document, 'clarity', 'script', CLARITY_ID);
     clarity('set', 'page', pageName());
+  }
+
+  // --------------------------------------------------------------------------
+  // 8. TikTok pixel loader (TikTok's standard snippet).
+
+  if (TIKTOK_PIXEL_ID) {
+    (function (w, d, t) {
+      w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || [];
+      ttq.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent'];
+      ttq.setAndDefer = function (o, m) { o[m] = function () { o.push([m].concat(Array.prototype.slice.call(arguments, 0))); }; };
+      for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+      ttq.instance = function (id) { for (var e = ttq._i[id] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]); return e; };
+      ttq.load = function (e, n) {
+        var r = 'https://analytics.tiktok.com/i18n/pixel/events.js';
+        ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = r; ttq._t = ttq._t || {}; ttq._t[e] = +new Date;
+        ttq._o = ttq._o || {}; ttq._o[e] = n || {};
+        var s = d.createElement('script'); s.type = 'text/javascript'; s.async = true; s.src = r + '?sdkid=' + e + '&lib=' + t;
+        var f = d.getElementsByTagName('script')[0]; f.parentNode.insertBefore(s, f);
+      };
+      ttq.load(TIKTOK_PIXEL_ID);
+      ttq.page();
+    })(window, document, 'ttq');
   }
 
   // --------------------------------------------------------------------------
