@@ -14,7 +14,7 @@ test('Public revamp routes return the approved content with working internal des
     assert.match(html,/href="\/esa\/mobile.css\?v=20260924-express"/);
     assert.match(html,new RegExp('https://joinecomsa.co.za'+path.replaceAll('/','\\/')));
   }
-  const home=await(await request('/')).text();assert.match(home,/Community <em>wins/);assert.match(home,/Stop trying to/);assert.match(home,/\/esa\/media\/ecom-sa-intro-light.mp4/);assert.match(home,/poster="\/esa\/media\/ecom-sa-intro-poster.jpg"/);assert.doesNotMatch(home,/<video[^>]*autoplay/);
+  const home=await(await request('/')).text();assert.match(home,/Community <em>wins/);assert.match(home,/Know your next step/);assert.match(home,/\/esa\/media\/ecom-sa-intro-light.mp4/);assert.match(home,/poster="\/esa\/media\/ecom-sa-intro-poster.jpg"/);assert.doesNotMatch(home,/<video[^>]*autoplay/);
 });
 test('Homepage uses live community pricing without changing the Mastermind ad destination',async()=>{
   const home=await(await request('/')).text();

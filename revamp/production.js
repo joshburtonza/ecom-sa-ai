@@ -6,7 +6,7 @@ function releaseRoute(){
   return Object.entries(releasePaths).find(([,path])=>path===location.pathname)?.[0]||'home';
 }
 function purchaseDisclosure(){return '<label class="purchase-consent"><input type="checkbox" id="purchase-consent" required><span id="purchase-acceptance-note">I have read and accept the <a href="/terms/" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</span></label>';}
-function contact(){return `<section class="checkout"><div class="wrap center"><div class="checkout-box"><p class="eyebrow">Ask before you buy</p><h1>Not sure which route fits?</h1><p>Tell us where you’re stuck. We’ll help you understand your next step.</p><a class="cta full" href="https://wa.me/27812705358?text=Hi%20Ecom%20SA.%20Can%20you%20help%20me%20choose%20the%20right%20option%3F" target="_blank" rel="noopener noreferrer">Ask the team on WhatsApp ↗</a></div></div></section>`;}
+function contact(){return `<section class="checkout"><div class="wrap center"><div class="checkout-box"><p class="eyebrow">Ask before you buy</p><h1>What is stopping you from starting?</h1><p>Not sure whether to learn it yourself or get a store built? Tell us what you have tried, where you are stuck and what help you need. Ask before choosing a package.</p><a class="cta full" href="https://wa.me/27812705358?text=Hi%20Ecom%20SA.%20Can%20you%20help%20me%20choose%20the%20right%20option%3F" target="_blank" rel="noopener noreferrer">Ask the team on WhatsApp ↗</a></div></div></section>`;}
 function terms(){return `<section class="audit"><div class="wrap center">
   <p class="eyebrow">Purchase terms · 10 September 2026</p><h1>Know what you’re buying.</h1>
   <h2>Mastermind — R399 once off</h2>
@@ -40,7 +40,7 @@ function terms(){return `<section class="audit"><div class="wrap center">
 checkout=function(key){
   if(['community','store','complete','ads'].includes(key))return memberCheckout(key);
   if(key==='mastermind')return yocoCheckout(key);
-  if(key==='mentorship')return `<section class="checkout"><div class="wrap center"><div class="checkout-box"><h1>Want one-on-one help?</h1><p>Mentorship is a separate, optional subscription. We’re finalising the Skool plan; it is not added to your R849 payment.</p><a class="cta full" href="/contact/">Ask about mentorship ↗</a></div></div></section>`;
+  if(key==='mentorship')return `<section class="checkout"><div class="wrap center"><div class="checkout-box"><h1>Need help with your specific situation?</h1><p>Mentorship is a separate, optional subscription. We’re finalising the Skool plan; it is not added to your R849 payment.</p><a class="cta full" href="/contact/">Ask about mentorship ↗</a></div></div></section>`;
   return home();
 };
 function releaseHtml(html){return html.replace(/href="#([a-z-]+)"/g,(match,key)=>releasePaths[key]?`href="${releasePaths[key]}"`:match).replaceAll('assets/','/esa/assets/').replaceAll('media/','/esa/media/');}

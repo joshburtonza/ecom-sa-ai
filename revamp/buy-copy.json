@@ -1,24 +1,24 @@
 {
   "community": {
     "eyebrow": "MEMBERSHIP",
-    "headline": "Build your store. Get support.",
-    "blurb": "Store-building lessons, business tools and a community to ask for help. Pay once. No monthly membership fee.",
+    "headline": "Learn to build your online store.",
+    "blurb": "You do not need to piece every step together alone. Learn how to set up your store, understand your numbers and ask for help when you get stuck. One payment. No monthly membership fee.",
     "sections": [
       {
-        "title": "Store-building lessons",
-        "summary": "AI setup, conversion and growth",
+        "title": "Know what to work on next",
+        "summary": "From store setup to understanding your first orders",
         "items": [
           {
             "label": "AI Store Setup",
-            "detail": "Build your store step by step with AI."
+            "detail": "Work through the setup instead of staring at an unfinished store. Use AI to help with the work, not replace your decisions."
           },
           {
             "label": "Build a Store That Converts",
-            "detail": "Improve product pages, pricing and checkout."
+            "detail": "Learn to explain your product, review your pricing and make checkout easier for customers."
           },
           {
             "label": "Sales and Scaling",
-            "detail": "Plan your next steps after the first orders."
+            "detail": "Learn what to review after an order before deciding to spend more."
           },
           {
             "label": "17 lessons + new releases",
@@ -27,46 +27,46 @@
         ]
       },
       {
-        "title": "Store management tools",
-        "summary": "Orders, stock, analytics and ads",
+        "title": "Understand what is happening in your store",
+        "summary": "Make decisions from your numbers, not guesswork",
         "items": [
           {
             "label": "Live Shopify dashboard",
-            "detail": "Your orders, revenue and products in one place."
+            "detail": "Check your connected Shopify orders and revenue without piecing together separate screens."
           },
           {
             "label": "Store analytics",
-            "detail": "See what sells and which products perform."
+            "detail": "See which products sell so you can decide what deserves attention."
           },
           {
             "label": "Stock and fulfilment boards",
-            "detail": "Track what to reorder and what still needs shipping."
+            "detail": "Keep track of stock and unshipped orders as sales come in."
           },
           {
             "label": "Performance tracking",
-            "detail": "Compare your store's numbers over time."
+            "detail": "Compare your store's numbers over time before deciding what to change."
           },
           {
             "label": "Ad Studio",
-            "detail": "Get feedback on ad creative before you spend."
+            "detail": "Request feedback on your ad creative before putting money behind it."
           }
         ]
       },
       {
-        "title": "Community and support",
-        "summary": "Questions, feedback and member results",
+        "title": "Ask instead of staying stuck",
+        "summary": "Share the question or store page you need help with",
         "items": [
           {
             "label": "The community channels",
-            "detail": "Share your work and get feedback from other members."
+            "detail": "Show what you are working on and ask other members for feedback."
           },
           {
             "label": "Direct access for questions",
-            "detail": "Ask before you spend, not after."
+            "detail": "Ask about the step you do not understand before committing more time or money."
           },
           {
             "label": "The live sales board",
-            "detail": "See live member-store revenue. Sales are not profit or guaranteed results."
+            "detail": "Explore member-shared source totals with context. Sales are not profit, sources can overlap, and results are not guaranteed."
           }
         ]
       }
@@ -78,7 +78,7 @@
       },
       {
         "label": "Members directory",
-        "detail": "Find other members, potential partners and suppliers."
+        "detail": "Find other members to exchange questions and experience with."
       }
     ],
     "compare": {
@@ -100,7 +100,7 @@
   "store": {
     "eyebrow": "DONE FOR YOU",
     "headline": "Your store, built and handed over",
-    "blurb": "A Shopify store built in your own account, with products, payments and shipping set up. Includes a handover walkthrough.",
+    "blurb": "Get help with the setup that is holding you back: products, pages, payments and shipping in your own Shopify account. A handover walkthrough helps you understand what has been built.",
     "sections": [
       {
         "title": "The store build",
@@ -108,11 +108,11 @@
         "items": [
           {
             "label": "Complete Shopify store",
-            "detail": "Theme, structure, navigation and pages. Not a template with your logo on it."
+            "detail": "Get your theme, navigation and pages set up so you are not figuring out every technical step yourself."
           },
           {
             "label": "Products loaded, priced and written",
-            "detail": "Descriptions written to sell, not copied from the supplier."
+            "detail": "Give customers a clear explanation of your products, with descriptions and pricing set up in your store."
           },
           {
             "label": "Payments, shipping and checkout",
@@ -138,7 +138,7 @@
           },
           {
             "label": "Store walkthrough",
-            "detail": "So you can change it yourself without breaking it."
+            "detail": "Learn where to make everyday changes after handover."
           }
         ]
       }
@@ -162,7 +162,7 @@
   "complete": {
     "eyebrow": "DONE FOR YOU — COMPLETE",
     "headline": "Your store + launch creative",
-    "blurb": "The Shopify store build, product ad creative and a launch plan. Your store and accounts stay yours. Ad spend is extra.",
+    "blurb": "Need help with both the store and what to say in your ads? Get the Shopify build, product creative and a launch plan in one service. Your accounts stay yours. Ad spend is extra.",
     "sections": [
       {
         "title": "Everything in the Store Build",
@@ -184,7 +184,7 @@
         "items": [
           {
             "label": "Product launch creative",
-            "detail": "Ad assets built to stop the scroll, not stock images with text on them."
+            "detail": "Get product-focused ad assets so you are not starting your launch creative from a blank page."
           },
           {
             "label": "Ad copy for your market",
@@ -192,7 +192,7 @@
           },
           {
             "label": "Campaign structure",
-            "detail": "So the budget goes where it can actually learn."
+            "detail": "Understand how your campaigns are organised before deciding what to spend."
           },
           {
             "label": "Step-by-step launch plan",
@@ -219,7 +219,7 @@
   "ads": {
     "eyebrow": "LAUNCH ADS",
     "headline": "Launch ads for your store",
-    "blurb": "Campaign setup, creative, tracking checks and handover on your own ad account. Advertising spend is paid separately.",
+    "blurb": "Already have a store, but unsure how to set up the ads? Get campaign setup, creative, tracking checks and handover on your own ad account. Advertising spend is separate.",
     "sections": [
       {
         "title": "What we do",
