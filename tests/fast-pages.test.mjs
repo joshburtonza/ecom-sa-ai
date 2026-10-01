@@ -19,3 +19,8 @@ test('fonts are compact, self hosted, and introduction makes no eager media requ
  assert.match(readFileSync('public/index.html','utf8'),/<video controls playsinline preload="none"[^>]*data-intro-video/);
  assert.match(readFileSync('public/esa/app.js','utf8'),/if\(!initial\|\|main.dataset.staticRoute!==route\)main.innerHTML=/);
 });
+test('direct ad landing copy preserves canonical route and renders as HTML',()=>{
+ assert.equal(readFileSync('public/esa/community-landing.txt','utf8'),readFileSync('public/community/index.html','utf8'));
+ assert.match(readFileSync('public/_headers','utf8'),/\/esa\/community-landing.txt\n  Content-Type: text\/html; charset=utf-8/);
+ assert.match(readFileSync('revamp/production.js','utf8'),/location.pathname==='\/esa\/community-landing.txt'\)return 'community'/);
+});

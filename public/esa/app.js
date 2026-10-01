@@ -250,6 +250,7 @@ function render(){cleanupMemberWins();const raw=releaseRoute();const aliases={ma
 // Production-only integration of the approved design. No invitation URLs here.
 const releasePaths={home:'/',mastermind:'/mastermind/',community:'/community/','done-for-you':'/done-for-you',contact:'/contact/',terms:'/terms/','checkout-mastermind':'/checkout/mastermind/','checkout-community':'/checkout/community/','checkout-mentorship':'/checkout/mentorship/','checkout-store':'/checkout/store/','checkout-complete':'/checkout/complete/','checkout-ads':'/checkout/ads/'};
 function releaseRoute(){
+  if(location.pathname==='/esa/community-landing.txt')return 'community';
   const hash=location.hash.slice(1);
   if(hash && hash!=='content')return hash;
   return Object.entries(releasePaths).find(([,path])=>path===location.pathname)?.[0]||'home';

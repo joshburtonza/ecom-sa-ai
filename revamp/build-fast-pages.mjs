@@ -8,15 +8,18 @@ let script=readFileSync(scriptPath,'utf8');
 if(!script.includes("main.dataset.staticRoute!==route"))script=script.replace('main.innerHTML=paymentReturn?',"if(!initial||main.dataset.staticRoute!==route)main.innerHTML=paymentReturn?");
 script=script.replaceAll('preload="metadata"','preload="none"');
 writeFileSync(scriptPath,script);
-const css=['style.css','storefront.css','mobile.css'].map(file=>readFileSync('public/esa/'+file,'utf8')).join('\n').replaceAll("url('assets/", "url('/esa/assets/");
+let css=['style.css','storefront.css','mobile.css'].map(file=>readFileSync('public/esa/'+file,'utf8')).join('\n').replaceAll("url('assets/", "url('/esa/assets/");
+// Make the first paint use the final fonts, without a separate font waterfall or late swap.
+for(const font of ['manrope-regular','manrope-bold','barlow-condensed-bold'])css=css.replace(`/esa/assets/fonts/${font}.woff2`,`data:font/woff2;base64,${readFileSync(`public/esa/assets/fonts/${font}.woff2`).toString('base64')}`);
 for(const [route,path] of Object.entries(pages)){
  let html=readFileSync('public/esa/'+route+'.txt','utf8');
  html=html.replace(/<link rel="stylesheet" href="\/esa\/(?:style|storefront|mobile)\.css[^\"]*">/g,'');
- html=html.replace('</head>',`<style data-esa-critical>${css}</style><link rel="preload" as="font" type="font/woff2" crossorigin href="/esa/assets/fonts/barlow-condensed-bold.woff2"><link rel="preconnect" href="https://members.joinecomsa.co.za"></head>`);
+ html=html.replace('</head>',`<style data-esa-critical>${css}</style><link rel="preconnect" href="https://members.joinecomsa.co.za"></head>`);
  html=html.replace('<main id="content"',`<main data-static-route="${route}" id="content"`);
  html=html.replace(/<script src="\/esa\/app.js[^\"]*"><\/script>/,'<script src="/esa/app.js?v=20261001-speed" defer></script>');
  html=html.replace(/(<video[^>]*data-intro-video[^>]*>)/g,m=>m.replace('preload="metadata"','preload="none"'));
  html=html.replace(/(<img[^>]*src="\/esa\/assets\/shopify-proof.png"[^>]*)(>)/,'$1 loading="lazy" decoding="async"$2');
  const file='public/'+path;mkdirSync(dirname(file),{recursive:true});writeFileSync(file,html);
+ if(route==='community')writeFileSync('public/esa/community-landing.txt',html);
 }
 console.log('Prepared 12 direct static pages with inline styles; approved source pages and track.js unchanged.');
