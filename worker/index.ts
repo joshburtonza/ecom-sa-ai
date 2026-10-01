@@ -3,6 +3,7 @@ import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } fr
 import handler from "vinext/server/app-router-entry";
 import { handlePayments, type PaymentEnv } from './payments';
 import { PRIMARY_ORIGIN, isSalesOrigin } from './site-origins';
+import { handleSalesLead } from './sales-leads';
 
 // ── ESA Mastermind funnel proxy ─────────────────────────────────────────────
 // The booking funnel is a separate Next.js app (clients/ecom-sa/funnel)
@@ -214,7 +215,17 @@ const worker = {
       );
     }
 
-    // The Webinars section is now Masterminds — keep old links alive.
+    // Premium marketing pages share the current payment and membership systems.
+    if (url.pathname === '/api/sales-leads') return handleSalesLead(request, env.DB);
+    const growthPages: Record<string,string> = {'/':'home','/done-for-you':'store-build','/store-build/':'store-build','/webinar/':'webinar','/growth-privacy/':'privacy'};
+    const growthAliases: Record<string,string> = {'/store-build':'/store-build/','/webinar':'/webinar/','/done-for-you/':'/done-for-you'};
+    if (growthAliases[url.pathname]) return Response.redirect(new URL(growthAliases[url.pathname] + url.search,url.origin).href,308);
+    if (growthPages[url.pathname] && env.ESA_REVAMP_ENABLED === 'true') {
+      if (!['GET','HEAD'].includes(request.method)) return new Response('Method not allowed',{status:405,headers:{allow:'GET, HEAD'}});
+      const asset = await env.ASSETS.fetch(new Request(new URL('/esa/growth/'+growthPages[url.pathname]+'.html',request.url)));
+      const headers = new Headers(asset.headers); headers.set('content-type','text/html; charset=utf-8');
+      return new Response(request.method === 'HEAD' ? null : asset.body,{status:asset.status,headers});
+    }
     if (url.pathname.startsWith('/api/payments/')) {
       return handlePayments(request, env);
     }
@@ -232,7 +243,7 @@ const worker = {
         return new Response(request.method==='HEAD'?null:asset.body,{status:asset.status,headers});
       }
       if(url.pathname.startsWith('/esa/'))return env.ASSETS.fetch(request);
-      if(url.pathname==='/sitemap.xml')return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(pages).filter(p=>!p.startsWith('/checkout/')).map(p=>'<url><loc>'+CANONICAL_ORIGIN+p+'</loc></url>').join('')+'</urlset>',{headers:{'content-type':'application/xml'}});
+      if(url.pathname==='/sitemap.xml')return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys({...pages,...growthPages}).filter(p=>!p.startsWith('/checkout/')&&p!=='/done-for-you').map(p=>'<url><loc>'+CANONICAL_ORIGIN+p+'</loc></url>').join('')+'</urlset>',{headers:{'content-type':'application/xml'}});
     }
 
     if (url.pathname === "/webinars" || url.pathname.startsWith("/webinars/")) {

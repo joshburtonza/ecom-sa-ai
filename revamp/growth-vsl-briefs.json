@@ -1,0 +1,25 @@
+{
+  "status": "Scripts for recording. Existing introduction videos are temporary supporting media, not newly recorded VSLs.",
+  "store_build": {
+    "length": "2–3 minutes",
+    "hook": "You want to start selling online, but the store build is still on your to-do list. If your time is better spent on the business, ESA can help handle the Shopify build.",
+    "diagnosis": "A theme is only part of the work. Products, product pages, mobile shopping, payments and delivery settings need to fit together. Buying another lesson does not do that setup for you.",
+    "approach": "First, we discuss what you want to sell, your current situation and your budget. Then we agree the scope, cost, responsibilities and timeline in writing. We build, review with you and hand over the agreed work.",
+    "proof": "Show one real store with permission. Explain exactly what ESA did and what the owner did. If showing sales, include the period and relevant costs; do not call revenue profit or imply typical results.",
+    "offer": "Premium store builds start at R15,000. Your final quote depends on what the project requires. Shopify subscriptions, stock, fulfilment, apps, domains and ad spend are separate unless explicitly agreed.",
+    "cta": "Apply below. Tell us what you want to sell and we will discuss whether this service is the right fit. No payment is taken with the application.",
+    "shots": ["Joshua speaking directly to camera", "A real permissioned store on desktop and phone", "A build checklist and review process", "The consultation form"],
+    "avoid": ["Income guarantees", "Invented testimonials", "False deadlines", "A delivery time not approved by the build team"]
+  },
+  "webinar_invitation": {
+    "length": "45–75 seconds",
+    "script": "Before you pay anyone to build a store, understand what you are actually buying. Every Tuesday from seven to nine at night, South African time, ESA runs a free live e-commerce webinar. We will show store-building examples, discuss member-shared results with context, and talk through the work and costs behind running the business. Bring your questions. Bring a buddy too; it is free for both of you. Register separately below so each of you receives the joining details. We will also explain how you can work with ESA, but there is no obligation to buy. If you want to see the work before making a decision, join us on Tuesday."
+  },
+  "operations_before_first_session": [
+    "Create and confirm the webinar meeting link and capacity.",
+    "Assign a team member to send joining details and reminders to registrants.",
+    "Approve premium build deliverables, delivery capacity, payment milestones and contract.",
+    "Record the two scripts and replace the temporary supporting videos.",
+    "Do not create paid workshop or recurring checkout until dates, scope and terms are approved."
+  ]
+}

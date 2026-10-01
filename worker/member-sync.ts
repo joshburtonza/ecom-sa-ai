@@ -36,6 +36,7 @@ export async function handleSync(request: Request, env: any) {
   if(reader){const decoder=new TextDecoder();while(true){const part=await reader.read();if(part.done)break;size+=part.value.length;if(size>4096){await reader.cancel();return reply({error:'Too large'},413);}raw+=decoder.decode(part.value,{stream:true});}raw+=decoder.decode();}
   if(!await authenticated(request,raw,env.ESA_MEMBER_SYNC_KEY))return reply({error:'Unauthorized'},401);
   let body:any;try{body=JSON.parse(raw);}catch{return reply({error:'Invalid body'},400);}
+  if(body.action==='sales-leads')return reply({leads:(await env.DB.prepare('SELECT id,kind,name,email,phone,stage,budget,notes,marketing_consent,event_at,created_at,status FROM esa_sales_leads ORDER BY created_at DESC LIMIT 200').all()).results});
   if(body.action==='pending')return reply({orders:(await env.DB.prepare("SELECT id,email,buyer_name,whatsapp,product,amount,payment_id,paid_at,session,fulfilment FROM esa_payment_orders WHERE state='paid' AND mode='live' AND member_synced_at IS NULL AND buyer_name IS NOT NULL ORDER BY paid_at LIMIT 20").all()).results});
   if(body.action==='ack' && typeof body.id==='string'){
     await env.DB.prepare("UPDATE esa_payment_orders SET member_synced_at=? WHERE id=? AND state='paid' AND mode='live'").bind(Date.now(),body.id).run();return reply({ok:true});

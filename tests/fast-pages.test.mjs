@@ -5,6 +5,13 @@ const targets={home:'index.html',community:'community/index.html',mastermind:'ma
 test('all approved routes have direct asset copies, with tracking, prices and payment endpoints preserved',()=>{
  for(const [name,file] of Object.entries(targets)){
   const original=readFileSync('public/esa/'+name+'.txt','utf8'),fast=readFileSync('public/'+file,'utf8');
+  if(['home','done-for-you'].includes(name)){
+   assert.match(fast,/\/esa\/growth\/site.js\?v=20261001/);
+   assert.match(fast,/R15,000/);assert.match(fast,/\/webinar\//);
+   assert.match(fast,/<script src="\/esa\/track.js\?v=20260927" defer>/);
+   assert.doesNotMatch(fast,/<link rel="stylesheet"/);
+   continue;
+  }
   assert.match(fast,new RegExp(`data-static-route="${name}"`));
   assert.match(fast,/<style data-esa-critical>/);
   assert.doesNotMatch(fast,/<link rel="stylesheet"/);
@@ -16,7 +23,7 @@ test('all approved routes have direct asset copies, with tracking, prices and pa
 });
 test('fonts are compact, self hosted, and introduction makes no eager media request',()=>{
  for(const file of ['barlow-condensed-bold','manrope-regular','manrope-bold'])assert.ok(statSync('public/esa/assets/fonts/'+file+'.woff2').size<20000);
- assert.match(readFileSync('public/index.html','utf8'),/<video controls playsinline preload="none"[^>]*data-intro-video/);
+ assert.match(readFileSync('public/index.html','utf8'),/<video controls playsinline preload="none"[^>]*aria-label="Joshua introduces Ecom SA"/);
  assert.match(readFileSync('public/esa/app.js','utf8'),/if\(!initial\|\|main.dataset.staticRoute!==route\)main.innerHTML=/);
 });
 test('direct ad landing copy preserves canonical route and renders as HTML',()=>{

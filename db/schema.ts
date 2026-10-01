@@ -17,3 +17,12 @@ export const paymentConfiguration = sqliteTable('esa_payment_configuration', {
   attempt: text('attempt').notNull(), encryptedSecret: text('encrypted_secret'),
   webhookId: text('webhook_id'), createdAt: integer('created_at').notNull(),
 });
+export const salesLeads = sqliteTable('esa_sales_leads', {
+  id: text('id').primaryKey(), kind: text('kind').notNull(),
+  name: text('name').notNull(), email: text('email').notNull(), phone: text('phone').notNull(),
+  stage: text('stage').notNull(), budget: text('budget').notNull(), notes: text('notes').notNull(),
+  marketingConsent: integer('marketing_consent').notNull(), consentVersion: text('consent_version').notNull(),
+  eventAt: text('event_at'), attribution: text('attribution').notNull(),
+  ipHash: text('ip_hash').notNull(), createdAt: integer('created_at').notNull(),
+  status: text('status').notNull().default('new'),
+}, table => [index('esa_leads_ip_created').on(table.ipHash, table.createdAt)]);

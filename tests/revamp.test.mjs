@@ -10,14 +10,20 @@ test('Public revamp routes return the approved content with working internal des
     const html=await response.text();assert.equal((html.match(/<h1[ >]/g)||[]).length,1,path);
     assert.ok(!html.includes('DRAFT DISCLOSURES'),path);assert.ok(!html.includes('PROPOSAL · NOT LIVE'),path);
     assert.ok(!html.includes('href="#checkout-'),path);assert.ok(!html.includes('/esa//esa/'),path);
-    assert.match(html,/facebook-domain-verification/);assert.match(html,/src="\/esa\/app.js\?v=20260924-express"/);
-    assert.match(html,/href="\/esa\/mobile.css\?v=20260924-express"/);
-    assert.match(html,new RegExp('https://joinecomsa.co.za'+path.replaceAll('/','\\/')));
+    assert.match(html,/facebook-domain-verification/);
+    if (['/','/done-for-you'].includes(path)) {
+      assert.match(html,/src="\/esa\/growth\/site.js\?v=20261001"/);
+      assert.match(html,/From R15,000|R15,000/);
+    } else {
+      assert.match(html,/src="\/esa\/app.js\?v=20260924-express"/);
+      assert.match(html,/href="\/esa\/mobile.css\?v=20260924-express"/);
+      assert.match(html,new RegExp('https://joinecomsa.co.za'+path.replaceAll('/','\\/')));
+    }
   }
-  const home=await(await request('/')).text();assert.match(home,/Community <em>wins/);assert.match(home,/Know your next step/);assert.match(home,/\/esa\/media\/ecom-sa-intro-light.mp4/);assert.match(home,/poster="\/esa\/media\/ecom-sa-intro-poster.jpg"/);assert.doesNotMatch(home,/<video[^>]*autoplay/);
+  const home=await(await request('/')).text();assert.match(home,/Real stores\. Real work/);assert.match(home,/Shopify store builds/);assert.match(home,/\/esa\/media\/ecom-sa-intro-light.mp4/);assert.match(home,/poster="\/esa\/media\/ecom-sa-intro-poster.jpg"/);assert.doesNotMatch(home,/<video[^>]*autoplay/);
 });
-test('Homepage uses live community pricing without changing the Mastermind ad destination',async()=>{
-  const home=await(await request('/')).text();
+test('Preserved community-era page keeps live pricing and the Mastermind ad destination',async()=>{
+  const home=await(await request('/esa/home.txt')).text();
   assert.match(home,/<a class="header-cta" href="\/checkout\/community\/">Get Community Access/);
   assert.match(home,/Get Community Access — <span data-tier-price="community">/);
   assert.doesNotMatch(home,/Not ready\? Start with a live Mastermind/);
@@ -38,8 +44,8 @@ test('Historical links preserve campaign parameters and route to the new Masterm
   assert.equal((await request('/','POST')).status,405);
   assert.equal((await request('/','HEAD')).status,200);
 });
-test('Homepage offers direct WhatsApp and a call to the existing owner number',async()=>{
-  const home=await(await request('/')).text();
+test('Preserved community-era page retains direct WhatsApp and the owner number',async()=>{
+  const home=await(await request('/esa/home.txt')).text();
   const match=home.match(/class="cta secondary whatsapp-direct" href="([^"]+)"/);
   assert.ok(match);const url=new URL(match[1]);assert.equal(url.origin,'https://wa.me');assert.equal(url.pathname,'/27812705358');
   assert.equal(url.searchParams.get('text'),'Hi Joshua, I saw Ecom SA and want to start an online store. Can we chat?');

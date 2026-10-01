@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {build} from 'esbuild';
+import worker from '../dist/server/index.js';
+
+await build({entryPoints:['worker/sales-leads.ts'],bundle:true,platform:'node',format:'esm',outfile:'.wrangler/growth-leads-test.mjs'});
+const {handleSalesLead,nextWebinar}=await import('../.wrangler/growth-leads-test.mjs');
+const database=new DatabaseSync(':memory:');
+database.exec(readFileSync('drizzle/0003_secret_karma.sql','utf8'));
+const db = {
+ prepare(sql) {
+  return {
+   bind(...values) {
+    return {
+     async run() {
+      const r = database.prepare(sql).run(...values);
+      return {meta:{changes:Number(r.changes)}};
+     },
+    };
+   },
+  };
+ },
+};
+const env={ASSETS:{async fetch(req){try{return new Response(readFileSync('public'+new URL(req.url).pathname));}catch{return new Response('Not found',{status:404});}}},ESA_REVAMP_ENABLED:'true'};
+const payload={kind:'consultation',name:'Test Applicant',email:'qa@example.test',phone:'+27820000000',stage:'idea',budget:'15-20',notes:'Test',contactConsent:true,marketingConsent:false};
+const request=(value=payload,origin='https://joinecomsa.co.za',ip='test-a')=>new Request('https://joinecomsa.co.za/api/sales-leads',{method:'POST',headers:{origin,'content-type':'application/json','cf-connecting-ip':ip},body:JSON.stringify(value)});
+test('Webinar schedule is Tuesday 19:00 SAST and rolls over when the session starts',()=>{
+ assert.equal(nextWebinar(new Date('2026-10-01T10:00:00Z')),'2026-10-06T17:00:00.000Z');
+ assert.equal(nextWebinar(new Date('2026-10-06T16:59:59Z')),'2026-10-06T17:00:00.000Z');
+ assert.equal(nextWebinar(new Date('2026-10-06T17:00:00Z')),'2026-10-13T17:00:00.000Z');
+});
+test('Consultation saves a durable enquiry, optional marketing and bounded campaign attribution',async()=>{
+ const r=await handleSalesLead(request({...payload,attribution:{utm_source:'meta',unexpected:'ignored'}}),db);assert.equal(r.status,201);const value=await r.json();
+ const row=database.prepare('SELECT * FROM esa_sales_leads WHERE id=?').get(value.id);
+ assert.equal(row.email,'qa@example.test');assert.equal(row.marketing_consent,0);assert.equal(row.event_at,null);assert.deepEqual(JSON.parse(row.attribution),{utm_source:'meta'});assert.equal(row.ip_hash.length,64);
+});
+test('Webinar registration stores a session and explicit opt-in without requiring a build budget',async()=>{
+ const r=await handleSalesLead(request({...payload,kind:'webinar',stage:'',budget:'',marketingConsent:true}),db);assert.equal(r.status,201);const value=await r.json();assert.ok(value.eventAt);assert.equal(database.prepare('SELECT marketing_consent FROM esa_sales_leads WHERE id=?').get(value.id).marketing_consent,1);
+});
+test('Bad origin, missing consent, invalid inputs, oversized bodies and honeypots are rejected',async()=>{
+ assert.equal((await handleSalesLead(request(payload,'https://evil.test'),db)).status,403);
+ for(const change of [{contactConsent:false},{email:'invalid'},{phone:'abc'},{budget:'free'},{website:'spam'}])assert.equal((await handleSalesLead(request({...payload,...change}),db)).status,400);
+ assert.equal((await handleSalesLead(request({...payload,notes:'x'.repeat(9000)}),db)).status,413);
+ assert.equal((await handleSalesLead(new Request('https://joinecomsa.co.za/api/sales-leads'),db)).status,405);
+});
+test('Database quota rejects the ninth submission from one daily network hash',async()=>{
+ for(let i=0;i<8;i++)assert.equal((await handleSalesLead(request(payload,'https://joinecomsa.co.za','quota-ip'),db)).status,201);
+ assert.equal((await handleSalesLead(request(payload,'https://joinecomsa.co.za','quota-ip'),db)).status,429);
+});
+test('Premium routes work on both domains and preserve legacy checkouts',async()=>{
+ for(const domain of ['https://joinecomsa.co.za','https://ecomsa.store'])for(const path of ['/','/store-build/','/done-for-you','/webinar/','/growth-privacy/']){
+  const r=await worker.fetch(new Request(domain+path),env,{});assert.equal(r.status,200);const html=await r.text();assert.equal((html.match(/<h1[ >]/g)||[]).length,1);assert.match(html,/track.js\?v=20260927/);assert.doesNotMatch(html,/autoplay/);
+ }
+ for(const path of ['/checkout/community/','/checkout/store/','/checkout/complete/'])assert.equal((await worker.fetch(new Request('https://joinecomsa.co.za'+path),env,{})).status,200);
+});

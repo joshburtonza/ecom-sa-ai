@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-const before=path=>execFileSync('git',['show','d2ad141:'+path],{encoding:'utf8',maxBuffer:10000000});
+const before=path=>execFileSync('git',['show','3d03d404e744209848c9ed015130f8e3df4a597c:'+path],{encoding:'utf8',maxBuffer:10000000});
 test('ICP copy preserves videos, tracking, pricing hooks, links and checkout fields',()=>{
  for(const name of readdirSync('public/esa').filter(f=>f.endsWith('.txt'))){
   const path='public/esa/'+name,old=before(path),next=readFileSync(path,'utf8');

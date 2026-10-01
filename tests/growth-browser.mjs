@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const {chromium}=require('C:/Users/User/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const browser=await chromium.launch({channel:'msedge',headless:true});
+try{
+ const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/esa/track.js*',r=>r.fulfill({body:'',contentType:'text/javascript'}));
+ await page.route('**/storefront-traffic.js*',r=>r.fulfill({body:'',contentType:'text/javascript'}));
+ await page.route('**/connect.facebook.net/**',r=>r.fulfill({body:'',contentType:'text/javascript'}));
+ for(const width of [360,390,768,1440]){
+  await page.setViewportSize({width,height:900});
+  for(const path of ['/','/store-build/','/webinar/','/growth-privacy/']){
+   await page.goto('http://127.0.0.1:4319'+path);await page.locator('h1').waitFor();
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${path} overflow ${width}`);
+   assert.equal(await page.locator('h1').count(),1);
+   assert.equal(await page.locator('video[autoplay]').count(),0);
+   for(const input of await page.locator('input:not([type=checkbox]):not([name=website]),select,textarea').all()){const box=await input.boundingBox();assert.ok(box.width>=200);}
+   for(const img of await page.locator('img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.naturalWidth>0));}
+   await page.evaluate(()=>scrollTo(0,0));
+   if(path==='/'&&[390,1440].includes(width))await page.screenshot({path:`.wrangler/growth-home-${width}.png`,fullPage:true});
+  }
+ }
+ await page.setViewportSize({width:390,height:900});await page.goto('http://127.0.0.1:4319/');
+ await page.getByRole('button',{name:'Open navigation'}).click();assert.equal(await page.locator('#mobile-nav').isVisible(),true);await page.keyboard.press('Escape');assert.equal(await page.locator('#mobile-nav').isVisible(),false);
+ await page.goto('http://127.0.0.1:4319/?utm_source=meta&utm_campaign=test');await page.locator('.hero .button').click();assert.ok(page.url().includes('utm_source=meta'));
+ await page.locator('[name=name]').fill('QA Build');await page.locator('[name=email]').fill('build@example.test');await page.locator('[name=phone]').fill('+27820000000');await page.locator('[name=stage]').selectOption('idea');await page.locator('[name=budget]').selectOption('15-20');await page.locator('[name=contactConsent]').check();
+ await page.getByRole('button',{name:'Request my consultation'}).click();await page.getByRole('button',{name:'Enquiry saved',exact:true}).waitFor();assert.match(await page.locator('.form-message').textContent(),/enquiry is saved/);
+ await page.goto('http://127.0.0.1:4319/webinar/');await page.locator('[name=name]').fill('QA Webinar');await page.locator('[name=email]').fill('webinar@example.test');await page.locator('[name=phone]').fill('+27820000000');await page.locator('[name=contactConsent]').check();await page.getByRole('button',{name:'Register free',exact:false}).click();await page.getByRole('button',{name:'Registration saved'}).waitFor();assert.ok(await page.locator('a[download="esa-webinar.ics"]').count());assert.ok(await page.getByRole('link',{name:'Invite a buddy'}).count());
+ await page.goto('http://127.0.0.1:4319/webinar/');await page.route('**/api/sales-leads',r=>r.fulfill({status:503,json:{error:'Please try again.'}}));await page.locator('[name=name]').fill('Retained Name');await page.locator('[name=email]').fill('retry@example.test');await page.locator('[name=phone]').fill('+27820000000');await page.locator('[name=contactConsent]').check();await page.getByRole('button',{name:'Register free',exact:false}).click();await page.locator('.form-message.error').waitFor();assert.equal(await page.locator('[name=name]').inputValue(),'Retained Name');assert.equal(await page.getByRole('button',{name:'Register free',exact:false}).isEnabled(),true);
+ assert.deepEqual(errors,[]);console.log('PASS 16 responsive page checks, mobile navigation, attributed build enquiry, real local webinar registration, calendar/buddy actions and retry state. No production leads or analytics emitted.');
+}finally{await browser.close();}
