@@ -15,13 +15,31 @@ try{
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${path} overflow ${width}`);
    assert.equal(await page.locator('h1').count(),1);
    assert.equal(await page.locator('video[autoplay]').count(),0);
+   if(path==='/'||path==='/store-build/'){
+    const player=await page.locator('#josh-video video').boundingBox();
+    assert.ok(player.y+player.height<900,'Primary video must fit in the opening viewport');
+    assert.ok(player.width>=width*.5,'Video should remain inspectable');
+    await page.getByRole('tab',{name:'E-commerce in SA'}).click();
+    assert.equal(await page.locator('#sa-video').isVisible(),true);
+    assert.equal(await page.locator('#josh-video').isVisible(),false);
+    await page.getByRole('tab',{name:'E-commerce in SA'}).press('ArrowLeft');
+    assert.equal(await page.locator('#josh-video').isVisible(),true);
+   }
    for(const input of await page.locator('input:not([type=checkbox]):not([name=website]),select,textarea').all()){const box=await input.boundingBox();assert.ok(box.width>=200);}
    for(const img of await page.locator('img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.naturalWidth>0));}
    await page.evaluate(()=>scrollTo(0,0));
-   if(path==='/'&&[390,1440].includes(width))await page.screenshot({path:`.wrangler/growth-home-${width}.png`,fullPage:true});
+   if([390,1440].includes(width))await page.screenshot({path:`.wrangler/growth-${path==='/'?'home':path.split('/')[1]}-${width}.png`,fullPage:true});
   }
  }
  await page.setViewportSize({width:390,height:900});await page.goto('http://127.0.0.1:4319/');
+ for(const tab of ['Meet Joshua','E-commerce in SA']){
+  await page.getByRole('tab',{name:tab,exact:false}).click();
+  const video=page.locator('[role=tabpanel]:visible video');
+  await video.evaluate(async el=>{el.muted=true;await el.play();});
+  await page.waitForFunction(()=>{const v=document.querySelector('[role=tabpanel]:not([hidden]) video');return v.readyState>=2&&v.currentTime>.3;},{},{timeout:30000});
+  assert.equal(await video.evaluate(el=>{const c=document.createElement('canvas');c.width=64;c.height=36;const ctx=c.getContext('2d');ctx.drawImage(el,0,0,64,36);const pixels=ctx.getImageData(0,0,64,36).data;return pixels.some((v,i)=>i%4!==3&&v>30);}),true,'Decoded video must not be black');
+  await video.evaluate(el=>el.pause());
+ }
  await page.getByRole('button',{name:'Open navigation'}).click();assert.equal(await page.locator('#mobile-nav').isVisible(),true);await page.keyboard.press('Escape');assert.equal(await page.locator('#mobile-nav').isVisible(),false);
  await page.goto('http://127.0.0.1:4319/?utm_source=meta&utm_campaign=test');await page.locator('.hero .button').click();assert.ok(page.url().includes('utm_source=meta'));
  await page.locator('[name=name]').fill('QA Build');await page.locator('[name=email]').fill('build@example.test');await page.locator('[name=phone]').fill('+27820000000');await page.locator('[name=stage]').selectOption('idea');await page.locator('[name=budget]').selectOption('15-20');await page.locator('[name=contactConsent]').check();

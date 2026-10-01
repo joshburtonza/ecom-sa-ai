@@ -12,7 +12,7 @@ test('Public revamp routes return the approved content with working internal des
     assert.ok(!html.includes('href="#checkout-'),path);assert.ok(!html.includes('/esa//esa/'),path);
     assert.match(html,/facebook-domain-verification/);
     if (['/','/done-for-you'].includes(path)) {
-      assert.match(html,/src="\/esa\/growth\/site.js\?v=20261001"/);
+      assert.match(html,/src="\/esa\/growth\/site.js\?v=20261001-design2"/);
       assert.match(html,/From R15,000|R15,000/);
     } else {
       assert.match(html,/src="\/esa\/app.js\?v=20260924-express"/);
