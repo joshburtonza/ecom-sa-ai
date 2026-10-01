@@ -7,7 +7,8 @@ const {chromium}=require('C:/Users/User/.cache/codex-runtimes/codex-primary-runt
 const routes={'/':'home','/community/':'community','/done-for-you':'done-for-you','/mastermind/':'mastermind','/contact/':'contact','/checkout/community/':'checkout-community','/checkout/store/':'checkout-store','/checkout/complete/':'checkout-complete','/checkout/ads/':'checkout-ads','/checkout/mastermind/':'checkout-mastermind','/checkout/mentorship/':'checkout-mentorship'};
 const server=createServer((req,res)=>{try{
  const path=new URL(req.url,'http://localhost').pathname;
- const file=routes[path]?'public/esa/'+routes[path]+'.txt':'public'+path;
+ const fastFiles={'/':'index.html','/done-for-you':'done-for-you.html'};
+ const file=routes[path]?(process.argv.includes('--fast')?'public/'+(fastFiles[path]||path.slice(1)+'index.html'):'public/esa/'+routes[path]+'.txt'):'public'+path;
  if(path.includes('..'))throw Error();
  res.setHeader('Content-Type',routes[path]?'text/html':path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.jpg')?'image/jpeg':'application/octet-stream');
  res.end(readFileSync(file));

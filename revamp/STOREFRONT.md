@@ -2,6 +2,8 @@
 
 The public revamp serves ecomsa.store and joinecomsa.co.za from this project.
 
+`revamp/build-fast-pages.mjs` runs before every build and copies the approved `.txt` pages into direct public HTML assets. These avoid the slow Worker page-dispatch path. Styles are inlined, fonts use local WOFF2, and the first render preserves the existing HTML instead of rebuilding it. Payment APIs stay on the Worker; prices remain validated by the members API. Keep the source `.txt` pages and tracking scripts as the authoritative inputs, and run `node tests/icp-mobile.mjs --fast` to check the optimized copies.
+
 - Edit `storefront.js` for members pricing, discount quotes and checkout behavior.
 - `buy-copy.json` preserves the approved four-tier copy from the members application.
 - Edit `production.js` for public routing and the existing Mastermind checkout.
