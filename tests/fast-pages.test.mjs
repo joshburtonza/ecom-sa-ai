@@ -6,7 +6,7 @@ test('all approved routes have direct asset copies, with tracking, prices and pa
  for(const [name,file] of Object.entries(targets)){
   const original=readFileSync('public/esa/'+name+'.txt','utf8'),fast=readFileSync('public/'+file,'utf8');
   if(['home','done-for-you'].includes(name)){
-   assert.match(fast,/\/esa\/growth\/site.js\?v=20261001/);
+   assert.match(fast,/\/esa\/growth\/site.js\?v=20261002-enquiry/);
    assert.match(fast,/R15,000/);assert.match(fast,/\/webinar\//);
    assert.match(fast,/<script src="\/esa\/track.js\?v=20260927" defer>/);
    assert.doesNotMatch(fast,/<link rel="stylesheet"/);

@@ -26,7 +26,7 @@ try{
     assert.equal(await page.locator('#josh-video').isVisible(),true);
    }
    for(const input of await page.locator('input:not([type=checkbox]):not([name=website]),select,textarea').all()){const box=await input.boundingBox();assert.ok(box.width>=200);}
-   for(const img of await page.locator('img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.naturalWidth>0));}
+   for(const img of await page.locator('img[src]:visible').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.naturalWidth>0));}
    await page.evaluate(()=>scrollTo(0,0));
    if([390,1440].includes(width))await page.screenshot({path:`.wrangler/growth-${path==='/'?'home':path.split('/')[1]}-${width}.png`,fullPage:true});
   }
@@ -43,7 +43,7 @@ try{
  await page.getByRole('button',{name:'Open navigation'}).click();assert.equal(await page.locator('#mobile-nav').isVisible(),true);await page.keyboard.press('Escape');assert.equal(await page.locator('#mobile-nav').isVisible(),false);
  await page.goto('http://127.0.0.1:4319/?utm_source=meta&utm_campaign=test');await page.locator('.hero .button').click();assert.ok(page.url().includes('utm_source=meta'));
  await page.locator('[name=name]').fill('QA Build');await page.locator('[name=email]').fill('build@example.test');await page.locator('[name=phone]').fill('+27820000000');await page.locator('[name=stage]').selectOption('idea');await page.locator('[name=budget]').selectOption('15-20');await page.locator('[name=contactConsent]').check();
- await page.getByRole('button',{name:'Request my consultation'}).click();await page.getByRole('button',{name:'Enquiry saved',exact:true}).waitFor();assert.match(await page.locator('.form-message').textContent(),/enquiry is saved/);
+ await page.getByRole('button',{name:'Send my details'}).click();await page.getByRole('button',{name:'Enquiry saved',exact:true}).waitFor();assert.match(await page.locator('.form-message').textContent(),/enquiry is saved/);
  await page.goto('http://127.0.0.1:4319/webinar/');await page.locator('[name=name]').fill('QA Webinar');await page.locator('[name=email]').fill('webinar@example.test');await page.locator('[name=phone]').fill('+27820000000');await page.locator('[name=contactConsent]').check();await page.getByRole('button',{name:'Register free',exact:false}).click();await page.getByRole('button',{name:'Registration saved'}).waitFor();assert.ok(await page.locator('a[download="esa-webinar.ics"]').count());assert.ok(await page.getByRole('link',{name:'Invite a buddy'}).count());
  await page.goto('http://127.0.0.1:4319/webinar/');await page.route('**/api/sales-leads',r=>r.fulfill({status:503,json:{error:'Please try again.'}}));await page.locator('[name=name]').fill('Retained Name');await page.locator('[name=email]').fill('retry@example.test');await page.locator('[name=phone]').fill('+27820000000');await page.locator('[name=contactConsent]').check();await page.getByRole('button',{name:'Register free',exact:false}).click();await page.locator('.form-message.error').waitFor();assert.equal(await page.locator('[name=name]').inputValue(),'Retained Name');assert.equal(await page.getByRole('button',{name:'Register free',exact:false}).isEnabled(),true);
  assert.deepEqual(errors,[]);console.log('PASS 16 responsive page checks, mobile navigation, attributed build enquiry, real local webinar registration, calendar/buddy actions and retry state. No production leads or analytics emitted.');

@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const {chromium}=require('C:/Users/User/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const browser=await chromium.launch({channel:'msedge',headless:true});
+try{
+ const page=await browser.newPage(),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/esa/track.js*',r=>r.fulfill({body:''}));
+ await page.route('**/storefront-traffic.js*',r=>r.fulfill({body:''}));
+ await page.route('**/connect.facebook.net/**',r=>r.fulfill({body:''}));
+ for(const width of [360,390,768,1440]){
+  await page.setViewportSize({width,height:900});
+  await page.goto('http://127.0.0.1:4319/store-build/');
+  const url=page.url();let navigations=0;
+  const navigation=()=>navigations++;page.on('framenavigated',navigation);
+  await page.locator('.hero [data-open-consultation]').click();
+  assert.equal(await page.locator('#consultation-dialog').evaluate(el=>el.open),true);
+  assert.equal(page.url(),url);assert.equal(navigations,0);page.off('framenavigated',navigation);
+  assert.equal(await page.locator('#apply').count(),1);
+  await page.locator('[name=name]').fill('Retained enquiry');
+  await page.screenshot({path:`.wrangler/enquiry-modal-${width}.png`});
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#consultation-dialog').evaluate(el=>el.open),false);
+  await page.locator('.hero [data-open-consultation]').click();
+  assert.equal(await page.locator('[name=name]').inputValue(),'Retained enquiry');
+  await page.getByRole('button',{name:'Close enquiry'}).click();
+  assert.equal(await page.locator('.result-item').count(),18);
+  assert.equal(await page.locator('.result-item:visible').count(),7);
+  await page.locator('[data-proof-index="0"]').first().click();
+  assert.equal(await page.locator('[data-proof-position]').textContent(),'1 / 18');
+  await page.locator('[data-proof-image]').evaluate(el=>el.decode());
+  assert.ok(await page.locator('[data-proof-image]').evaluate(el=>el.naturalWidth>0));
+  await page.screenshot({path:`.wrangler/proof-modal-${width}.png`});
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator('[data-proof-position]').textContent(),'2 / 18');
+  await page.keyboard.press('Escape');
+  await page.locator('.proof-more summary').click();
+  assert.equal(await page.locator('.result-item:visible').count(),18);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ }
+ await page.goto('http://127.0.0.1:4319/store-build/?utm_source=meta#apply');
+ assert.equal(await page.locator('#consultation-dialog').evaluate(el=>el.open),true);
+ const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:900}});
+ await nojs.goto('http://127.0.0.1:4319/store-build/');
+ await nojs.locator('.hero .button').click();
+ assert.ok(nojs.url().endsWith('#apply'));assert.equal(await nojs.locator('#apply').isVisible(),true);
+ assert.deepEqual(errors,[]);
+ console.log('PASS instant no-navigation enquiry, single retained form, close/reopen, deep links, no-JS fallback, 18 proofs / 7 people, lightbox keyboard and four responsive widths.');
+}finally{await browser.close();}

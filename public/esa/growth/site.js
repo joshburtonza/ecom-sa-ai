@@ -1,5 +1,30 @@
 (function(){
   'use strict';
+  var consultation=document.getElementById('consultation-dialog'),enquiry=document.getElementById('apply');
+  if(consultation&&enquiry&&consultation.showModal){
+    var marker=document.createComment('Inline enquiry fallback'),opener,oldOverflow;
+    enquiry.before(marker);
+    function openConsultation(trigger){if(consultation.open)return;opener=trigger;oldOverflow=document.body.style.overflow;consultation.querySelector('[data-consultation-slot]').appendChild(enquiry);consultation.showModal();document.body.style.overflow='hidden';enquiry.querySelector('h3').focus({preventScroll:true});}
+    document.querySelectorAll('[data-open-consultation]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();openConsultation(a);});});
+    consultation.querySelector('[data-close-consultation]').addEventListener('click',function(){consultation.close();});
+    consultation.addEventListener('close',function(){marker.after(enquiry);document.body.style.overflow=oldOverflow;if(opener)opener.focus({preventScroll:true});});
+    consultation.addEventListener('click',function(e){var r=consultation.getBoundingClientRect();if(e.target===consultation&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))consultation.close();});
+    if(location.hash==='#apply')openConsultation(null);
+    window.addEventListener('hashchange',function(){if(location.hash==='#apply')openConsultation(null);});
+  }
+  var proof=document.getElementById('proof-dialog');
+  if(proof&&proof.showModal){
+    var results=[],proofIndex=0,proofOpener,proofOverflow;
+    document.querySelectorAll('.result-item').forEach(function(item){var a=item.querySelector('[data-proof-index]'),img=item.querySelector('img');results[Number(a.dataset.proofIndex)]={src:img.getAttribute('src'),alt:img.alt,title:item.querySelector('.result-heading').textContent};});
+    function showProof(index){proofIndex=(index+results.length)%results.length;var result=results[proofIndex],img=proof.querySelector('[data-proof-image]');img.src=result.src;img.alt=result.alt;proof.querySelector('[data-proof-title]').textContent=result.title;proof.querySelector('[data-proof-caption]').textContent=result.alt;proof.querySelector('[data-proof-position]').textContent=(proofIndex+1)+' / '+results.length;}
+    document.querySelectorAll('[data-proof-index]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();proofOpener=a;showProof(Number(a.dataset.proofIndex));proofOverflow=document.body.style.overflow;document.body.style.overflow='hidden';proof.showModal();});});
+    proof.querySelector('[data-close-proof]').addEventListener('click',function(){proof.close();});
+    proof.querySelector('[data-proof-prev]').addEventListener('click',function(){showProof(proofIndex-1);});
+    proof.querySelector('[data-proof-next]').addEventListener('click',function(){showProof(proofIndex+1);});
+    proof.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showProof(proofIndex+(e.key==='ArrowRight'?1:-1));}});
+    proof.addEventListener('close',function(){document.body.style.overflow=proofOverflow;proofOpener.focus({preventScroll:true});});
+    proof.addEventListener('click',function(e){var r=proof.getBoundingClientRect();if(e.target===proof&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))proof.close();});
+  }
   if(location.pathname==='/'&&/^#payment-(return|cancelled|failed)-[0-9a-f-]+$/i.test(location.hash)){location.replace('/checkout/community/'+location.search+location.hash);return;}
   if(!window.fbq){var n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments);};if(!window._fbq)window._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];var s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(s);n('init','2082331702411905');n('track','PageView');}
   if(location.pathname.includes('store-build')||location.pathname.includes('done-for-you'))window.fbq('track','ViewContent',{content_name:'Premium store build',content_category:'service'});

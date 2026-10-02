@@ -1,4 +1,5 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {expandedProof} from './member-proof.mjs';
 
 const css=readFileSync('public/esa/growth/site.css','utf8').replace(/url\('([^']+\.woff2)'\)/g,(_,path)=>`url('data:font/woff2;base64,${readFileSync('public'+path).toString('base64')}')`);
 const arrow='<span aria-hidden="true">&#8599;</span>';
@@ -21,13 +22,43 @@ const businessHome=home
  .replace('Get a store-build quote','Get a business-setup quote')
  .replace('Your store. Your ownership.','Your business. Your ownership.')
  .replace('Real stores. Real work.','Real businesses. Real work.');
-for(const [name,body,title,path] of [['home',businessHome,'Online Business Setup | Ecom SA','/'],['store-build',store,'Done-for-you Shopify Builds from R15,000 | Ecom SA','/store-build/'],['webinar',webinar,'Free Tuesday E-commerce Webinar | Ecom SA','/webinar/'],['privacy',privacy,'Enquiry Privacy | Ecom SA','/growth-privacy/']]){
+const businessStore=store
+ .replace('Your store.<br> Our build team.','Your online business.<br> Our team behind you.')
+ .replace('A Shopify store you understand and can operate. Clear scope. A proper review. A handover that makes sense.','Have the ambition, but not the time to figure out every step? Talk to ESA about the setup, launch and support your online business needs.')
+ .replace('Done-for-you Shopify','Done-for-you business setup')
+ .replace('Store builds from','Business setup from')
+ .replace('Request a consultation','Plan my business')
+ .replace('href="#apply"','href="#apply" data-open-consultation aria-haspopup="dialog"')
+ .replace('Your store. Your ownership. No payment to enquire.','Your business. Your ownership. No payment to enquire.')
+ .replace('Let us figure out the right build','Your ambition. A practical launch plan.')
+ .replace('Tell us where<br>you want to go.','More than a website.<br>A plan to get moving.')
+ .replace('Builds start at <strong>R15,000</strong>. We agree the deliverables, price and timeline before you pay.','Business setup starts at <strong>R15,000</strong>. Tell us what you want to build. We will discuss your next steps, responsibilities and costs before you commit.')
+ .replace('Built around your business','Start with the business, not the theme')
+ .replace('Agree your theme, pages, product count, payments, delivery setup and integrations.','Discuss your products, customers and starting budget. Then agree the setup your business needs, including its storefront, checkout and delivery arrangements.')
+ .replace('Reviewed with you','Get the launch work defined')
+ .replace('Check the agreed work together, including mobile shopping and the handover.','Discuss product creative, Meta advertising and how you will track performance. Your quote sets out which launch services are included and who handles each step.')
+ .replace('Clear on what is separate','Know what happens after launch')
+ .replace('Shopify, domains, apps, stock, fulfilment and ad spend are separate. Ad management and consulting require their own agreed scope.','Discuss ongoing creative, ad management and weekly performance reporting if you need the team involved after launch. Ongoing work is separately scoped and priced; Shopify, domains, apps, stock, fulfilment and ad spend are extra.')
+ .replace('Tell us about your build','Let\'s plan your online business')
+ .replace('We will discuss fit and scope before you pay.','Share your details. The ESA team will follow up to discuss fit, scope and next steps. This is an enquiry, not a confirmed appointment.')
+ .replace('Store-build budget','Business setup budget')
+ .replace('Request my consultation','Send my details')
+ .replace(proof,expandedProof())
+ .replace('A build you understand.<br>A store you can operate.','A clear launch.<br>A business you can operate.');
+const consultationDialog=`<dialog id="consultation-dialog" class="consultation-dialog" aria-labelledby="consultation-title"><div class="dialog-top"><span>Your business enquiry</span><button type="button" data-close-consultation aria-label="Close enquiry" title="Close enquiry">&#215;</button></div><div data-consultation-slot></div></dialog>`;
+const proofDialog=`<dialog id="proof-dialog" class="proof-dialog" aria-label="Member result screenshot"><div class="dialog-top"><strong data-proof-title>Member result</strong><button type="button" data-close-proof aria-label="Close screenshot" title="Close screenshot">&#215;</button></div><img data-proof-image alt=""><p data-proof-caption></p><div class="proof-navigation"><button type="button" data-proof-prev aria-label="Previous screenshot" title="Previous screenshot">&#8592;</button><span data-proof-position></span><button type="button" data-proof-next aria-label="Next screenshot" title="Next screenshot">&#8594;</button></div></dialog>`;
+for(const [name,body,title,path] of [['home',businessHome,'Online Business Setup | Ecom SA','/'],['store-build',businessStore,'Online Business Setup from R15,000 | Ecom SA','/store-build/'],['webinar',webinar,'Free Tuesday E-commerce Webinar | Ecom SA','/webinar/'],['privacy',privacy,'Enquiry Privacy | Ecom SA','/growth-privacy/']]){
  const html=`<!doctype html><html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><meta name="description" content="Done-for-you Shopify store builds from R15,000, with a clear scope and handover. Join ESA's free Tuesday webinar, 19:00–21:00 SAST."><link rel="canonical" href="https://joinecomsa.co.za${path}"><link rel="icon" href="/favicon.png"><meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b"><meta property="og:image" content="https://joinecomsa.co.za/og.png"><style>${css}</style><script src="/esa/growth/site.js?v=20261001-design2" defer></script><script src="/esa/track.js?v=20260927" defer></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer></script></head><body>${nav}<main id="content" tabindex="-1">${body}</main>${footer}</body></html>`;
  let premiumHtml=html.replaceAll('href="/community/"','href="https://ecomsa.store/community/"');
- if(name==='home')premiumHtml=premiumHtml
+ if(name==='home'||name==='store-build')premiumHtml=premiumHtml
   .replace('Done-for-you Shopify store builds from R15,000, with a clear scope and handover.','Done-for-you online business setup from R15,000, with a clear scope and handover.')
   .replaceAll('>Store builds</a>','>Business setup</a>')
   .replace('Discuss my build','Discuss my business');
+ premiumHtml=premiumHtml.replace('site.js?v=20261001-design2','site.js?v=20261002-enquiry');
+ if(name==='store-build')premiumHtml=premiumHtml
+  .replace('href="/store-build/#apply"','href="#apply" data-open-consultation aria-haspopup="dialog"')
+  .replace('<h3>Let\'s plan your online business</h3>','<h3 id="consultation-title" tabindex="-1">Let\'s plan your online business</h3>')
+  .replace('</main>',`</main>${consultationDialog}${proofDialog}`);
  writeFileSync(`public/esa/growth/${name}.html`,premiumHtml);
  const paths={home:'public/index.html','store-build':'public/store-build/index.html',webinar:'public/webinar/index.html',privacy:'public/growth-privacy/index.html'};
  mkdirSync(paths[name].slice(0,paths[name].lastIndexOf('/')),{recursive:true});writeFileSync(paths[name],premiumHtml);
