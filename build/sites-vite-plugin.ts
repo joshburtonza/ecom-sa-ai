@@ -40,6 +40,17 @@ export function sites(): Plugin {
           recursive: true,
         });
       }
+      // Sites serves matching assets before invoking the Worker. Domain-specific
+      // pages must resolve through the Worker, then fetch their /esa copies.
+      const routedPages = [
+        'index.html', 'done-for-you.html', 'community/index.html',
+        'mastermind/index.html', 'contact/index.html', 'terms/index.html',
+        'store-build/index.html', 'webinar/index.html', 'growth-privacy/index.html',
+        ...['community','mastermind','mentorship','store','complete','ads'].map(tier => `checkout/${tier}/index.html`),
+      ];
+      for (const path of routedPages) {
+        await rm(resolve(root, 'dist', 'client', path), { force: true });
+      }
     },
   };
 }
