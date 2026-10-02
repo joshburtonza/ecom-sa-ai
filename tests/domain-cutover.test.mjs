@@ -29,7 +29,8 @@ test('new and old sales hosts serve pages directly; www preserves campaign param
   for(const origin of [primary,legacy])for(const path of ['/','/mastermind/','/checkout/community/','/checkout/mastermind/']){
     const r=await worker.fetch(new Request(origin+path),{ESA_REVAMP_ENABLED:'true',ASSETS:assets},{waitUntil(){}});
     assert.equal(r.status,200);assert.equal(r.headers.get('location'),null);
-    assert.ok((await r.text()).includes(`rel="canonical" href="${primary}${path}"`));
+    const canonical=origin===legacy?legacy:primary;
+    assert.ok((await r.text()).includes(`rel="canonical" href="${canonical}${path}"`));
   }
   const r=await worker.fetch(new Request('https://www.joinecomsa.co.za/mastermind/?utm_source=fb&fbclid=fixture'),{},{});
   assert.equal(r.status,308);assert.equal(r.headers.get('location'),primary+'/mastermind/?utm_source=fb&fbclid=fixture');

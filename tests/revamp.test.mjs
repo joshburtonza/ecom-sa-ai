@@ -10,17 +10,17 @@ test('Public revamp routes return the approved content with working internal des
     const html=await response.text();assert.equal((html.match(/<h1[ >]/g)||[]).length,1,path);
     assert.ok(!html.includes('DRAFT DISCLOSURES'),path);assert.ok(!html.includes('PROPOSAL · NOT LIVE'),path);
     assert.ok(!html.includes('href="#checkout-'),path);assert.ok(!html.includes('/esa//esa/'),path);
-    assert.match(html,/facebook-domain-verification/);
-    if (['/','/done-for-you'].includes(path)) {
-      assert.match(html,/src="\/esa\/growth\/site.js\?v=20261001-design2"/);
-      assert.match(html,/From R15,000|R15,000/);
+    if (path==='/') {
+      assert.match(html,/src="\/esa\/growth\/site.js\?v=20261002-split"/);
+      assert.match(html,/data-community-price/);
     } else {
-      assert.match(html,/src="\/esa\/app.js\?v=20260924-express"/);
-      assert.match(html,/href="\/esa\/mobile.css\?v=20260924-express"/);
-      assert.match(html,new RegExp('https://joinecomsa.co.za'+path.replaceAll('/','\\/')));
+      assert.match(html,/facebook-domain-verification/);
+      assert.match(html,/src="\/esa\/app.js\?v=20261001-speed"/);
+      assert.match(html,/<style data-esa-critical>/);
+      assert.match(html,new RegExp('https://ecomsa.store'+path.replaceAll('/','\\/')));
     }
   }
-  const home=await(await request('/')).text();assert.match(home,/Real stores\. Real work/);assert.match(home,/Your Shopify store\.<br> Built for you\./);assert.ok(home.indexOf('Get a store-build quote')<home.indexOf('class="watch"'));assert.match(home,/\/esa\/media\/ecom-sa-intro-light.mp4/);assert.match(home,/poster="\/esa\/media\/ecom-sa-intro-poster.jpg"/);assert.doesNotMatch(home,/<video[^>]*autoplay/);
+  const home=await(await request('/')).text();assert.match(home,/Real stores\. Real work/);assert.match(home,/Start your online business/);assert.ok(home.indexOf('Explore the community')<home.indexOf('class="watch"'));assert.match(home,/\/esa\/media\/ecom-sa-intro-light.mp4/);assert.match(home,/poster="\/esa\/media\/ecom-sa-intro-poster.jpg"/);assert.doesNotMatch(home,/<video[^>]*autoplay/);
 });
 test('Preserved community-era page keeps live pricing and the Mastermind ad destination',async()=>{
   const home=await(await request('/esa/home.txt')).text();

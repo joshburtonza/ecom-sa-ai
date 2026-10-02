@@ -49,9 +49,25 @@ test('Database quota rejects the ninth submission from one daily network hash',a
  for(let i=0;i<8;i++)assert.equal((await handleSalesLead(request(payload,'https://joinecomsa.co.za','quota-ip'),db)).status,201);
  assert.equal((await handleSalesLead(request(payload,'https://joinecomsa.co.za','quota-ip'),db)).status,429);
 });
-test('Premium routes work on both domains and preserve legacy checkouts',async()=>{
- for(const domain of ['https://joinecomsa.co.za','https://ecomsa.store'])for(const path of ['/','/store-build/','/done-for-you','/webinar/','/growth-privacy/']){
+test('Premium routes work on the premium domain and preserve legacy checkouts',async()=>{
+ for(const domain of ['https://joinecomsa.co.za'])for(const path of ['/','/store-build/','/done-for-you','/webinar/','/growth-privacy/']){
   const r=await worker.fetch(new Request(domain+path),env,{});assert.equal(r.status,200);const html=await r.text();assert.equal((html.match(/<h1[ >]/g)||[]).length,1);assert.match(html,/track.js\?v=20260927/);assert.doesNotMatch(html,/autoplay/);
  }
  for(const path of ['/checkout/community/','/checkout/store/','/checkout/complete/'])assert.equal((await worker.fetch(new Request('https://joinecomsa.co.za'+path),env,{})).status,200);
+});
+test('Affordable host has its own homepage, starter offers and unchanged checkouts',async()=>{
+ for(const path of ['/','/community/','/done-for-you','/done-for-you/','/checkout/store/','/checkout/complete/','/checkout/community/']){
+  const r=await worker.fetch(new Request('https://ecomsa.store'+path+'?fbclid=test'),env,{});
+  assert.equal(r.status,200);const html=await r.text();assert.match(html,/rel="canonical" href="https:\/\/ecomsa.store/);
+  assert.match(html,/track.js\?v=20260927/);
+  if(path==='/')assert.match(html,/Start your online business/);
+  if(path==='/done-for-you')assert.match(html,/R2,500/);
+ }
+ for(const path of ['/store-build/','/webinar/']){
+  const r=await worker.fetch(new Request('https://ecomsa.store'+path+'?utm_source=fb&fbclid=test'),env,{});
+  assert.equal(r.status,307);assert.equal(r.headers.get('location'),'https://joinecomsa.co.za'+path+'?utm_source=fb&fbclid=test');
+ }
+ const r=await worker.fetch(new Request('https://ecomsa.store/',{method:'POST'}),env,{});assert.equal(r.status,405);
+ const sitemap=await(await worker.fetch(new Request('https://ecomsa.store/sitemap.xml'),env,{})).text();assert.match(sitemap,/https:\/\/ecomsa.store\/done-for-you/);assert.doesNotMatch(sitemap,/joinecomsa.co.za|checkout/);
+ const www=await worker.fetch(new Request('https://www.ecomsa.store/?fbclid=preserved'),env,{});assert.equal(www.headers.get('location'),'https://ecomsa.store/?fbclid=preserved');
 });

@@ -4,6 +4,7 @@ import handler from "vinext/server/app-router-entry";
 import { handlePayments, type PaymentEnv } from './payments';
 import { PRIMARY_ORIGIN, isSalesOrigin } from './site-origins';
 import { handleSalesLead } from './sales-leads';
+import { affordablePage } from './website-routes';
 
 // ── ESA Mastermind funnel proxy ─────────────────────────────────────────────
 // The booking funnel is a separate Next.js app (clients/ecom-sa/funnel)
@@ -208,6 +209,9 @@ const worker = {
       url.hostname === "localhost" ||
       url.hostname === "127.0.0.1" ||
       url.hostname === "[::1]";
+    if (url.hostname === 'www.ecomsa.store') {
+      return Response.redirect(new URL(url.pathname+url.search,'https://ecomsa.store').href,308);
+    }
     if (!isLocalDevelopment && !isSalesOrigin(url.origin)) {
       return Response.redirect(
         new URL(url.pathname + url.search, CANONICAL_ORIGIN).toString(),
@@ -217,6 +221,21 @@ const worker = {
 
     // Premium marketing pages share the current payment and membership systems.
     if (url.pathname === '/api/sales-leads') return handleSalesLead(request, env.DB);
+    if (env.ESA_REVAMP_ENABLED === 'true') {
+      const page = affordablePage(url);
+      if (page) {
+        if (!['GET','HEAD'].includes(request.method)) return new Response('Method not allowed',{status:405,headers:{allow:'GET, HEAD'}});
+        const asset = await env.ASSETS.fetch(new Request(new URL('/esa/affordable/'+page+'.html',request.url)));
+        const headers = new Headers(asset.headers);
+        headers.set('content-type','text/html; charset=utf-8');
+        headers.set('cache-control','public, max-age=0, must-revalidate');
+        headers.delete('content-disposition');
+        return new Response(request.method === 'HEAD' ? null : asset.body,{status:asset.status,headers});
+      }
+      if (url.hostname === 'ecomsa.store' && ['/store-build','/store-build/','/webinar','/webinar/','/growth-privacy/'].includes(url.pathname)) {
+        return Response.redirect(new URL(url.pathname+url.search,'https://joinecomsa.co.za').href,307);
+      }
+    }
     const growthPages: Record<string,string> = {'/':'home','/done-for-you':'store-build','/store-build/':'store-build','/webinar/':'webinar','/growth-privacy/':'privacy'};
     const growthAliases: Record<string,string> = {'/store-build':'/store-build/','/webinar':'/webinar/','/done-for-you/':'/done-for-you'};
     if (growthAliases[url.pathname]) return Response.redirect(new URL(growthAliases[url.pathname] + url.search,url.origin).href,308);
@@ -243,7 +262,12 @@ const worker = {
         return new Response(request.method==='HEAD'?null:asset.body,{status:asset.status,headers});
       }
       if(url.pathname.startsWith('/esa/'))return env.ASSETS.fetch(request);
-      if(url.pathname==='/sitemap.xml')return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys({...pages,...growthPages}).filter(p=>!p.startsWith('/checkout/')&&p!=='/done-for-you').map(p=>'<url><loc>'+CANONICAL_ORIGIN+p+'</loc></url>').join('')+'</urlset>',{headers:{'content-type':'application/xml'}});
+      if(url.pathname==='/sitemap.xml') {
+        const affordable=url.hostname==='ecomsa.store';
+        const routes=affordable?pages:{...pages,...growthPages};
+        const origin=affordable?url.origin:CANONICAL_ORIGIN;
+        return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(routes).filter(p=>!p.startsWith('/checkout/')).map(p=>'<url><loc>'+origin+p+'</loc></url>').join('')+'</urlset>',{headers:{'content-type':'application/xml'}});
+      }
     }
 
     if (url.pathname === "/webinars" || url.pathname.startsWith("/webinars/")) {

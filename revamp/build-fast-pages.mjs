@@ -20,6 +20,10 @@ for(const [route,path] of Object.entries(pages)){
  html=html.replace(/(<video[^>]*data-intro-video[^>]*>)/g,m=>m.replace('preload="metadata"','preload="none"'));
  html=html.replace(/(<img[^>]*src="\/esa\/assets\/shopify-proof.png"[^>]*)(>)/,'$1 loading="lazy" decoding="async"$2');
  const file='public/'+path;mkdirSync(dirname(file),{recursive:true});writeFileSync(file,html);
+ // Keep optimized legacy offers independently addressable after premium generation.
+ const affordable=html.replaceAll('https://joinecomsa.co.za','https://ecomsa.store');
+ mkdirSync('public/esa/affordable',{recursive:true});
+ writeFileSync('public/esa/affordable/'+route+'.html',affordable);
  if(route==='community')writeFileSync('public/esa/community-landing.htm',html);
 }
 console.log('Prepared 12 direct static pages with inline styles; approved source pages and track.js unchanged.');
