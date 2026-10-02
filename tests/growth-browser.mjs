@@ -18,7 +18,7 @@ try{
    if(path==='/'||path==='/store-build/'){
     const player=await page.locator('#josh-video video').boundingBox();
     assert.ok(player.y+player.height<900,'Primary video must fit in the opening viewport');
-    assert.ok(player.width>=width*.5,'Video should remain inspectable');
+    assert.ok(player.width>=Math.min(width*.7,590),'Video should remain inspectable');
     await page.getByRole('tab',{name:'E-commerce in SA'}).click();
     assert.equal(await page.locator('#sa-video').isVisible(),true);
     assert.equal(await page.locator('#josh-video').isVisible(),false);

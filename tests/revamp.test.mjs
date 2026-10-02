@@ -20,7 +20,7 @@ test('Public revamp routes return the approved content with working internal des
       assert.match(html,new RegExp('https://joinecomsa.co.za'+path.replaceAll('/','\\/')));
     }
   }
-  const home=await(await request('/')).text();assert.match(home,/Real stores\. Real work/);assert.match(home,/Shopify store builds/);assert.match(home,/\/esa\/media\/ecom-sa-intro-light.mp4/);assert.match(home,/poster="\/esa\/media\/ecom-sa-intro-poster.jpg"/);assert.doesNotMatch(home,/<video[^>]*autoplay/);
+  const home=await(await request('/')).text();assert.match(home,/Real stores\. Real work/);assert.match(home,/Your Shopify store\.<br> Built for you\./);assert.ok(home.indexOf('Get a store-build quote')<home.indexOf('class="watch"'));assert.match(home,/\/esa\/media\/ecom-sa-intro-light.mp4/);assert.match(home,/poster="\/esa\/media\/ecom-sa-intro-poster.jpg"/);assert.doesNotMatch(home,/<video[^>]*autoplay/);
 });
 test('Preserved community-era page keeps live pricing and the Mastermind ad destination',async()=>{
   const home=await(await request('/esa/home.txt')).text();
