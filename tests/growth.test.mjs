@@ -55,6 +55,17 @@ test('Premium routes work on the premium domain and preserve legacy checkouts',a
  }
  for(const path of ['/checkout/community/','/checkout/store/','/checkout/complete/'])assert.equal((await worker.fetch(new Request('https://joinecomsa.co.za'+path),env,{})).status,200);
 });
+test('Premium homepage leads with business setup without changing scope or prices',async()=>{
+ const html=await(await worker.fetch(new Request('https://joinecomsa.co.za/'),env,{})).text();
+ assert.match(html,/<h1>Your business\.<br> Built for you\.<\/h1>/);
+ assert.match(html,/ESA handles your agreed online business setup/);
+ assert.match(html,/Business setup from <strong>R15,000<\/strong>/);
+ assert.match(html,/<h2>Real businesses\. Real work\.<\/h2>/);
+ assert.match(html,/Get a business-setup quote/);
+ assert.match(html,/Scope agreed before payment/);
+ assert.doesNotMatch(html,/Your Shopify store\.|Get a store-build quote/);
+ const affordable=await(await worker.fetch(new Request('https://ecomsa.store/'),env,{})).text();assert.match(affordable,/Real stores\. Real work\./);
+});
 test('Affordable host has its own homepage, starter offers and unchanged checkouts',async()=>{
  for(const path of ['/','/community/','/done-for-you','/done-for-you/','/checkout/store/','/checkout/complete/','/checkout/community/']){
   const r=await worker.fetch(new Request('https://ecomsa.store'+path+'?fbclid=test'),env,{});
