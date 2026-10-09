@@ -4,7 +4,7 @@ import handler from "vinext/server/app-router-entry";
 import { handlePayments, type PaymentEnv } from './payments';
 import { PRIMARY_ORIGIN, isSalesOrigin } from './site-origins';
 import { handleSalesLead } from './sales-leads';
-import { affordablePage } from './website-routes';
+import { affordablePage, previousAffordablePage } from './website-routes';
 
 // ── ESA Mastermind funnel proxy ─────────────────────────────────────────────
 // The booking funnel is a separate Next.js app (clients/ecom-sa/funnel)
@@ -222,6 +222,19 @@ const worker = {
     // Premium marketing pages share the current payment and membership systems.
     if (url.pathname === '/api/sales-leads') return handleSalesLead(request, env.DB);
     if (env.ESA_REVAMP_ENABLED === 'true') {
+      const previousPage = previousAffordablePage(url);
+      if (previousPage) {
+        if (!['GET','HEAD'].includes(request.method)) return new Response('Method not allowed',{status:405,headers:{allow:'GET, HEAD'}});
+        const asset = await env.ASSETS.fetch(new Request(new URL('/esa/'+previousPage+'.txt',request.url)));
+        const html = (await asset.text())
+          .replaceAll('https://joinecomsa.co.za/', 'https://ecomsa.store/')
+          .replaceAll('https://joinecomsa.co.za/og.png', 'https://ecomsa.store/og.png');
+        const headers = new Headers(asset.headers);
+        headers.set('content-type','text/html; charset=utf-8');
+        headers.set('cache-control','public, max-age=0, must-revalidate');
+        headers.delete('content-disposition');
+        return new Response(request.method === 'HEAD' ? null : html,{status:asset.status,headers});
+      }
       const page = affordablePage(url);
       if (page) {
         if (!['GET','HEAD'].includes(request.method)) return new Response('Method not allowed',{status:405,headers:{allow:'GET, HEAD'}});

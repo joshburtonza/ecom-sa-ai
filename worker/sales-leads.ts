@@ -53,7 +53,7 @@ export async function handleSalesLead(request: Request, db: D1Database) {
       WHERE (SELECT COUNT(*) FROM esa_sales_leads WHERE ip_hash=? AND created_at>?) < 8`)
       .bind(id,kind,name,email,phone,stage,budget,notes,value.marketingConsent === true ? 1 : 0,'2026-10-01',eventAt,JSON.stringify(attribution),ipHash,now,ipHash,now-3600_000).run();
     if (!saved.meta.changes) return json({ error: 'Too many requests. Please try again later or contact us on WhatsApp.' }, 429);
-    return json({ id, eventAt, message: kind === 'webinar' ? 'Your registration is saved. ESA will send the joining details by email or WhatsApp before the session.' : 'Your enquiry is saved. ESA will contact you to discuss fit, scope and the next step.' }, 201);
+    return json({ id, eventAt, message: kind === 'webinar' ? 'Your registration is saved.' : 'Your enquiry is saved. ESA will contact you to discuss fit, scope and the next step.' }, 201);
   } catch (error) {
     if (error instanceof SyntaxError) return json({ error: 'Invalid form submission.' }, 400);
     console.error('ESA lead registration unavailable');
