@@ -46,7 +46,7 @@ test('each product uses exact price and returns to its original browser host',as
   for(const origin of [primary,legacy])for(const [product,amount] of [['community',84900],['mastermind',39900]]){
     const {env,orders}=fixture();let sent;
     const requestId=crypto.randomUUID();
-    const body={product,name:'Test Buyer',whatsapp:'',email:'fixture@example.test',requestId,acceptTerms:true,termsVersion:env.ESA_TERMS_VERSION,session:paymentSchedule(now).session};
+    const body={product,name:'Test Buyer',whatsapp:'+27 82 000 0000',email:'fixture@example.test',requestId,acceptTerms:true,termsVersion:env.ESA_TERMS_VERSION,session:paymentSchedule(now).session};
     const send=async(url,init)=>{assert.equal(url,'https://payments.yoco.com/api/checkouts');sent=JSON.parse(init.body);return Response.json({id:'fixture-checkout',amount,currency:'ZAR',processingMode:'live',redirectUrl:'https://c.yoco.com/fixture'});};
     const r=await handlePayments(req(origin,'/api/payments/checkout','POST',body),env,send,now);
     assert.equal(r.status,200);assert.equal(sent.amount,amount);

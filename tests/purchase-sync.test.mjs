@@ -18,7 +18,11 @@ test('real D1 checkout, signed Yoco confirmation, durable access sync and recove
   if(url==='https://payments.yoco.com/api/checkouts'){paymentCalls++;return Response.json({id:'ch_fixture',amount:84900,currency:'ZAR',processingMode:'live',redirectUrl:'https://c.yoco.com/fixture'});}
   assert.equal(url,'https://members.joinecomsa.co.za/api/payment-access');if(bridgeFails)return Response.json({}, {status:503});grants++;return Response.json({ok:true});
  };
- assert.equal((await handlePayments(request({...input,name:''}),env,send)).status,400);assert.equal(paymentCalls,0);
+ for(const invalid of [{name:''},{name:'  '},{email:''},{email:'invalid'},{whatsapp:undefined},{whatsapp:''},{whatsapp:'   '},{whatsapp:'-------'},{whatsapp:'123'},{whatsapp:'1234567890123456'}]) {
+  assert.equal((await handlePayments(request({...input,...invalid}),env,send)).status,400);
+  assert.equal(paymentCalls,0,'Incomplete buyer details must not reach Yoco');
+ }
+
  assert.equal((await handlePayments(request(input),env,send)).status,200);
  const row=await DB.prepare('SELECT * FROM esa_payment_orders WHERE id=?').bind(id).first();assert.equal(row.buyer_name,input.name);assert.equal(row.whatsapp,input.whatsapp);assert.equal(row.state,'pending');
  const event={id:'evt_fixture',type:'payment.succeeded',payload:{id:'pay_fixture',metadata:{checkoutId:'ch_fixture'},amount:84900,currency:'ZAR',mode:'live',status:'succeeded'}};

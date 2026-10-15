@@ -148,7 +148,7 @@ export async function handlePayments(request: Request, env: PaymentEnv, send = f
   if (!uuid.test(input.requestId || '')) return error('Invalid request ID');
   if (typeof input.email !== 'string' || input.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) return error('Enter a valid email address');
   if(typeof input.name!=='string'||input.name.trim().length<2||input.name.length>100||/[\x00-\x1f\x7f]/.test(input.name))return error('Enter your full name');
-  if(input.whatsapp!==undefined&&(typeof input.whatsapp!=='string'||input.whatsapp.length>25||(input.whatsapp.trim()&&!/^\+?[0-9 ()-]{7,25}$/.test(input.whatsapp.trim()))))return error('Enter a valid WhatsApp number or leave it blank');
+  if(typeof input.whatsapp!=='string'||input.whatsapp.length>25||!/^\+?[0-9 ()-]+$/.test(input.whatsapp.trim())||input.whatsapp.replace(/\D/g,'').length<7||input.whatsapp.replace(/\D/g,'').length>15)return error('Enter a valid WhatsApp number');
   const product = products[input.product as keyof typeof products];
   const orderId = input.requestId;
   let order = await db.prepare('SELECT * FROM esa_payment_orders WHERE id = ?').bind(orderId).first();
