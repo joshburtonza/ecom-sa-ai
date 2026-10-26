@@ -68,17 +68,28 @@ test('existing payment status and unsigned webhook stay on old host without redi
   assert.equal(status.status,404);assert.equal(status.headers.get('location'),null);
 });
 
-test('Shopify launch flag affects only the apex homepage in the built Worker',async()=>{
+test('chrome homepage replaces the Shopify migration without changing transactional routes',async()=>{
   const env={ESA_REVAMP_ENABLED:'true',ESA_SHOPIFY_HOME_ENABLED:'true',ASSETS:assets};
   const home=await worker.fetch(new Request(legacy+'/?utm_source=fixture'),env,{});
   assert.equal(home.status,200);
-  assert.equal(home.headers.get('cache-control'),'no-store');
-  assert.match(await home.text(),/data-esa-shopify-home/);
+  assert.equal(home.headers.get('cache-control'),'public, max-age=0, must-revalidate');
+  const html = await home.text();
+  assert.match(html,/data-esa-home/);
+  assert.match(html,/data-esa-legacy-routing/);
+  assert.doesNotMatch(html,/data-esa-shopify-home|myshopify\.com/);
   for(const [origin,path] of [[legacy,'/checkout/community/'],[legacy,'/checkout/store/'],[legacy,'/done-for-you'],[legacy,'/community/'],[primary,'/']]){
     const response=await worker.fetch(new Request(origin+path),env,{});
     assert.equal(response.status,200);
     assert.doesNotMatch(await response.text(),/data-esa-shopify-home/);
   }
+  const legacyHome=await worker.fetch(new Request(legacy+'/?esa_legacy=1'),env,{});
+  assert.equal(legacyHome.status,200);
+  const legacyHtml=await legacyHome.text();
+  assert.match(legacyHtml,/\/esa\/app\.js/);
+  assert.doesNotMatch(legacyHtml,/data-esa-home/);
+  const head=await worker.fetch(new Request(legacy+'/',{method:'HEAD'}),env,{});
+  assert.equal(head.status,200);assert.equal(await head.text(),'');
+  assert.equal((await worker.fetch(new Request(legacy+'/',{method:'POST'}),env,{})).status,405);
   const {env:payments}=fixture();
   const webhook=await worker.fetch(req(legacy,'/api/payments/yoco-webhook','POST',{}),{...env,...payments},{});
   assert.equal(webhook.status,403);

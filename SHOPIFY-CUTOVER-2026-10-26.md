@@ -1,6 +1,11 @@
 # ESA Shopify Cutover
 
-Status: prepared, not activated. DNS is unchanged.
+Status: CANCELLED by the owner on 26 October 2026. Do not activate this cutover.
+
+The chrome-white design is being ported to this existing Site instead. The Shopify
+homepage bridge and its environment-flag handling have been removed. No DNS or
+payment provider changes are part of the replacement. The notes below are historical,
+not instructions to perform a migration.
 
 ## Routing
 

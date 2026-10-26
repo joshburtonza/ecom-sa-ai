@@ -1,0 +1,80 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, existsSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import {legacyHomeScript, shouldServeChromeHome} from '../worker/chrome-home.ts';
+
+test('chrome design replaces only the existing ecomsa homepage', () => {
+  assert.equal(shouldServeChromeHome(new URL('https://ecomsa.store/?utm_source=fb')),true);
+  for(const url of ['https://ecomsa.store/?esa_legacy=1','https://joinecomsa.co.za/','https://members.joinecomsa.co.za/','https://www.ecomsa.store/','https://ecomsa.store/checkout/community/','https://ecomsa.store/api/payments/yoco-webhook']) {
+    assert.equal(shouldServeChromeHome(new URL(url)),false,url);
+  }
+});
+
+test('legacy hashes retain their origin, query, order and session', () => {
+  for(const hash of ['#payment-return-11111111-1111-4111-8111-111111111111','#payment-cancelled-fixture','#payment-failed-fixture','#checkout-community','#community','#mastermind']) {
+    let destination;
+    runInNewContext(legacyHomeScript(),{URL,window:{location:{href:'https://ecomsa.store/?utm_source=fb&code=ESA799'+hash,replace(value){destination=value;}},addEventListener(){}}});
+    const result=new URL(destination);
+    assert.equal(result.origin,'https://ecomsa.store');
+    assert.equal(result.pathname,'/');
+    assert.equal(result.hash,hash);
+    assert.equal(result.searchParams.get('esa_legacy'),'1');
+    assert.equal(result.searchParams.get('utm_source'),'fb');
+    assert.equal(result.searchParams.get('code'),'ESA799');
+  }
+});
+
+test('new homepage anchors stay on the new design and hash changes preserve legacy links', () => {
+  for(const hash of ['', '#', '#esa-offers-home', '#esa-results-home', '#esa-content-home']) {
+    const location={href:'https://ecomsa.store/'+hash,replace(){throw Error('unexpected navigation');}};
+    let onHash;
+    runInNewContext(legacyHomeScript(),{URL,window:{location,addEventListener(name,fn){assert.equal(name,'hashchange');onHash=fn;}}});
+    let target;
+    location.href='https://ecomsa.store/#payment-return-fixture';
+    location.replace=value=>{target=value;};
+    onHash();
+    assert.equal(target,'https://ecomsa.store/?esa_legacy=1#payment-return-fixture');
+  }
+});
+
+test('homepage is self-contained, indexable and linked to existing sales systems', () => {
+  const html=readFileSync('public/esa/chrome/home.txt','utf8');
+  assert.match(html,/Start your own/);
+  assert.match(html,/online business/);
+  assert.match(html,/rel="canonical" href="https:\/\/ecomsa.store\/"/);
+  assert.doesNotMatch(html,/noindex|myshopify\.com|cdn\.shopify|\{%|href="\.\/|free webinar/i);
+  for(const path of ['/checkout/community/','/done-for-you','/community/','/terms/','https://members.joinecomsa.co.za/']) assert.ok(html.includes(`href="${path}"`),path);
+  assert.match(html,/\/esa\/track\.js/);
+  assert.match(html,/storefront-traffic\.js/);
+  assert.doesNotMatch(html,/src="\/esa\/app\.js/);
+  assert.ok(html.indexOf('data-esa-legacy-routing')<html.indexOf('/esa/chrome/esa-home.js'));
+  for(const [,asset] of html.matchAll(/(?:src|href|data-proof-url)="(\/esa\/chrome\/[^"?]+)(?:\?[^" ]*)?"/g)) assert.ok(existsSync('public'+asset),asset);
+  assert.equal((html.match(/data-proof-open/g)||[]).length,6);
+});
+
+async function quoteFixture(result, ok=true) {
+  const nodes=['community','store'].map(tier=>({dataset:{tierPrice:tier},textContent:'initial',setAttribute(k,v){this[k]=v;}}));
+  const fbq=()=>{};
+  runInNewContext(readFileSync('public/esa/chrome/storefront.js','utf8'),{
+    window:{fbq},document:{querySelectorAll(){return nodes;}},Intl,AbortSignal,
+    fetch:async(url,options)=>{assert.equal(url,'https://members.joinecomsa.co.za/api/buy');assert.equal(options.credentials,'omit');return{ok,json:async()=>result};},
+  });
+  await new Promise(resolve=>setImmediate(resolve));
+  return nodes;
+}
+
+test('live backend prices override the design snapshot', async () => {
+  const nodes=await quoteFixture({available:true,products:[{tier:'community',amount:124900},{tier:'store',amount:250000}]});
+  assert.equal(nodes[0].textContent.replace(/\D/g,''),'1249');
+  assert.equal(nodes[1].textContent.replace(/\D/g,''),'2500');
+});
+
+test('unavailable or invalid quotes do not advertise stale prices',async()=>{
+  for(const result of [{available:false},{products:[]},{products:[{tier:'community',amount:-1}]},{}]) {
+    const nodes=await quoteFixture(result);
+    for(const node of nodes) assert.equal(node.textContent,'See checkout');
+  }
+  const nodes=await quoteFixture({},false);
+  assert.equal(nodes[0].textContent,'See checkout');
+});

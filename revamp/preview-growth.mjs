@@ -10,7 +10,7 @@ const root=resolve('public');
 const env={DB,ESA_REVAMP_ENABLED:'true',ASSETS:{async fetch(req){const path=resolve(root,'.'+decodeURIComponent(new URL(req.url).pathname));if(!path.startsWith(root+'/')&&!path.startsWith(root+'\\'))return new Response('Not found',{status:404});try{const body=readFileSync(path);const type={'.js':'text/javascript','.html':'text/html','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.mp4':'video/mp4'}[extname(path)]||'application/octet-stream';return new Response(body,{headers:{'content-type':type}});}catch{return new Response('Not found',{status:404});}}}};
 createServer(async(req,res)=>{try{
  const chunks=[];for await(const chunk of req)chunks.push(chunk);
- const host=req.headers['x-esa-preview-host']==='ecomsa.store'?'https://ecomsa.store':'http://127.0.0.1:4319';
+ const host=process.argv.includes('--affordable')||req.headers['x-esa-preview-host']==='ecomsa.store'?'https://ecomsa.store':'http://127.0.0.1:4319';
  const request=new Request(host+req.url,{method:req.method,headers:req.headers,...(!['GET','HEAD'].includes(req.method)?{body:Buffer.concat(chunks)}:{})});
  let response;
  if(new URL(request.url).pathname.startsWith('/esa/')||new URL(request.url).pathname==='/favicon.png')response=await env.ASSETS.fetch(request);
