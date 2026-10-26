@@ -67,3 +67,20 @@ test('existing payment status and unsigned webhook stay on old host without redi
   const status=await worker.fetch(req(legacy,'/api/payments/status?order=fixture'),env,{});
   assert.equal(status.status,404);assert.equal(status.headers.get('location'),null);
 });
+
+test('Shopify launch flag affects only the apex homepage in the built Worker',async()=>{
+  const env={ESA_REVAMP_ENABLED:'true',ESA_SHOPIFY_HOME_ENABLED:'true',ASSETS:assets};
+  const home=await worker.fetch(new Request(legacy+'/?utm_source=fixture'),env,{});
+  assert.equal(home.status,200);
+  assert.equal(home.headers.get('cache-control'),'no-store');
+  assert.match(await home.text(),/data-esa-shopify-home/);
+  for(const [origin,path] of [[legacy,'/checkout/community/'],[legacy,'/checkout/store/'],[legacy,'/done-for-you'],[legacy,'/community/'],[primary,'/']]){
+    const response=await worker.fetch(new Request(origin+path),env,{});
+    assert.equal(response.status,200);
+    assert.doesNotMatch(await response.text(),/data-esa-shopify-home/);
+  }
+  const {env:payments}=fixture();
+  const webhook=await worker.fetch(req(legacy,'/api/payments/yoco-webhook','POST',{}),{...env,...payments},{});
+  assert.equal(webhook.status,403);
+  assert.equal(webhook.headers.get('location'),null);
+});

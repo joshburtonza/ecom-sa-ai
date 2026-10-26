@@ -5,6 +5,7 @@ import { handlePayments, type PaymentEnv } from './payments';
 import { PRIMARY_ORIGIN, isSalesOrigin } from './site-origins';
 import { handleSalesLead } from './sales-leads';
 import { affordablePage, previousAffordablePage } from './website-routes';
+import { shouldBridgeShopifyHome, withShopifyHomepageBridge } from './shopify-home';
 
 // ── ESA Mastermind funnel proxy ─────────────────────────────────────────────
 // The booking funnel is a separate Next.js app (clients/ecom-sa/funnel)
@@ -17,6 +18,7 @@ const MASTERMIND_PRICE_CENTS = 39_900;
 
 interface Env extends PaymentEnv {
   ESA_REVAMP_ENABLED?: string;
+  ESA_SHOPIFY_HOME_ENABLED?: string;
   ASSETS: Fetcher;
   DB: D1Database;
   YOCO_SECRET_KEY?: string;
@@ -226,12 +228,14 @@ const worker = {
       if (previousPage) {
         if (!['GET','HEAD'].includes(request.method)) return new Response('Method not allowed',{status:405,headers:{allow:'GET, HEAD'}});
         const asset = await env.ASSETS.fetch(new Request(new URL('/esa/'+previousPage+'.txt',request.url)));
-        const html = (await asset.text())
+        let html = (await asset.text())
           .replaceAll('https://joinecomsa.co.za/', 'https://ecomsa.store/')
           .replaceAll('https://joinecomsa.co.za/og.png', 'https://ecomsa.store/og.png');
+        const bridge = asset.ok && shouldBridgeShopifyHome(request, env.ESA_SHOPIFY_HOME_ENABLED);
+        if (bridge) html = withShopifyHomepageBridge(html);
         const headers = new Headers(asset.headers);
         headers.set('content-type','text/html; charset=utf-8');
-        headers.set('cache-control','public, max-age=0, must-revalidate');
+        headers.set('cache-control',bridge ? 'no-store' : 'public, max-age=0, must-revalidate');
         headers.delete('content-disposition');
         return new Response(request.method === 'HEAD' ? null : html,{status:asset.status,headers});
       }
