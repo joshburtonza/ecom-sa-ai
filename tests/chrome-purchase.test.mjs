@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
+import {parseFragment} from 'parse5';
 import {purchaseAsset} from '../worker/purchase-routes.ts';
 const read=path=>readFileSync(path,'utf8');
 const script=read('revamp/storefront.js');
@@ -16,12 +17,15 @@ test('legacy checkout retains required customer, coupon and consent controls',()
     const source=read(`public/esa/checkout-${tier}.txt`),html=read(`public/esa/chrome/checkout-${tier}.txt`);
     for(const id of ['payment-name','payment-email','payment-whatsapp','payment-code','purchase-consent','member-pay']) {
       const tag=new RegExp(`<input[^>]*id="${id}"[^>]*>`);
-      if(id!=='member-pay') assert.equal(html.match(tag)?.[0],source.match(tag)?.[0]?.replace('minlength="2"','minlength="3"'));
+      if(id!=='member-pay') {
+        const attributes=tag=>Object.fromEntries(parseFragment(tag).childNodes[0].attrs.map(({name,value})=>[name,value]));
+        assert.deepEqual(attributes(html.match(tag)[0]),attributes(source.match(tag)[0].replace('minlength="2"','minlength="3"')));
+      }
     }
     assert.match(html,new RegExp(`data-member-tier="${tier}"`));
     assert.match(html,/data-apply-code/);
     assert.match(html,/data-checkout-total/);
-    assert.match(html,/purchase\.css/);
+    assert.match(html,/\/esa\/perf\/purchase-[A-Z0-9]+\.css/);
     assert.doesNotMatch(html,/\/esa\/app\.js|data-esa-critical|\/esa\/style\.css/);
     assert.match(html,/storefront-traffic\.js/);
     assert.match(html,/\/esa\/track\.js/);

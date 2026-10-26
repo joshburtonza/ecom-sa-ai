@@ -342,7 +342,24 @@ function paymentDestination(raw, provider) {
   return destination.href;
 }
 
+// Share only a currently running catalog request. Settled prices are never cached.
+let catalogRequest = null;
+function memberCatalog() {
+  if (!catalogRequest) {
+    catalogRequest = (async () => {
+      const response = await fetch(MEMBERS_BUY_URL, {
+        cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(12000),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'We could not confirm the price. Please try again.');
+      return data;
+    })().finally(() => { catalogRequest = null; });
+  }
+  return catalogRequest;
+}
+
 async function memberQuote(tier, code = '') {
+  if (!code) return normaliseQuote(await memberCatalog(), tier);
   const response = await fetch(`${MEMBERS_BUY_URL}?tier=${encodeURIComponent(tier)}&code=${encodeURIComponent(code)}`, {
     cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(12000),
   });

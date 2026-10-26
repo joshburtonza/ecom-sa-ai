@@ -1,5 +1,4 @@
-<!doctype html>
-<html lang="en-ZA"><head><script data-esa-legacy-routing>(() => {
+<!DOCTYPE html><html lang="en-ZA"><head><script data-esa-legacy-routing="">(() => {
     const preserveLegacyRoute = () => {
       const url = new URL(window.location.href);
       if (!url.hash || url.hash === '#' || url.hash.startsWith('#esa-')) return;
@@ -8,16 +7,16 @@
     };
     preserveLegacyRoute();
     window.addEventListener('hashchange', preserveLegacyRoute);
-  })();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Build your online business with Ecom SA. Practical lessons, community support and done-for-you business setup in South Africa."><meta name="theme-color" content="#f3f5f6"><title>Ecom SA | Build your online business</title><style>html{scroll-behavior:auto;background:#f3f5f6}body{margin:0}button,a,summary{-webkit-tap-highlight-color:transparent}</style><link rel="canonical" href="https://ecomsa.store/"><link rel="icon" href="/favicon.png"><meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b"><meta property="og:image" content="https://ecomsa.store/og.png"><script src="/esa/chrome/storefront.js?v=20261026" defer></script><script src="/esa/track.js?v=20260927" defer></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer></script></head><body><link rel="stylesheet" href="/esa/chrome/esa-home.css">
-<link rel="stylesheet" href="/esa/chrome/esa-glass.css">
-<script src="/esa/chrome/esa-home.js" defer></script>
+  })();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Build your online business with Ecom SA. Practical lessons, community support and done-for-you business setup in South Africa."><meta name="theme-color" content="#f3f5f6"><title>Ecom SA | Build your online business</title><style>html{scroll-behavior:auto;background:#f3f5f6}body{margin:0}button,a,summary{-webkit-tap-highlight-color:transparent}</style><link rel="canonical" href="https://ecomsa.store/"><link rel="icon" href="/favicon.png"><meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b"><meta property="og:image" content="https://ecomsa.store/og.png"><link rel="stylesheet" href="/esa/perf/esa-home-HTIYAVXP.css"><link rel="stylesheet" href="/esa/perf/esa-glass-VWIHPF6E.css"><link rel="preload" as="font" type="font/woff2" href="/esa/perf/esa-manrope-regular-Y44GZLNG.woff2" crossorigin=""><link rel="preload" as="font" type="font/woff2" href="/esa/perf/esa-bricolage-latin-XV2ZJLIL.woff2" crossorigin=""><link rel="preconnect" href="https://members.joinecomsa.co.za" crossorigin=""><script src="/esa/perf/storefront-6e409b9ad78460a1.js" defer=""></script><script src="/esa/perf/esa-home-402df586d13dec5e.js" defer=""></script><script src="/esa/track.js?v=20260927" defer=""></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer=""></script></head><body>
 
-<div class="esa" id="esa-home" data-esa-home>
+
+
+<div class="esa" id="esa-home" data-esa-home="">
   <a class="esa-skip" href="#esa-content-home">Skip to content</a>
   <header class="esa-header esa-glass">
     <a class="esa-logo" href="/" aria-label="Ecom SA home">ECOM<span>SA</span><span class="esa-logo-mark" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M7 7h10v10" /><path d="M7 17 17 7" />
+<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
 
 </svg>
 </span></a>
@@ -28,17 +27,17 @@
     </nav>
     <a class="esa-login" href="https://members.joinecomsa.co.za/">Member login 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M7 7h10v10" /><path d="M7 17 17 7" />
+<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
 
 </svg>
 </a>
     <button class="esa-menu-button esa-icon-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="esa-nav-home" title="Open navigation">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" />
+<path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path>
 
 </svg>
 </button>
-    <nav class="esa-mobile-nav esa-glass" id="esa-nav-home" aria-label="Mobile navigation" hidden>
+    <nav class="esa-mobile-nav esa-glass" id="esa-nav-home" aria-label="Mobile navigation" hidden="">
       <a href="#esa-offers-home">Find your path</a><a href="#esa-results-home">Our community</a><a href="#esa-learning-home">What you'll learn</a><a href="https://members.joinecomsa.co.za/">Member login</a>
     </nav>
   </header>
@@ -46,7 +45,7 @@
     <section class="esa-hero" aria-labelledby="esa-title-home">
       <div class="esa-backdrop" aria-hidden="true">
         
-          <img class="esa-hero-image" src="/esa/chrome/esa-workspace.webp" alt="" width="1600" height="1200" fetchpriority="high">
+          <img class="esa-hero-image" src="/esa/perf/esa-workspace-1600-f951bc2eb16a453f.webp" alt="" width="1600" height="1200" fetchpriority="low" srcset="/esa/perf/esa-workspace-480-6b441c1ff694f300.webp 480w, /esa/perf/esa-workspace-960-a617a60dce362004.webp 960w, /esa/perf/esa-workspace-1600-f951bc2eb16a453f.webp 1600w" sizes="100vw" decoding="async">
         
       </div>
       <div class="esa-hero-inner esa-wrap">
@@ -54,32 +53,32 @@
         <h1 id="esa-title-home">Start your own <br><span>online business.</span></h1>
         <p class="esa-hero-lead">Turn your idea into something people can buy. Learn the skills, use AI to do the work, and build with a South African community behind you.</p>
         <div class="esa-film">
-        <button class="esa-watch" type="button" data-video-open data-video-url="/esa/media/ecom-sa-intro-light.mp4" data-video-title="Meet Joshua. Get to know Ecom SA." aria-label="Play Joshua's introduction to Ecom SA">
+        <button class="esa-watch" type="button" data-video-open="" data-video-url="/esa/media/ecom-sa-intro-light.mp4" data-video-title="Meet Joshua. Get to know Ecom SA." aria-label="Play Joshua's introduction to Ecom SA">
           
-            <img class="esa-watch-poster" src="/esa/chrome/esa-joshua-clean.webp" width="1280" height="720" alt="Joshua introduces Ecom SA" loading="eager" fetchpriority="high">
+            <img class="esa-watch-poster" src="/esa/perf/esa-joshua-clean-1280-a128d546f0ac9045.webp" width="1280" height="720" alt="Joshua introduces Ecom SA" loading="eager" fetchpriority="high" srcset="/esa/perf/esa-joshua-clean-480-c7b6794e57e3d9e4.webp 480w, /esa/perf/esa-joshua-clean-960-0942f73350c36cdb.webp 960w, /esa/perf/esa-joshua-clean-1280-a128d546f0ac9045.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async">
           
           <span class="esa-play esa-glass" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
 
 </svg>
 </span>
         </button>
         <div class="esa-film-caption"><span><strong>Meet Joshua.</strong> The person behind Ecom SA.</span><span>3 min introduction 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M7 7h10v10" /><path d="M7 17 17 7" />
+<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
 
 </svg>
 </span></div>
         </div>
         <div class="esa-hero-actions"><a class="esa-button" href="#esa-offers-home">Start my business 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
 
 </svg>
 </a><a class="esa-quiet-link" href="#esa-learning-home">See what you'll learn 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
 
 </svg>
 </a></div>
@@ -87,17 +86,17 @@
     </section>
     <div class="esa-value-strip"><div class="esa-wrap"><span>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+<path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
 
 </svg>
  Learn to sell online</span><span>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" />
+<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle>
 
 </svg>
  Build with a community</span><span>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M12 16v5" /><path d="M16 14v7" /><path d="M20 10v11" /><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" /><path d="M4 18v3" /><path d="M8 14v7" />
+<path d="M12 16v5"></path><path d="M16 14v7"></path><path d="M20 10v11"></path><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path><path d="M4 18v3"></path><path d="M8 14v7"></path>
 
 </svg>
  Know your numbers</span></div></div>
@@ -108,7 +107,7 @@
           <article class="esa-offer esa-offer-featured">
             <div class="esa-offer-top"><span class="esa-offer-label">Learn with us</span>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" />
+<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle>
 
 </svg>
 </div>
@@ -117,33 +116,33 @@
             <p class="esa-price-note">One payment. See checkout for current pricing.</p>
             <ul class="esa-checklist"><li>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M20 6 9 17l-5-5" />
+<path d="M20 6 9 17l-5-5"></path>
 
 </svg>
 17 lessons, plus new releases</li><li>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M20 6 9 17l-5-5" />
+<path d="M20 6 9 17l-5-5"></path>
 
 </svg>
 AI-assisted setup, selling and scaling</li><li>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M20 6 9 17l-5-5" />
+<path d="M20 6 9 17l-5-5"></path>
 
 </svg>
 Member dashboard and store tools</li><li>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M20 6 9 17l-5-5" />
+<path d="M20 6 9 17l-5-5"></path>
 
 </svg>
 WhatsApp and Discord community</li><li>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M20 6 9 17l-5-5" />
+<path d="M20 6 9 17l-5-5"></path>
 
 </svg>
 One payment. No monthly community fee.</li></ul>
             <a class="esa-button" href="/checkout/community/">Get community access 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M7 7h10v10" /><path d="M7 17 17 7" />
+<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
 
 </svg>
 </a><p class="esa-fine">Personal mentorship, Mastermind and store builds are separate.</p>
@@ -151,7 +150,7 @@ One payment. No monthly community fee.</li></ul>
           <article class="esa-offer">
             <div class="esa-offer-top"><span class="esa-offer-label">Let us build it</span>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" />
+<path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"></path><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"></path><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"></path>
 
 </svg>
 </div>
@@ -160,33 +159,33 @@ One payment. No monthly community fee.</li></ul>
             <p class="esa-price-note">A separate done-for-you service.</p>
             <ul class="esa-checklist"><li>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M20 6 9 17l-5-5" />
+<path d="M20 6 9 17l-5-5"></path>
 
 </svg>
 One starter e-commerce store</li><li>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M20 6 9 17l-5-5" />
+<path d="M20 6 9 17l-5-5"></path>
 
 </svg>
 Technical setup handled by the team</li><li>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M20 6 9 17l-5-5" />
+<path d="M20 6 9 17l-5-5"></path>
 
 </svg>
 Your business. Your store ownership.</li><li>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M20 6 9 17l-5-5" />
+<path d="M20 6 9 17l-5-5"></path>
 
 </svg>
 You operate the business after handover</li><li>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M20 6 9 17l-5-5" />
+<path d="M20 6 9 17l-5-5"></path>
 
 </svg>
 Review the full scope before you pay</li></ul>
             <a class="esa-button esa-button-outline" href="/done-for-you">Explore business setup 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M7 7h10v10" /><path d="M7 17 17 7" />
+<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
 
 </svg>
 </a><p class="esa-fine">Community, ongoing management and advertising are not included.</p>
@@ -195,7 +194,7 @@ Review the full scope before you pay</li></ul>
         <p class="esa-offer-costs">Shopify, domains, paid apps, products, fulfilment and ad spend are extra. Sales and profit are not guaranteed.</p>
         <div class="esa-premium-route"><p>Have a bigger brief? <strong>Team-supported business launches from R15,000.</strong></p><a class="esa-text-link" href="https://joinecomsa.co.za/store-build/">Talk to the team 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M7 7h10v10" /><path d="M7 17 17 7" />
+<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
 
 </svg>
 </a></div>
@@ -207,14 +206,14 @@ Review the full scope before you pay</li></ul>
         <div class="esa-result-grid">
           
             
-            <figure class="esa-result" >
-              <button class="esa-result-image" type="button" data-proof-open data-proof-url="/esa/chrome/esa-janko-20260903.webp" data-proof-caption="19 August to 3 September 2026. Janko&#39;s shared Shopify sales report." aria-label="View Janko's full result">
+            <figure class="esa-result">
+              <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-janko-20260903.webp" data-proof-caption="19 August to 3 September 2026. Janko's shared Shopify sales report." aria-label="View Janko's full result">
                 
-                  <img src="/esa/chrome/esa-janko-20260903.webp" alt="19 August to 3 September 2026. Janko&#39;s shared Shopify sales report." width="800" height="500" loading="lazy" decoding="async">
+                  <img src="/esa/perf/esa-janko-20260903-1280-e14346f28b7e4780.webp" alt="19 August to 3 September 2026. Janko's shared Shopify sales report." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/perf/esa-janko-20260903-480-af8877230e1d0cfa.webp 480w, /esa/perf/esa-janko-20260903-960-7b081d25e64bf143.webp 960w, /esa/perf/esa-janko-20260903-1280-e14346f28b7e4780.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
                 
                 <span class="esa-result-zoom" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="m15 15 6 6" /><path d="m15 9 6-6" /><path d="M21 16v5h-5" /><path d="M21 8V3h-5" /><path d="M3 16v5h5" /><path d="m3 21 6-6" /><path d="M3 8V3h5" /><path d="M9 9 3 3" />
+<path d="m15 15 6 6"></path><path d="m15 9 6-6"></path><path d="M21 16v5h-5"></path><path d="M21 8V3h-5"></path><path d="M3 16v5h5"></path><path d="m3 21 6-6"></path><path d="M3 8V3h5"></path><path d="M9 9 3 3"></path>
 
 </svg>
 </span>
@@ -223,14 +222,14 @@ Review the full scope before you pay</li></ul>
             </figure>
           
             
-            <figure class="esa-result" >
-              <button class="esa-result-image" type="button" data-proof-open data-proof-url="/esa/chrome/esa-franz-20260831.webp" data-proof-caption="69 orders in this shared dashboard. The reporting period is not established here." aria-label="View Franz's full result">
+            <figure class="esa-result">
+              <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-franz-20260831.webp" data-proof-caption="69 orders in this shared dashboard. The reporting period is not established here." aria-label="View Franz's full result">
                 
-                  <img src="/esa/chrome/esa-franz-20260831.webp" alt="69 orders in this shared dashboard. The reporting period is not established here." width="800" height="500" loading="lazy" decoding="async">
+                  <img src="/esa/perf/esa-franz-20260831-1169-890e211f79c994c9.webp" alt="69 orders in this shared dashboard. The reporting period is not established here." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/perf/esa-franz-20260831-480-061265552164e1f0.webp 480w, /esa/perf/esa-franz-20260831-960-ea8813be499f9b32.webp 960w, /esa/perf/esa-franz-20260831-1169-890e211f79c994c9.webp 1169w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
                 
                 <span class="esa-result-zoom" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="m15 15 6 6" /><path d="m15 9 6-6" /><path d="M21 16v5h-5" /><path d="M21 8V3h-5" /><path d="M3 16v5h5" /><path d="m3 21 6-6" /><path d="M3 8V3h5" /><path d="M9 9 3 3" />
+<path d="m15 15 6 6"></path><path d="m15 9 6-6"></path><path d="M21 16v5h-5"></path><path d="M21 8V3h-5"></path><path d="M3 16v5h5"></path><path d="m3 21 6-6"></path><path d="M3 8V3h5"></path><path d="M9 9 3 3"></path>
 
 </svg>
 </span>
@@ -239,14 +238,14 @@ Review the full scope before you pay</li></ul>
             </figure>
           
             
-            <figure class="esa-result" >
-              <button class="esa-result-image" type="button" data-proof-open data-proof-url="/esa/chrome/esa-desire-20260810.webp" data-proof-caption="55 orders across the 90-day view in this member-shared Shopify report." aria-label="View Desire's full result">
+            <figure class="esa-result">
+              <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-desire-20260810.webp" data-proof-caption="55 orders across the 90-day view in this member-shared Shopify report." aria-label="View Desire's full result">
                 
-                  <img src="/esa/chrome/esa-desire-20260810.webp" alt="55 orders across the 90-day view in this member-shared Shopify report." width="800" height="500" loading="lazy" decoding="async">
+                  <img src="/esa/perf/esa-desire-20260810-1280-88b9bdd29326d8ac.webp" alt="55 orders across the 90-day view in this member-shared Shopify report." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/perf/esa-desire-20260810-480-19f36905cd767165.webp 480w, /esa/perf/esa-desire-20260810-960-e07f08e7f7d08a1f.webp 960w, /esa/perf/esa-desire-20260810-1280-88b9bdd29326d8ac.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
                 
                 <span class="esa-result-zoom" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="m15 15 6 6" /><path d="m15 9 6-6" /><path d="M21 16v5h-5" /><path d="M21 8V3h-5" /><path d="M3 16v5h5" /><path d="m3 21 6-6" /><path d="M3 8V3h5" /><path d="M9 9 3 3" />
+<path d="m15 15 6 6"></path><path d="m15 9 6-6"></path><path d="M21 16v5h-5"></path><path d="M21 8V3h-5"></path><path d="M3 16v5h5"></path><path d="m3 21 6-6"></path><path d="M3 8V3h5"></path><path d="M9 9 3 3"></path>
 
 </svg>
 </span>
@@ -255,14 +254,14 @@ Review the full scope before you pay</li></ul>
             </figure>
           
             
-            <figure class="esa-result" >
-              <button class="esa-result-image" type="button" data-proof-open data-proof-url="/esa/chrome/esa-genevieve-20260820.webp" data-proof-caption="Four orders in this member-shared Shopify overview. Sales, not take-home profit." aria-label="View Genevieve's full result">
+            <figure class="esa-result">
+              <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-genevieve-20260820.webp" data-proof-caption="Four orders in this member-shared Shopify overview. Sales, not take-home profit." aria-label="View Genevieve's full result">
                 
-                  <img src="/esa/chrome/esa-genevieve-20260820.webp" alt="Four orders in this member-shared Shopify overview. Sales, not take-home profit." width="800" height="500" loading="lazy" decoding="async">
+                  <img src="/esa/perf/esa-genevieve-20260820-838-598b427369b89bdd.webp" alt="Four orders in this member-shared Shopify overview. Sales, not take-home profit." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/perf/esa-genevieve-20260820-480-25de0d1bea33349a.webp 480w, /esa/perf/esa-genevieve-20260820-838-598b427369b89bdd.webp 838w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
                 
                 <span class="esa-result-zoom" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="m15 15 6 6" /><path d="m15 9 6-6" /><path d="M21 16v5h-5" /><path d="M21 8V3h-5" /><path d="M3 16v5h5" /><path d="m3 21 6-6" /><path d="M3 8V3h5" /><path d="M9 9 3 3" />
+<path d="m15 15 6 6"></path><path d="m15 9 6-6"></path><path d="M21 16v5h-5"></path><path d="M21 8V3h-5"></path><path d="M3 16v5h5"></path><path d="m3 21 6-6"></path><path d="M3 8V3h5"></path><path d="M9 9 3 3"></path>
 
 </svg>
 </span>
@@ -271,14 +270,14 @@ Review the full scope before you pay</li></ul>
             </figure>
           
             
-            <figure class="esa-result" >
-              <button class="esa-result-image" type="button" data-proof-open data-proof-url="/esa/chrome/esa-derik-supplied-20260906-01.webp" data-proof-caption="Operator example, not a student result. Today is selected; the graph plots sessions, not sales." aria-label="View Derik's full result">
+            <figure class="esa-result">
+              <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-derik-supplied-20260906-01.webp" data-proof-caption="Operator example, not a student result. Today is selected; the graph plots sessions, not sales." aria-label="View Derik's full result">
                 
-                  <img src="/esa/chrome/esa-derik-supplied-20260906-01.webp" alt="Operator example, not a student result. Today is selected; the graph plots sessions, not sales." width="800" height="500" loading="lazy" decoding="async">
+                  <img src="/esa/perf/esa-derik-supplied-20260906-01-1125-7d96cfee363f8f2c.webp" alt="Operator example, not a student result. Today is selected; the graph plots sessions, not sales." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/perf/esa-derik-supplied-20260906-01-480-5f33c3a09b81d3d9.webp 480w, /esa/perf/esa-derik-supplied-20260906-01-960-cb1e7db641b40a09.webp 960w, /esa/perf/esa-derik-supplied-20260906-01-1125-7d96cfee363f8f2c.webp 1125w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
                 
                 <span class="esa-result-zoom" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="m15 15 6 6" /><path d="m15 9 6-6" /><path d="M21 16v5h-5" /><path d="M21 8V3h-5" /><path d="M3 16v5h5" /><path d="m3 21 6-6" /><path d="M3 8V3h5" /><path d="M9 9 3 3" />
+<path d="m15 15 6 6"></path><path d="m15 9 6-6"></path><path d="M21 16v5h-5"></path><path d="M21 8V3h-5"></path><path d="M3 16v5h5"></path><path d="m3 21 6-6"></path><path d="M3 8V3h5"></path><path d="M9 9 3 3"></path>
 
 </svg>
 </span>
@@ -287,14 +286,14 @@ Review the full scope before you pay</li></ul>
             </figure>
           
             
-            <figure class="esa-result" >
-              <button class="esa-result-image" type="button" data-proof-open data-proof-url="/esa/chrome/esa-mohamed-20260906-02.webp" data-proof-caption="A shared order notification for two items, with identifying details already obscured." aria-label="View Mohamed's full result">
+            <figure class="esa-result">
+              <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-mohamed-20260906-02.webp" data-proof-caption="A shared order notification for two items, with identifying details already obscured." aria-label="View Mohamed's full result">
                 
-                  <img src="/esa/chrome/esa-mohamed-20260906-02.webp" alt="A shared order notification for two items, with identifying details already obscured." width="800" height="500" loading="lazy" decoding="async">
+                  <img src="/esa/perf/esa-mohamed-20260906-02-1080-1a32b562d9f3d935.webp" alt="A shared order notification for two items, with identifying details already obscured." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/perf/esa-mohamed-20260906-02-480-163a454c60b5b633.webp 480w, /esa/perf/esa-mohamed-20260906-02-960-ecb261ba71b46e73.webp 960w, /esa/perf/esa-mohamed-20260906-02-1080-1a32b562d9f3d935.webp 1080w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
                 
                 <span class="esa-result-zoom" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="m15 15 6 6" /><path d="m15 9 6-6" /><path d="M21 16v5h-5" /><path d="M21 8V3h-5" /><path d="M3 16v5h5" /><path d="m3 21 6-6" /><path d="M3 8V3h5" /><path d="M9 9 3 3" />
+<path d="m15 15 6 6"></path><path d="m15 9 6-6"></path><path d="M21 16v5h-5"></path><path d="M21 8V3h-5"></path><path d="M3 16v5h5"></path><path d="m3 21 6-6"></path><path d="M3 8V3h5"></path><path d="M9 9 3 3"></path>
 
 </svg>
 </span>
@@ -310,32 +309,32 @@ Review the full scope before you pay</li></ul>
       <div class="esa-wrap esa-learning-grid">
         <div class="esa-learning-intro"><p class="esa-eyebrow">The skills behind your business</p><h2 id="esa-learning-title-home">From first idea<br>to first launch.</h2><p>Learn to build your store, put your offer in front of customers and understand the numbers. Use AI to help you execute.</p><a class="esa-text-link" href="/community/">See what's included 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M7 7h10v10" /><path d="M7 17 17 7" />
+<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
 
 </svg>
 </a><div class="esa-learning-meta"><strong>17</strong><span>practical lessons<br>plus new releases</span></div></div>
         <div class="esa-lessons">
-          <details open><summary><span class="esa-lesson-number">01</span><span>Build your foundations<small>AI-assisted setup &amp; store building</small></span>
+          <details open=""><summary><span class="esa-lesson-number">01</span><span>Build your foundations<small>AI-assisted setup &amp; store building</small></span>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14" /><path d="M12 5v14" />
+<path d="M5 12h14"></path><path d="M12 5v14"></path>
 
 </svg>
 </summary><div>Work through your store setup, explain your product clearly and make it easier for customers to buy. Use AI to help with the work, not replace your decisions.</div></details>
           <details><summary><span class="esa-lesson-number">02</span><span>Get your offer out there<small>Selling, creative &amp; scaling</small></span>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14" /><path d="M12 5v14" />
+<path d="M5 12h14"></path><path d="M12 5v14"></path>
 
 </svg>
 </summary><div>Learn what to review in your offer and advertising. Ask for feedback on creative before putting more money behind it.</div></details>
           <details><summary><span class="esa-lesson-number">03</span><span>Know your numbers<small>Your dashboard &amp; store tools</small></span>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14" /><path d="M12 5v14" />
+<path d="M5 12h14"></path><path d="M12 5v14"></path>
 
 </svg>
 </summary><div>Connect your store, review orders and sales, and keep track of stock and fulfilment. Learn to distinguish revenue from what you actually keep.</div></details>
           <details><summary><span class="esa-lesson-number">04</span><span>Don't build alone<small>Community &amp; practical questions</small></span>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14" /><path d="M12 5v14" />
+<path d="M5 12h14"></path><path d="M12 5v14"></path>
 
 </svg>
 </summary><div>Share the question, product page or problem you are working on. Get another perspective through the community, with WhatsApp and Discord access.</div></details>
@@ -345,78 +344,79 @@ Review the full scope before you pay</li></ul>
     <section class="esa-webinar" aria-labelledby="esa-about-title-home">
       <div class="esa-wrap esa-webinar-grid"><div><p class="esa-eyebrow">Meet Ecom SA</p><h2 id="esa-about-title-home">Get to know us.<br>Before you join us.</h2><p>A conversation about e-commerce in South Africa, the work involved and the people behind ESA. Find the support that fits your next step.</p><a class="esa-button esa-button-dark" href="#esa-offers-home">Explore your options 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
 
 </svg>
-</a></div><div class="esa-conversation"><button class="esa-watch esa-conversation-video" type="button" data-video-open data-video-url="/esa/media/ecommerce-south-africa.mp4" data-video-title="E-commerce in South Africa" aria-label="Play the e-commerce in South Africa conversation"><img class="esa-watch-poster" src="/esa/chrome/esa-sa-conversation.webp" width="960" height="540" loading="lazy" alt="An Ecom SA conversation about e-commerce in South Africa"><span class="esa-play esa-glass" aria-hidden="true">
+</a></div><div class="esa-conversation"><button class="esa-watch esa-conversation-video" type="button" data-video-open="" data-video-url="/esa/media/ecommerce-south-africa.mp4" data-video-title="E-commerce in South Africa" aria-label="Play the e-commerce in South Africa conversation"><img class="esa-watch-poster" src="/esa/perf/esa-sa-conversation-960-d4d9a70d6c00ea42.webp" width="960" height="540" loading="lazy" alt="An Ecom SA conversation about e-commerce in South Africa" srcset="/esa/perf/esa-sa-conversation-480-1e0714324f0c0b00.webp 480w, /esa/perf/esa-sa-conversation-960-d4d9a70d6c00ea42.webp 960w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async"><span class="esa-play esa-glass" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
 
 </svg>
 </span></button><p class="esa-conversation-caption">E-commerce in South Africa. An honest conversation.</p></div></div>
     </section>
     <section class="esa-section esa-faq" aria-labelledby="esa-faq-title-home"><div class="esa-wrap esa-faq-grid"><div><p class="esa-eyebrow">Good to know</p><h2 id="esa-faq-title-home">A few answers.<br>No guesswork.</h2><a class="esa-text-link" href="https://wa.me/27812705358">Ask us on WhatsApp 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path>
 
 </svg>
 </a></div><div class="esa-questions">
       <details><summary>Is community access a monthly payment?
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14" /><path d="M12 5v14" />
+<path d="M5 12h14"></path><path d="M12 5v14"></path>
 
 </svg>
 </summary><p>No. Community access is a once-off payment for the included lessons, tools and community. Personal mentorship, Mastermind and done-for-you services are separate.</p></details>
       <details><summary>Do I need to have a business already?
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14" /><path d="M12 5v14" />
+<path d="M5 12h14"></path><path d="M12 5v14"></path>
 
 </svg>
 </summary><p>You can start with an idea and work through the lessons. You will still need time to implement and a separate budget for your store, products and advertising.</p></details>
       <details><summary>What's the difference between the two options?
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14" /><path d="M12 5v14" />
+<path d="M5 12h14"></path><path d="M12 5v14"></path>
 
 </svg>
 </summary><p>Community access is the learn-it-yourself route. Business setup is a separate starter-store service: we handle the agreed technical setup and you operate it after handover. Neither includes the other.</p></details>
       <details><summary>How do I access what I've bought?
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14" /><path d="M12 5v14" />
+<path d="M5 12h14"></path><path d="M12 5v14"></path>
 
 </svg>
 </summary><p>Use the same email you used at checkout to sign in to the ESA members platform. Keep your payment reference. If you need help with access, contact the team.</p></details>
       <details><summary>Will I make money from this?
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14" /><path d="M12 5v14" />
+<path d="M5 12h14"></path><path d="M12 5v14"></path>
 
 </svg>
 </summary><p>No one can promise that. Results depend on the product, demand, costs, execution and other factors. The examples on this page are individual sales results, not profit or guaranteed outcomes.</p></details>
     </div></div></section>
     <section class="esa-last"><div class="esa-wrap"><p class="esa-eyebrow">Make your next move count</p><h2>Take the idea.<br>Start the work.</h2><a class="esa-button" href="#esa-offers-home">Start my business 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
 
 </svg>
 </a></div></section>
   </main>
   <footer class="esa-footer"><div class="esa-wrap"><div><a class="esa-logo" href="/">ECOM<span>SA</span>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M7 7h10v10" /><path d="M7 17 17 7" />
+<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
 
 </svg>
 </a><p>South African e-commerce education &amp; support.</p></div><nav aria-label="Footer"><a href="https://members.joinecomsa.co.za/">Member login</a><a href="/terms/">Terms &amp; costs</a><a href="https://joinecomsa.co.za/growth-privacy/">Privacy</a><a href="https://wa.me/27812705358">Contact</a></nav><p class="esa-footer-note">Prices in ZAR. Your business, your decisions. Results are not guaranteed.</p></div></footer>
-  <dialog class="esa-dialog esa-video-dialog" aria-label="Ecom SA introduction"><div class="esa-dialog-bar"><span data-video-label>Meet Joshua</span><button class="esa-icon-button" type="button" data-dialog-close aria-label="Close video" title="Close video">
+  <dialog class="esa-dialog esa-video-dialog" aria-label="Ecom SA introduction"><div class="esa-dialog-bar"><span data-video-label="">Meet Joshua</span><button class="esa-icon-button" type="button" data-dialog-close="" aria-label="Close video" title="Close video">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M18 6 6 18" /><path d="m6 6 12 12" />
+<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
 
 </svg>
-</button></div><video controls playsinline preload="none"></video><p data-video-error hidden>Video not loading? <a href="/esa/media/ecom-sa-intro-light.mp4" target="_blank" rel="noopener">Open the video directly</a>.</p></dialog>
-  <dialog class="esa-dialog esa-proof-dialog" aria-label="Community result"><div class="esa-dialog-bar"><span>Shared by the ESA community</span><button class="esa-icon-button" type="button" data-dialog-close aria-label="Close result" title="Close result">
+</button></div><video controls="" playsinline="" preload="none"></video><p data-video-error="" hidden="">Video not loading? <a href="/esa/media/ecom-sa-intro-light.mp4" target="_blank" rel="noopener">Open the video directly</a>.</p></dialog>
+  <dialog class="esa-dialog esa-proof-dialog" aria-label="Community result"><div class="esa-dialog-bar"><span>Shared by the ESA community</span><button class="esa-icon-button" type="button" data-dialog-close="" aria-label="Close result" title="Close result">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M18 6 6 18" /><path d="m6 6 12 12" />
+<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
 
 </svg>
-</button></div><img alt="" width="1600" height="1000"><p data-proof-label></p><p class="esa-fine">Sales are not profit. Individual examples, not guaranteed outcomes.</p></dialog>
+</button></div><img alt="" width="1600" height="1000"><p data-proof-label=""></p><p class="esa-fine">Sales are not profit. Individual examples, not guaranteed outcomes.</p></dialog>
 </div>
+
 
 </body></html>

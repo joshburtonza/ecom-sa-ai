@@ -19,8 +19,7 @@ if(!script.includes("main.dataset.staticRoute!==route"))script=script.replace('m
 script=script.replaceAll('preload="metadata"','preload="none"');
 writeFileSync(scriptPath,script);
 let css=['style.css','storefront.css','mobile.css'].map(file=>readFileSync('public/esa/'+file,'utf8')).join('\n').replaceAll("url('assets/", "url('/esa/assets/");
-// Make the first paint use the final fonts, without a separate font waterfall or late swap.
-for(const font of ['manrope-regular','manrope-bold','barlow-condensed-bold'])css=css.replace(`/esa/assets/fonts/${font}.woff2`,`data:font/woff2;base64,${readFileSync(`public/esa/assets/fonts/${font}.woff2`).toString('base64')}`);
+// Keep fonts reusable across pages instead of embedding them in every document.
 for(const [route,path] of Object.entries(pages)){
  let html=readFileSync('public/esa/'+route+'.txt','utf8');
  if(['checkout-community','checkout-store','checkout-complete','checkout-ads'].includes(route))html=stitchForm(html).replace(/Continue to Yoco/g,'Continue to Stitch');
