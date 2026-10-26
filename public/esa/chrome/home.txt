@@ -7,7 +7,7 @@
     };
     preserveLegacyRoute();
     window.addEventListener('hashchange', preserveLegacyRoute);
-  })();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Build your online business with Ecom SA. Practical lessons, community support and done-for-you business setup in South Africa."><meta name="theme-color" content="#f3f5f6"><title>Ecom SA | Build your online business</title><style>html{scroll-behavior:auto;background:#f3f5f6}body{margin:0}button,a,summary{-webkit-tap-highlight-color:transparent}</style><link rel="canonical" href="https://ecomsa.store/"><link rel="icon" href="/favicon.png"><meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b"><meta property="og:image" content="https://ecomsa.store/og.png"><link rel="stylesheet" href="/esa/perf/esa-home-HTIYAVXP.css"><link rel="stylesheet" href="/esa/perf/esa-glass-VWIHPF6E.css"><link rel="preload" as="font" type="font/woff2" href="/esa/perf/esa-manrope-regular-Y44GZLNG.woff2" crossorigin=""><link rel="preload" as="font" type="font/woff2" href="/esa/perf/esa-bricolage-latin-XV2ZJLIL.woff2" crossorigin=""><link rel="preconnect" href="https://members.joinecomsa.co.za" crossorigin=""><script src="/esa/perf/storefront-6e409b9ad78460a1.js" defer=""></script><script src="/esa/perf/esa-home-402df586d13dec5e.js" defer=""></script><script src="/esa/track.js?v=20260927" defer=""></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer=""></script></head><body>
+  })();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Build your online business with Ecom SA. Practical lessons, community support and done-for-you business setup in South Africa."><meta name="theme-color" content="#f3f5f6"><title>Ecom SA | Build your online business</title><style>html{scroll-behavior:auto;background:#f3f5f6}body{margin:0}button,a,summary{-webkit-tap-highlight-color:transparent}</style><link rel="canonical" href="https://ecomsa.store/"><link rel="icon" href="/favicon.png"><meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b"><meta property="og:image" content="https://ecomsa.store/og.png"><link rel="stylesheet" href="/esa/cached/esa-home-IPCPE4HP.css"><link rel="stylesheet" href="/esa/cached/esa-glass-XWS24N7Y.css"><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-manrope-regular-Y44GZLNG.woff2" crossorigin=""><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-bricolage-latin-XV2ZJLIL.woff2" crossorigin=""><link rel="preconnect" href="https://members.joinecomsa.co.za" crossorigin=""><script src="/esa/cached/storefront-6e409b9ad78460a1.js" defer=""></script><script src="/esa/cached/esa-home-402df586d13dec5e.js" defer=""></script><script src="/esa/track.js?v=20260927" defer=""></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer=""></script></head><body>
 
 
 
@@ -45,7 +45,7 @@
     <section class="esa-hero" aria-labelledby="esa-title-home">
       <div class="esa-backdrop" aria-hidden="true">
         
-          <img class="esa-hero-image" src="/esa/perf/esa-workspace-1600-f951bc2eb16a453f.webp" alt="" width="1600" height="1200" fetchpriority="low" srcset="/esa/perf/esa-workspace-480-6b441c1ff694f300.webp 480w, /esa/perf/esa-workspace-960-a617a60dce362004.webp 960w, /esa/perf/esa-workspace-1600-f951bc2eb16a453f.webp 1600w" sizes="100vw" decoding="async">
+          <img class="esa-hero-image" src="/esa/cached/esa-workspace-1600-f951bc2eb16a453f.webp" alt="" width="1600" height="1200" fetchpriority="low" srcset="/esa/cached/esa-workspace-480-6b441c1ff694f300.webp 480w, /esa/cached/esa-workspace-960-a617a60dce362004.webp 960w, /esa/cached/esa-workspace-1600-f951bc2eb16a453f.webp 1600w" sizes="100vw" decoding="async">
         
       </div>
       <div class="esa-hero-inner esa-wrap">
@@ -55,7 +55,7 @@
         <div class="esa-film">
         <button class="esa-watch" type="button" data-video-open="" data-video-url="/esa/media/ecom-sa-intro-light.mp4" data-video-title="Meet Joshua. Get to know Ecom SA." aria-label="Play Joshua's introduction to Ecom SA">
           
-            <img class="esa-watch-poster" src="/esa/perf/esa-joshua-clean-1280-a128d546f0ac9045.webp" width="1280" height="720" alt="Joshua introduces Ecom SA" loading="eager" fetchpriority="high" srcset="/esa/perf/esa-joshua-clean-480-c7b6794e57e3d9e4.webp 480w, /esa/perf/esa-joshua-clean-960-0942f73350c36cdb.webp 960w, /esa/perf/esa-joshua-clean-1280-a128d546f0ac9045.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async">
+            <img class="esa-watch-poster" src="/esa/cached/esa-joshua-clean-1280-a128d546f0ac9045.webp" width="1280" height="720" alt="Joshua introduces Ecom SA" loading="eager" fetchpriority="high" srcset="/esa/cached/esa-joshua-clean-480-c7b6794e57e3d9e4.webp 480w, /esa/cached/esa-joshua-clean-960-0942f73350c36cdb.webp 960w, /esa/cached/esa-joshua-clean-1280-a128d546f0ac9045.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async">
           
           <span class="esa-play esa-glass" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -209,7 +209,7 @@ Review the full scope before you pay</li></ul>
             <figure class="esa-result">
               <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-janko-20260903.webp" data-proof-caption="19 August to 3 September 2026. Janko's shared Shopify sales report." aria-label="View Janko's full result">
                 
-                  <img src="/esa/perf/esa-janko-20260903-1280-e14346f28b7e4780.webp" alt="19 August to 3 September 2026. Janko's shared Shopify sales report." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/perf/esa-janko-20260903-480-af8877230e1d0cfa.webp 480w, /esa/perf/esa-janko-20260903-960-7b081d25e64bf143.webp 960w, /esa/perf/esa-janko-20260903-1280-e14346f28b7e4780.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
+                  <img src="/esa/cached/esa-janko-20260903-1280-e14346f28b7e4780.webp" alt="19 August to 3 September 2026. Janko's shared Shopify sales report." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/cached/esa-janko-20260903-480-af8877230e1d0cfa.webp 480w, /esa/cached/esa-janko-20260903-960-7b081d25e64bf143.webp 960w, /esa/cached/esa-janko-20260903-1280-e14346f28b7e4780.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
                 
                 <span class="esa-result-zoom" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -225,7 +225,7 @@ Review the full scope before you pay</li></ul>
             <figure class="esa-result">
               <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-franz-20260831.webp" data-proof-caption="69 orders in this shared dashboard. The reporting period is not established here." aria-label="View Franz's full result">
                 
-                  <img src="/esa/perf/esa-franz-20260831-1169-890e211f79c994c9.webp" alt="69 orders in this shared dashboard. The reporting period is not established here." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/perf/esa-franz-20260831-480-061265552164e1f0.webp 480w, /esa/perf/esa-franz-20260831-960-ea8813be499f9b32.webp 960w, /esa/perf/esa-franz-20260831-1169-890e211f79c994c9.webp 1169w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
+                  <img src="/esa/cached/esa-franz-20260831-1169-890e211f79c994c9.webp" alt="69 orders in this shared dashboard. The reporting period is not established here." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/cached/esa-franz-20260831-480-061265552164e1f0.webp 480w, /esa/cached/esa-franz-20260831-960-ea8813be499f9b32.webp 960w, /esa/cached/esa-franz-20260831-1169-890e211f79c994c9.webp 1169w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
                 
                 <span class="esa-result-zoom" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -241,7 +241,7 @@ Review the full scope before you pay</li></ul>
             <figure class="esa-result">
               <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-desire-20260810.webp" data-proof-caption="55 orders across the 90-day view in this member-shared Shopify report." aria-label="View Desire's full result">
                 
-                  <img src="/esa/perf/esa-desire-20260810-1280-88b9bdd29326d8ac.webp" alt="55 orders across the 90-day view in this member-shared Shopify report." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/perf/esa-desire-20260810-480-19f36905cd767165.webp 480w, /esa/perf/esa-desire-20260810-960-e07f08e7f7d08a1f.webp 960w, /esa/perf/esa-desire-20260810-1280-88b9bdd29326d8ac.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
+                  <img src="/esa/cached/esa-desire-20260810-1280-88b9bdd29326d8ac.webp" alt="55 orders across the 90-day view in this member-shared Shopify report." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/cached/esa-desire-20260810-480-19f36905cd767165.webp 480w, /esa/cached/esa-desire-20260810-960-e07f08e7f7d08a1f.webp 960w, /esa/cached/esa-desire-20260810-1280-88b9bdd29326d8ac.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
                 
                 <span class="esa-result-zoom" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -257,7 +257,7 @@ Review the full scope before you pay</li></ul>
             <figure class="esa-result">
               <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-genevieve-20260820.webp" data-proof-caption="Four orders in this member-shared Shopify overview. Sales, not take-home profit." aria-label="View Genevieve's full result">
                 
-                  <img src="/esa/perf/esa-genevieve-20260820-838-598b427369b89bdd.webp" alt="Four orders in this member-shared Shopify overview. Sales, not take-home profit." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/perf/esa-genevieve-20260820-480-25de0d1bea33349a.webp 480w, /esa/perf/esa-genevieve-20260820-838-598b427369b89bdd.webp 838w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
+                  <img src="/esa/cached/esa-genevieve-20260820-838-598b427369b89bdd.webp" alt="Four orders in this member-shared Shopify overview. Sales, not take-home profit." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/cached/esa-genevieve-20260820-480-25de0d1bea33349a.webp 480w, /esa/cached/esa-genevieve-20260820-838-598b427369b89bdd.webp 838w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
                 
                 <span class="esa-result-zoom" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -273,7 +273,7 @@ Review the full scope before you pay</li></ul>
             <figure class="esa-result">
               <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-derik-supplied-20260906-01.webp" data-proof-caption="Operator example, not a student result. Today is selected; the graph plots sessions, not sales." aria-label="View Derik's full result">
                 
-                  <img src="/esa/perf/esa-derik-supplied-20260906-01-1125-7d96cfee363f8f2c.webp" alt="Operator example, not a student result. Today is selected; the graph plots sessions, not sales." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/perf/esa-derik-supplied-20260906-01-480-5f33c3a09b81d3d9.webp 480w, /esa/perf/esa-derik-supplied-20260906-01-960-cb1e7db641b40a09.webp 960w, /esa/perf/esa-derik-supplied-20260906-01-1125-7d96cfee363f8f2c.webp 1125w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
+                  <img src="/esa/cached/esa-derik-supplied-20260906-01-1125-7d96cfee363f8f2c.webp" alt="Operator example, not a student result. Today is selected; the graph plots sessions, not sales." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/cached/esa-derik-supplied-20260906-01-480-5f33c3a09b81d3d9.webp 480w, /esa/cached/esa-derik-supplied-20260906-01-960-cb1e7db641b40a09.webp 960w, /esa/cached/esa-derik-supplied-20260906-01-1125-7d96cfee363f8f2c.webp 1125w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
                 
                 <span class="esa-result-zoom" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -289,7 +289,7 @@ Review the full scope before you pay</li></ul>
             <figure class="esa-result">
               <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-mohamed-20260906-02.webp" data-proof-caption="A shared order notification for two items, with identifying details already obscured." aria-label="View Mohamed's full result">
                 
-                  <img src="/esa/perf/esa-mohamed-20260906-02-1080-1a32b562d9f3d935.webp" alt="A shared order notification for two items, with identifying details already obscured." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/perf/esa-mohamed-20260906-02-480-163a454c60b5b633.webp 480w, /esa/perf/esa-mohamed-20260906-02-960-ecb261ba71b46e73.webp 960w, /esa/perf/esa-mohamed-20260906-02-1080-1a32b562d9f3d935.webp 1080w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
+                  <img src="/esa/cached/esa-mohamed-20260906-02-1080-1a32b562d9f3d935.webp" alt="A shared order notification for two items, with identifying details already obscured." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/cached/esa-mohamed-20260906-02-480-163a454c60b5b633.webp 480w, /esa/cached/esa-mohamed-20260906-02-960-ecb261ba71b46e73.webp 960w, /esa/cached/esa-mohamed-20260906-02-1080-1a32b562d9f3d935.webp 1080w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
                 
                 <span class="esa-result-zoom" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -347,7 +347,7 @@ Review the full scope before you pay</li></ul>
 <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
 
 </svg>
-</a></div><div class="esa-conversation"><button class="esa-watch esa-conversation-video" type="button" data-video-open="" data-video-url="/esa/media/ecommerce-south-africa.mp4" data-video-title="E-commerce in South Africa" aria-label="Play the e-commerce in South Africa conversation"><img class="esa-watch-poster" src="/esa/perf/esa-sa-conversation-960-d4d9a70d6c00ea42.webp" width="960" height="540" loading="lazy" alt="An Ecom SA conversation about e-commerce in South Africa" srcset="/esa/perf/esa-sa-conversation-480-1e0714324f0c0b00.webp 480w, /esa/perf/esa-sa-conversation-960-d4d9a70d6c00ea42.webp 960w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async"><span class="esa-play esa-glass" aria-hidden="true">
+</a></div><div class="esa-conversation"><button class="esa-watch esa-conversation-video" type="button" data-video-open="" data-video-url="/esa/media/ecommerce-south-africa.mp4" data-video-title="E-commerce in South Africa" aria-label="Play the e-commerce in South Africa conversation"><img class="esa-watch-poster" src="/esa/cached/esa-sa-conversation-960-d4d9a70d6c00ea42.webp" width="960" height="540" loading="lazy" alt="An Ecom SA conversation about e-commerce in South Africa" srcset="/esa/cached/esa-sa-conversation-480-1e0714324f0c0b00.webp 480w, /esa/cached/esa-sa-conversation-960-d4d9a70d6c00ea42.webp 960w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async"><span class="esa-play esa-glass" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
 

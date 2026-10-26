@@ -24,7 +24,7 @@ function append(head, markup) {
   head.childNodes.push(node);
 }
 function localFile(url) {
-  if (!url?.startsWith('/esa/') || url.startsWith('/esa/perf/')) return null;
+  if (!url?.startsWith('/esa/') || url.startsWith('/esa/cached/')) return null;
   const path = resolve(publicRoot, '.' + url.split('?')[0]);
   return path.startsWith(publicRoot + '/') || path.startsWith(publicRoot + '\\') ? path : null;
 }
@@ -32,7 +32,7 @@ function emit(name, bytes, extension) {
   const hash = createHash('sha256').update(bytes).digest('hex').slice(0,16);
   const file = `${name}-${hash}${extension}`;
   writeFileSync(resolve(output, file), bytes);
-  return '/esa/perf/' + file;
+  return '/esa/cached/' + file;
 }
 async function stylesheet(source, name, resolveDir = publicRoot) {
   const key = 'css:' + source;
@@ -40,7 +40,7 @@ async function stylesheet(source, name, resolveDir = publicRoot) {
   const result = await build({
     stdin:{contents:source, loader:'css', resolveDir}, bundle:true, minify:true,
     outdir:output, entryNames:`${name}-[hash]`, assetNames:'[name]-[hash]',
-    publicPath:'/esa/perf', loader:{'.woff2':'file','.png':'file','.webp':'file','.jpg':'file'},
+    publicPath:'/esa/cached', loader:{'.woff2':'file','.png':'file','.webp':'file','.jpg':'file'},
     write:false, logLevel:'silent',
     plugins:[{name:'public-assets', setup(builder) {
       builder.onResolve({filter:/^\/esa\//}, args => ({path:resolve(publicRoot,'.'+args.path)}));
@@ -49,7 +49,7 @@ async function stylesheet(source, name, resolveDir = publicRoot) {
   let url;
   for (const file of result.outputFiles) {
     writeFileSync(file.path,file.contents);
-    if (file.path.endsWith('.css')) url='/esa/perf/'+basename(file.path);
+    if (file.path.endsWith('.css')) url='/esa/cached/'+basename(file.path);
   }
   cache.set(key,url);
   return url;
@@ -88,10 +88,10 @@ async function optimise(path) {
       const path=localFile(attr(node,'href'));
       if (path) set(node,'href',await stylesheet(`@import ${JSON.stringify(attr(node,'href').split('?')[0])};`,basename(path,'.css')));
     }
-    if (node.tagName==='link' && attr(node,'rel')==='stylesheet' && attr(node,'href')?.startsWith('/esa/perf/')) {
-      const css=readFileSync(resolve(publicRoot,'.'+attr(node,'href')),'utf8');
+    if (node.tagName==='link' && attr(node,'rel')==='stylesheet' && attr(node,'href')?.startsWith('/esa/cached/')) {
+      const css=readFileSync(resolve(output,basename(attr(node,'href'))),'utf8');
       // esbuild emits a stable list of hashed font URLs; preload the two first-paint faces only.
-      for (const url of css.match(/\/esa\/perf\/[^)"'\s]+\.woff2/g)||[]) fonts.add(url);
+      for (const url of css.match(/\/esa\/cached\/[^)"'\s]+\.woff2/g)||[]) fonts.add(url);
     }
     if (node.tagName==='script' && attr(node,'src')) {
       const source=attr(node,'src'), path=localFile(source);

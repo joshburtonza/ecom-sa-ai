@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {parse} from 'parse5';
 import {runInNewContext} from 'node:vm';
+import {performanceAssetResponse} from '../worker/performance-assets.ts';
 const read=path=>readFileSync(path,'utf8');
 const all=node=>[node,...(node.childNodes||[]).flatMap(all)];
 const attr=(node,name)=>node.attrs?.find(item=>item.name===name)?.value;
@@ -14,7 +15,7 @@ test('generated page assets are present and fonts are external reusable resource
     assert.doesNotMatch(html,/data:font\/woff2;base64/);
     for(const node of nodes) for(const name of ['src','href','poster']) {
       const url=attr(node,name);
-      if(url?.startsWith('/esa/perf/')) assert.ok(existsSync('public'+url),url);
+      if(url?.startsWith('/esa/cached/')) assert.ok(existsSync('public'+url.replace('/esa/cached/','/esa/perf/')),url);
     }
     const fonts=nodes.filter(n=>attr(n,'rel')==='preload'&&attr(n,'as')==='font');
     assert.ok(fonts.length>0&&fonts.length<=2,page.path);
@@ -22,7 +23,7 @@ test('generated page assets are present and fonts are external reusable resource
     assert.ok(styles.length>0);
     for(const style of styles) assert.equal(style.parentNode.tagName,'head');
     for(const font of fonts) {
-      const css=styles.map(style=>read('public'+attr(style,'href'))).join('');
+      const css=styles.map(style=>read('public'+attr(style,'href').replace('/esa/cached/','/esa/perf/'))).join('');
       assert.ok(css.includes(attr(font,'href')),'preload must match the actual font URL');
     }
   }
@@ -34,8 +35,8 @@ test('functional scripts run before analytics and media does not preload the vid
     const scripts=nodes.filter(n=>n.tagName==='script'&&attr(n,'src')).map(n=>attr(n,'src'));
     const firstAnalytics=scripts.findIndex(src=>/track\.js|storefront-traffic/.test(src));
     assert.ok(firstAnalytics>0);
-    assert.ok(scripts.slice(0,firstAnalytics).some(src=>src.startsWith('/esa/perf/')));
-    assert.ok(!scripts.slice(firstAnalytics).some(src=>src.startsWith('/esa/perf/')));
+    assert.ok(scripts.slice(0,firstAnalytics).some(src=>src.startsWith('/esa/cached/')));
+    assert.ok(!scripts.slice(firstAnalytics).some(src=>src.startsWith('/esa/cached/')));
     for(const video of nodes.filter(n=>n.tagName==='video')) assert.equal(attr(video,'preload'),'none');
   }
 });
@@ -48,7 +49,7 @@ test('result cards use smaller responsive previews but retain original evidence 
     const image=card.childNodes.find(n=>n.tagName==='img');
     if(image) {
       assert.equal(attr(image,'loading'),'lazy');
-      assert.match(attr(image,'src'),/^\/esa\/perf\//);
+      assert.match(attr(image,'src'),/^\/esa\/cached\//);
       assert.ok(attr(image,'srcset')&&attr(image,'width')&&attr(image,'height'));
     }
   }
@@ -87,4 +88,26 @@ test('failed catalog requests can be retried and are not cached',async()=>{
   state.fail=false;
   assert.equal((await api.memberQuote('community')).amount,104900);
   assert.equal(state.requests.length,2);
+});
+
+test('only hashed public assets receive immutable caching; errors and writes do not',async()=>{
+  let upstream;
+  const assets={async fetch(request){upstream=request;return new Response('asset',{headers:{'content-type':'text/css',etag:'"v1"'}});}};
+  const url='https://ecomsa.store/esa/cached/site-ABCDEFGH.css';
+  const response=await performanceAssetResponse(new Request(url,{headers:{cookie:'private=value','if-none-match':'"old"'}}),assets);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('cache-control'),'public, max-age=31536000, immutable');
+  assert.equal(upstream.url,'https://ecomsa.store/esa/perf/site-ABCDEFGH.css');
+  assert.equal(upstream.headers.get('cookie'),null);
+  assert.equal(upstream.headers.get('if-none-match'),'"old"');
+  const head=await performanceAssetResponse(new Request(url,{method:'HEAD'}),assets);
+  assert.equal(await head.text(),'');
+  for(const [target,method,status] of [[url,'POST',405],['https://ecomsa.store/esa/cached/prices.json','GET',404]]) {
+    const res=await performanceAssetResponse(new Request(target,{method}),assets);
+    assert.equal(res.status,status);assert.equal(res.headers.get('cache-control'),'no-store');
+  }
+  const missing=await performanceAssetResponse(new Request(url),{fetch:async()=>new Response('Missing',{status:404})});
+  assert.equal(missing.headers.get('cache-control'),'no-store');
+  const unchanged=await performanceAssetResponse(new Request(url),{fetch:async()=>new Response(null,{status:304})});
+  assert.equal(unchanged.status,304);assert.equal(await unchanged.text(),'');
 });

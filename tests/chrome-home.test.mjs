@@ -48,10 +48,10 @@ test('homepage is self-contained, indexable and linked to existing sales systems
   assert.match(html,/\/esa\/track\.js/);
   assert.match(html,/storefront-traffic\.js/);
   assert.doesNotMatch(html,/src="\/esa\/app\.js/);
-  const behaviour=html.match(/src="(\/esa\/perf\/esa-home-[a-f0-9]+\.js)"/);
+  const behaviour=html.match(/src="(\/esa\/cached\/esa-home-[a-f0-9]+\.js)"/);
   assert.ok(behaviour);
   assert.ok(html.indexOf('data-esa-legacy-routing')<html.indexOf(behaviour[1]));
-  for(const [,asset] of html.matchAll(/(?:src|href|data-proof-url)="(\/esa\/(?:chrome|perf)\/[^"?]+)(?:\?[^" ]*)?"/g)) assert.ok(existsSync('public'+asset),asset);
+  for(const [,asset] of html.matchAll(/(?:src|href|data-proof-url)="(\/esa\/(?:chrome|cached)\/[^"?]+)(?:\?[^" ]*)?"/g)) assert.ok(existsSync('public'+asset.replace('/esa/cached/','/esa/perf/')),asset);
   assert.equal((html.match(/data-proof-open/g)||[]).length,6);
 });
 

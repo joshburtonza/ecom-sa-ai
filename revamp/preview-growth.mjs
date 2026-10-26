@@ -15,7 +15,7 @@ createServer(async(req,res)=>{try{
  const request=new Request(host+req.url,{method:req.method,headers:req.headers,...(!['GET','HEAD'].includes(req.method)?{body:Buffer.concat(chunks)}:{})});
  let response;
  if(purchaseQA&&new URL(request.url).pathname==='/__preview/buy')response=req.method==='GET'?await fetch('https://members.joinecomsa.co.za/api/buy'+new URL(request.url).search):new Response('Preview does not create payments',{status:405});
- else if(new URL(request.url).pathname.startsWith('/esa/')||new URL(request.url).pathname==='/favicon.png')response=await env.ASSETS.fetch(request);
+ else if((new URL(request.url).pathname.startsWith('/esa/')&&!new URL(request.url).pathname.startsWith('/esa/cached/'))||new URL(request.url).pathname==='/favicon.png')response=await env.ASSETS.fetch(request);
  else response=await worker.fetch(request,env,{waitUntil(){}});
  const responseHeaders=new Headers(response.headers);responseHeaders.delete('content-encoding');responseHeaders.delete('content-length');responseHeaders.set('cache-control','no-store');
  res.writeHead(response.status,Object.fromEntries(responseHeaders));res.end(Buffer.from(await response.arrayBuffer()));

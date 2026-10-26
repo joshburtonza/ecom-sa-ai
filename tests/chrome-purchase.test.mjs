@@ -25,7 +25,7 @@ test('legacy checkout retains required customer, coupon and consent controls',()
     assert.match(html,new RegExp(`data-member-tier="${tier}"`));
     assert.match(html,/data-apply-code/);
     assert.match(html,/data-checkout-total/);
-    assert.match(html,/\/esa\/perf\/purchase-[A-Z0-9]+\.css/);
+    assert.match(html,/\/esa\/cached\/purchase-[A-Z0-9]+\.css/);
     assert.doesNotMatch(html,/\/esa\/app\.js|data-esa-critical|\/esa\/style\.css/);
     assert.match(html,/storefront-traffic\.js/);
     assert.match(html,/\/esa\/track\.js/);
