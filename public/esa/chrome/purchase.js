@@ -1,0 +1,154 @@
+(() => {
+// Published storefronts share pricing and checkout with the members application.
+const MEMBERS_BUY_URL = 'https://members.joinecomsa.co.za/api/buy';
+const rand = cents => 'R' + (cents / 100).toLocaleString('en-ZA', {minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2}).replace(/\s/g, ',');
+const escapeCopy = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const priceSpan = tier => `<span data-tier-price="${tier}">Checking price</span>`;
+const priceRise = () => '<p class="price-rise" data-price-rise hidden></p>';
+
+function membershipPriceContext(amount, now = Date.now()) {
+  const steps = [
+    {at: -Infinity, amount: 84900},
+    {at: Date.parse('2026-10-01T00:00:00+02:00'), amount: 104900, label: '1 October'},
+    {at: Date.parse('2026-11-01T00:00:00+02:00'), amount: 124900, label: '1 November'},
+    {at: Date.parse('2026-12-01T00:00:00+02:00'), amount: 144900, label: '1 December'},
+  ];
+  const index = steps.findLastIndex(step => now >= step.at);
+  // The schedule never sets the charge or contradicts the API's current price.
+  if (steps[index].amount !== amount) return {previous: null, next: ''};
+  return {previous: index > 0 ? steps[index - 1].amount : null,
+    next: steps[index + 1] ? `Going up to ${rand(steps[index + 1].amount)} on ${steps[index + 1].label}.` : ''};
+}
+
+function normaliseQuote(data, tier) {
+  if (data.available === false) throw new Error('Secure checkout is temporarily unavailable.');
+  const product = data.products?.find(item => item.tier === tier);
+  const amount = product ? product.amount : data.amount;
+  const listAmount = product ? product.amount : (data.list_amount ?? amount);
+  if (!Number.isSafeInteger(amount) || amount <= 0 || !Number.isSafeInteger(listAmount) || listAmount < amount) {
+    throw new Error('We could not confirm the price. Please try again.');
+  }
+  return {amount, listAmount, discount: data.discount || null, provider: product?.provider || data.provider || null};
+}
+
+function paymentDestination(raw, provider) {
+  const destination = new URL(raw);
+  const hosts = provider === 'stitch' ? ['express.stitch.money'] : provider === 'yoco' ? ['c.yoco.com','pay.yoco.com'] : [];
+  if (destination.protocol !== 'https:' || !hosts.includes(destination.hostname) || destination.username || destination.password || destination.port) throw new Error('Unexpected checkout destination.');
+  return destination.href;
+}
+
+async function memberQuote(tier, code = '') {
+  const response = await fetch(`${MEMBERS_BUY_URL}?tier=${encodeURIComponent(tier)}&code=${encodeURIComponent(code)}`, {
+    cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(12000),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'We could not confirm the price. Please try again.');
+  return normaliseQuote(data, tier);
+}
+
+
+async function setupMemberCheckout() {
+  const form = document.querySelector('[data-member-tier]');
+  if (!form) return;
+  const baseTier = form.dataset.memberTier, pay = form.querySelector('#member-pay');
+  const code = form.querySelector('#payment-code'), apply = form.querySelector('[data-apply-code]');
+  const message = form.querySelector('#payment-message'), discountStatus = form.querySelector('[data-discount-status]');
+  const total = form.querySelector('[data-checkout-total]');
+  const express = form.querySelector('[data-express]');
+  if (express) express.checked = new URLSearchParams(location.search).get('express') === '1';
+  const providerNote = form.querySelector('[data-provider-note]');
+  const query = new URLSearchParams(location.search);
+  if (query.has('code')) code.value = query.get('code').slice(0,40);
+  const cancellation = query.get('cancelled') === '1' ? 'Payment cancelled. You have not completed this purchase. ' : query.get('failed') === '1' ? 'Payment did not complete. Please try again. ' : '';
+  const selectedTier = () => baseTier + (express?.checked ? '-express' : '');
+  let quote = null, pricedCode = '', pricedTier = '', busy = false, request = 0;
+  const enteredCode = () => code.value.trim().toUpperCase();
+  const validateDetails = () => {
+    const name = form.elements.buyer_name, email = form.elements.email, phone = form.elements.whatsapp;
+    name.setCustomValidity(name.value.trim().length >= Math.max(2,name.minLength || 2) ? '' : 'Enter your full name.');
+    email.setCustomValidity(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Enter a valid email address.');
+    const number = phone.value.trim(), digits = number.replace(/\D/g, '');
+    phone.setCustomValidity((!number && !phone.required) || (/^\+?[0-9 ()-]+$/.test(number) && digits.length >= 7 && digits.length <= 15) ? '' : 'Enter a valid WhatsApp number, including the country code.');
+  };
+  const sync = () => {validateDetails(); pay.disabled = busy || !quote || enteredCode() !== pricedCode || selectedTier() !== pricedTier || !form.checkValidity(); apply.disabled = busy; if (express) express.disabled = busy;};
+  const refreshQuote = async () => {
+    const id = ++request, requestedCode = enteredCode(), tier = selectedTier();
+    quote = null; sync(); total.textContent = 'Checking price'; total.dataset.priceState = 'loading'; discountStatus.textContent = '';
+    try {
+      const next = await memberQuote(tier, requestedCode);
+      if (id !== request || !form.isConnected || requestedCode !== enteredCode() || tier !== selectedTier()) return null;
+      quote = next; pricedCode = requestedCode; pricedTier = tier;
+      total.textContent = rand(next.amount);
+      total.dataset.priceState = 'ready';
+      discountStatus.textContent = next.discount ? `${next.discount.label || next.discount.code}: ${rand(next.listAmount - next.amount)} saved.` : requestedCode ? 'No discount was applied.' : '';
+      const provider = next.provider || (express?.checked ? 'yoco' : form.dataset.provider);
+      if (provider) {
+        pay.textContent = 'Continue to ' + (provider === 'stitch' ? 'Stitch' : 'Yoco');
+        if (providerNote) providerNote.textContent = 'Payment opens securely on ' + (provider === 'stitch' ? 'Stitch' : 'Yoco') + '. Your confirmation and access details follow after verified payment.';
+      }
+      message.textContent = cancellation + (baseTier === 'mentorship' ? 'One month of access. No automatic renewal.' : express?.checked ? 'Includes 6-hour Shopify delivery. One payment.' : 'One payment. No subscription.');
+      return next;
+    } catch (error) {
+      if (id === request && form.isConnected) {message.textContent = error.message === 'Failed to fetch' ? 'Unable to connect. Check your connection, then tap Apply to retry.' : error.message || 'Checkout is unavailable. Please try again.'; total.textContent = 'Price unavailable'; total.dataset.priceState = 'unavailable';}
+      return null;
+    } finally {if (id === request) sync();}
+  };
+  form.addEventListener('input', () => {if (enteredCode() !== pricedCode) {quote = null; total.textContent = 'Apply code to confirm total'; total.dataset.priceState = 'loading'; discountStatus.textContent = ''; } sync();});
+  form.addEventListener('change', sync);
+  express?.addEventListener('change', refreshQuote);
+  apply.addEventListener('click', refreshQuote);
+  code.addEventListener('keydown', event => {if (event.key === 'Enter') {event.preventDefault(); refreshQuote();}});
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (pay.disabled || !form.reportValidity()) return;
+    const displayedAmount = quote.amount;
+    busy = true; sync();
+    // Reconfirm the displayed total before creating a checkout at a date boundary.
+    const fresh = await refreshQuote();
+    if (!fresh || fresh.amount !== displayedAmount) {
+      if (fresh) message.textContent = 'The price has changed. Review the new total, then continue.';
+      busy = false; sync(); return;
+    }
+    if (!form.isConnected || !form.reportValidity()) {busy = false; sync(); return;}
+    message.textContent = 'Opening secure payment…';
+    try {
+      const response = await fetch(MEMBERS_BUY_URL, {method:'POST', credentials:'omit', headers:{'Content-Type':'application/json'}, signal:AbortSignal.timeout(20000), body:JSON.stringify({
+        tier:pricedTier, buyer_name:form.elements.buyer_name.value.trim(), email:form.elements.email.value.trim(), whatsapp:form.elements.whatsapp.value.trim(), code:pricedCode,
+      })});
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Checkout could not open. Please try again.');
+      const destination = paymentDestination(data.redirectUrl, data.provider || fresh.provider || form.dataset.provider || 'yoco');
+      if (form.isConnected) window.location.assign(destination);
+    } catch (error) {message.textContent = error.message || 'Checkout could not open. Please try again.'; busy = false; sync();}
+  });
+  await refreshQuote();
+}
+
+
+async function loadPurchasePrices() {
+  const status = document.querySelector('[data-catalog-status]');
+  try {
+    const response = await fetch(MEMBERS_BUY_URL,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000)});
+    if (!response.ok) throw new Error('Prices are temporarily unavailable. Open an offer to try again.');
+    const data = await response.json();
+    document.querySelectorAll('[data-tier-price]').forEach(element => {
+      const tier = element.dataset.tierPrice;
+      try { element.textContent = rand(normaliseQuote(data,tier).amount); element.dataset.priceState = 'ready'; }
+      catch { element.textContent = 'Price unavailable'; element.dataset.priceState = 'unavailable'; }
+    });
+    const community = data.products?.find(product=>product.tier==='community');
+    if (community && document.querySelector('[data-price-rise]')) {
+      const context = membershipPriceContext(community.amount);
+      document.querySelectorAll('[data-price-rise]').forEach(element=>{element.textContent=context.next;element.hidden=!context.next;});
+      document.querySelectorAll('[data-previous-price]').forEach(element=>{element.hidden=!context.previous;element.textContent=context.previous?rand(context.previous):'';});
+    }
+  } catch(error) {
+    document.querySelectorAll('[data-tier-price]').forEach(element=>{element.textContent='Price unavailable';element.dataset.priceState='unavailable';});
+    if (status) status.textContent=error.message;
+  }
+}
+void loadPurchasePrices();
+void setupMemberCheckout();
+
+})();

@@ -6,6 +6,7 @@ import { PRIMARY_ORIGIN, isSalesOrigin } from './site-origins';
 import { handleSalesLead } from './sales-leads';
 import { affordablePage, previousAffordablePage } from './website-routes';
 import { shouldServeChromeHome } from './chrome-home';
+import { purchaseAsset } from './purchase-routes';
 
 // ── ESA Mastermind funnel proxy ─────────────────────────────────────────────
 // The booking funnel is a separate Next.js app (clients/ecom-sa/funnel)
@@ -223,6 +224,16 @@ const worker = {
     // Premium marketing pages share the current payment and membership systems.
     if (url.pathname === '/api/sales-leads') return handleSalesLead(request, env.DB);
     if (env.ESA_REVAMP_ENABLED === 'true') {
+      const purchase = purchaseAsset(url);
+      if (purchase) {
+        if (!['GET','HEAD'].includes(request.method)) return new Response('Method not allowed',{status:405,headers:{allow:'GET, HEAD'}});
+        const asset = await env.ASSETS.fetch(new Request(new URL(purchase,request.url)));
+        const headers = new Headers(asset.headers);
+        headers.set('content-type','text/html; charset=utf-8');
+        headers.set('cache-control','public, max-age=0, must-revalidate');
+        headers.delete('content-disposition');
+        return new Response(request.method === 'HEAD' ? null : asset.body,{status:asset.status,headers});
+      }
       if (shouldServeChromeHome(url)) {
         if (!['GET','HEAD'].includes(request.method)) return new Response('Method not allowed',{status:405,headers:{allow:'GET, HEAD'}});
         const asset = await env.ASSETS.fetch(new Request(new URL('/esa/chrome/home.txt',request.url)));

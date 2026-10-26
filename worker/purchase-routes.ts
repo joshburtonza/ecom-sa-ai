@@ -1,0 +1,13 @@
+const catalogTiers = new Set(['mentorship','course','store','store-5000','launch']);
+const legacyTiers = new Set(['community','store','complete','ads']);
+
+export function purchaseAsset(url: URL): string | null {
+  if (url.hostname !== 'ecomsa.store') return null;
+  const path = url.pathname.replace(/\/$/,'');
+  if (path === '/buy') return '/esa/chrome/buy.txt';
+  const buy = path.match(/^\/buy\/([a-z0-9-]+)$/)?.[1];
+  if (buy && catalogTiers.has(buy)) return `/esa/chrome/buy-${buy}.txt`;
+  if (buy && legacyTiers.has(buy)) return `/esa/chrome/checkout-${buy}.txt`;
+  const checkout = path.match(/^\/checkout\/([a-z0-9-]+)$/)?.[1];
+  return checkout && legacyTiers.has(checkout) ? `/esa/chrome/checkout-${checkout}.txt` : null;
+}

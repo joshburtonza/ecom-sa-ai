@@ -60,7 +60,7 @@ test('membership step copy rolls over exactly at midnight SAST and uses actual p
 });
 
 test('catalog and discount quotes accept valid integer cents and reject unavailable prices', () => {
-  assert.deepEqual(run('normaliseQuote({products:[{tier:"store",amount:250000}]},"store")'), {amount:250000,listAmount:250000,discount:null});
+  assert.deepEqual(run('normaliseQuote({products:[{tier:"store",amount:250000}]},"store")'), {amount:250000,listAmount:250000,discount:null,provider:null});
   assert.equal(run('normaliseQuote({amount:74900,list_amount:84900,discount:{code:"SAVE",saved:10000}},"community")').amount,74900);
   for (const data of ['{available:false}', '{amount:0}', '{amount:100.5}', '{amount:100,list_amount:50}', '{products:[{tier:"ads",amount:100000}]}']) {
     assert.throws(()=>vm.runInContext(`normaliseQuote(${data},"store")`,context));

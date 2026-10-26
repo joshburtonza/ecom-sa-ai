@@ -1,0 +1,151 @@
+{
+  "course": {
+    "eyebrow": "COURSE",
+    "headline": "The digital course, on its own",
+    "blurb": "One payment for the lessons. It does not include mentorship, Discord, the WhatsApp group, or the store dashboard.",
+    "sections": [
+      {
+        "title": "What you get",
+        "items": [
+          {
+            "label": "My Courses",
+            "detail": "Sign in with the same email you pay with, then open the first lesson."
+          },
+          {
+            "label": "The lessons stay yours",
+            "detail": "This is a once-off purchase for the digital course."
+          }
+        ]
+      }
+    ],
+    "note": "Mentorship, the community channels, and a store build are separate payments."
+  },
+  "store": {
+    "eyebrow": "DONE FOR YOU",
+    "headline": "Your store, built and handed over",
+    "blurb": "This is the money you would otherwise spend learning what does not work. A finished, conversion-ready store in your name, built on the same structure the stores on our sales board run on.",
+    "sections": [
+      {
+        "title": "The build",
+        "items": [
+          {
+            "label": "A complete Shopify store, start to finish",
+            "detail": "Theme, structure, navigation and pages. Not a template with your logo on it."
+          },
+          {
+            "label": "Products loaded, priced and written",
+            "detail": "Descriptions written to sell, not copied from the supplier."
+          },
+          {
+            "label": "Payments, shipping and checkout configured",
+            "detail": "Tested with a real transaction before it reaches you."
+          },
+          {
+            "label": "Built to convert on a phone first",
+            "detail": "Which is where nearly all of your traffic will actually be."
+          }
+        ]
+      },
+      {
+        "title": "The handover",
+        "items": [
+          {
+            "label": "Your own Shopify account",
+            "detail": "You own it outright. No agency holding the keys."
+          },
+          {
+            "label": "A service confirmation, not a member login",
+            "detail": "The store build does not open the member dashboard. That is a separate payment."
+          },
+          {
+            "label": "A walkthrough of what was built and why",
+            "detail": "So you can change it yourself without breaking it."
+          }
+        ]
+      }
+    ],
+    "note": "The price on this page is the full store build. There is no deposit left to pay.",
+    "compare": {
+      "title": "Worth knowing",
+      "rows": [
+        {
+          "label": "Add the launch creative",
+          "amount": "R4,999",
+          "detail": "Store plus the ad assets to put in front of buyers — better value than buying them apart."
+        },
+        {
+          "label": "Add launch ads",
+          "amount": "R1,000",
+          "detail": "We build and launch the campaigns on your account."
+        }
+      ]
+    }
+  },
+  "store-5000": {
+    "eyebrow": "STORE BUILD",
+    "headline": "The R5,000 store build, paid in full",
+    "blurb": "A finished store build at the price on this page. That price is the whole payment. There is no deposit and nothing left to pay for the package.",
+    "sections": [
+      {
+        "title": "What happens after you pay",
+        "items": [
+          {
+            "label": "We confirm the payment",
+            "detail": "You get a service email, not a member login."
+          },
+          {
+            "label": "We start from your brief",
+            "detail": "Brand, products, and the name the store should run under."
+          }
+        ]
+      }
+    ],
+    "note": "This payment does not open the member dashboard."
+  },
+  "launch": {
+    "eyebrow": "LAUNCH A BUSINESS",
+    "headline": "Launch a Business, paid in full",
+    "blurb": "One flat payment for Launch a Business. The price on this page is the whole amount. There is no deposit.",
+    "sections": [
+      {
+        "title": "What happens after you pay",
+        "items": [
+          {
+            "label": "We confirm the payment",
+            "detail": "You get a service email with the next steps."
+          },
+          {
+            "label": "The package is paid",
+            "detail": "Nothing further is due on this package after this payment."
+          }
+        ]
+      }
+    ],
+    "note": "This payment does not open the member dashboard."
+  },
+  "mentorship": {
+    "eyebrow": "MENTORSHIP",
+    "headline": "A month in the member workspace",
+    "blurb": "Dashboard, lessons, Discord and the WhatsApp group for one month. When that month ends, pay again from this page. The card is not charged again by itself.",
+    "sections": [
+      {
+        "title": "This month includes",
+        "items": [
+          {
+            "label": "The member dashboard",
+            "detail": "Sign in with the same email you pay with. We email you a six-digit code."
+          },
+          {
+            "label": "The lessons",
+            "detail": "The course material, inside the same login."
+          },
+          {
+            "label": "Discord and WhatsApp",
+            "detail": "The community links arrive in the access email after payment."
+          }
+        ]
+      }
+    ],
+    "note": "People who already paid the once-off community price keep that access. This payment is a new month, not a replacement for it."
+  }
+}

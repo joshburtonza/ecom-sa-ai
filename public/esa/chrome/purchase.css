@@ -1,0 +1,117 @@
+@font-face{font-family:ESA Manrope;src:url('/esa/chrome/esa-manrope-regular.woff2') format('woff2');font-weight:400 600;font-display:swap}
+@font-face{font-family:ESA Manrope;src:url('/esa/chrome/esa-manrope-bold.woff2') format('woff2');font-weight:650 800;font-display:swap}
+@font-face{font-family:ESA Display;src:url('/esa/chrome/esa-bricolage-latin.woff2') format('woff2');font-weight:400 800;font-display:swap}
+.esa-purchase{--background:#fff;--foreground:#202628;--primary:#33433a;--primary-foreground:#fff;--border:#d5dde2;--muted:#f1f4f6;--muted-foreground:#5c6871;--card:#fff;--card-foreground:#202628;--input:#c4ced5;--ring:#58715e;--destructive:#aa3038;--font-heading:ESA Display,Arial,sans-serif;--font-sans:ESA Manrope,Arial,sans-serif;min-height:100svh;background:#f5f7f9;color:#202628;color-scheme:light;font-family:ESA Manrope,Arial,sans-serif;font-size:14px;line-height:1.6;letter-spacing:0;margin:0;padding:1px 0 0}
+.esa-purchase *{box-sizing:border-box;letter-spacing:0}
+.esa-purchase [hidden]{display:none!important}
+.esa-purchase a{color:inherit;text-decoration:none}
+.esa-purchase button,.esa-purchase input{font:inherit}
+.esa-purchase :focus-visible{outline:3px solid #58715e;outline-offset:4px}
+.esa-purchase .purchase-header{display:flex;align-items:center;justify-content:space-between;gap:20px;width:min(1140px,calc(100% - 48px));margin:20px auto 0;padding:10px 12px 10px 25px;min-height:64px;border:1px solid #fff;border-radius:999px;background:#ffffffad;backdrop-filter:blur(24px) saturate(150%);box-shadow:inset 0 1px 0 #fff,0 0 0 1px #d9e0e680,0 12px 40px #24323e08;position:relative;z-index:2}
+.esa-purchase .purchase-brand{display:inline-flex;align-items:center;gap:8px;font-size:21px;font-weight:800;white-space:nowrap}
+.esa-purchase .purchase-brand span{color:#49634b}
+.esa-purchase .purchase-brand svg{width:16px;height:16px;margin-left:3px;color:#49634b}
+.esa-purchase .purchase-header nav{display:flex;align-items:center;gap:26px;font-size:12px;font-weight:650}
+.esa-purchase .purchase-login{display:inline-flex;align-items:center;gap:10px;border:1px solid #d5dde2;background:#ffffff9e;border-radius:999px;padding:10px 17px;min-height:42px}
+.esa-purchase .purchase-login svg{width:14px;height:14px}
+.esa-purchase .purchase-header a:hover{color:#49634b}
+.esa-purchase .purchase-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:1140px;padding:28px 0;margin:48px auto 0;border-top:1px solid #dbe2e7;color:#647079;font-size:11px}
+.esa-purchase .purchase-footer nav{display:flex;gap:24px}
+.esa-purchase .skip{position:absolute;top:-100px;left:20px}
+.esa-purchase .skip:focus{top:12px;z-index:20;background:#fff;padding:12px}
+.esa-purchase .purchase-back,.esa-purchase .checkout-details>.text-link{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#5c6871;margin:0 0 30px}
+.esa-purchase .purchase-back svg{width:15px;height:15px}
+.esa-purchase h1,.esa-purchase h2,.esa-purchase h3{font-family:ESA Display,Arial,sans-serif;text-transform:none;font-weight:700;line-height:1.12;color:#202628;letter-spacing:0}
+.esa-purchase h1{font-size:42px;margin:12px 0 20px;max-width:620px}
+.esa-purchase h2{font-size:26px;margin:0 0 12px}
+.esa-purchase h3{font-size:19px;margin:0 0 12px}
+.esa-purchase .eyebrow{font-size:11px;font-weight:750;color:#52675b;text-transform:none;margin:0 0 12px;letter-spacing:0}
+.esa-purchase .buy-blurb,.esa-purchase .lead{font-size:14px;line-height:1.8;color:#5c6871;margin:16px 0 24px;max-width:560px}
+.esa-purchase .purchase-intro{max-width:1140px;margin:60px auto 38px}
+.esa-purchase .purchase-intro h1{font-size:50px;max-width:700px;margin:12px 0 16px}
+.esa-purchase .purchase-intro p:last-child{color:#5c6871;max-width:570px;line-height:1.8}
+.esa-purchase .purchase-catalog{max-width:1140px;margin:auto}
+.esa-purchase .purchase-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.esa-purchase .purchase-offer{display:flex;flex-direction:column;min-width:0;padding:28px;border:1px solid #d1dbe1;border-radius:8px;background:#ffffffa8;box-shadow:inset 0 1px 0 #fff,0 8px 32px #273b4805}
+.esa-purchase .purchase-offer-featured{background:#eaf0f3;border-color:#b6c5ce}
+.esa-purchase .purchase-offer-top{display:flex;justify-content:space-between;align-items:center;color:#546b5d;margin-bottom:26px;font-size:11px;font-weight:700}
+.esa-purchase .purchase-offer-top svg{width:23px;height:23px}
+.esa-purchase .purchase-offer h2{font-size:27px;margin:0 0 12px}
+.esa-purchase .purchase-offer-description{font-size:13px;color:#5c6871;line-height:1.7;min-height:66px;margin:0 0 20px}
+.esa-purchase .purchase-offer-price{font-family:ESA Display,Arial,sans-serif;font-size:38px;line-height:1.2;font-weight:700;white-space:nowrap;margin:0 0 5px}
+.esa-purchase .purchase-period{font-size:11px;color:#65717a;margin:0 0 22px}
+.esa-purchase .purchase-points{display:grid;gap:10px;border-top:1px solid #d6dfe5;padding:20px 0 24px;margin:0;list-style:none;font-size:12px;color:#44515b}
+.esa-purchase .purchase-points li{display:flex;gap:10px;align-items:flex-start}
+.esa-purchase .purchase-points svg{width:16px;height:16px;flex:none;margin-top:2px;color:#526d5a}
+.esa-purchase .purchase-button{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:12px 19px;border:1px solid #aebdc7;border-radius:999px;background:linear-gradient(165deg,#fff,#edf1f4 46%,#e2e8ec 49%,#f8fafb);box-shadow:inset 0 1px 0 #fff,0 5px 18px #24323e0a;font-size:12px;font-weight:750;color:#202628;cursor:pointer;text-align:center}
+.esa-purchase .purchase-button svg{width:17px;height:17px;flex:none}
+.esa-purchase .purchase-offer .purchase-button{margin-top:auto}
+.esa-purchase .purchase-button:hover{background:#fff;border-color:#7b8c98}
+.esa-purchase .purchase-guidance{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:24px;align-items:center;margin:28px 0 0;padding:26px 0;border-top:1px solid #d6dfe5;border-bottom:1px solid #d6dfe5}
+.esa-purchase .purchase-guidance img{width:140px;aspect-ratio:16/10;object-fit:cover;border-radius:6px}
+.esa-purchase .purchase-guidance h2{font-size:22px;margin:0 0 7px}
+.esa-purchase .purchase-guidance p{color:#5c6871;font-size:13px;margin:0}
+.esa-purchase .purchase-note{font-size:11px;line-height:1.7;color:#66737b;margin-top:22px;max-width:800px}
+.esa-purchase .buy-page,.esa-purchase .member-checkout-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:72px;align-items:start;max-width:1060px;margin:48px auto 0;padding:0}
+.esa-purchase .member-checkout{padding:0}
+.esa-purchase .checkout-details,.esa-purchase .buy-detail{padding:0;background:transparent;border:0;box-shadow:none;min-width:0}
+.esa-purchase .offer-price,.esa-purchase .buy-price{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-family:ESA Display,Arial,sans-serif;font-size:42px;font-weight:700;line-height:1.2;margin:24px 0 8px;letter-spacing:0}
+.esa-purchase .offer-price>span,.esa-purchase .buy-price small{font-family:ESA Manrope,Arial,sans-serif;font-size:12px;font-weight:500;color:#5c6871}
+.esa-purchase .offer-price del,.esa-purchase .buy-price s{font-size:20px;font-weight:500;color:#87939b}
+.esa-purchase .price-rise,.esa-purchase .buy-rising{display:block;border:0;border-left:2px solid #acbac3;border-radius:0;padding:0 0 0 10px;color:#5c6871;font-size:11px;margin:14px 0 24px;background:transparent}
+.esa-purchase .checkout-preview{margin:28px 0 22px;display:flex;align-items:center;gap:17px;padding-top:24px;border-top:1px solid #d6dfe5}
+.esa-purchase .checkout-preview img{width:92px;aspect-ratio:1;object-fit:cover;border-radius:6px;flex:none}
+.esa-purchase .checkout-preview strong{display:block;font-size:13px}
+.esa-purchase .checkout-preview span{display:block;color:#65717a;font-size:11px;margin-top:5px;line-height:1.7}
+.esa-purchase .checkout-inclusions,.esa-purchase .purchase-inclusions{margin:20px 0;border-block:1px solid #d5dfe5;padding:0;background:transparent}
+.esa-purchase summary{padding:18px 0;font-size:13px;font-weight:700;cursor:pointer;line-height:1.6;list-style-position:inside}
+.esa-purchase .value-stack{padding-bottom:15px}
+.esa-purchase .value-group,.esa-purchase .value-compare,.esa-purchase .buy-section{padding:20px 0;margin:0;border:0;border-top:1px solid #dde4e9;background:transparent}
+.esa-purchase .value-group h3,.esa-purchase .value-compare h3,.esa-purchase .buy-section h3{font-family:ESA Manrope,Arial,sans-serif;font-size:13px;line-height:1.5;text-transform:none;letter-spacing:0}
+.esa-purchase .value-items,.esa-purchase .buy-includes{list-style:none;padding:0;margin:0;display:grid;gap:13px}
+.esa-purchase .value-items li,.esa-purchase .buy-includes li{padding-left:18px;position:relative}
+.esa-purchase .value-items li:before,.esa-purchase .buy-includes li:before{content:'';position:absolute;left:2px;top:7px;width:5px;height:8px;border:solid #536c5b;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.esa-purchase .value-items strong,.esa-purchase .buy-includes strong{font-size:12px;font-weight:700}
+.esa-purchase .value-items p,.esa-purchase .buy-includes span,.esa-purchase .benefit-preview,.esa-purchase .value-compare p{font-size:12px;line-height:1.7;color:#65717a;margin:4px 0 0}
+.esa-purchase .benefit-preview{margin-bottom:16px}
+.esa-purchase .value-comparison{display:flex;justify-content:space-between;gap:20px;font-size:12px;padding:12px 0}
+.esa-purchase .value-comparison>strong{white-space:nowrap}
+.esa-purchase .buy-checkout,.esa-purchase .member-payment-form{padding:30px;background:#ffffffcf;border:1px solid #d0dbe2;border-radius:8px;box-shadow:inset 0 1px 0 #fff,0 18px 60px #2b3d4a08;position:static;min-width:0}
+.esa-purchase .member-payment-form{display:flex;flex-direction:column;gap:13px}
+.esa-purchase .buy-checkout h2,.esa-purchase .member-payment-form h2{font-size:26px;margin:0 0 8px}
+.esa-purchase .payment-email,.esa-purchase .buy-form .field{display:grid;gap:7px;font-size:12px;font-weight:650}
+.esa-purchase .buy-form .field>span{font-size:12px;font-weight:650}
+.esa-purchase input:not([type=checkbox]),.esa-purchase .buy-code-row input{display:block;width:100%;min-width:0;height:48px;padding:0 13px;border:1px solid #cbd5dd;border-radius:6px;background:#f9fbfc;color:#202628;font-size:14px;box-shadow:inset 0 1px 3px #223b4d05}
+.esa-purchase input::placeholder{color:#96a1a9}
+.esa-purchase input:focus{border-color:#61776a;background:#fff}
+.esa-purchase .discount-control,.esa-purchase .buy-code-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.esa-purchase .discount-control button,.esa-purchase .buy-code-row button{min-height:48px;padding:0 19px;font-size:12px;font-weight:700;border:1px solid #b8c7d0;border-radius:6px;background:#edf2f5;color:#33434c;cursor:pointer}
+.esa-purchase .discount-status:empty{display:none}
+.esa-purchase .discount-status,.esa-purchase .buy-applied{font-size:12px;color:#37694d;margin:0}
+.esa-purchase .fine,.esa-purchase .buy-form .field small,.esa-purchase .buy-secure{font-size:11px;line-height:1.7;color:#687680;margin:0;font-weight:400}
+.esa-purchase .summary-row,.esa-purchase .purchase-total{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:20px 0 8px;margin-top:7px;border-top:1px solid #dce3e8;font-size:12px}
+.esa-purchase .summary-row strong,.esa-purchase .purchase-total strong{font-family:ESA Display,Arial,sans-serif;font-size:31px;line-height:1.2;color:#202628}
+.esa-purchase .purchase-offer-price{min-height:46px;white-space:normal}
+.esa-purchase [data-tier-price]:not([data-price-state=ready]),.esa-purchase [data-checkout-total]:not([data-price-state=ready]){font-family:ESA Manrope,Arial,sans-serif;font-size:16px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+.esa-purchase .summary-row strong{min-height:38px;text-align:right}
+.esa-purchase .purchase-consent{display:flex;align-items:flex-start;gap:10px;font-size:11px;line-height:1.6;color:#65717a}
+.esa-purchase .purchase-consent input{accent-color:#49634b;flex:none;width:16px;height:16px;margin:1px 0 0}
+.esa-purchase .purchase-consent a,.esa-purchase .purchase-footer a:hover{text-decoration:underline;text-underline-offset:3px}
+.esa-purchase #payment-message{font-size:11px;color:#65717a;line-height:1.5;margin:0}
+.esa-purchase #member-pay,.esa-purchase .buy-submit{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;height:auto;min-height:52px;border:1px solid #9dabb6;border-radius:999px;padding:13px 19px;background:linear-gradient(165deg,#fff,#edf1f4 46%,#dde4e9 49%,#f5f8fa);color:#202628;box-shadow:inset 0 1px 0 #fff,0 6px 15px #24323e0c;font-size:13px;font-weight:750;cursor:pointer;margin:2px 0 0;text-transform:none}
+.esa-purchase #member-pay:disabled,.esa-purchase .buy-submit:disabled{opacity:.48;cursor:not-allowed}
+.esa-purchase .buy-form{gap:17px}
+.esa-purchase .buy-error,.esa-purchase .buy-notice{font-size:12px;border-radius:6px}
+.esa-purchase .buy-error{color:#a52b35;background:#fff6f6;border:1px solid #ecc9cc}
+.esa-purchase .buy-notice{background:#f1f5f7;color:#52616c;border:1px solid #d1dce3}
+.esa-purchase .buy-done{grid-template-columns:minmax(0,640px);justify-content:center}
+.esa-purchase .buy-done>.panel{background:#fff;border-color:#d0dbe2;border-radius:8px;padding:32px}
+.esa-purchase #mobile-action{display:none!important}
+.esa-purchase .express-option{padding:16px 0;border-block:1px solid #d5dfe5}
+.esa-purchase .express-option h3{font-size:15px}
+@media(min-width:901px){.esa-purchase .buy-detail>.purchase-back{margin-bottom:28px}}
+@media(max-width:1200px){.esa-purchase .purchase-intro,.esa-purchase .purchase-catalog,.esa-purchase .purchase-footer{margin-left:32px;margin-right:32px}.esa-purchase .buy-page,.esa-purchase .member-checkout-grid{margin:40px 32px 0;gap:40px}}
+@media(max-width:900px){.esa-purchase .purchase-offers{grid-template-columns:repeat(2,minmax(0,1fr))}.esa-purchase .buy-page,.esa-purchase .member-checkout-grid{gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.esa-purchase h1{font-size:34px}.esa-purchase .buy-checkout,.esa-purchase .member-payment-form{padding:24px}.esa-purchase .purchase-guidance{grid-template-columns:100px minmax(0,1fr)}.esa-purchase .purchase-guidance img{width:100px}.esa-purchase .purchase-guidance>.purchase-button{grid-column:2;justify-self:start}}
+@media(max-width:700px){.esa-purchase .purchase-header{width:calc(100% - 32px);margin-top:16px;padding:9px 10px 9px 18px;min-height:60px;gap:12px}.esa-purchase .purchase-brand{font-size:19px;gap:4px}.esa-purchase .purchase-header nav>a:not(.purchase-login){display:none}.esa-purchase .purchase-login{font-size:11px;padding:9px 13px}.esa-purchase .purchase-intro{margin:38px 20px 25px}.esa-purchase .purchase-intro h1{font-size:38px}.esa-purchase .purchase-catalog{margin:0 20px}.esa-purchase .purchase-offers{grid-template-columns:minmax(0,1fr);gap:16px}.esa-purchase .purchase-offer{padding:25px}.esa-purchase .purchase-offer-description{min-height:0}.esa-purchase .purchase-offer h2{font-size:28px}.esa-purchase .purchase-offer-price{font-size:38px}.esa-purchase .purchase-offer-top{margin-bottom:18px}.esa-purchase .purchase-footer{margin:32px 20px 0;padding:24px 0}.esa-purchase .buy-page,.esa-purchase .member-checkout-grid{grid-template-columns:minmax(0,1fr);margin:30px 20px 0;gap:26px}.esa-purchase h1{font-size:34px;margin:10px 0 16px}.esa-purchase .checkout-details>.text-link,.esa-purchase .purchase-back{margin-bottom:22px}.esa-purchase .checkout-preview{margin:22px 0 0;padding-top:20px}.esa-purchase .checkout-preview img{width:68px}.esa-purchase .checkout-inclusions,.esa-purchase .purchase-inclusions{margin-bottom:0}.esa-purchase .buy-blurb,.esa-purchase .lead{margin:16px 0 20px}.esa-purchase .offer-price,.esa-purchase .buy-price{font-size:38px;margin-top:20px}.esa-purchase .buy-checkout,.esa-purchase .member-payment-form{padding:24px 20px}.esa-purchase .buy-form input:not([type=checkbox]),.esa-purchase .member-payment-form input:not([type=checkbox]){font-size:16px}.esa-purchase .purchase-guidance{gap:15px;grid-template-columns:80px minmax(0,1fr)}.esa-purchase .purchase-guidance img{width:80px}.esa-purchase .purchase-guidance h2{font-size:20px}.esa-purchase .purchase-guidance p{font-size:12px}.esa-purchase .purchase-guidance>.purchase-button{grid-column:1/-1;justify-self:stretch}.esa-purchase .purchase-total strong,.esa-purchase .summary-row strong{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){.esa-purchase .purchase-button,.esa-purchase .purchase-offer,.esa-purchase #member-pay{transition:background .2s,border-color .2s,box-shadow .2s}.esa-purchase .purchase-offer:hover{border-color:#acbec9;box-shadow:0 12px 40px #263b4a0a}}
+
