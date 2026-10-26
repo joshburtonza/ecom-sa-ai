@@ -33,7 +33,7 @@ function normaliseQuote(data, tier) {
 
 function paymentDestination(raw, provider) {
   const destination = new URL(raw);
-  const hosts = provider === 'stitch' ? ['express.stitch.money'] : provider === 'yoco' ? ['c.yoco.com','pay.yoco.com'] : [];
+  const hosts = provider === 'stitch' ? ['express.stitch.money'] : [];
   if (destination.protocol !== 'https:' || !hosts.includes(destination.hostname) || destination.username || destination.password || destination.port) throw new Error('Unexpected checkout destination.');
   return destination.href;
 }
@@ -66,7 +66,7 @@ async function setupMemberCheckout() {
   const enteredCode = () => code.value.trim().toUpperCase();
   const validateDetails = () => {
     const name = form.elements.buyer_name, email = form.elements.email, phone = form.elements.whatsapp;
-    name.setCustomValidity(name.value.trim().length >= Math.max(2,name.minLength || 2) ? '' : 'Enter your full name.');
+    name.setCustomValidity(name.value.trim().replace(/\s+/g, ' ').length >= Math.max(3,name.minLength || 3) ? '' : 'Enter your full name (at least 3 characters).');
     email.setCustomValidity(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Enter a valid email address.');
     const number = phone.value.trim(), digits = number.replace(/\D/g, '');
     phone.setCustomValidity((!number && !phone.required) || (/^\+?[0-9 ()-]+$/.test(number) && digits.length >= 7 && digits.length <= 15) ? '' : 'Enter a valid WhatsApp number, including the country code.');
@@ -78,15 +78,13 @@ async function setupMemberCheckout() {
     try {
       const next = await memberQuote(tier, requestedCode);
       if (id !== request || !form.isConnected || requestedCode !== enteredCode() || tier !== selectedTier()) return null;
+      if (next.provider && next.provider !== 'stitch') throw new Error('Checkout is being updated. Please try again shortly.');
       quote = next; pricedCode = requestedCode; pricedTier = tier;
       total.textContent = rand(next.amount);
       total.dataset.priceState = 'ready';
       discountStatus.textContent = next.discount ? `${next.discount.label || next.discount.code}: ${rand(next.listAmount - next.amount)} saved.` : requestedCode ? 'No discount was applied.' : '';
-      const provider = next.provider || (express?.checked ? 'yoco' : form.dataset.provider);
-      if (provider) {
-        pay.textContent = 'Continue to ' + (provider === 'stitch' ? 'Stitch' : 'Yoco');
-        if (providerNote) providerNote.textContent = 'Payment opens securely on ' + (provider === 'stitch' ? 'Stitch' : 'Yoco') + '. Your confirmation and access details follow after verified payment.';
-      }
+      pay.textContent = 'Continue to Stitch';
+      if (providerNote) providerNote.textContent = 'Payment opens securely on Stitch. Your confirmation and access details follow after verified payment.';
       message.textContent = cancellation + (baseTier === 'mentorship' ? 'One month of access. No automatic renewal.' : express?.checked ? 'Includes 6-hour Shopify delivery. One payment.' : 'One payment. No subscription.');
       return next;
     } catch (error) {
@@ -118,7 +116,7 @@ async function setupMemberCheckout() {
       })});
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Checkout could not open. Please try again.');
-      const destination = paymentDestination(data.redirectUrl, data.provider || fresh.provider || form.dataset.provider || 'yoco');
+      const destination = paymentDestination(data.redirectUrl, data.provider || fresh.provider || 'stitch');
       if (form.isConnected) window.location.assign(destination);
     } catch (error) {message.textContent = error.message || 'Checkout could not open. Please try again.'; busy = false; sync();}
   });

@@ -38,12 +38,12 @@ test('new and old sales hosts serve pages directly; www preserves campaign param
 test('both live payment origins are ready and checkout cookie remains host-only',async()=>{
   for(const origin of [primary,legacy]){
     const {env}=fixture();const r=await handlePayments(req(origin,'/api/payments/config'),env,undefined,now);
-    const data=await r.json();assert.equal(data.ready,true);assert.equal(data.productReady.community,true);assert.equal(data.productReady.mastermind,true);
+    const data=await r.json();assert.equal(data.ready,true);assert.equal(data.productReady.community,false);assert.equal(data.productReady.mastermind,true);
     const cookie=r.headers.get('set-cookie');assert.match(cookie,/HttpOnly/);assert.match(cookie,/Secure/);assert.ok(!cookie.includes('Domain='));
   }
 });
-test('each product uses exact price and returns to its original browser host',async()=>{
-  for(const origin of [primary,legacy])for(const [product,amount] of [['community',84900],['mastermind',39900]]){
+test('unrelated historical mastermind booking retains its price and return host',async()=>{
+  for(const origin of [primary,legacy])for(const [product,amount] of [['mastermind',39900]]){
     const {env,orders}=fixture();let sent;
     const requestId=crypto.randomUUID();
     const body={product,name:'Test Buyer',whatsapp:'+27 82 000 0000',email:'fixture@example.test',requestId,acceptTerms:true,termsVersion:env.ESA_TERMS_VERSION,session:paymentSchedule(now).session};
@@ -52,6 +52,15 @@ test('each product uses exact price and returns to its original browser host',as
     assert.equal(r.status,200);assert.equal(sent.amount,amount);
     for(const [key,fragment] of [['successUrl','return'],['cancelUrl','cancelled'],['failureUrl','failed']])assert.equal(sent[key],`${origin}/#payment-${fragment}-${requestId}`);
     assert.equal(orders.get(requestId).state,'pending');
+  }
+});
+
+test('retired Yoco membership entry never creates a new charge',async()=>{
+  for(const origin of [primary,legacy]){
+    const {env,orders}=fixture();let called=false;
+    const r=await handlePayments(req(origin,'/api/payments/checkout','POST',{product:'community'}),env,async()=>{called=true;throw Error('must not call Yoco');},now);
+    assert.equal(r.status,409);assert.equal((await r.json()).checkoutUrl,'https://ecomsa.store/checkout/community/');
+    assert.equal(called,false);assert.equal(orders.size,0);
   }
 });
 test('cross-origin checkout and untrusted host fail closed, even with forwarded headers',async()=>{

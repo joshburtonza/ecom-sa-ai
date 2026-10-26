@@ -9,5 +9,6 @@ export function purchaseAsset(url: URL): string | null {
   if (buy && catalogTiers.has(buy)) return `/esa/chrome/buy-${buy}.txt`;
   if (buy && legacyTiers.has(buy)) return `/esa/chrome/checkout-${buy}.txt`;
   const checkout = path.match(/^\/checkout\/([a-z0-9-]+)$/)?.[1];
+  if (checkout && catalogTiers.has(checkout) && !legacyTiers.has(checkout)) return `/esa/chrome/buy-${checkout}.txt`;
   return checkout && legacyTiers.has(checkout) ? `/esa/chrome/checkout-${checkout}.txt` : null;
 }

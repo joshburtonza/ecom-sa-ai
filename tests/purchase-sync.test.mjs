@@ -4,7 +4,7 @@ import {Miniflare} from 'miniflare';
 import {readFileSync,readdirSync} from 'node:fs';
 import {handlePayments} from '../worker/payments.ts';
 import {signature,handleSync} from '../worker/member-sync.ts';
-test('real D1 checkout, signed Yoco confirmation, durable access sync and recovery',async()=>{
+test('existing Yoco orders still confirm, sync access and recover after new checkout retirement',async()=>{
  const mf=new Miniflare({modules:true,script:'export default {fetch(){return new Response("fixture")}}',compatibilityDate:'2026-05-22',d1Databases:['DB']});
  try{
  const DB=await mf.getD1Database('DB');for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())for(const part of readFileSync('drizzle/'+f,'utf8').split('--> statement-breakpoint'))if(part.trim())await DB.prepare(part.trim()).run();
@@ -18,12 +18,11 @@ test('real D1 checkout, signed Yoco confirmation, durable access sync and recove
   if(url==='https://payments.yoco.com/api/checkouts'){paymentCalls++;return Response.json({id:'ch_fixture',amount:84900,currency:'ZAR',processingMode:'live',redirectUrl:'https://c.yoco.com/fixture'});}
   assert.equal(url,'https://members.joinecomsa.co.za/api/payment-access');if(bridgeFails)return Response.json({}, {status:503});grants++;return Response.json({ok:true});
  };
- for(const invalid of [{name:''},{name:'  '},{email:''},{email:'invalid'},{whatsapp:undefined},{whatsapp:''},{whatsapp:'   '},{whatsapp:'-------'},{whatsapp:'123'},{whatsapp:'1234567890123456'}]) {
-  assert.equal((await handlePayments(request({...input,...invalid}),env,send)).status,400);
-  assert.equal(paymentCalls,0,'Incomplete buyer details must not reach Yoco');
- }
-
- assert.equal((await handlePayments(request(input),env,send)).status,200);
+ assert.equal((await handlePayments(request(input),env,send)).status,409);
+ assert.equal(paymentCalls,0,'New membership checkouts must not reach Yoco');
+ // A real-shaped order from before the provider migration still needs fulfilment.
+ await DB.prepare("INSERT INTO esa_payment_orders(id,owner,product,email,amount,mode,terms_version,accepted_at,created_at,state,request_json,fulfilment,buyer_name,whatsapp,checkout_id) VALUES(?,?,?,? ,84900,'live',?,?,?,'pending','{}','unpaid',?,?,'ch_fixture')")
+  .bind(id,owner,'community',input.email,env.ESA_TERMS_VERSION,Date.now(),Date.now(),input.name,input.whatsapp).run();
  const row=await DB.prepare('SELECT * FROM esa_payment_orders WHERE id=?').bind(id).first();assert.equal(row.buyer_name,input.name);assert.equal(row.whatsapp,input.whatsapp);assert.equal(row.state,'pending');
  const event={id:'evt_fixture',type:'payment.succeeded',payload:{id:'pay_fixture',metadata:{checkoutId:'ch_fixture'},amount:84900,currency:'ZAR',mode:'live',status:'succeeded'}};
  const webhook=async(e)=>{const raw=JSON.stringify(e),stamp=String(Math.floor(Date.now()/1000));const key=await crypto.subtle.importKey('raw',webhookBytes,{name:'HMAC',hash:'SHA-256'},false,['sign']);const sig=Buffer.from(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(`delivery.${stamp}.${raw}`))).toString('base64');return new Request('https://joinecomsa.co.za/api/payments/yoco-webhook',{method:'POST',headers:{'webhook-id':'delivery','webhook-timestamp':stamp,'webhook-signature':'v1,'+sig},body:raw});};

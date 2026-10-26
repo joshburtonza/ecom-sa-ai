@@ -97,8 +97,8 @@ export async function handlePayments(request: Request, env: PaymentEnv, send = f
   if (path === '/api/payments/config' && request.method === 'GET') {
     const session = validOwner ? owner : crypto.randomUUID();
     return json({ ready: configured && env.ESA_CHECKOUTS_PAUSED !== 'true', mode: mode === 'live' ? 'live' : 'test', termsVersion: env.ESA_TERMS_VERSION || 'draft-2026-09-07',
-      products: ['mastermind', 'community'], productReady: { mastermind: configured,
-        community: configured && (mode !== 'live' || !!communityAccess(env)) }, schedule: paymentSchedule(now) }, 200,
+      products: ['mastermind'], productReady: { mastermind: configured,
+        community: false }, schedule: paymentSchedule(now) }, 200,
     { 'set-cookie': `esa_checkout=${session}; HttpOnly; SameSite=Lax; Path=/api/payments; Max-Age=86400${origin.startsWith('https:') ? '; Secure' : ''}` });
   }
   if (!configured) return error('Payment setup is not ready yet. No payment has been taken.', 503);
@@ -141,6 +141,7 @@ export async function handlePayments(request: Request, env: PaymentEnv, send = f
   if (request.method !== 'POST') return error('Use POST', 405);
   if (!validOwner || request.headers.get('origin') !== origin || !request.headers.get('content-type')?.startsWith('application/json')) return error('Reload checkout and try again', 403);
   let input; try { input = JSON.parse(await limitedBody(request, 4096)); } catch { return error('Invalid checkout request'); }
+  if (input.product === 'community') return json({error:'Membership payments now use Stitch. Open https://ecomsa.store/checkout/community/ to continue.',checkoutUrl:'https://ecomsa.store/checkout/community/'},409);
   if (input.product === 'mentorship') return error('Automatic mentorship billing needs a separate provider.', 409);
   if (!Object.hasOwn(products, input.product)) return error('This offer does not use Yoco');
   if (input.product === 'community' && mode === 'live' && !communityAccess(env)) return error('Community access setup is not ready. No payment has been taken.', 503);

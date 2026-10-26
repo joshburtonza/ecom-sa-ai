@@ -16,7 +16,7 @@ test('legacy checkout retains required customer, coupon and consent controls',()
     const source=read(`public/esa/checkout-${tier}.txt`),html=read(`public/esa/chrome/checkout-${tier}.txt`);
     for(const id of ['payment-name','payment-email','payment-whatsapp','payment-code','purchase-consent','member-pay']) {
       const tag=new RegExp(`<input[^>]*id="${id}"[^>]*>`);
-      if(id!=='member-pay') assert.equal(html.match(tag)?.[0],source.match(tag)?.[0]);
+      if(id!=='member-pay') assert.equal(html.match(tag)?.[0],source.match(tag)?.[0]?.replace('minlength="2"','minlength="3"'));
     }
     assert.match(html,new RegExp(`data-member-tier="${tier}"`));
     assert.match(html,/data-apply-code/);
@@ -25,19 +25,25 @@ test('legacy checkout retains required customer, coupon and consent controls',()
     assert.doesNotMatch(html,/\/esa\/app\.js|data-esa-critical|\/esa\/style\.css/);
     assert.match(html,/storefront-traffic\.js/);
     assert.match(html,/\/esa\/track\.js/);
+    assert.match(html,/data-provider="stitch"/);
+    assert.match(html,/Continue to Stitch/);
+    assert.doesNotMatch(html,/Yoco/i);
   }
 });
 test('monthly mentorship and once-off community remain distinct products',()=>{
+  assert.equal(purchaseAsset(new URL('https://ecomsa.store/checkout/mentorship/')),'/esa/chrome/buy-mentorship.txt');
+  assert.equal(purchaseAsset(new URL('https://ecomsa.store/checkout/course/')),'/esa/chrome/buy-course.txt');
   assert.match(read('public/esa/chrome/buy-mentorship.txt'),/data-member-tier="mentorship"/);
   assert.match(read('public/esa/chrome/buy-mentorship.txt'),/per month/);
   assert.match(read('public/esa/chrome/checkout-community.txt'),/No monthly membership fee/);
   const catalog=read('public/esa/chrome/buy.txt');
-  for(const tier of ['course','store','store-5000','launch','mentorship']) assert.match(catalog,new RegExp(`href="/buy/${tier}/"`));
+  for(const tier of ['community','course','store','store-5000','launch','mentorship']) assert.match(catalog,new RegExp(`href="/buy/${tier}/"`));
   assert.doesNotMatch(catalog,/members\.joinecomsa\.co\.za\/buy/);
 });
 test('only exact hosted payment destinations are accepted',()=>{
   const context=()=>({URL});
-  for(const [url,provider] of [['https://express.stitch.money/pay/example','stitch'],['https://c.yoco.com/example','yoco'],['https://pay.yoco.com/example','yoco']]) assert.equal(runInNewContext(pricing+`;paymentDestination(${JSON.stringify(url)},${JSON.stringify(provider)})`,context()),url);
+  assert.equal(runInNewContext(pricing+`;paymentDestination('https://express.stitch.money/pay/example','stitch')`,context()),'https://express.stitch.money/pay/example');
+  assert.throws(()=>runInNewContext(pricing+`;paymentDestination('https://c.yoco.com/example','yoco')`,context()));
   for(const url of ['https://express.stitch.money.evil.test/pay','http://express.stitch.money/pay','https://evil.test/pay','https://user:password@express.stitch.money/pay','https://express.stitch.money:444/pay','javascript:alert(1)']) assert.throws(()=>runInNewContext(pricing+`;paymentDestination(${JSON.stringify(url)},'stitch')`,context()));
   assert.throws(()=>runInNewContext(pricing+`;paymentDestination('https://c.yoco.com/test','stitch')`,context()));
 });

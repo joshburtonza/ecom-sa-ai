@@ -32,7 +32,7 @@ function normaliseQuote(data, tier) {
 
 function paymentDestination(raw, provider) {
   const destination = new URL(raw);
-  const hosts = provider === 'stitch' ? ['express.stitch.money'] : provider === 'yoco' ? ['c.yoco.com','pay.yoco.com'] : [];
+  const hosts = provider === 'stitch' ? ['express.stitch.money'] : [];
   if (destination.protocol !== 'https:' || !hosts.includes(destination.hostname) || destination.username || destination.password || destination.port) throw new Error('Unexpected checkout destination.');
   return destination.href;
 }
@@ -74,7 +74,7 @@ function storefrontDoneForYou() {
 
 function memberCheckout(tier) {
   const copy = BUY_COPY[tier];
-  return `<section class="checkout member-checkout"><div class="wrap member-checkout-grid"><div class="checkout-details"><a class="text-link" href="${tier === 'community' ? '/community/' : '/done-for-you'}">← Back to the offer</a><p class="eyebrow">Ecom SA · ${escapeCopy(copy.eyebrow)}</p><h1>${escapeCopy(copy.headline)}</h1><div class="offer-price"><del data-previous-price hidden></del><strong>${priceSpan(tier)}</strong><span>once off</span></div>${tier === 'community' ? priceRise() : ''}<p class="lead">${escapeCopy(copy.blurb)}</p><details class="checkout-inclusions"><summary>Everything included</summary>${valueStack(tier)}</details></div><form class="member-payment-form" data-member-tier="${tier}"><h2>Your details</h2>${expressDetails(tier, true)}<label class="payment-email" for="payment-name">Full name<input id="payment-name" name="buyer_name" type="text" autocomplete="name" maxlength="100" minlength="2" required placeholder="Your full name"></label><label class="payment-email" for="payment-email">Email<input id="payment-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>${tier === 'community' ? '<p class="fine">Use an email you can open now. Your purchase confirmation and sign-in code go here.</p>' : ''}<label class="payment-email" for="payment-whatsapp">WhatsApp number<input id="payment-whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="25" minlength="7" required placeholder="+27"></label><p class="fine">For purchase and access support only. Not marketing consent.</p><label class="payment-email" for="payment-code">Discount code (optional)</label><div class="discount-control"><input id="payment-code" name="code" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" data-apply-code>Apply</button></div><p class="discount-status" role="status" data-discount-status></p><div class="summary-row"><span>Total · ZAR</span><strong data-checkout-total>Checking price</strong></div>${purchaseDisclosure()}<p id="payment-message" role="status">Checking secure checkout availability…</p><button id="member-pay" class="cta full" type="submit" disabled>Continue to Yoco ${arrow}</button><p class="fine">Card details are entered securely on Yoco. You will return to the Ecom SA members site after payment.</p></form></div></section>`;
+  return `<section class="checkout member-checkout"><div class="wrap member-checkout-grid"><div class="checkout-details"><a class="text-link" href="${tier === 'community' ? '/community/' : '/done-for-you'}">← Back to the offer</a><p class="eyebrow">Ecom SA · ${escapeCopy(copy.eyebrow)}</p><h1>${escapeCopy(copy.headline)}</h1><div class="offer-price"><del data-previous-price hidden></del><strong>${priceSpan(tier)}</strong><span>once off</span></div>${tier === 'community' ? priceRise() : ''}<p class="lead">${escapeCopy(copy.blurb)}</p><details class="checkout-inclusions"><summary>Everything included</summary>${valueStack(tier)}</details></div><form class="member-payment-form" data-member-tier="${tier}"><h2>Your details</h2>${expressDetails(tier, true)}<label class="payment-email" for="payment-name">Full name<input id="payment-name" name="buyer_name" type="text" autocomplete="name" maxlength="100" minlength="3" required placeholder="Your full name"></label><label class="payment-email" for="payment-email">Email<input id="payment-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>${tier === 'community' ? '<p class="fine">Use an email you can open now. Your purchase confirmation and sign-in code go here.</p>' : ''}<label class="payment-email" for="payment-whatsapp">WhatsApp number<input id="payment-whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="25" minlength="7" required placeholder="+27"></label><p class="fine">For purchase and access support only. Not marketing consent.</p><label class="payment-email" for="payment-code">Discount code (optional)</label><div class="discount-control"><input id="payment-code" name="code" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" data-apply-code>Apply</button></div><p class="discount-status" role="status" data-discount-status></p><div class="summary-row"><span>Total · ZAR</span><strong data-checkout-total>Checking price</strong></div>${purchaseDisclosure()}<p id="payment-message" role="status">Checking secure checkout availability…</p><button id="member-pay" class="cta full" type="submit" disabled>Continue to Stitch ${arrow}</button><p class="fine" data-provider-note>Payment opens securely on Stitch. Your confirmation follows after verified payment.</p></form></div></section>`;
 }
 
 async function setupMemberCheckout() {
@@ -95,7 +95,7 @@ async function setupMemberCheckout() {
   const enteredCode = () => code.value.trim().toUpperCase();
   const validateDetails = () => {
     const name = form.elements.buyer_name, email = form.elements.email, phone = form.elements.whatsapp;
-    name.setCustomValidity(name.value.trim().length >= Math.max(2,name.minLength || 2) ? '' : 'Enter your full name.');
+    name.setCustomValidity(name.value.trim().replace(/\s+/g, ' ').length >= Math.max(3,name.minLength || 3) ? '' : 'Enter your full name (at least 3 characters).');
     email.setCustomValidity(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Enter a valid email address.');
     const number = phone.value.trim(), digits = number.replace(/\D/g, '');
     phone.setCustomValidity((!number && !phone.required) || (/^\+?[0-9 ()-]+$/.test(number) && digits.length >= 7 && digits.length <= 15) ? '' : 'Enter a valid WhatsApp number, including the country code.');
@@ -107,15 +107,13 @@ async function setupMemberCheckout() {
     try {
       const next = await memberQuote(tier, requestedCode);
       if (id !== request || !form.isConnected || requestedCode !== enteredCode() || tier !== selectedTier()) return null;
+      if (next.provider && next.provider !== 'stitch') throw new Error('Checkout is being updated. Please try again shortly.');
       quote = next; pricedCode = requestedCode; pricedTier = tier;
       total.textContent = rand(next.amount);
       total.dataset.priceState = 'ready';
       discountStatus.textContent = next.discount ? `${next.discount.label || next.discount.code}: ${rand(next.listAmount - next.amount)} saved.` : requestedCode ? 'No discount was applied.' : '';
-      const provider = next.provider || (express?.checked ? 'yoco' : form.dataset.provider);
-      if (provider) {
-        pay.textContent = 'Continue to ' + (provider === 'stitch' ? 'Stitch' : 'Yoco');
-        if (providerNote) providerNote.textContent = 'Payment opens securely on ' + (provider === 'stitch' ? 'Stitch' : 'Yoco') + '. Your confirmation and access details follow after verified payment.';
-      }
+      pay.textContent = 'Continue to Stitch';
+      if (providerNote) providerNote.textContent = 'Payment opens securely on Stitch. Your confirmation and access details follow after verified payment.';
       message.textContent = cancellation + (baseTier === 'mentorship' ? 'One month of access. No automatic renewal.' : express?.checked ? 'Includes 6-hour Shopify delivery. One payment.' : 'One payment. No subscription.');
       return next;
     } catch (error) {
@@ -147,7 +145,7 @@ async function setupMemberCheckout() {
       })});
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Checkout could not open. Please try again.');
-      const destination = paymentDestination(data.redirectUrl, data.provider || fresh.provider || form.dataset.provider || 'yoco');
+      const destination = paymentDestination(data.redirectUrl, data.provider || fresh.provider || 'stitch');
       if (form.isConnected) window.location.assign(destination);
     } catch (error) {message.textContent = error.message || 'Checkout could not open. Please try again.'; busy = false; sync();}
   });
