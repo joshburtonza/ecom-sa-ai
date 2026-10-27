@@ -397,7 +397,7 @@ Review the full scope before you pay</li></ul>
 
 </svg>
 </a></div></section>
-    <section class="refund-band"><div class="esa-wrap"><aside class="refund-notice" aria-label="Refund policy"><h2>Refund policy</h2><p>We don't offer change-of-mind refunds on digital products or services. Please review your package before buying. This doesn't affect statutory cooling-off rights or refunds where we don't deliver as agreed.</p><a href="/refund-policy/">Read the full refund policy</a></aside></div></section>
+    <section class="refund-band"><div class="esa-wrap"><aside class="refund-notice" aria-label="Refund policy"><h2>Refund policy</h2><p>ESA does not offer discretionary refunds on digital products or services. Please review your package and its inclusions before purchasing.</p><a href="/refund-policy/">Read the full refund policy</a></aside></div></section>
   </main>
   <footer class="esa-footer"><div class="esa-wrap"><div><a class="esa-logo" href="/">ECOM<span>SA</span>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">

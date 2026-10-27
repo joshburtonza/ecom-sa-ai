@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parse} from 'parse5';
 import {purchaseAsset} from '../worker/purchase-routes.ts';
-import {refundSummary, refundScope} from '../revamp/chrome/refund-policy.mjs';
+import {refundSummary, refundPolicySummary, refundScope} from '../revamp/chrome/refund-policy.mjs';
 import worker from '../dist/server/index.js';
 
 const read = path => readFileSync(path,'utf8');
@@ -20,7 +20,7 @@ test('dated refund policy is a real ecomsa-only route, without affecting receipt
     const response = await worker.fetch(new Request('https://ecomsa.store'+path),{ASSETS:assets,ESA_REVAMP_ENABLED:'true'},{});
     assert.equal(response.status,200);
     const html = await response.text();
-    assert.ok(html.includes(refundSummary));
+    assert.ok(html.includes(refundPolicySummary));
     assert.ok(html.includes(refundScope));
     assert.match(html,/statutory cancellation, cooling-off and refund rights/);
     assert.match(html,/defective, not as described, or not delivered as agreed/);
@@ -30,7 +30,12 @@ test('dated refund policy is a real ecomsa-only route, without affecting receipt
   assert.equal(purchaseAsset(new URL('https://ecomsa.store/buy/course/done')),null);
 });
 
-test('home and catalog expose the same policy and a working policy link',()=>{
+test('short notice uses approved wording and remains separate from the full policy',()=>{
+  assert.equal(refundSummary,'ESA does not offer discretionary refunds on digital products or services. Please review your package and its inclusions before purchasing.');
+  assert.match(refundPolicySummary,/statutory cooling-off rights or refunds where we don't deliver as agreed/);
+});
+
+test('home and catalog expose the same short notice and a working policy link',()=>{
   for (const page of ['home','buy']) {
     const html = read(`public/esa/chrome/${page}.txt`);
     assert.ok(html.includes(refundSummary));
@@ -40,7 +45,9 @@ test('home and catalog expose the same policy and a working policy link',()=>{
 
 test('every modern checkout shows the notice before the unchanged required consent',()=>{
   for (const page of ['checkout-community','checkout-store','checkout-complete','checkout-ads','buy-mentorship','buy-course','buy-store','buy-store-5000','buy-launch']) {
-    const document = parse(read(`public/esa/chrome/${page}.txt`));
+    const html = read(`public/esa/chrome/${page}.txt`);
+    assert.ok(html.includes(refundSummary),page);
+    const document = parse(html);
     const form = walk(document).find(n=>attr(n,'data-member-tier'));
     assert.ok(form,page);
     const nodes = walk(form);
