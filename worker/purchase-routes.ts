@@ -4,6 +4,7 @@ const legacyTiers = new Set(['community','store','complete','ads']);
 export function purchaseAsset(url: URL): string | null {
   if (url.hostname !== 'ecomsa.store') return null;
   const path = url.pathname.replace(/\/$/,'');
+  if (path === '/refund-policy') return '/esa/chrome/refund-policy.txt';
   if (path === '/buy') return '/esa/chrome/buy.txt';
   const buy = path.match(/^\/buy\/([a-z0-9-]+)$/)?.[1];
   if (buy && catalogTiers.has(buy)) return `/esa/chrome/buy-${buy}.txt`;

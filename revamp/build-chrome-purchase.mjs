@@ -1,4 +1,5 @@
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
+import {refundNotice, refundPolicy} from './chrome/refund-policy.mjs';
 
 const root = 'public/esa/chrome';
 const copy = JSON.parse(readFileSync('revamp/chrome/buy-copy.json','utf8'));
@@ -7,14 +8,16 @@ const esc = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;
 const icons = JSON.parse(readFileSync('revamp/chrome/purchase-icons.json','utf8'));
 const icon = name => icons[name];
 const header = `<header class="purchase-header"><a class="purchase-brand" href="/" aria-label="Ecom SA home">ECOM<span>SA</span>${icon('arrow')}</a><nav aria-label="Main navigation"><a href="/buy/">Explore offers</a><a href="https://wa.me/27812705358">Talk to us</a><a class="purchase-login" href="https://members.joinecomsa.co.za/">Member login ${icon('arrow')}</a></nav></header>`;
-const footer = `<footer class="purchase-footer"><span>ECOM SA &middot; Built for South African business.</span><nav aria-label="Footer"><a href="/terms/">Terms &amp; costs</a><a href="https://wa.me/27812705358">Need help?</a></nav></footer>`;
+const footer = `<footer class="purchase-footer"><span>ECOM SA &middot; Built for South African business.</span><nav aria-label="Footer"><a href="/terms/">Terms &amp; costs</a><a href="/refund-policy/">Refund policy</a><a href="https://wa.me/27812705358">Need help?</a></nav></footer>`;
 const portrait = `<div class="checkout-preview"><img src="/esa/chrome/esa-joshua-clean.webp" alt="Joshua from Ecom SA" width="92" height="92"><div><strong>Build with people who do the work.</strong><span>E-commerce education and business services,<br>right here in South Africa.</span></div></div>`;
 function shell(title,path,main,checkout=false) {
+  if (path === '/buy/') main += `<section class="purchase-catalog">${refundNotice()}</section>`;
   return `<!doctype html><html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7f9"><title>${esc(title)} | Ecom SA</title><meta name="description" content="Choose your Ecom SA course, mentorship or business package. Review the full price and what's included before payment."><link rel="canonical" href="https://ecomsa.store${path}"><link rel="icon" href="/favicon.png">${checkout?'<meta name="robots" content="noindex,nofollow">':''}<link rel="preload" as="font" type="font/woff2" href="/esa/chrome/esa-manrope-regular.woff2" crossorigin><link rel="stylesheet" href="/esa/chrome/purchase.css?v=20261026-2"><script src="/esa/track.js?v=20260927" defer></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer></script><script src="/esa/chrome/purchase.js?v=20261026-stitch" defer></script></head><body class="esa-purchase"><a class="skip" href="#content">Skip to content</a>${header}<main id="content" tabindex="-1">${main}</main>${footer}</body></html>`;
 }
 const formSource = readFileSync('public/esa/checkout-community.txt','utf8').match(/<form class="member-payment-form"[\s\S]*?<\/form>/)?.[0];
 if (!formSource) throw new Error('Checkout form source is missing');
 const modernForm = form => form
+  .replace('<label class="purchase-consent"><input type="checkbox" id="purchase-consent"', refundNotice()+'<label class="purchase-consent"><input type="checkbox" id="purchase-consent"')
   .replace('data-member-tier=','data-provider="stitch" data-member-tier=')
   .replace('minlength="2"','minlength="3"')
   .replace(/Continue to Yoco[^<]*(?:<span[^>]*>[^<]*<\/span>)?/,'Continue to Stitch')
@@ -22,6 +25,7 @@ const modernForm = form => form
   .replace('<p class="fine">Payment opens','<p class="fine" data-provider-note>Payment opens');
 
 mkdirSync(root,{recursive:true});
+writeFileSync(`${root}/refund-policy.txt`,shell('Refund policy','/refund-policy/',refundPolicy));
 for (const tier of ['community','store','complete','ads']) {
   const source = readFileSync(`public/esa/checkout-${tier}.txt`,'utf8');
   let main = source.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1];
