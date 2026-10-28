@@ -7,7 +7,7 @@
     };
     preserveLegacyRoute();
     window.addEventListener('hashchange', preserveLegacyRoute);
-  })();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Build your online business with Ecom SA. Practical lessons, community support and done-for-you business setup in South Africa."><meta name="theme-color" content="#f3f5f6"><title>Ecom SA | Build your online business</title><style>html{scroll-behavior:auto;background:#f3f5f6}body{margin:0}button,a,summary{-webkit-tap-highlight-color:transparent}</style><link rel="canonical" href="https://ecomsa.store/"><link rel="icon" href="/favicon.png"><meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b"><meta property="og:image" content="https://ecomsa.store/og.png"><link rel="stylesheet" href="/esa/cached/esa-home-IPCPE4HP.css"><link rel="stylesheet" href="/esa/cached/esa-glass-A74KN7LC.css"><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-manrope-regular-Y44GZLNG.woff2" crossorigin=""><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-bricolage-latin-XV2ZJLIL.woff2" crossorigin=""><link rel="preconnect" href="https://members.joinecomsa.co.za" crossorigin=""><script src="/esa/cached/storefront-6e409b9ad78460a1.js" defer=""></script><script src="/esa/cached/esa-home-402df586d13dec5e.js" defer=""></script><script src="/esa/track.js?v=20260927" defer=""></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer=""></script></head><body>
+  })();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Build your online business with Ecom SA. Practical lessons, community support and done-for-you business setup in South Africa."><meta name="theme-color" content="#f3f5f6"><title>Ecom SA | Build your online business</title><style>html{scroll-behavior:auto;background:#f3f5f6}body{margin:0}button,a,summary{-webkit-tap-highlight-color:transparent}</style><link rel="canonical" href="https://ecomsa.store/"><link rel="icon" href="/favicon.png"><meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b"><meta property="og:image" content="https://ecomsa.store/og.png"><link rel="stylesheet" href="/esa/cached/esa-home-IPCPE4HP.css"><link rel="stylesheet" href="/esa/cached/esa-glass-K4KJ42UZ.css"><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-manrope-regular-Y44GZLNG.woff2" crossorigin=""><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-bricolage-latin-XV2ZJLIL.woff2" crossorigin=""><link rel="preconnect" href="https://members.joinecomsa.co.za" crossorigin=""><script src="/esa/cached/storefront-6e409b9ad78460a1.js" defer=""></script><script src="/esa/cached/esa-home-402df586d13dec5e.js" defer=""></script><script src="/esa/track.js?v=20260927" defer=""></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer=""></script></head><body>
 
 
 
@@ -53,9 +53,9 @@
         
       </div>
       <div class="esa-hero-inner esa-wrap">
-        <p class="esa-eyebrow esa-hero-label"><span class="esa-live-dot" aria-hidden="true"></span> Ecom SA. Your next chapter.</p>
-        <h1 id="esa-title-home">Leaving your 9-5 <br><span>starts here.</span></h1>
-        <p class="esa-hero-lead">Turn your idea into something people can buy. Learn the skills, use AI to do the work, and build with a South African community behind you.</p>
+        <p class="esa-eyebrow esa-hero-label"><span class="esa-live-dot" aria-hidden="true"></span> Ecom SA. Give your ambition a direction.</p>
+        <h1 id="esa-title-home">Violence Is<br><span>the Answer.</span></h1>
+        <p class="esa-hero-lead"><strong>Not against people. Not against yourself.</strong> Against the patterns keeping you in the same place. Turn your ambition into action with e-commerce education, store-building support and a South African community behind you.</p>
         <div class="esa-film">
         <button class="esa-watch" type="button" data-video-open="" data-video-url="/esa/media/ecom-sa-intro-light.mp4" data-video-title="Meet Joshua. Get to know Ecom SA." aria-label="Play Joshua's introduction to Ecom SA">
           
@@ -75,12 +75,12 @@
 </svg>
 </span></div>
         </div>
-        <div class="esa-hero-actions"><a class="esa-button" href="#esa-offers-home">Start my business 
+        <div class="esa-hero-actions"><a class="esa-button" href="#esa-offers-home">Choose your next move 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
 
 </svg>
-</a><a class="esa-quiet-link" href="#esa-learning-home">See what you'll learn 
+</a><a class="esa-quiet-link" href="https://wa.me/27812705358">Questions? WhatsApp me 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
 
@@ -104,9 +104,32 @@
 
 </svg>
  Know your numbers</span></div></div>
+    <section class="esa-section esa-recognition" aria-labelledby="esa-recognition-title">
+      <div class="esa-wrap">
+        <div class="esa-section-heading"><div><p class="esa-eyebrow">Sound familiar?</p><h2 id="esa-recognition-title">Big ambition.<br>Still waiting for<br>your breakthrough.</h2></div><p>You know there's more in you. But your results haven't caught up with your ambition. Different starting points. The same frustration.</p></div>
+        <div class="esa-recognition-grid">
+          <article><h3>Big plans. Another unfinished week.</h3><p>You get excited. Save the videos. Plan the business. Then life gets busy and you put it off again. You're not short on ambition. Following through is where it gets difficult.</p></article>
+          <article><h3>You launched. The sales didn't follow.</h3><p>The Shopify store went live. You spent money. It didn't turn into the business you pictured. Before spending again, you want to understand what went wrong.</p></article>
+          <article><h3>Another course isn't enough.</h3><p>You've paid for courses and trusted mentors before. Now you've got more information than direction, and less trust than you started with. You're right to ask what you're actually getting.</p></article>
+          <article><h3>Your job isn't your whole story.</h3><p>You show up. Do the work. Handle your responsibilities. You don't have to hate your job to want something of your own, or to wonder what you could build beyond it.</p></article>
+          <article><h3>You're building for more than yourself.</h3><p>You want more options for your family. Not another gamble with money they depend on. That means a realistic budget, clear priorities and a business you understand.</p></article>
+          <article><h3>Your name. Your decisions. Your business.</h3><p>You're the woman with bigger plans than the role people put you in. You want independence and something you've built for yourself. Not just the boss-babe label. The work behind it.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="esa-section esa-principles" aria-labelledby="esa-principles-title">
+      <div class="esa-wrap">
+        <div class="esa-section-heading esa-centered"><p class="esa-eyebrow">Give yourself a quest</p><h2 id="esa-principles-title">Many options.<br>No priorities.</h2><p>Another product. Another business model. Another open tab. More possibilities won't help if you never choose a next step. Pick something meaningful and give it an honest effort.</p></div>
+        <div class="esa-principle-list">
+          <article><span class="esa-eyebrow">01 / Direction</span><h3>Control the controllable.</h3><p>You can't force a customer to buy. You can research the product, check your costs, finish the store and put an offer in front of people. Put your effort where you can act.</p></article>
+          <article><span class="esa-eyebrow">02 / Repetition</span><h3>Volume negates luck.</h3><p>One attempt tells you very little. Make deliberate attempts, track the response and improve. This isn't permission to burn money. Sometimes the next move is to stop spending and fix what's not working.</p></article>
+          <article><span class="esa-eyebrow">03 / Commitment</span><h3>Leave it all on the field.</h3><p>Not your last rand. Not your health. Not the people you're doing this for. Give the work a commitment you can keep, even after a long day when motivation doesn't show up.</p></article>
+        </div>
+      </div>
+    </section>
     <section class="esa-section esa-offers" id="esa-offers-home" aria-labelledby="esa-offer-title-home">
       <div class="esa-wrap">
-        <div class="esa-section-heading esa-centered"><p class="esa-eyebrow">Your business. Your way in.</p><h2 id="esa-offer-title-home">Learn the work.<br>Or hand us the setup.</h2><p>Choose the support you need to get moving.</p></div>
+        <div class="esa-section-heading esa-centered"><p class="esa-eyebrow">Your quest. A practical place to start.</p><h2 id="esa-offer-title-home">Choose how<br>you build.</h2><p>Learn the skills with the community, or get help with your store setup. See exactly what's included. Neither route removes the work of running a business.</p></div>
         <div class="esa-offer-grid">
           <article class="esa-offer esa-offer-featured">
             <div class="esa-offer-top"><span class="esa-offer-label">Learn with us</span>
@@ -115,7 +138,7 @@
 
 </svg>
 </div>
-            <h3>Community access</h3><p class="esa-offer-description">Stop piecing it together alone. Get the lessons, tools and community to build and run your online business.</p>
+            <h3>Community access</h3><p class="esa-offer-description">Move beyond saved videos. Work through the lessons, use the tools and bring your practical questions to the community as you build.</p>
             <p class="esa-price"><span class="esa-price-amount" data-tier-price="community">R1,049</span><span>once off</span></p>
             <p class="esa-price-note">One payment. See checkout for current pricing.</p>
             <ul class="esa-checklist"><li>
@@ -158,7 +181,7 @@ One payment. No monthly community fee.</li></ul>
 
 </svg>
 </div>
-            <h3>Business setup</h3><p class="esa-offer-description">Skip the technical setup. Get a starter store you can take ownership of and run.</p>
+            <h3>Business setup</h3><p class="esa-offer-description">Don't let the technical setup be where you stop. Get an agreed starter store built, then take ownership of running the business.</p>
             <p class="esa-price"><span class="esa-price-amount" data-tier-price="store">R2,500</span><span>once off</span></p>
             <p class="esa-price-note">A separate done-for-you service.</p>
             <ul class="esa-checklist"><li>
@@ -206,7 +229,7 @@ Review the full scope before you pay</li></ul>
     </section>
     <section class="esa-section esa-results" id="esa-results-home" aria-labelledby="esa-results-title-home">
       <div class="esa-wrap">
-        <div class="esa-section-heading"><div><p class="esa-eyebrow">The work behind the numbers</p><h2 id="esa-results-title-home">See the work.<br>See the results.</h2></div><p>Businesses built by people in the ESA community. Their reported sales, with the original screenshots and context.</p></div>
+        <div class="esa-section-heading"><div><p class="esa-eyebrow">Look at the evidence</p><h2 id="esa-results-title-home">Not another promise.<br>See the examples.</h2></div><p>You don't have to take a headline on trust. Open the original member-shared screenshots and read their context. These are individual examples, not a forecast for your business.</p></div>
         <div class="esa-result-grid">
           
             
@@ -311,7 +334,7 @@ Review the full scope before you pay</li></ul>
     </section>
     <section class="esa-section esa-learning" id="esa-learning-home" aria-labelledby="esa-learning-title-home">
       <div class="esa-wrap esa-learning-grid">
-        <div class="esa-learning-intro"><p class="esa-eyebrow">The skills behind your business</p><h2 id="esa-learning-title-home">From first idea<br>to first launch.</h2><p>Learn to build your store, put your offer in front of customers and understand the numbers. Use AI to help you execute.</p><a class="esa-text-link" href="/community/">See what's included 
+        <div class="esa-learning-intro"><p class="esa-eyebrow">Less collecting. More doing.</p><h2 id="esa-learning-title-home">Know what to do<br>when you open<br>the laptop.</h2><p>A product to explain. A store someone can buy from. An offer to put in front of customers. Learn the practical work, use AI to help you execute and understand the numbers before you spend more.</p><a class="esa-text-link" href="/community/">See what's included 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
 
@@ -346,7 +369,7 @@ Review the full scope before you pay</li></ul>
       </div>
     </section>
     <section class="esa-webinar" aria-labelledby="esa-about-title-home">
-      <div class="esa-wrap esa-webinar-grid"><div><p class="esa-eyebrow">Meet Ecom SA</p><h2 id="esa-about-title-home">Get to know us.<br>Before you join us.</h2><p>A conversation about e-commerce in South Africa, the work involved and the people behind ESA. Find the support that fits your next step.</p><a class="esa-button esa-button-dark" href="#esa-offers-home">Explore your options 
+      <div class="esa-wrap esa-webinar-grid"><div><p class="esa-eyebrow">Meet Ecom SA</p><h2 id="esa-about-title-home">People behind<br>the platform.</h2><p>If you've paid for promises before, get to know the people and the approach before deciding. Watch our conversation about e-commerce in South Africa, then ask us what you need to know.</p><a class="esa-button esa-button-dark" href="#esa-offers-home">Explore your options 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
 
@@ -375,7 +398,7 @@ Review the full scope before you pay</li></ul>
 <path d="M5 12h14"></path><path d="M12 5v14"></path>
 
 </svg>
-</summary><p>You can start with an idea and work through the lessons. You will still need time to implement and a separate budget for your store, products and advertising.</p></details>
+</summary><p>No. You can start with an idea, or use the lessons to revisit a store that hasn't worked. Start by understanding the product, offer and costs, not by assuming more ad spend is the answer. You still need time to implement and a separate operating budget.</p></details>
       <details><summary>What's the difference between the two options?
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M5 12h14"></path><path d="M12 5v14"></path>
@@ -395,7 +418,7 @@ Review the full scope before you pay</li></ul>
 </svg>
 </summary><p>No one can promise that. Results depend on the product, demand, costs, execution and other factors. The examples on this page are individual sales results, not profit or guaranteed outcomes.</p></details>
     </div></div></section>
-    <section class="esa-last"><div class="esa-wrap"><p class="esa-eyebrow">Make your next move count</p><h2>Take the idea.<br>Start the work.</h2><a class="esa-button" href="#esa-offers-home">Start my business 
+    <section class="esa-last"><div class="esa-wrap"><p class="esa-eyebrow">Your ambition needs somewhere to go.</p><h2>Make this more<br>than another<br>saved page.</h2><p class="esa-last-copy">You don't need to quit your job tomorrow. You need an honest starting point, a realistic budget and a next step you're prepared to take.</p><a class="esa-button" href="#esa-offers-home">Choose your next move 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
 

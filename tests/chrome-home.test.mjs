@@ -40,7 +40,11 @@ test('new homepage anchors stay on the new design and hash changes preserve lega
 
 test('homepage is self-contained, indexable and linked to existing sales systems', () => {
   const html=readFileSync('public/esa/chrome/home.txt','utf8');
-  assert.match(html,/<h1 id="esa-title-home">Leaving your 9-5 <br><span>starts here\.<\/span><\/h1>/);
+  assert.match(html,/<h1 id="esa-title-home">Violence Is<br><span>the Answer\.<\/span><\/h1>/);
+  assert.match(html,/Not against people\. Not against yourself\./);
+  assert.match(html,/You launched\. The sales didn't follow\./);
+  assert.match(html,/Another course isn't enough\./);
+  assert.match(html,/Your name\. Your decisions\. Your business\./);
   assert.match(html,/rel="canonical" href="https:\/\/ecomsa.store\/"/);
   assert.doesNotMatch(html,/noindex|myshopify\.com|cdn\.shopify|\{%|href="\.\/|free webinar/i);
   for(const path of ['/checkout/community/','/done-for-you','/community/','/terms/','https://members.joinecomsa.co.za/']) assert.ok(html.includes(`href="${path}"`),path);

@@ -223,6 +223,21 @@
 }
 .esa-price>.esa-price-amount{font:inherit;color:inherit}
 .esa-price>.esa-price-amount[data-price-unavailable]{font-size:24px}
+.esa-hero-lead strong { display: block; color: var(--ink); margin-bottom: 8px; }
+.esa-recognition { background: #fff; }
+.esa-recognition-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 36px; }
+.esa-recognition-grid article { border-top: 1px solid var(--line); padding-top: 24px; }
+.esa-recognition-grid h3,.esa-principle-list h3 { font-size: 24px; line-height: 1.2; margin: 0 0 14px; }
+.esa-recognition-grid p,.esa-principle-list p,.esa-last-copy { font-size: 14px; line-height: 1.85; color: var(--muted); margin: 0; }
+.esa-principles { background: #f2f5f6; border-block: 1px solid var(--line); }
+.esa-principle-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 36px; }
+.esa-principle-list .esa-eyebrow { display: block; margin-bottom: 18px; }
+.esa-last-copy { max-width: 520px; margin: 0 auto 28px; }
+@media(max-width:850px) { .esa-recognition-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px; } }
+@media(max-width:700px) {
+  .esa-recognition-grid,.esa-principle-list { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .esa-recognition-grid h3,.esa-principle-list h3 { font-size: 23px; }
+}
 .esa .esa-whatsapp-float { position: fixed; right: max(24px,env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 30; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 20px; border: 1px solid #138d46; border-radius: 999px; background: #25d366; color: #092e19; font-size: 14px; font-weight: 800; line-height: 1; text-decoration: none; box-shadow: 0 6px 24px #092e1926; }
 .esa .esa-whatsapp-float:hover { background: #39e178; }
 .esa-whatsapp-float svg { width: 24px; height: 24px; flex: none; }
