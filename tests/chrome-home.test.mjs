@@ -52,6 +52,8 @@ test('homepage is self-contained, indexable and linked to existing sales systems
   assert.ok(html.indexOf('data-esa-legacy-routing')<html.indexOf(behaviour[1]));
   for(const [,asset] of html.matchAll(/(?:src|href|data-proof-url)="(\/esa\/(?:chrome|cached)\/[^"?]+)(?:\?[^" ]*)?"/g)) assert.ok(existsSync('public'+asset.replace('/esa/cached/','/esa/perf/')),asset);
   assert.equal((html.match(/data-proof-open/g)||[]).length,6);
+  assert.match(html, /class="esa-whatsapp-float" href="https:\/\/wa\.me\/27812705358" target="_blank" rel="noopener noreferrer"/);
+  assert.match(html, /aria-label="Chat with ESA on WhatsApp \(opens in a new tab\)"/);
 });
 
 async function quoteFixture(result, ok=true) {
