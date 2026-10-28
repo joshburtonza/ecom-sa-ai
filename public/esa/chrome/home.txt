@@ -50,7 +50,7 @@
       </div>
       <div class="esa-hero-inner esa-wrap">
         <p class="esa-eyebrow esa-hero-label"><span class="esa-live-dot" aria-hidden="true"></span> Ecom SA. Your next chapter.</p>
-        <h1 id="esa-title-home">Start your own <br><span>online business.</span></h1>
+        <h1 id="esa-title-home">Leaving your 9-5 <br><span>starts here.</span></h1>
         <p class="esa-hero-lead">Turn your idea into something people can buy. Learn the skills, use AI to do the work, and build with a South African community behind you.</p>
         <div class="esa-film">
         <button class="esa-watch" type="button" data-video-open="" data-video-url="/esa/media/ecom-sa-intro-light.mp4" data-video-title="Meet Joshua. Get to know Ecom SA." aria-label="Play Joshua's introduction to Ecom SA">
