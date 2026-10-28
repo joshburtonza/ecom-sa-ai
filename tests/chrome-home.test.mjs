@@ -42,9 +42,11 @@ test('homepage is self-contained, indexable and linked to existing sales systems
   const html=readFileSync('public/esa/chrome/home.txt','utf8');
   assert.match(html,/<h1 id="esa-title-home">Violence Is<br><span>the Answer\.<\/span><\/h1>/);
   assert.match(html,/Not against people\. Not against yourself\./);
-  assert.match(html,/You launched\. The sales didn't follow\./);
-  assert.match(html,/Another course isn't enough\./);
-  assert.match(html,/Your name\. Your decisions\. Your business\./);
+  assert.match(html,/You built the store\. It didn't sell\./);
+  assert.match(html,/You've paid for promises before\./);
+  assert.match(html,/Your name\. Your choices\. Your business\./);
+  assert.match(html,/A Meta ads outage is outside your control/);
+  assert.doesNotMatch(html,/Volume negates luck|Control the controllable/);
   assert.match(html,/rel="canonical" href="https:\/\/ecomsa.store\/"/);
   assert.doesNotMatch(html,/noindex|myshopify\.com|cdn\.shopify|\{%|href="\.\/|free webinar/i);
   for(const path of ['/checkout/community/','/done-for-you','/community/','/terms/','https://members.joinecomsa.co.za/']) assert.ok(html.includes(`href="${path}"`),path);

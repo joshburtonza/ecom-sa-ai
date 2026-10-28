@@ -2,6 +2,45 @@
   function init(root) {
     if (root.dataset.initialized) return;
     root.dataset.initialized = 'true';
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const revealItems = [...root.querySelectorAll('[data-scroll-reveal]')];
+    if ('IntersectionObserver' in window && !motion.matches) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          revealObserver.unobserve(entry.target);
+        });
+      }, {threshold: 0, rootMargin: '0px 0px -8% 0px'});
+      revealItems.forEach(item => {
+        item.classList.add('esa-reveal');
+        revealObserver.observe(item);
+      });
+      motion.addEventListener('change', event => {
+        if (!event.matches) return;
+        revealObserver.disconnect();
+        revealItems.forEach(item => item.classList.add('is-revealed'));
+      });
+    }
+    const steps = [...root.querySelectorAll('.esa-principle-list article[id]')];
+    const stepLinks = [...root.querySelectorAll('.esa-step-nav a')];
+    const setStep = id => stepLinks.forEach(link => {
+      if (link.hash === '#' + id) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+    stepLinks.forEach(link => link.addEventListener('click', () => setStep(link.hash.slice(1))));
+    if ('IntersectionObserver' in window) {
+      const visibleSteps = new Map();
+      const stepObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) visibleSteps.set(entry.target.id, entry.intersectionRatio);
+          else visibleSteps.delete(entry.target.id);
+        });
+        const current = [...visibleSteps].sort((a, b) => b[1] - a[1])[0];
+        if (current) setStep(current[0]);
+      }, {rootMargin: '-25% 0px -35% 0px', threshold: [0, .25, .5]});
+      steps.forEach(step => stepObserver.observe(step));
+    }
     const menu = root.querySelector('.esa-menu-button');
     const nav = root.querySelector('.esa-mobile-nav');
     const closeMenu = () => { nav.hidden = true; menu.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-label', 'Open navigation'); };
