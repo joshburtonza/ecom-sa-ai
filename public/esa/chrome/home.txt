@@ -54,8 +54,8 @@
       </div>
       <div class="esa-hero-inner esa-wrap">
         <p class="esa-eyebrow esa-hero-label"><span class="esa-live-dot" aria-hidden="true"></span> Ecom SA. Put your ambition to work.</p>
-        <h1 id="esa-title-home">Violence Is<br><span>the Answer.</span></h1>
-        <p class="esa-hero-lead"><strong>Not against people. Not against yourself.</strong> Against the habits holding you back. Learn to sell online, get help with your store and build with people here in South Africa.</p>
+        <h1 id="esa-title-home">You have always known.<br><span>You deserve more.</span></h1>
+        <p class="esa-hero-lead">Move past the habits holding you back. Learn to sell online, get help with your store and build with people here in South Africa.</p>
         <div class="esa-film">
         <button class="esa-watch" type="button" data-video-open="" data-video-url="/esa/media/ecom-sa-intro-light.mp4" data-video-title="Meet Joshua. Get to know Ecom SA." aria-label="Play Joshua's introduction to Ecom SA">
           
