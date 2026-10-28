@@ -42,6 +42,7 @@ test('homepage is self-contained, indexable and linked to existing sales systems
   const html=readFileSync('public/esa/chrome/home.txt','utf8');
   assert.match(html,/<h1 id="esa-title-home">You have always known\.<br><span>You deserve more\.<\/span><\/h1>/);
   assert.doesNotMatch(html,/Violence Is|Not against people|Not against yourself/);
+  assert.match(html, /class="esa-hero-actions"><a class="esa-button" href="#esa-offers-home">I'm ready for more\./);
   assert.match(html,/You built the store\. It didn't sell\./);
   assert.match(html,/You've paid for promises before\./);
   assert.match(html,/Your name\. Your choices\. Your business\./);
