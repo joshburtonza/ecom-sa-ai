@@ -1,4 +1,17 @@
 {
+  "store-review": {
+    "eyebrow": "STORE REVIEW",
+    "headline": "Know what to fix in your store.",
+    "blurb": "Get Josh to review your store and help you see what to improve. One payment, one store review, with direct WhatsApp contact for your review.",
+    "sections": [{
+      "title": "What you get",
+      "items": [
+        {"label": "One store review", "detail": "Feedback on your store and clear next steps."},
+        {"label": "Direct WhatsApp contact with Josh", "detail": "After payment, use the link on your confirmation page or email. Send your store URL and the questions you want help with."}
+      ]
+    }],
+    "note": "This is a once-off review, not a store build or ongoing mentorship. Courses and community membership are separate. Never send passwords or login codes. Sales are not guaranteed."
+  },
   "course": {
     "eyebrow": "COURSE",
     "headline": "The digital course, on its own",

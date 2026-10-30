@@ -73,6 +73,13 @@
 .esa-centered>p { margin-top: 20px; }
 .esa-offers { background: transparent; }
 .esa-offer-grid { gap: 22px; max-width: 960px; }
+.esa-review-offer { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:36px; align-items:center; max-width:960px; margin:32px auto 0; padding:30px 0; border-block:1px solid var(--line); }
+.esa-review-offer h3 { font-size:28px; line-height:1.2; margin:10px 0 12px; }
+.esa-review-offer p { color:#56616a; font-size:14px; }
+.esa-review-offer .esa-fine { font-size:11px; margin-top:12px; }
+.esa-review-offer .esa-price { margin:0 0 18px!important; color:#20292b; font-size:46px; }
+.esa-review-action { min-width:0; }
+@media(max-width:700px) { .esa-review-offer { grid-template-columns:minmax(0,1fr); gap:22px; } .esa-review-action .esa-button { width:100%; justify-content:space-between; } }
 .esa-offer { padding: 36px; border: 1px solid #d5dde2; border-radius: 8px; background: #f8fafb; box-shadow: var(--glass-shadow); -webkit-backdrop-filter: blur(24px) saturate(145%); backdrop-filter: blur(24px) saturate(145%); }
 .esa-offer-featured { border-color: #afbcc5; background: #eef2f5; box-shadow: inset 0 1px 0 #ffffff,0 18px 55px #263b4a0d; }
 .esa-offer-top { color: #5d6971; margin-bottom: 24px; }

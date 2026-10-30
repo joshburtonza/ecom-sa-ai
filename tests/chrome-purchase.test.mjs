@@ -62,15 +62,15 @@ test('all CSS fonts exist and checkout script preserves amount rechecks',()=>{
   assert.match(built,/data\.provider/);
 });
 
-function checkoutFixture() {
+function checkoutFixture(tier = 'store', amount = 250000) {
   const handlers={};
   const field=value=>({value,required:false,minLength:2,validationMessage:'',setCustomValidity(message){this.validationMessage=message;},addEventListener(name,fn){this[name]=fn;}});
   const name=field('Test Buyer'),email=field('buyer@example.test'),phone=field('');
   const code=field(''),apply=field(''),pay={disabled:true},message={},discount={},total={dataset:{}};
   const fields={'#member-pay':pay,'#payment-code':code,'[data-apply-code]':apply,'#payment-message':message,'[data-discount-status]':discount,'[data-checkout-total]':total,'[data-express]':null,'[data-provider-note]':{}};
-  const form={dataset:{memberTier:'store',provider:'stitch'},isConnected:true,elements:{buyer_name:name,email,whatsapp:phone},querySelector(selector){return fields[selector];},checkValidity(){return ![name,email,phone].some(f=>f.validationMessage);},reportValidity(){return this.checkValidity();},addEventListener(name,fn){handlers[name]=fn;}};
-  const state={amount:250000,requests:[],destination:'',redirect:'https://express.stitch.money/pay/fixture'};
-  const context={document:{querySelector(){return form;}},location:{search:''},URL,URLSearchParams,AbortSignal,window:{location:{assign(url){state.destination=url;}}},async fetch(url,options){if(options?.method==='POST'){state.requests.push(JSON.parse(options.body));return Response.json({provider:'stitch',redirectUrl:state.redirect});}const discounted=new URL(url).searchParams.get('code');return Response.json(discounted?{amount:150000,list_amount:state.amount,discount:{code:discounted,saved:state.amount-150000}}:{products:[{tier:'store',provider:'stitch',amount:state.amount}]});}};
+  const form={dataset:{memberTier:tier,provider:'stitch'},isConnected:true,elements:{buyer_name:name,email,whatsapp:phone},querySelector(selector){return fields[selector];},checkValidity(){return ![name,email,phone].some(f=>f.validationMessage);},reportValidity(){return this.checkValidity();},addEventListener(name,fn){handlers[name]=fn;}};
+  const state={amount,requests:[],destination:'',redirect:'https://express.stitch.money/pay/fixture'};
+  const context={document:{querySelector(){return form;}},location:{search:''},URL,URLSearchParams,AbortSignal,window:{location:{assign(url){state.destination=url;}}},async fetch(url,options){if(options?.method==='POST'){state.requests.push(JSON.parse(options.body));return Response.json({provider:'stitch',redirectUrl:state.redirect});}const discounted=new URL(url).searchParams.get('code');return Response.json(discounted?{amount:150000,list_amount:state.amount,discount:{code:discounted,saved:state.amount-150000}}:{products:[{tier,provider:'stitch',amount:state.amount}]});}};
   const checkout=script.slice(script.indexOf('async function setupMemberCheckout('),script.indexOf('function storefrontHtml('));
   const ready=runInNewContext(pricing+checkout+';setupMemberCheckout();',context);
   return {ready,state,code,apply,pay,message,discount,total,handlers,name};
@@ -81,6 +81,21 @@ test('typing a coupon disables payment until repriced; the exact code and tier a
   await f.apply.click();assert.equal(f.total.textContent,'R1,500');assert.equal(f.pay.disabled,false);
   await f.handlers.submit({preventDefault(){}});
   assert.equal(f.state.requests.length,1);assert.equal(f.state.requests[0].code,'STUDENT');assert.equal(f.state.requests[0].tier,'store');
+  assert.equal(f.state.destination,'https://express.stitch.money/pay/fixture');
+});
+
+test('store review is discoverable and its checkout submits the R300 Stitch product',async()=>{
+  for(const path of ['/buy/store-review/','/checkout/store-review/']) assert.equal(purchaseAsset(new URL(path,'https://ecomsa.store')), '/esa/chrome/buy-store-review.txt');
+  for(const file of ['public/esa/chrome/home.txt','public/esa/chrome/buy.txt']) assert.match(read(file),/href="\/buy\/store-review\/"/);
+  const html=read('public/esa/chrome/buy-store-review.txt');
+  assert.match(html,/data-member-tier="store-review"/);
+  assert.match(html,/data-provider="stitch"/);
+  assert.match(html,/Direct WhatsApp contact with Josh/);
+  assert.match(html,/not a store build or ongoing mentorship/);
+  const f=checkoutFixture('store-review',30000);await f.ready;
+  assert.equal(f.total.textContent,'R300');assert.equal(f.pay.disabled,false);
+  await f.handlers.submit({preventDefault(){}});
+  assert.equal(f.state.requests[0].tier,'store-review');
   assert.equal(f.state.destination,'https://express.stitch.money/pay/fixture');
 });
 test('a price change is displayed for review before any payment link is created',async()=>{

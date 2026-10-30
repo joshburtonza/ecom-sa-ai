@@ -37,6 +37,7 @@ for (const tier of ['community','store','complete','ads']) {
 }
 
 const offers = [
+  {tier:'store-review',name:'Store Review',label:'Know what to fix',icon:'store',description:'Get Josh to review your store, with direct WhatsApp contact for your review.',period:'Once off. One store review.',points:['Feedback on your store','Clear next steps','WhatsApp Josh after payment']},
   {tier:'community',name:'Community membership',label:'Join the community',icon:'users',description:'Lessons, store tools and the ESA community, with one payment for membership.',period:'Once off. No monthly membership fee.',points:['Member dashboard and lessons','Discord and WhatsApp community','Existing membership terms unchanged']},
   {tier:'mentorship',name:'Mentorship',label:'Learn with support',icon:'users',description:'A month in the member workspace, with lessons and the community alongside you.',period:'Per month. Renew manually, no automatic charge.',points:['Member dashboard and lessons','Discord and WhatsApp community','One month of access']},
   {tier:'course',name:'Digital course',label:'Learn at your pace',icon:'book',description:'The lessons, on their own. Work through the material in your own time.',period:'Once off. The course stays yours.',points:['Access to My Courses','Learn using your member login','No mentorship or community included']},

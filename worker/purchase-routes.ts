@@ -1,4 +1,4 @@
-const catalogTiers = new Set(['mentorship','course','store','store-5000','launch']);
+const catalogTiers = new Set(['mentorship','course','store','store-5000','launch','store-review']);
 const legacyTiers = new Set(['community','store','complete','ads']);
 
 export function purchaseAsset(url: URL): string | null {
