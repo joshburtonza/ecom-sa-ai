@@ -2,6 +2,10 @@ async function loadPurchasePrices() {
   const status = document.querySelector('[data-catalog-status]');
   try {
     const data = await memberCatalog();
+    for (const product of data.products || []) {
+      document.querySelectorAll('[data-pay-later="'+product.tier+'"]')
+        .forEach(element => {element.hidden = !product.pay_later;});
+    }
     document.querySelectorAll('[data-tier-price]').forEach(element => {
       const tier = element.dataset.tierPrice;
       try { element.textContent = rand(normaliseQuote(data,tier).amount); element.dataset.priceState = 'ready'; }

@@ -80,6 +80,7 @@ async function setupMemberCheckout() {
   const cancellation = query.get('cancelled') === '1' ? 'Payment cancelled. You have not completed this purchase. ' : query.get('failed') === '1' ? 'Payment did not complete. Please try again. ' : '';
   const selectedTier = () => baseTier + (express?.checked ? '-express' : '');
   let quote = null, pricedCode = '', pricedTier = '', busy = false, request = 0;
+  let rejectedCode = '', listAmount = null;
   const enteredCode = () => code.value.trim().toUpperCase();
   const validateDetails = () => {
     const name = form.elements.buyer_name, email = form.elements.email, phone = form.elements.whatsapp;
@@ -91,12 +92,15 @@ async function setupMemberCheckout() {
   const sync = () => {validateDetails(); pay.disabled = busy || !quote || enteredCode() !== pricedCode || selectedTier() !== pricedTier || !form.checkValidity(); apply.disabled = busy; if (express) express.disabled = busy;};
   const refreshQuote = async () => {
     const id = ++request, requestedCode = enteredCode(), tier = selectedTier();
+    if (pricedTier !== tier) listAmount = null;
+    rejectedCode = ''; apply.textContent = 'Apply';
     quote = null; sync(); total.textContent = 'Checking price'; total.dataset.priceState = 'loading'; discountStatus.textContent = '';
     try {
       const next = await memberQuote(tier, requestedCode);
       if (id !== request || !form.isConnected || requestedCode !== enteredCode() || tier !== selectedTier()) return null;
       if (next.provider && next.provider !== 'stitch') throw new Error('Checkout is being updated. Please try again shortly.');
       quote = next; pricedCode = requestedCode; pricedTier = tier;
+      listAmount = next.listAmount;
       total.textContent = rand(next.amount);
       total.dataset.priceState = 'ready';
       discountStatus.textContent = next.discount ? `${next.discount.label || next.discount.code}: ${rand(next.listAmount - next.amount)} saved.` : requestedCode ? 'No discount was applied.' : '';
@@ -105,14 +109,37 @@ async function setupMemberCheckout() {
       message.textContent = cancellation + (baseTier === 'mentorship' ? 'One month of access. No automatic renewal.' : express?.checked ? 'Includes 6-hour Shopify delivery. One payment.' : 'One payment. No subscription.');
       return next;
     } catch (error) {
-      if (id === request && form.isConnected) {message.textContent = error.message === 'Failed to fetch' ? 'Unable to connect. Check your connection, then tap Apply to retry.' : error.message || 'Checkout is unavailable. Please try again.'; total.textContent = 'Price unavailable'; total.dataset.priceState = 'unavailable';}
+      if (id === request && form.isConnected && requestedCode === enteredCode() && tier === selectedTier()) {
+        if (requestedCode && error.message === 'That code is not valid for this purchase.') {
+          rejectedCode = requestedCode;
+          discountStatus.textContent = 'This code cannot be used for this package. Remove it or try another code.';
+          message.textContent = 'Remove the code to confirm your total and continue.';
+          total.textContent = listAmount ? rand(listAmount) : 'Confirm price without code';
+          total.dataset.priceState = 'needs-confirmation';
+          apply.textContent = 'Remove code';
+        } else {
+          message.textContent = error.message === 'Failed to fetch' ? 'Unable to connect. Check your connection, then tap Retry price.' : error.message || 'Checkout is unavailable. Please try again.';
+          total.textContent = 'Price unavailable'; total.dataset.priceState = 'unavailable';
+          apply.textContent = 'Retry price';
+        }
+      }
       return null;
     } finally {if (id === request) sync();}
   };
-  form.addEventListener('input', () => {if (enteredCode() !== pricedCode) {quote = null; total.textContent = 'Apply code to confirm total'; total.dataset.priceState = 'loading'; discountStatus.textContent = ''; } sync();});
+  form.addEventListener('input', event => {
+    if (event?.target === code) {
+      rejectedCode = ''; apply.textContent = 'Apply';
+      if (!enteredCode()) return refreshQuote();
+    }
+    if (enteredCode() !== pricedCode) {quote = null; total.textContent = 'Apply code to confirm total'; total.dataset.priceState = 'loading'; discountStatus.textContent = ''; }
+    sync();
+  });
   form.addEventListener('change', sync);
   express?.addEventListener('change', refreshQuote);
-  apply.addEventListener('click', refreshQuote);
+  apply.addEventListener('click', () => {
+    if (rejectedCode && rejectedCode === enteredCode()) code.value = '';
+    return refreshQuote();
+  });
   code.addEventListener('keydown', event => {if (event.key === 'Enter') {event.preventDefault(); refreshQuote();}});
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -145,6 +172,10 @@ async function loadPurchasePrices() {
   const status = document.querySelector('[data-catalog-status]');
   try {
     const data = await memberCatalog();
+    for (const product of data.products || []) {
+      document.querySelectorAll('[data-pay-later="'+product.tier+'"]')
+        .forEach(element => {element.hidden = !product.pay_later;});
+    }
     document.querySelectorAll('[data-tier-price]').forEach(element => {
       const tier = element.dataset.tierPrice;
       try { element.textContent = rand(normaliseQuote(data,tier).amount); element.dataset.priceState = 'ready'; }

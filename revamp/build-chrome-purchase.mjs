@@ -1,4 +1,6 @@
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
+import {transformSync} from 'esbuild';
+import {storeBuildPage} from './chrome/store-build.mjs';
 import {refundNotice, refundPolicy} from './chrome/refund-policy.mjs';
 
 const root = 'public/esa/chrome';
@@ -26,6 +28,7 @@ const modernForm = form => form
 
 mkdirSync(root,{recursive:true});
 writeFileSync(`${root}/refund-policy.txt`,shell('Refund policy','/refund-policy/',refundPolicy));
+writeFileSync(`${root}/done-for-you.txt`,shell('Your store, built for you','/done-for-you/',storeBuildPage(icon, refundNotice)).replace('class="esa-purchase"','class="esa-purchase esa-dfy"'));
 for (const tier of ['community','store','complete','ads']) {
   const source = readFileSync(`public/esa/checkout-${tier}.txt`,'utf8');
   let main = source.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1];
@@ -64,4 +67,6 @@ const pricing = storefront.slice(0,storefront.indexOf('function valueStack('));
 const checkout = storefront.slice(storefront.indexOf('async function setupMemberCheckout('),storefront.indexOf('function storefrontHtml('));
 const init = readFileSync('revamp/chrome/purchase-init.js','utf8');
 writeFileSync(`${root}/purchase.js`,`(() => {\n${pricing}\n${checkout}\n${init}\n})();\n`);
+mkdirSync('public/esa/cached',{recursive:true});
+writeFileSync('public/esa/cached/purchase-pay-later.js',transformSync(readFileSync(`${root}/purchase.js`,'utf8'),{minify:true,target:'es2020'}).code);
 console.log('Built chrome purchase catalog and nine checkout pages; prices and coupons remain server-controlled.');
