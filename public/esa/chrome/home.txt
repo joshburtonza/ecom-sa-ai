@@ -57,9 +57,9 @@
         <h1 id="esa-title-home">You have always known.<br><span>You deserve more.</span></h1>
         <p class="esa-hero-lead">Move past the habits holding you back. Learn to sell online, get help with your store and build with people here in South Africa.</p>
         <div class="esa-film">
-        <button class="esa-watch" type="button" data-video-open="" data-video-url="/esa/media/ecom-sa-intro-light.mp4" data-video-title="Meet Joshua. Get to know Ecom SA." aria-label="Play Joshua's introduction to Ecom SA">
+        <button class="esa-watch" type="button" data-video-open="" data-video-url="/esa/media/esa-build-something-worth-buying-20261031.mp4" data-video-title="Build something worth buying. With Joshua." aria-label="Play Joshua's Build something worth buying video">
           
-            <img class="esa-watch-poster" src="/esa/cached/esa-joshua-clean-1280-a128d546f0ac9045.webp" width="1280" height="720" alt="Joshua introduces Ecom SA" loading="eager" fetchpriority="high" srcset="/esa/cached/esa-joshua-clean-480-c7b6794e57e3d9e4.webp 480w, /esa/cached/esa-joshua-clean-960-0942f73350c36cdb.webp 960w, /esa/cached/esa-joshua-clean-1280-a128d546f0ac9045.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async">
+            <img class="esa-watch-poster" src="/esa/cached/esa-night-drive-poster-1280-fb615e53ef0f4f67.webp" width="1280" height="720" alt="Joshua talks about building a business during a night drive" loading="eager" fetchpriority="high" srcset="/esa/cached/esa-night-drive-poster-480-edf2ef40e1f7de48.webp 480w, /esa/cached/esa-night-drive-poster-960-449404effe0a7275.webp 960w, /esa/cached/esa-night-drive-poster-1280-fb615e53ef0f4f67.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async">
           
           <span class="esa-play esa-glass" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -68,7 +68,7 @@
 </svg>
 </span>
         </button>
-        <div class="esa-film-caption"><span><strong>Meet Joshua.</strong> The person behind Ecom SA.</span><span>3 min introduction 
+        <div class="esa-film-caption"><span><strong>Build something worth buying.</strong> With Joshua.</span><span>1 min 41 sec 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
 
@@ -103,33 +103,9 @@
 <path d="M12 16v5"></path><path d="M16 14v7"></path><path d="M20 10v11"></path><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path><path d="M4 18v3"></path><path d="M8 14v7"></path>
 
 </svg>
- Know your numbers</span></div></div>
-    <section class="esa-section esa-recognition" aria-labelledby="esa-recognition-title">
+ Know your numbers</span></div></div><section class="esa-section esa-offers" id="esa-offers-home" aria-labelledby="esa-offer-title-home">
       <div class="esa-wrap">
-        <div class="esa-section-heading" data-scroll-reveal=""><div><p class="esa-eyebrow">Sound familiar?</p><h2 id="esa-recognition-title">You want more.<br>But you're<br>still stuck.</h2></div><p>You know you have more in you. But your business isn't where you want it to be. Maybe you haven't started. Maybe you've tried and it hasn't worked.</p></div>
-        <div class="esa-recognition-grid">
-          <article data-scroll-reveal=""><h3>Big plans. Still not done.</h3><p>You get excited. Save the videos. Plan the business. Then you put it off again. You want it badly. Getting yourself to do the work is the hard part.</p></article>
-          <article data-scroll-reveal=""><h3>You built the store. It didn't sell.</h3><p>Your Shopify store went live. You spent money. The sales didn't come. Before you spend more, you want to know what went wrong.</p></article>
-          <article data-scroll-reveal=""><h3>You've paid for promises before.</h3><p>You bought the courses. Trusted the mentors. But you still don't know what to do next. Now you want clear answers before you pay anyone again.</p></article>
-          <article data-scroll-reveal=""><h3>You want more than your job.</h3><p>You work hard and pay the bills. You don't have to hate your job to want a business of your own. Something you can build around the life you already have.</p></article>
-          <article data-scroll-reveal=""><h3>You want more for your family.</h3><p>You want to give them more choices. But you can't risk the money they need. You need a clear plan, a budget you can afford and help with the next step.</p></article>
-          <article data-scroll-reveal=""><h3>Your name. Your choices. Your business.</h3><p>You're a woman with big plans. You want your own income and something you've built yourself. Not just the boss-babe title. A real business behind it.</p></article>
-        </div>
-      </div>
-    </section>
-    <section class="esa-section esa-principles" aria-labelledby="esa-principles-title">
-      <div class="esa-wrap esa-principles-layout">
-        <div class="esa-principles-intro"><div class="esa-section-heading esa-centered" data-scroll-reveal=""><p class="esa-eyebrow">Pick a goal. Start working.</p><h2 id="esa-principles-title">Too many ideas.<br>No clear plan.</h2><p>Another product. Another video. Another open tab. Pick one goal that matters to you. Then work on what gets you closer.</p></div><nav class="esa-step-nav" aria-label="Steps to build your business"><a href="#esa-step-sales" aria-current="step"><span>01</span> Make sales</a><a href="#esa-step-practice"><span>02</span> Try and learn</a><a href="#esa-step-work"><span>03</span> Keep going</a></nav></div>
-        <div class="esa-principle-list">
-          <article id="esa-step-sales" tabindex="-1" data-scroll-reveal=""><span class="esa-eyebrow">01 / Make sales</span><h3>Work on what drives the sale.</h3><p>Your marketing, your photos and videos, your offer and your store all help make the sale. You can test and improve each one. A Meta ads outage is outside your control. Put your time into what you can change. Better work can improve your chances; it doesn't guarantee a sale.</p></article>
-          <article id="esa-step-practice" tabindex="-1" data-scroll-reveal=""><span class="esa-eyebrow">02 / Try and learn</span><h3>Do more. Learn more.</h3><p>One ad or one attempt won't teach you much. Try a new video. Test a clearer offer. Check what worked and make the next try better. Don't just spend more money on the same thing.</p></article>
-          <article id="esa-step-work" tabindex="-1" data-scroll-reveal=""><span class="esa-eyebrow">03 / Keep going</span><h3>Do the work. Even on the hard days.</h3><p>Set aside time you can stick to, even after a long day. Ask for help when you're stuck. Give it a real effort without risking your last rand, your health or your family.</p></article>
-        </div>
-      </div>
-    </section>
-    <section class="esa-section esa-offers" id="esa-offers-home" aria-labelledby="esa-offer-title-home">
-      <div class="esa-wrap">
-        <div class="esa-section-heading esa-centered"><p class="esa-eyebrow">Here's how we help</p><h2 id="esa-offer-title-home">Learn. Build.<br>Get a second opinion.</h2><p>Get help with your next step: lessons and community, a store build, or a review of the store you already have.</p></div>
+        <div class="esa-section-heading esa-centered"><p class="esa-eyebrow">Here's how we help</p><h2 id="esa-offer-title-home">Learn. Build.<br>Get a second opinion.</h2><p>Get help with your next step: lessons and community, a store build, or a review of the store you already have.</p><a class="esa-text-link" href="/buy/">See all packages <span aria-hidden="true">→</span></a></div>
         <div class="esa-offer-grid">
           <article class="esa-offer esa-offer-featured">
             <div class="esa-offer-top"><span class="esa-offer-label">Learn with us</span>
@@ -231,6 +207,30 @@ Check what's included before you pay</li></ul>
 </a></div>
       </div>
     </section>
+    <section class="esa-section esa-recognition" aria-labelledby="esa-recognition-title">
+      <div class="esa-wrap">
+        <div class="esa-section-heading" data-scroll-reveal=""><div><p class="esa-eyebrow">Sound familiar?</p><h2 id="esa-recognition-title">You want more.<br>But you're<br>still stuck.</h2></div><p>You know you have more in you. But your business isn't where you want it to be. Maybe you haven't started. Maybe you've tried and it hasn't worked.</p></div>
+        <div class="esa-recognition-grid">
+          <article data-scroll-reveal=""><h3>Big plans. Still not done.</h3><p>You get excited. Save the videos. Plan the business. Then you put it off again. You want it badly. Getting yourself to do the work is the hard part.</p></article>
+          <article data-scroll-reveal=""><h3>You built the store. It didn't sell.</h3><p>Your Shopify store went live. You spent money. The sales didn't come. Before you spend more, you want to know what went wrong.</p></article>
+          <article data-scroll-reveal=""><h3>You've paid for promises before.</h3><p>You bought the courses. Trusted the mentors. But you still don't know what to do next. Now you want clear answers before you pay anyone again.</p></article>
+          <article data-scroll-reveal=""><h3>You want more than your job.</h3><p>You work hard and pay the bills. You don't have to hate your job to want a business of your own. Something you can build around the life you already have.</p></article>
+          <article data-scroll-reveal=""><h3>You want more for your family.</h3><p>You want to give them more choices. But you can't risk the money they need. You need a clear plan, a budget you can afford and help with the next step.</p></article>
+          <article data-scroll-reveal=""><h3>Your name. Your choices. Your business.</h3><p>You're a woman with big plans. You want your own income and something you've built yourself. Not just the boss-babe title. A real business behind it.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="esa-section esa-principles" aria-labelledby="esa-principles-title">
+      <div class="esa-wrap esa-principles-layout">
+        <div class="esa-principles-intro"><div class="esa-section-heading esa-centered" data-scroll-reveal=""><p class="esa-eyebrow">Pick a goal. Start working.</p><h2 id="esa-principles-title">Too many ideas.<br>No clear plan.</h2><p>Another product. Another video. Another open tab. Pick one goal that matters to you. Then work on what gets you closer.</p></div><nav class="esa-step-nav" aria-label="Steps to build your business"><a href="#esa-step-sales" aria-current="step"><span>01</span> Make sales</a><a href="#esa-step-practice"><span>02</span> Try and learn</a><a href="#esa-step-work"><span>03</span> Keep going</a></nav></div>
+        <div class="esa-principle-list">
+          <article id="esa-step-sales" tabindex="-1" data-scroll-reveal=""><span class="esa-eyebrow">01 / Make sales</span><h3>Work on what drives the sale.</h3><p>Your marketing, your photos and videos, your offer and your store all help make the sale. You can test and improve each one. A Meta ads outage is outside your control. Put your time into what you can change. Better work can improve your chances; it doesn't guarantee a sale.</p></article>
+          <article id="esa-step-practice" tabindex="-1" data-scroll-reveal=""><span class="esa-eyebrow">02 / Try and learn</span><h3>Do more. Learn more.</h3><p>One ad or one attempt won't teach you much. Try a new video. Test a clearer offer. Check what worked and make the next try better. Don't just spend more money on the same thing.</p></article>
+          <article id="esa-step-work" tabindex="-1" data-scroll-reveal=""><span class="esa-eyebrow">03 / Keep going</span><h3>Do the work. Even on the hard days.</h3><p>Set aside time you can stick to, even after a long day. Ask for help when you're stuck. Give it a real effort without risking your last rand, your health or your family.</p></article>
+        </div>
+      </div>
+    </section>
+    
     <section class="esa-section esa-results" id="esa-results-home" aria-labelledby="esa-results-title-home">
       <div class="esa-wrap">
         <div class="esa-section-heading"><div><p class="esa-eyebrow">See for yourself</p><h2 id="esa-results-title-home">Real examples.<br>Not a promise.</h2></div><p>Open the screenshots shared by our members and read the details. These are their sales, not what we promise you'll make.</p></div>
@@ -441,7 +441,7 @@ Check what's included before you pay</li></ul>
 <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
 
 </svg>
-</button></div><video controls="" playsinline="" preload="none"></video><p data-video-error="" hidden="">Video not loading? <a href="/esa/media/ecom-sa-intro-light.mp4" target="_blank" rel="noopener">Open the video directly</a>.</p></dialog>
+</button></div><video controls="" playsinline="" preload="none"></video><p data-video-error="" hidden="">Video not loading? <a href="/esa/media/esa-build-something-worth-buying-20261031.mp4" target="_blank" rel="noopener">Open the video directly</a>.</p></dialog>
   <dialog class="esa-dialog esa-proof-dialog" aria-label="Community result"><div class="esa-dialog-bar"><span>Shared by the ESA community</span><button class="esa-icon-button" type="button" data-dialog-close="" aria-label="Close result" title="Close result">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>

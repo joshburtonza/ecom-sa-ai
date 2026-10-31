@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, existsSync} from 'node:fs';
+import {readFileSync, existsSync, statSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {legacyHomeScript, shouldServeChromeHome} from '../worker/chrome-home.ts';
 
@@ -61,6 +61,23 @@ test('homepage is self-contained, indexable and linked to existing sales systems
   assert.equal((html.match(/data-proof-open/g)||[]).length,6);
   assert.match(html, /class="esa-whatsapp-float" href="https:\/\/wa\.me\/27812705358" target="_blank" rel="noopener noreferrer"/);
   assert.match(html, /aria-label="Chat with ESA on WhatsApp \(opens in a new tab\)"/);
+});
+
+test('homepage shows the new night-drive edit and brings pricing before the long copy', () => {
+  const html=readFileSync('public/esa/chrome/home.txt','utf8');
+  const film='/esa/media/esa-build-something-worth-buying-20261031.mp4';
+  assert.ok(html.includes(`data-video-url="${film}"`));
+  assert.ok(html.includes(`href="${film}"`));
+  assert.match(html,/1 min 41 sec/);
+  assert.doesNotMatch(html,/3 min introduction|data-video-url="\/esa\/media\/ecom-sa-intro-light.mp4"/);
+  assert.ok(statSync('public'+film).size<25*1024*1024);
+  const pricing=html.indexOf('id="esa-offers-home"');
+  assert.ok(html.indexOf('class="esa-hero"')<pricing);
+  assert.ok(html.indexOf('class="esa-value-strip"')<pricing);
+  assert.ok(pricing<html.indexOf('class="esa-section esa-recognition"'));
+  assert.ok(pricing<html.indexOf('class="esa-section esa-principles"'));
+  assert.match(html,/href="\/buy\/">See all packages/);
+  assert.match(html,/<video controls="" playsinline="" preload="none"/);
 });
 
 async function quoteFixture(result, ok=true) {
