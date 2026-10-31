@@ -8,6 +8,7 @@ import { affordablePage, previousAffordablePage } from './website-routes';
 import { shouldServeChromeHome } from './chrome-home';
 import { purchaseAsset } from './purchase-routes';
 import { performanceAssetResponse } from './performance-assets';
+import { goLiveAsset, goLiveResponse } from './golive-pages';
 
 // ── ESA Mastermind funnel proxy ─────────────────────────────────────────────
 // The booking funnel is a separate Next.js app (clients/ecom-sa/funnel)
@@ -222,6 +223,8 @@ const worker = {
       );
     }
 
+    const goLive = goLiveAsset(url);
+    if (goLive) return goLiveResponse(request, goLive, env.ASSETS);
     if (url.pathname.startsWith('/esa/cached/')) return performanceAssetResponse(request,env.ASSETS);
 
     // Premium marketing pages share the current payment and membership systems.
