@@ -53,3 +53,13 @@ test('supplied checkout script retains the members API as its purchase destinati
     assert.match(html, /http-equiv="refresh"/);
   }
 });
+
+test('store management displays R1,899 monthly on its listing and detail page', async () => {
+  for (const path of ['public/buy/index.html', 'public/buy/store-management/index.html']) {
+    const html = await readFile(path, 'utf8');
+    assert.match(html, />R1,899<\//);
+    assert.doesNotMatch(html, /R\[price to be confirmed\]|store-management-price/);
+    assert.match(html, /a month/);
+    assert.match(html, /Message us on WhatsApp/);
+  }
+});
