@@ -403,6 +403,15 @@ async function setupMemberCheckout() {
   const form = document.querySelector('[data-member-tier]');
   if (!form) return;
   const baseTier = form.dataset.memberTier, pay = form.querySelector('#member-pay');
+  // Consent is separate from required purchase terms and never preselected.
+  const reminderLabel = document.createElement('label');
+  reminderLabel.style.cssText = 'display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:19px;margin:18px 0;color:#58695f';
+  const reminderInput = document.createElement('input');
+  reminderInput.type = 'checkbox'; reminderInput.name = 'recovery_consent';
+  reminderInput.style.cssText = 'flex:0 0 auto;width:16px;height:16px;margin-top:2px;accent-color:#126b48';
+  const reminderCopy = document.createElement('span');
+  reminderCopy.textContent = 'Email me up to two reminders about this checkout if I don’t complete it. Optional; unsubscribe anytime.';
+  reminderLabel.append(reminderInput, reminderCopy); pay.before(reminderLabel);
   const code = form.querySelector('#payment-code'), apply = form.querySelector('[data-apply-code]');
   const message = form.querySelector('#payment-message'), discountStatus = form.querySelector('[data-discount-status]');
   const total = form.querySelector('[data-checkout-total]');
@@ -491,6 +500,7 @@ async function setupMemberCheckout() {
     try {
       const response = await fetch(MEMBERS_BUY_URL, {method:'POST', credentials:'omit', headers:{'Content-Type':'application/json'}, signal:AbortSignal.timeout(20000), body:JSON.stringify({
         tier:pricedTier, buyer_name:form.elements.buyer_name.value.trim(), email:form.elements.email.value.trim(), whatsapp:form.elements.whatsapp.value.trim(), code:pricedCode,
+        recovery_consent: reminderInput.checked,
       })});
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Checkout could not open. Please try again.');
