@@ -76,6 +76,9 @@ async function optimise(path) {
   const document=parse(before.toString());
   const nodes=all(document), head=nodes.find(node=>node.tagName==='head');
   if (!head) throw new Error('Missing document head: '+path);
+  if (!nodes.some(node => node.tagName === 'script' && (attr(node,'src') || '').includes('nov2-countdown'))) {
+    append(head, `<script defer src="${await scriptAsset(resolve(publicRoot,'esa/nov2-countdown.js'))}"></script>`);
+  }
   const fonts=new Set();
   // Keep functional scripts ahead of remote analytics in the deferred queue.
   const scripts=[];
