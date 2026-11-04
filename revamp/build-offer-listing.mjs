@@ -19,7 +19,7 @@ const card=tier=>{
 };
 const community=`<li class="purchase-offer offer-community"><div class="purchase-offer-top"><span>Learn with the community</span></div><h2>Community access</h2><p class="purchase-offer-description">Practical lessons, store tools and a South African community to help you build.</p><p class="purchase-offer-price" data-tier-price="community">R2,500</p><p class="purchase-period">Once off. No monthly community fee.</p><ul class="purchase-points"><li>Lessons and member dashboard</li><li>AI tools for your store</li><li>WhatsApp and Discord community</li></ul><a class="purchase-button" href="/checkout/community/">View community access ↗</a><p class="offer-scope">Personal mentorship and store builds are separate.</p></li>`;
 const groups=[
- ['learn','Learn and get support','Choose self-paced lessons, community access or a defined mentorship period.',community+card('course')+card('mentorship-1')+card('mentorship-2')+card('mentorship-3')],
+ ['learn','Learn and get support','Choose self-paced lessons, community access or a defined mentorship period.',community+card('course')+card('mentorship-2')+card('mentorship-3')],
  ['build','Get your store built','Compare the build, support and management included in each package.',card('store')+card('store-5000')+card('launch')],
  ['improve','Review or manage your store','Already have a store? Get a second opinion or ongoing help.',card('store-review')+card('store-management')]
 ];

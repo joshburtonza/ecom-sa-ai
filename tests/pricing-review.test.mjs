@@ -45,7 +45,8 @@ test('business setup is fixed-price and its enquiry has no budget bands',async()
  assert.match(html,/name="budget" value="fixed-package"/);
  assert.doesNotMatch(html,/<select name="budget"/);
 });
-test('course and mentorship products still have live listing links and must remain available',()=>{
+test('listing omits one-month mentorship and retains the other course and mentorship links',()=>{
  const listing=read('public/buy/index.html');
- for(const tier of ['course','mentorship-1','mentorship-2','mentorship-3'])assert.match(listing,new RegExp(`href="/buy/${tier}/"`));
+ for(const tier of ['course','mentorship-2','mentorship-3'])assert.match(listing,new RegExp(`href="/buy/${tier}/"`));
+ assert.doesNotMatch(listing,/href="\/buy\/mentorship-1\/"/);
 });
