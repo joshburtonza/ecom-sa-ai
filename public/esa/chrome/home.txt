@@ -7,7 +7,7 @@
     };
     preserveLegacyRoute();
     window.addEventListener('hashchange', preserveLegacyRoute);
-  })();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Build your online business with Ecom SA. Practical lessons, community support and done-for-you business setup in South Africa."><meta name="theme-color" content="#f3f5f6"><title>Ecom SA | Build your online business</title><style>html{scroll-behavior:auto;background:#f3f5f6}body{margin:0}button,a,summary{-webkit-tap-highlight-color:transparent}</style><link rel="canonical" href="https://ecomsa.store/"><link rel="icon" href="/favicon.png"><meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b"><meta property="og:image" content="https://ecomsa.store/og.png"><script defer="" src="/esa/cached/nov2-countdown-615327634c2d8c36.js"></script><link rel="stylesheet" href="/esa/cached/esa-home-IPCPE4HP.css"><link rel="stylesheet" href="/esa/cached/esa-glass-FVOIJIM5.css"><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-manrope-regular-Y44GZLNG.woff2" crossorigin=""><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-bricolage-latin-XV2ZJLIL.woff2" crossorigin=""><link rel="preconnect" href="https://members.joinecomsa.co.za" crossorigin=""><script src="/esa/cached/storefront-6e409b9ad78460a1.js" defer=""></script><script src="/esa/cached/esa-home-8402b880e72af3d1.js" defer=""></script><script src="/esa/track.js?v=20260927" defer=""></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer=""></script></head><body>
+  })();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Build your online business with Ecom SA. Practical lessons, community support and done-for-you business setup in South Africa."><meta name="theme-color" content="#f3f5f6"><title>Ecom SA | Build your online business</title><style>html{scroll-behavior:auto;background:#f3f5f6}body{margin:0}button,a,summary{-webkit-tap-highlight-color:transparent}</style><link rel="canonical" href="https://ecomsa.store/"><link rel="icon" href="/favicon.png"><meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b"><meta property="og:image" content="https://ecomsa.store/og.png"><script defer="" src="/esa/cached/nov2-countdown-615327634c2d8c36.js"></script><link rel="stylesheet" href="/esa/cached/esa-home-IPCPE4HP.css"><link rel="stylesheet" href="/esa/cached/esa-glass-FVOIJIM5.css"><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-manrope-regular-Y44GZLNG.woff2" crossorigin=""><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-bricolage-latin-XV2ZJLIL.woff2" crossorigin=""><link rel="preconnect" href="https://members.joinecomsa.co.za" crossorigin=""><script src="/esa/cached/storefront-6e409b9ad78460a1.js" defer=""></script><script src="/esa/cached/esa-home-25b08776d177a9f0.js" defer=""></script><script src="/esa/track.js?v=20260927" defer=""></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer=""></script></head><body>
 
 
 
@@ -57,9 +57,9 @@
         <h1 id="esa-title-home">You have always known.<br><span>You deserve more.</span></h1>
         <p class="esa-hero-lead">Move past the habits holding you back. Learn to sell online, get help with your store and build with people here in South Africa.</p>
         <div class="esa-film">
-        <button class="esa-watch" type="button" data-video-open="" data-video-url="/esa/media/esa-build-something-worth-buying-20261031.mp4" data-video-title="Build something worth buying. With Joshua." aria-label="Play Joshua's Build something worth buying video">
+        <button class="esa-watch" type="button" data-video-open="" data-video-url="/esa/media/ecom-sa-intro-light.mp4" data-video-title="Meet Joshua" data-video-next-url="/esa/media/esa-build-something-worth-buying-20261031.mp4" data-video-next-title="Build something worth buying. With Joshua." aria-label="Play Meet Joshua, followed by Build something worth buying">
           
-            <img class="esa-watch-poster" src="/esa/cached/esa-night-drive-poster-1280-fb615e53ef0f4f67.webp" width="1280" height="720" alt="Joshua talks about building a business during a night drive" loading="eager" fetchpriority="high" srcset="/esa/cached/esa-night-drive-poster-480-edf2ef40e1f7de48.webp 480w, /esa/cached/esa-night-drive-poster-960-449404effe0a7275.webp 960w, /esa/cached/esa-night-drive-poster-1280-fb615e53ef0f4f67.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async">
+            <img class="esa-watch-poster" src="/esa/cached/esa-joshua-clean-1280-a128d546f0ac9045.webp" width="1280" height="720" alt="Meet Joshua: the original Ecom SA introduction" loading="eager" fetchpriority="high" srcset="/esa/cached/esa-joshua-clean-480-c7b6794e57e3d9e4.webp 480w, /esa/cached/esa-joshua-clean-960-0942f73350c36cdb.webp 960w, /esa/cached/esa-joshua-clean-1280-a128d546f0ac9045.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async">
           
           <span class="esa-play esa-glass" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -68,7 +68,7 @@
 </svg>
 </span>
         </button>
-        <div class="esa-film-caption"><span><strong>Build something worth buying.</strong> With Joshua.</span><span>1 min 41 sec 
+        <div class="esa-film-caption"><span><strong>Meet Joshua.</strong> Then, build something worth buying.</span><span>2 videos 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
 
@@ -441,7 +441,7 @@ Check what's included before you pay</li></ul>
 <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
 
 </svg>
-</button></div><video controls="" playsinline="" preload="none"></video><p data-video-error="" hidden="">Video not loading? <a href="/esa/media/esa-build-something-worth-buying-20261031.mp4" target="_blank" rel="noopener">Open the video directly</a>.</p></dialog>
+</button></div><video controls="" playsinline="" preload="none"></video><p data-video-error="" hidden="">Video not loading? <a href="/esa/media/ecom-sa-intro-light.mp4" target="_blank" rel="noopener">Open the video directly</a>.</p></dialog>
   <dialog class="esa-dialog esa-proof-dialog" aria-label="Community result"><div class="esa-dialog-bar"><span>Shared by the ESA community</span><button class="esa-icon-button" type="button" data-dialog-close="" aria-label="Close result" title="Close result">
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>

@@ -56,19 +56,35 @@
     const video = videoDialog.querySelector('video');
     const error = videoDialog.querySelector('[data-video-error]');
     let opener;
+    let playlist = [];
+    let videoIndex = 0;
+    const playCurrent = () => {
+      const item = playlist[videoIndex];
+      if (!item) return;
+      const title = playlist.length > 1 ? `${videoIndex + 1} of ${playlist.length} · ${item.title}` : item.title;
+      error.hidden = true;
+      videoDialog.querySelector('[data-video-label]').textContent = title;
+      videoDialog.setAttribute('aria-label', title);
+      error.querySelector('a').href = item.url;
+      video.src = item.url;
+      video.play().catch(() => { /* Native controls remain available when autoplay is denied. */ });
+    };
+    video.addEventListener('ended', () => {
+      if (!videoDialog.open || videoIndex + 1 >= playlist.length) return;
+      videoIndex += 1;
+      playCurrent();
+    });
     root.addEventListener('click', event => {
       if (!nav.hidden && !event.target.closest('.esa-header')) closeMenu();
       const videoTrigger = event.target.closest('[data-video-open]');
       const proofTrigger = event.target.closest('[data-proof-open]');
       if (videoTrigger) {
         opener = videoTrigger;
-        error.hidden = true;
-        videoDialog.querySelector('[data-video-label]').textContent = videoTrigger.dataset.videoTitle;
-        videoDialog.setAttribute('aria-label', videoTrigger.dataset.videoTitle);
-        error.querySelector('a').href = videoTrigger.dataset.videoUrl;
-        video.src = videoTrigger.dataset.videoUrl;
+        playlist = [{url: videoTrigger.dataset.videoUrl, title: videoTrigger.dataset.videoTitle}];
+        if (videoTrigger.dataset.videoNextUrl) playlist.push({url: videoTrigger.dataset.videoNextUrl, title: videoTrigger.dataset.videoNextTitle});
+        videoIndex = 0;
         videoDialog.showModal();
-        video.play().catch(() => { /* Native controls remain available when autoplay is denied. */ });
+        playCurrent();
       } else if (proofTrigger) {
         opener = proofTrigger;
         const image = proofDialog.querySelector('img');
@@ -87,7 +103,7 @@
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
       });
       dialog.addEventListener('close', () => {
-        if (dialog === videoDialog) { video.pause(); video.removeAttribute('src'); video.load(); error.hidden = true; }
+        if (dialog === videoDialog) { playlist = []; videoIndex = 0; video.pause(); video.removeAttribute('src'); video.load(); error.hidden = true; }
         if (opener?.isConnected) opener.focus({preventScroll:true});
       });
     });
