@@ -63,13 +63,14 @@ test('homepage is self-contained, indexable and linked to existing sales systems
   assert.match(html, /aria-label="Chat with ESA on WhatsApp \(opens in a new tab\)"/);
 });
 
-test('homepage plays the original introduction before the new edit and keeps pricing before the long copy', () => {
+test('homepage offers independent videos and keeps pricing before the long copy', () => {
   const html=readFileSync('public/esa/chrome/home.txt','utf8');
   const film='/esa/media/esa-build-something-worth-buying-20261031.mp4';
-  assert.ok(html.includes(`data-video-next-url="${film}"`));
+  assert.ok(html.includes(`data-video-url="${film}"`));
   assert.match(html,/data-video-url="\/esa\/media\/ecom-sa-intro-light.mp4"/);
   assert.match(html,/href="\/esa\/media\/ecom-sa-intro-light.mp4"/);
-  assert.match(html,/2 videos/);
+  assert.match(html,/data-video-url="\/esa\/media\/esa-johan-journey.mp4"/);
+  assert.doesNotMatch(html,/data-video-next|Skip to the new video|2 videos|followed by/);
   assert.ok(statSync('public'+film).size<25*1024*1024);
   const pricing=html.indexOf('id="esa-offers-home"');
   assert.ok(html.indexOf('class="esa-hero"')<pricing);
