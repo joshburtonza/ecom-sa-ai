@@ -3,22 +3,12 @@
 const MEMBERS_BUY_URL = 'https://members.joinecomsa.co.za/api/buy';
 const rand = cents => 'R' + (cents / 100).toLocaleString('en-ZA', {minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2}).replace(/\s/g, ',');
 const escapeCopy = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const priceSpan = tier => `<span data-tier-price="${tier}">Checking price</span>`;
-const priceRise = () => '<p class="price-rise" data-price-rise hidden></p>';
+const DISPLAY_PRICES = {"community":124900,"store":250000,"store-express":350000,"complete":499900,"complete-express":599900,"store-5000":500000,"launch":1500000,"store-management":189900,"mastermind":39900,"store-review":30000,"ads":100000,"course":84900,"mentorship":104900,"mentorship-1":104900,"mentorship-2":189900,"mentorship-3":249900};
+const priceSpan = tier => `<span data-tier-price="${tier}">${rand(DISPLAY_PRICES[tier])}</span>`;
+const priceRise = () => '';
 
-function membershipPriceContext(amount, now = Date.now()) {
-  const steps = [
-    {at: -Infinity, amount: 84900},
-    {at: Date.parse('2026-10-01T00:00:00+02:00'), amount: 104900, label: '1 October'},
-    {at: Date.parse('2026-11-01T00:00:00+02:00'), amount: 124900, label: '1 November'},
-    {at: Date.parse('2026-12-01T00:00:00+02:00'), amount: 144900, label: '1 December'},
-  ];
-  const index = steps.findLastIndex(step => now >= step.at);
-  // The schedule never sets the charge or contradicts the API's current price.
-  if (steps[index].amount !== amount) return {previous: null, next: ''};
-  return {previous: index > 0 ? steps[index - 1].amount : null,
-    next: steps[index + 1] ? `Going up to ${rand(steps[index + 1].amount)} on ${steps[index + 1].label}.` : ''};
-}
+// Historical prices are not a current sale. There is no scheduled increase.
+function membershipPriceContext() { return {previous: null, next: ''}; }
 
 function normaliseQuote(data, tier) {
   if (data.available === false) throw new Error('Secure checkout is temporarily unavailable.');

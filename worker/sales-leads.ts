@@ -36,8 +36,8 @@ export async function handleSalesLead(request: Request, db: D1Database) {
     if (str('website', 100)) return json({ error: 'Unable to submit this form.' }, 400);
     if (!['consultation', 'webinar'].includes(kind) || name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\+?[\d ()-]{7,30}$/.test(phone) || value.contactConsent !== true)
       return json({ error: 'Add your name, valid email and phone number, and accept contact for this request.' }, 400);
-    if (kind === 'consultation' && (!['idea', 'building', 'live', 'business'].includes(stage) || !['15-20', '20-30', '30+', 'unsure'].includes(budget)))
-      return json({ error: 'Choose your current stage and build budget.' }, 400);
+    if (kind === 'consultation' && (!['idea', 'building', 'live', 'business'].includes(stage) || !['fixed-package', '15-20', '20-30', '30+', 'unsure'].includes(budget)))
+      return json({ error: 'Choose your current stage and build package.' }, 400);
     const now = Date.now();
     const ip = request.headers.get('cf-connecting-ip') || 'local';
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(own + ip + new Date(now).toISOString().slice(0, 10)));

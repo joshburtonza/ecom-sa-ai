@@ -24,7 +24,7 @@ const db = {
  },
 };
 const env={ASSETS:{async fetch(req){try{return new Response(readFileSync('public'+new URL(req.url).pathname));}catch{return new Response('Not found',{status:404});}}},ESA_REVAMP_ENABLED:'true'};
-const payload={kind:'consultation',name:'Test Applicant',email:'qa@example.test',phone:'+27820000000',stage:'idea',budget:'15-20',notes:'Test',contactConsent:true,marketingConsent:false};
+const payload={kind:'consultation',name:'Test Applicant',email:'qa@example.test',phone:'+27820000000',stage:'idea',budget:'fixed-package',notes:'Test',contactConsent:true,marketingConsent:false};
 const request=(value=payload,origin='https://joinecomsa.co.za',ip='test-a')=>new Request('https://joinecomsa.co.za/api/sales-leads',{method:'POST',headers:{origin,'content-type':'application/json','cf-connecting-ip':ip},body:JSON.stringify(value)});
 test('Webinar schedule is Tuesday 19:00 SAST and rolls over when the session starts',()=>{
  assert.equal(nextWebinar(new Date('2026-10-01T10:00:00Z')),'2026-10-06T17:00:00.000Z');
@@ -51,7 +51,7 @@ test('Database quota rejects the ninth submission from one daily network hash',a
 });
 test('Premium routes work on the premium domain and preserve legacy checkouts',async()=>{
  for(const domain of ['https://joinecomsa.co.za'])for(const path of ['/','/store-build/','/done-for-you','/webinar/','/growth-privacy/']){
-  const r=await worker.fetch(new Request(domain+path),env,{});assert.equal(r.status,200);const html=await r.text();assert.equal((html.match(/<h1[ >]/g)||[]).length,1);assert.match(html,/track.js\?v=20260927/);assert.doesNotMatch(html,/autoplay/);
+  const r=await worker.fetch(new Request(domain+path),env,{});assert.equal(r.status,200);const html=await r.text();assert.equal((html.match(/<h1[ >]/g)||[]).length,1);assert.match(html,/track(?:-[a-zA-Z0-9]+)?\.js/);assert.doesNotMatch(html,/autoplay/);
  }
  for(const path of ['/checkout/community/','/checkout/store/','/checkout/complete/'])assert.equal((await worker.fetch(new Request('https://joinecomsa.co.za'+path),env,{})).status,200);
 });
@@ -59,19 +59,19 @@ test('Premium homepage leads with business setup without changing scope or price
  const html=await(await worker.fetch(new Request('https://joinecomsa.co.za/'),env,{})).text();
  assert.match(html,/<h1>Your business\.<br> Built for you\.<\/h1>/);
  assert.match(html,/ESA handles your agreed online business setup/);
- assert.match(html,/Business setup from <strong>R15,000<\/strong>/);
+ assert.match(html,/Business in a Box: <strong>R15,000<\/strong>/);
  assert.match(html,/<h2>Real businesses\. Real work\.<\/h2>/);
  assert.match(html,/Get a business-setup quote/);
  assert.match(html,/Scope agreed before payment/);
  assert.doesNotMatch(html,/Your Shopify store\.|Get a store-build quote/);
- const affordable=await(await worker.fetch(new Request('https://ecomsa.store/'),env,{})).text();assert.match(affordable,/Real stores\. Real work\./);
+ const affordable=await(await worker.fetch(new Request('https://ecomsa.store/'),env,{})).text();assert.match(affordable,/You have always/);
 });
 test('Affordable host has its own homepage, starter offers and unchanged checkouts',async()=>{
  for(const path of ['/','/community/','/done-for-you','/done-for-you/','/checkout/store/','/checkout/complete/','/checkout/community/']){
   const r=await worker.fetch(new Request('https://ecomsa.store'+path+'?fbclid=test'),env,{});
   assert.equal(r.status,200);const html=await r.text();assert.match(html,/rel="canonical" href="https:\/\/ecomsa.store/);
-  assert.match(html,/track.js\?v=20260927/);
-  if(path==='/')assert.match(html,/Start your online business/);
+  assert.match(html,/track(?:-[a-zA-Z0-9]+)?\.js/);
+  if(path==='/')assert.match(html,/You have always/);
   if(path==='/done-for-you')assert.match(html,/R2,500/);
  }
  for(const path of ['/store-build/','/webinar/']){

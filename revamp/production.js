@@ -33,7 +33,7 @@ function terms(){return `<section class="audit"><div class="wrap center">
   <h2>Privacy and payments</h2>
   <p>We record your name, checkout email, optional WhatsApp number, purchase and payment references to confirm payment, activate dashboard access and help with purchase support.</p>
   <p>We send transactional access emails; providing a WhatsApp number does not opt you into marketing.</p>
-  <p>Card details are entered on Yoco, not on this website. A secure browser cookie protects your payment confirmation; another device may need assistance from the team.</p>
+  <p>Card details are entered on Stitch, not on this website. A secure browser cookie protects your payment confirmation; another device may need assistance from the team.</p>
   <p>This site uses Meta Pixel for advertising measurement.</p>
   <p>Joining WhatsApp or Discord is your choice and is subject to that platform’s privacy settings and terms; other group members may see your profile and, on WhatsApp, your phone number.</p>
   <p>Contact us for purchase, access or personal-information requests.</p>

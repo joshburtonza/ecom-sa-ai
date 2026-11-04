@@ -2,22 +2,12 @@
 const MEMBERS_BUY_URL = 'https://members.joinecomsa.co.za/api/buy';
 const rand = cents => 'R' + (cents / 100).toLocaleString('en-ZA', {minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2}).replace(/\s/g, ',');
 const escapeCopy = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const priceSpan = tier => `<span data-tier-price="${tier}">Checking price</span>`;
-const priceRise = () => '<p class="price-rise" data-price-rise hidden></p>';
+const DISPLAY_PRICES = {"community":124900,"store":250000,"store-express":350000,"complete":499900,"complete-express":599900,"store-5000":500000,"launch":1500000,"store-management":189900,"mastermind":39900,"store-review":30000,"ads":100000,"course":84900,"mentorship":104900,"mentorship-1":104900,"mentorship-2":189900,"mentorship-3":249900};
+const priceSpan = tier => `<span data-tier-price="${tier}">${rand(DISPLAY_PRICES[tier])}</span>`;
+const priceRise = () => '';
 
-function membershipPriceContext(amount, now = Date.now()) {
-  const steps = [
-    {at: -Infinity, amount: 84900},
-    {at: Date.parse('2026-10-01T00:00:00+02:00'), amount: 104900, label: '1 October'},
-    {at: Date.parse('2026-11-01T00:00:00+02:00'), amount: 124900, label: '1 November'},
-    {at: Date.parse('2026-12-01T00:00:00+02:00'), amount: 144900, label: '1 December'},
-  ];
-  const index = steps.findLastIndex(step => now >= step.at);
-  // The schedule never sets the charge or contradicts the API's current price.
-  if (steps[index].amount !== amount) return {previous: null, next: ''};
-  return {previous: index > 0 ? steps[index - 1].amount : null,
-    next: steps[index + 1] ? `Going up to ${rand(steps[index + 1].amount)} on ${steps[index + 1].label}.` : ''};
-}
+// Historical prices are not a current sale. There is no scheduled increase.
+function membershipPriceContext() { return {previous: null, next: ''}; }
 
 function normaliseQuote(data, tier) {
   if (data.available === false) throw new Error('Secure checkout is temporarily unavailable.');
@@ -74,7 +64,7 @@ function valueStack(tier) {
 
 function memberOffer(tier = 'community') {
   const copy = BUY_COPY[tier];
-  return `<section class="hero compact-hero"><div class="wrap offer-heading"><p class="eyebrow">Ecom SA · ${escapeCopy(copy.eyebrow)}</p><h1>${escapeCopy(copy.headline)}</h1><div class="offer-price"><del data-previous-price hidden></del><strong>${priceSpan(tier)}</strong><span>once off</span></div>${tier === 'community' ? priceRise() : ''}<p class="lead">${escapeCopy(copy.blurb)}</p>${cta('Continue to checkout', 'checkout-' + tier)}<p class="fine">One payment. Shopify, products and ad spend are extra.</p></div></section><section class="section"><div class="wrap offer-details">${valueStack(tier)}</div></section>${closing('Know what you are choosing.', 'Review what is included, ask anything you are unsure about, then choose your next step. Store and advertising costs remain separate.', 'Continue to checkout', 'checkout-' + tier)}`;
+  return `<section class="hero compact-hero"><div class="wrap offer-heading"><p class="eyebrow">Ecom SA · ${escapeCopy(copy.eyebrow)}</p><h1>${escapeCopy(copy.headline)}</h1><div class="offer-price"><strong>${priceSpan(tier)}</strong><span>once off</span></div>${tier === 'community' ? priceRise() : ''}<p class="lead">${escapeCopy(copy.blurb)}</p>${cta('Continue to checkout', 'checkout-' + tier)}<p class="fine">One payment. Shopify, products and ad spend are extra.</p></div></section><section class="section"><div class="wrap offer-details">${valueStack(tier)}</div></section>${closing('Know what you are choosing.', 'Review what is included, ask anything you are unsure about, then choose your next step. Store and advertising costs remain separate.', 'Continue to checkout', 'checkout-' + tier)}`;
 }
 
 function expressDetails(tier, checkout = false) {
@@ -91,7 +81,7 @@ function storefrontDoneForYou() {
 
 function memberCheckout(tier) {
   const copy = BUY_COPY[tier];
-  return `<section class="checkout member-checkout"><div class="wrap member-checkout-grid"><div class="checkout-details"><a class="text-link" href="${tier === 'community' ? '/community/' : '/done-for-you'}">← Back to the offer</a><p class="eyebrow">Ecom SA · ${escapeCopy(copy.eyebrow)}</p><h1>${escapeCopy(copy.headline)}</h1><div class="offer-price"><del data-previous-price hidden></del><strong>${priceSpan(tier)}</strong><span>once off</span></div>${tier === 'community' ? priceRise() : ''}<p class="lead">${escapeCopy(copy.blurb)}</p><details class="checkout-inclusions"><summary>Everything included</summary>${valueStack(tier)}</details></div><form class="member-payment-form" data-member-tier="${tier}"><h2>Your details</h2>${expressDetails(tier, true)}<label class="payment-email" for="payment-name">Full name<input id="payment-name" name="buyer_name" type="text" autocomplete="name" maxlength="100" minlength="3" required placeholder="Your full name"></label><label class="payment-email" for="payment-email">Email<input id="payment-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>${tier === 'community' ? '<p class="fine">Use an email you can open now. Your purchase confirmation and sign-in code go here.</p>' : ''}<label class="payment-email" for="payment-whatsapp">WhatsApp number<input id="payment-whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="25" minlength="7" required placeholder="+27"></label><p class="fine">For purchase and access support only. Not marketing consent.</p><label class="payment-email" for="payment-code">Discount code (optional)</label><div class="discount-control"><input id="payment-code" name="code" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" data-apply-code>Apply</button></div><p class="discount-status" role="status" data-discount-status></p><div class="summary-row"><span>Total · ZAR</span><strong data-checkout-total>Checking price</strong></div>${purchaseDisclosure()}<p id="payment-message" role="status">Checking secure checkout availability…</p><button id="member-pay" class="cta full" type="submit" disabled>Continue to Stitch ${arrow}</button><p class="fine" data-provider-note>Payment opens securely on Stitch. Your confirmation follows after verified payment.</p></form></div></section>`;
+  return `<section class="checkout member-checkout"><div class="wrap member-checkout-grid"><div class="checkout-details"><a class="text-link" href="${tier === 'community' ? '/community/' : '/done-for-you'}">← Back to the offer</a><p class="eyebrow">Ecom SA · ${escapeCopy(copy.eyebrow)}</p><h1>${escapeCopy(copy.headline)}</h1><div class="offer-price"><strong>${priceSpan(tier)}</strong><span>once off</span></div>${tier === 'community' ? priceRise() : ''}<p class="lead">${escapeCopy(copy.blurb)}</p><details class="checkout-inclusions"><summary>Everything included</summary>${valueStack(tier)}</details></div><form class="member-payment-form" data-member-tier="${tier}"><h2>Your details</h2>${expressDetails(tier, true)}<label class="payment-email" for="payment-name">Full name<input id="payment-name" name="buyer_name" type="text" autocomplete="name" maxlength="100" minlength="3" required placeholder="Your full name"></label><label class="payment-email" for="payment-email">Email<input id="payment-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>${tier === 'community' ? '<p class="fine">Use an email you can open now. Your purchase confirmation and sign-in code go here.</p>' : ''}<label class="payment-email" for="payment-whatsapp">WhatsApp number<input id="payment-whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="25" minlength="7" required placeholder="+27"></label><p class="fine">For purchase and access support only. Not marketing consent.</p><label class="payment-email" for="payment-code">Discount code (optional)</label><div class="discount-control"><input id="payment-code" name="code" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" data-apply-code>Apply</button></div><p class="discount-status" role="status" data-discount-status></p><div class="summary-row"><span>Total · ZAR</span><strong data-checkout-total>Checking price</strong></div>${purchaseDisclosure()}<p id="payment-message" role="status">Checking secure checkout availability…</p><button id="member-pay" class="cta full" type="submit" disabled>Continue to Stitch ${arrow}</button><p class="fine" data-provider-note>Payment opens securely on Stitch. Your confirmation follows after verified payment.</p></form></div></section>`;
 }
 
 async function setupMemberCheckout() {
@@ -226,7 +216,7 @@ pages.home = () => storefrontHtml(previousHome())
   .replace(introVideo(), `<div class="hero-right-column">${introVideo()}${southAfricaVideo()}${heroMembershipSummary()}</div>`)
   .replace('<p class="fine">Pay once.', priceRise() + '<p class="fine">Pay once.')
   .replace('<div class="slim-strip">', homepageMembershipStack() + '<div class="slim-strip">')
-  .replace('<div class="price"><span data-tier-price="community">', '<div class="price"><del data-previous-price hidden></del><span data-tier-price="community">');
+  .replace('<div class="price"><span data-tier-price="community">', '<div class="price"><span data-tier-price="community">');
 pages.community = () => memberOffer('community');
 pages['done-for-you'] = storefrontDoneForYou;
 const previousTerms = pages.terms;
