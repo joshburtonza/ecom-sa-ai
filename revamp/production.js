@@ -22,7 +22,7 @@ function terms(){return `<section class="audit"><div class="wrap center">
   <p>Personal mentorship is a separate opt-in offer. It is never added to a community purchase.</p>
   <p>Automatic billing will be handled through Skool; the mentorship subscription is not open for purchase on this website yet. Confirm its final currency, price, scope, renewal and cancellation terms before subscribing.</p>
   <h2>Store builds and creative services</h2>
-  <p>Done4U E-Commerce fulfils these services with payment through the Ecom SA members checkout: store R2,500; store plus launch creative R4,999; launch ads R1,000.</p>
+  <p>Done4U E-Commerce fulfils these services with payment through the Ecom SA members checkout: store R3,500; store plus launch creative R6,000; launch ads R1,000.</p>
   <p>The five-day target begins after payment and a complete brief. Shopify, domains, paid apps, products, fulfilment and advertising spend are extra. Community access is not included.</p>
   <h2>Refunds and acceptance</h2>
   <p>The optional express upgrade costs R1,000 extra on the Store Build or Complete package. The Shopify store is delivered within six hours after payment is verified and working Shopify collaborator access and a complete brand/product brief have been received. Arrange access immediately after payment; do not send passwords or login codes. The six-hour deadline covers the Shopify store only, not launch creative, advertising or other services.</p>

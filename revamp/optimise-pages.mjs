@@ -146,5 +146,11 @@ for (const directory of ['esa/chrome','esa/growth','esa/affordable']) {
   }
 }
 mkdirSync('outputs',{recursive:true});
+// Go-live pages are served before chrome routes; they need their own emitted
+// CSS/font assets, including on a clean checkout with no historical cache.
+await optimise(resolve(publicRoot,'buy/index.html'));
+for(const entry of readdirSync(resolve(publicRoot,'buy'),{withFileTypes:true})) {
+  if(entry.isDirectory())await optimise(resolve(publicRoot,'buy',entry.name,'index.html'));
+}
 writeFileSync('outputs/performance-build.json',JSON.stringify(report,null,2));
 console.log(`Optimised ${report.pages.length} pages with reusable fonts, versioned assets and responsive images.`);

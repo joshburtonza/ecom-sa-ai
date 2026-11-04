@@ -33,15 +33,15 @@ test('community client code cannot display a scheduled price or a historical sal
  const shared=read('revamp/storefront.js');
  const code=shared.slice(0,shared.indexOf('function valueStack('));
  for(const now of ['2026-11-04','2026-12-01','2027-12-01']){
-  const result=runInNewContext(code+`;membershipPriceContext(124900,Date.parse('${now}'))`);
+  const result=runInNewContext(code+`;membershipPriceContext(250000,Date.parse('${now}'))`);
   assert.equal(result.previous,null);assert.equal(result.next,'');
  }
 });
 test('business setup is fixed-price and its enquiry has no budget bands',async()=>{
  const response=await worker.fetch(new Request('https://joinecomsa.co.za/store-build/'),env,{});
  const html=await response.text();
- assert.match(html,/Business in a Box/);assert.match(html,/R15,000 once off/);
- assert.doesNotMatch(html,/(?:from|starts? at)\s+(?:<[^>]+>)*R15,000/i);
+ assert.match(html,/Business in a Box/);assert.match(html,/R10,000 once off/);
+ assert.doesNotMatch(html,/(?:from|starts? at)\s+(?:<[^>]+>)*R10,000/i);
  assert.match(html,/name="budget" value="fixed-package"/);
  assert.doesNotMatch(html,/<select name="budget"/);
 });

@@ -115,7 +115,7 @@
 </svg>
 </div>
             <h3>Community access</h3><p class="esa-offer-description">Learn how to build and run your store. Use the lessons and tools. Ask the group for help when you get stuck.</p>
-            <p class="esa-price"><span class="esa-price-amount" data-tier-price="community">R1,249</span><span>once off</span></p>
+            <p class="esa-price"><span class="esa-price-amount" data-tier-price="community">R2,500</span><span>once off</span></p>
             <p class="esa-price-note">One payment. See checkout for current pricing.</p>
             <ul class="esa-checklist"><li>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -158,7 +158,7 @@ One payment. No monthly community fee.</li></ul>
 </svg>
 </div>
             <h3>Store build</h3><p class="esa-offer-description">Let us handle the store setup. We agree on what we'll build before we start. You take over and run it when it's ready.</p>
-            <p class="esa-price"><span class="esa-price-amount" data-tier-price="store">R2,500</span><span>once off</span></p>
+            <p class="esa-price"><span class="esa-price-amount" data-tier-price="store">R3,500</span><span>once off</span></p>
             <p class="esa-price-note">Store build only. Sold separately.</p>
             <ul class="esa-checklist"><li>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -199,7 +199,7 @@ Check what's included before you pay</li></ul>
           <div class="esa-review-action"><p class="esa-price"><span class="esa-price-amount" data-tier-price="store-review">R300</span><span>once off</span></p><a class="esa-button" href="/buy/store-review/">Get my store reviewed <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><p class="esa-fine">Your WhatsApp link follows after payment.</p></div>
         </article>
         <p class="esa-offer-costs">Shopify, your web address, paid apps, products, packing, delivery and ads cost extra. We don't promise sales or profit.</p>
-        <div class="esa-premium-route"><p>Need more help with your launch? <strong>Business in a Box: R15,000 once off.</strong></p><a class="esa-text-link" href="/buy/launch/">Talk to the team
+        <div class="esa-premium-route"><p>Need more help with your launch? <strong>Business in a Box: R10,000 once off.</strong></p><a class="esa-text-link" href="/buy/launch/">Talk to the team
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
 

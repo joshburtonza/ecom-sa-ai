@@ -1,0 +1,17 @@
+.esa-purchase .offer-shortcuts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.esa-purchase .offer-shortcuts a{padding:10px 16px;border:1px solid #cedbd4;border-radius:999px;text-decoration:none;color:#215e44;background:#fff;font-size:13px;font-weight:600}
+.esa-purchase .offer-shortcuts a:hover,.esa-purchase .offer-shortcuts a:focus-visible{background:#e8f3ed;border-color:#187347}
+.esa-purchase .offer-group{margin:0 0 56px;scroll-margin-top:110px}
+.esa-purchase .offer-group-heading{margin:0 0 22px;padding-top:24px;border-top:1px solid #dbe4df}
+.esa-purchase .offer-group-heading h2{font-size:28px;letter-spacing:-.8px;margin:0 0 8px}
+.esa-purchase .offer-group-heading p{margin:0;color:#5c6871;font-size:14px;line-height:1.7}
+.esa-purchase .offer-group .purchase-offer{border-radius:20px;border-color:#dbe3de;box-shadow:0 6px 24px #123b2510;padding:26px;background:linear-gradient(145deg,#fff,#f6f9f7)}
+.esa-purchase .offer-group .purchase-offer h2{font-size:25px;line-height:1.2}
+.esa-purchase .offer-group .purchase-offer-price{font-variant-numeric:tabular-nums;color:#173b2b}
+.esa-purchase .offer-group .purchase-offer-top{color:#386650}
+.esa-purchase .offer-group .purchase-button{border-radius:999px;border-color:#b8cfc0;color:#1b4932}
+.esa-purchase .offer-community{border-top:3px solid #167648!important}
+.esa-purchase .offer-community .purchase-button{background:#166b48;color:white;border-color:#166b48}
+.esa-purchase .offer-scope{font-size:12px;line-height:1.6;color:#65746b;margin:14px 0 0}
+.esa-purchase .offer-community .purchase-points li::before{content:'✓';color:#167648;margin-right:10px}
+@media(max-width:700px){.esa-purchase .offer-shortcuts{gap:8px}.esa-purchase .offer-shortcuts a{font-size:12px;padding:9px 12px}.esa-purchase .offer-group-heading h2{font-size:25px}.esa-purchase .offer-group{margin-bottom:38px}.esa-purchase .offer-group .purchase-offer{padding:23px}}

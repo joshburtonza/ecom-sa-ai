@@ -59,7 +59,7 @@ test('Premium homepage leads with business setup without changing scope or price
  const html=await(await worker.fetch(new Request('https://joinecomsa.co.za/'),env,{})).text();
  assert.match(html,/<h1>Your business\.<br> Built for you\.<\/h1>/);
  assert.match(html,/ESA handles your agreed online business setup/);
- assert.match(html,/Business in a Box: <strong>R15,000<\/strong>/);
+ assert.match(html,/Business in a Box: <strong>R10,000<\/strong>/);
  assert.match(html,/<h2>Real businesses\. Real work\.<\/h2>/);
  assert.match(html,/Get a business-setup quote/);
  assert.match(html,/Scope agreed before payment/);
@@ -72,7 +72,7 @@ test('Affordable host has its own homepage, starter offers and unchanged checkou
   assert.equal(r.status,200);const html=await r.text();assert.match(html,/rel="canonical" href="https:\/\/ecomsa.store/);
   assert.match(html,/track(?:-[a-zA-Z0-9]+)?\.js/);
   if(path==='/')assert.match(html,/You have always/);
-  if(path==='/done-for-you')assert.match(html,/R2,500/);
+  if(path==='/done-for-you')assert.match(html,/R3,500/);
  }
  for(const path of ['/store-build/','/webinar/']){
   const r=await worker.fetch(new Request('https://ecomsa.store'+path+'?utm_source=fb&fbclid=test'),env,{});

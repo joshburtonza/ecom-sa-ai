@@ -17,7 +17,7 @@ export function storeBuildPage(icon, refundNotice) {
     ['Already an ESA student?', 'You can buy another package using the same email address. Check what your new package includes before paying.'],
     ['What do you need from me?', 'Your product and brand brief, plus working Shopify collaborator access. Never send your password or login codes.'],
     ['Who owns the store?', 'You do. The store is built in your own Shopify account, and you keep control of it.'],
-    ['Is mentorship included?', 'The R2,500 store build includes 3 months of mentorship. The R5,000 package includes 1 month. Business in a box includes 3 months. Check each package for its full inclusions.'],
+    ['Is mentorship included?', 'The R3,500 store build includes 3 months of mentorship. The Store + management includes 1 month. Business in a box includes 3 months. Check each package for its full inclusions.'],
     ['When does work start?', 'After verified payment, working Shopify access and your complete brief. Confirm the scope and delivery timing with us before you buy.'],
     ['Already have a store?', 'Start with a <a href="/buy/store-review/">R300 store review</a>, or ask about <a href="/buy/store-management/">store management at R1,899 a month</a>. Store management is arranged through WhatsApp.'],
   ];
