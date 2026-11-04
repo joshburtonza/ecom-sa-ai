@@ -55,6 +55,7 @@
     const proofDialog = root.querySelector('.esa-proof-dialog');
     const video = videoDialog.querySelector('video');
     const error = videoDialog.querySelector('[data-video-error]');
+    const nextButton = videoDialog.querySelector('[data-video-next]');
     let opener;
     let playlist = [];
     let videoIndex = 0;
@@ -63,16 +64,22 @@
       if (!item) return;
       const title = playlist.length > 1 ? `${videoIndex + 1} of ${playlist.length} · ${item.title}` : item.title;
       error.hidden = true;
+      nextButton.hidden = videoIndex + 1 >= playlist.length;
       videoDialog.querySelector('[data-video-label]').textContent = title;
       videoDialog.setAttribute('aria-label', title);
       error.querySelector('a').href = item.url;
       video.src = item.url;
       video.play().catch(() => { /* Native controls remain available when autoplay is denied. */ });
     };
-    video.addEventListener('ended', () => {
+    const playNext = () => {
       if (!videoDialog.open || videoIndex + 1 >= playlist.length) return;
       videoIndex += 1;
       playCurrent();
+    };
+    video.addEventListener('ended', playNext);
+    nextButton.addEventListener('click', () => {
+      playNext();
+      videoDialog.querySelector('[data-dialog-close]').focus();
     });
     root.addEventListener('click', event => {
       if (!nav.hidden && !event.target.closest('.esa-header')) closeMenu();
@@ -103,7 +110,7 @@
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
       });
       dialog.addEventListener('close', () => {
-        if (dialog === videoDialog) { playlist = []; videoIndex = 0; video.pause(); video.removeAttribute('src'); video.load(); error.hidden = true; }
+        if (dialog === videoDialog) { playlist = []; videoIndex = 0; nextButton.hidden = true; video.pause(); video.removeAttribute('src'); video.load(); error.hidden = true; }
         if (opener?.isConnected) opener.focus({preventScroll:true});
       });
     });
