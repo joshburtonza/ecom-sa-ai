@@ -1,0 +1,62 @@
+
+> ecom-sa-site@0.1.0 build
+> node revamp/apply-pricing.mjs && node revamp/build-fast-pages.mjs && node revamp/build-growth-pages.mjs && node --experimental-strip-types revamp/build-chrome-home.mjs && node revamp/build-offer-listing.mjs && node revamp/build-chrome-purchase.mjs && node revamp/apply-pricing.mjs && node revamp/optimise-pages.mjs && vinext build
+
+Rendered catalogue price fallbacks; no payment requests made.
+Prepared 12 direct static pages with inline styles; approved source pages and track.js unchanged.
+Prepared premium home, store build, webinar registration and privacy pages. Existing checkout pages and tracking unchanged.
+(node:48996) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Built the chrome ESA homepage on the existing backend; payment routes unchanged.
+Grouped current offers and restored community discovery. Checkout tiers unchanged.
+Built chrome purchase catalog and nine checkout pages; prices and coupons remain server-controlled.
+Rendered catalogue price fallbacks; no payment requests made.
+Optimised 41 pages with reusable fonts, versioned assets and responsive images.
+
+  vinext build  (Vite 8.0.13)
+
+(node:43328) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[1/5] analyze client references...
+[2K
+(node:43328) ExperimentalWarning: glob is an experimental feature and might change at any time
+transforming...✓ 147 modules transformed.
+rendering chunks...
+✓ built in 1.01s
+[2/5] analyze server references...
+[2K
+transforming...✓ 94 modules transformed.
+rendering chunks...
+✓ built in 142ms
+[3/5] build rsc environment...
+[2K
+transforming...✓ 153 modules transformed.
+rendering chunks...
+computing gzip size...
+✓ built in 547ms
+[4/5] build client environment...
+[2K
+transforming...✓ 102 modules transformed.
+rendering chunks...
+computing gzip size...
+✓ built in 577ms
+[5/5] build ssr environment...
+[2K
+transforming...✓ 100 modules transformed.
+rendering chunks...
+computing gzip size...
+✓ built in 252ms
+[0m
+  Route (app)
+  ┌ ? /            
+  ├ ? /done-for-you
+  ├ ? /masterminds 
+  └ ? /webinars    
+
+  ? Unknown
+
+  ? Some routes could not be classified. vinext currently uses static analysis
+    and cannot detect dynamic API usage (headers(), cookies(), etc.) at build time.
+    Automatic classification will be improved in a future release.
+  Build complete. Run `vinext start` to start the production server.
+

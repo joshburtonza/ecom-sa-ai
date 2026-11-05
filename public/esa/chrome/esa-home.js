@@ -2,6 +2,36 @@
   function init(root) {
     if (root.dataset.initialized) return;
     root.dataset.initialized = 'true';
+    const communityCounter = root.querySelector('[data-community-counter]');
+    if (communityCounter) {
+      const number = communityCounter.querySelector('[data-student-count]');
+      const status = communityCounter.querySelector('[data-community-status]');
+      let pending = false;
+      async function refreshCommunityCount() {
+        if (pending || document.hidden) return;
+        pending = true;
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
+        try {
+          const response = await fetch('https://members.joinecomsa.co.za/api/community-count', {credentials: 'omit', cache: 'no-store', signal: controller.signal});
+          if (!response.ok) throw new Error('Count unavailable');
+          const result = await response.json();
+          if (!Number.isSafeInteger(result.count) || result.count < 0) throw new Error('Invalid count');
+          number.textContent = result.count.toLocaleString('en-ZA');
+          status.textContent = 'Live count';
+          communityCounter.dataset.live = 'true';
+        } catch {
+          status.textContent = 'Last confirmed count';
+          delete communityCounter.dataset.live;
+        } finally { clearTimeout(timeout); pending = false; }
+      }
+      void refreshCommunityCount();
+      let interval = setInterval(refreshCommunityCount, 30000);
+      const resume = () => { if (!document.hidden) void refreshCommunityCount(); };
+      document.addEventListener('visibilitychange', resume);
+      window.addEventListener('pagehide', () => { clearInterval(interval); });
+      window.addEventListener('pageshow', event => { if (event.persisted) { interval = setInterval(refreshCommunityCount, 30000); void refreshCommunityCount(); } });
+    }
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const revealItems = [...root.querySelectorAll('[data-scroll-reveal]')];
     if ('IntersectionObserver' in window && !motion.matches) {
