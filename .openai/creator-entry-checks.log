@@ -1,0 +1,56 @@
+(node:43180) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:10224) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: chrome design replaces only the existing ecomsa homepage
+ok 1 - chrome design replaces only the existing ecomsa homepage
+  ---
+  duration_ms: 0.8365
+  ...
+# Subtest: legacy hashes retain their origin, query, order and session
+ok 2 - legacy hashes retain their origin, query, order and session
+  ---
+  duration_ms: 2.8069
+  ...
+# Subtest: new homepage anchors stay on the new design and hash changes preserve legacy links
+ok 3 - new homepage anchors stay on the new design and hash changes preserve legacy links
+  ---
+  duration_ms: 1.9054
+  ...
+# Subtest: homepage is self-contained, indexable and linked to existing sales systems
+ok 4 - homepage is self-contained, indexable and linked to existing sales systems
+  ---
+  duration_ms: 2.9172
+  ...
+# Subtest: homepage offers independent videos and keeps pricing before the long copy
+ok 5 - homepage offers independent videos and keeps pricing before the long copy
+  ---
+  duration_ms: 0.9691
+  ...
+# Subtest: live backend prices override the design snapshot
+ok 6 - live backend prices override the design snapshot
+  ---
+  duration_ms: 13.2771
+  ...
+# Subtest: unavailable or invalid quotes do not advertise stale prices
+ok 7 - unavailable or invalid quotes do not advertise stale prices
+  ---
+  duration_ms: 5.1413
+  ...
+# (node:20516) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: each selected hero video plays independently and stops without advancing
+ok 8 - each selected hero video plays independently and stops without advancing
+  ---
+  duration_ms: 1.907
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 106.5997

@@ -7,7 +7,7 @@
     };
     preserveLegacyRoute();
     window.addEventListener('hashchange', preserveLegacyRoute);
-  })();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Build your online business with Ecom SA. Practical lessons, community support and done-for-you business setup in South Africa."><meta name="theme-color" content="#f3f5f6"><title>Ecom SA | Build your online business</title><style>html{scroll-behavior:auto;background:#f3f5f6}body{margin:0}button,a,summary{-webkit-tap-highlight-color:transparent}</style><link rel="canonical" href="https://ecomsa.store/"><link rel="icon" href="/favicon.png"><meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b"><meta property="og:image" content="https://ecomsa.store/og.png"><script defer="" src="/esa/cached/nov2-countdown-615327634c2d8c36.js"></script><link rel="stylesheet" href="/esa/cached/esa-home-IPCPE4HP.css"><link rel="stylesheet" href="/esa/cached/esa-glass-YA5YHRVF.css"><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-manrope-regular-Y44GZLNG.woff2" crossorigin=""><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-bricolage-latin-XV2ZJLIL.woff2" crossorigin=""><link rel="preconnect" href="https://members.joinecomsa.co.za" crossorigin=""><script src="/esa/cached/storefront-6e409b9ad78460a1.js" defer=""></script><script src="/esa/cached/esa-home-8402b880e72af3d1.js" defer=""></script><script src="/esa/track.js?v=20260927" defer=""></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer=""></script></head><body>
+  })();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Build your online business with Ecom SA. Practical lessons, community support and done-for-you business setup in South Africa."><meta name="theme-color" content="#f3f5f6"><title>Ecom SA | Build your online business</title><style>html{scroll-behavior:auto;background:#f3f5f6}body{margin:0}button,a,summary{-webkit-tap-highlight-color:transparent}</style><link rel="canonical" href="https://ecomsa.store/"><link rel="icon" href="/favicon.png"><meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b"><meta property="og:image" content="https://ecomsa.store/og.png"><script defer="" src="/esa/cached/nov2-countdown-615327634c2d8c36.js"></script><link rel="stylesheet" href="/esa/cached/esa-home-CWUHVXHI.css"><link rel="stylesheet" href="/esa/cached/esa-glass-YA5YHRVF.css"><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-manrope-regular-Y44GZLNG.woff2" crossorigin=""><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-bricolage-latin-XV2ZJLIL.woff2" crossorigin=""><link rel="preconnect" href="https://members.joinecomsa.co.za" crossorigin=""><script src="/esa/cached/storefront-6e409b9ad78460a1.js" defer=""></script><script src="/esa/cached/esa-home-8402b880e72af3d1.js" defer=""></script><script src="/esa/track.js?v=20260927" defer=""></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer=""></script></head><body>
 
 
 
@@ -102,6 +102,7 @@
 
 </svg>
 </a></div>
+        <a class="esa-creator-hero" href="https://members.joinecomsa.co.za/creators"><span class="esa-creator-dot" aria-hidden="true"></span>Creator Program <span class="esa-creator-free">Free to join</span><span aria-hidden="true">↗</span></a>
       </div>
     </section>
     <div class="esa-value-strip"><div class="esa-wrap"><span>
@@ -122,6 +123,10 @@
  Know your numbers</span></div></div><section class="esa-section esa-offers" id="esa-offers-home" aria-labelledby="esa-offer-title-home">
       <div class="esa-wrap">
         <div class="esa-section-heading esa-centered"><p class="esa-eyebrow">Here's how we help</p><h2 id="esa-offer-title-home">Learn. Build.<br>Get a second opinion.</h2><p>Get help with your next step: lessons and community, a store build, or a review of the store you already have.</p><a class="esa-text-link" href="/buy/">See all packages <span aria-hidden="true">→</span></a></div>
+        <aside class="esa-creator-invite" aria-labelledby="esa-creator-title">
+          <div><p class="esa-eyebrow">THE ESA CREATOR PROGRAM · FREE TO JOIN</p><h3 id="esa-creator-title">Share ESA. Earn on your referrals.</h3><p>Choose your own code, share it with your audience and earn commission on confirmed referrals. No membership purchase needed.</p></div>
+          <a class="esa-button esa-creator-button" href="https://members.joinecomsa.co.za/creators">Join the Creator Program <span aria-hidden="true">↗</span></a>
+        </aside>
         <div class="esa-offer-grid">
           <article class="esa-offer esa-offer-featured">
             <div class="esa-offer-top"><span class="esa-offer-label">Learn with us</span>
