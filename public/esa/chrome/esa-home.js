@@ -82,6 +82,55 @@
     nav.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
     root.addEventListener('keydown', event => { if (event.key === 'Escape' && !nav.hidden) { closeMenu(); menu.focus(); } });
     const videoDialog = root.querySelector('.esa-video-dialog');
+    const carousel=root.querySelector('[data-story-carousel]');
+    const slides=carousel?[...carousel.querySelectorAll('[data-story-slide]')]:[];
+    let selected=0;
+    const pauseStories=()=>slides.forEach(slide=>slide.querySelector('video').pause());
+    if(carousel){
+      const dots=[...carousel.querySelectorAll('[data-story-index]')];
+      function selectStory(index,play=false){
+        pauseStories();
+        selected=(index+slides.length)%slides.length;
+        slides.forEach((slide,i)=>{
+          const position=i===selected?'active':i===(selected+1)%slides.length?'next':i===(selected+slides.length-1)%slides.length?'previous':'hidden';
+          slide.dataset.position=position;slide.hidden=position==='hidden';
+          const media=slide.querySelector('video'),button=slide.querySelector('button');
+          if(i!==selected){media.hidden=true;button.hidden=false;slide.querySelector('.esa-story-error').hidden=true;}
+        });
+        dots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===selected)));
+        carousel.querySelector('[data-story-selection]').textContent=`${selected+1} / ${slides.length} · ${slides[selected].dataset.title}`;
+        if(play){
+          videoDialog.querySelector('video').pause();
+          const slide=slides[selected],media=slide.querySelector('video');
+          if(!media.getAttribute('src'))media.src=media.dataset.src;
+          media.hidden=false;slide.querySelector('button').hidden=true;
+          slide.querySelector('.esa-story-error').hidden=true;
+          media.play().catch(()=>{ /* The native play control remains available. */ });
+          media.focus({preventScroll:true});
+        }
+      }
+      carousel.querySelector('[data-story-prev]').addEventListener('click',()=>selectStory(selected-1));
+      carousel.querySelector('[data-story-next]').addEventListener('click',()=>selectStory(selected+1));
+      dots.forEach((dot,i)=>dot.addEventListener('click',()=>selectStory(i)));
+      let start=null,suppressClick=false;
+      slides.forEach((slide,i)=>{
+        const button=slide.querySelector('button'),media=slide.querySelector('video');
+        button.addEventListener('click',()=>{if(suppressClick){suppressClick=false;return;}selectStory(i,true);});
+        media.addEventListener('play',()=>slides.forEach(other=>{if(other!==slide)other.querySelector('video').pause();}));
+        media.addEventListener('error',()=>{slide.querySelector('.esa-story-error').hidden=false;});
+        button.addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY};});
+        button.addEventListener('pointerup',e=>{if(!start)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4){suppressClick=true;selectStory(selected+(dx<0?1:-1));setTimeout(()=>{suppressClick=false;},0);}});
+        button.addEventListener('pointercancel',()=>{start=null;});
+      });
+      carousel.addEventListener('keydown',event=>{
+        if(event.target.tagName==='VIDEO')return;
+        if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){
+          event.preventDefault();selectStory(event.key==='Home'?0:event.key==='End'?slides.length-1:selected+(event.key==='ArrowLeft'?-1:1));
+          dots[selected].focus({preventScroll:true});
+        }
+      });
+      window.addEventListener('pagehide',pauseStories);
+    }
     const proofDialog = root.querySelector('.esa-proof-dialog');
     const video = videoDialog.querySelector('video');
     const error = videoDialog.querySelector('[data-video-error]');
@@ -91,6 +140,7 @@
       const videoTrigger = event.target.closest('[data-video-open]');
       const proofTrigger = event.target.closest('[data-proof-open]');
       if (videoTrigger) {
+        pauseStories();
         opener = videoTrigger;
         error.hidden = true;
         videoDialog.querySelector('[data-video-label]').textContent = videoTrigger.dataset.videoTitle;

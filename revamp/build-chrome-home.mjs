@@ -2,11 +2,12 @@ import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {legacyHomeScript} from '../worker/chrome-home.ts';
 import {refundNotice} from './chrome/refund-policy.mjs';
 import {parse, serialize} from 'parse5';
+import {heroCarousel} from './chrome/hero-carousel.mjs';
 
 const template = readFileSync('revamp/chrome/home.html', 'utf8');
 if (!template.includes('<!--ESA_LEGACY_ROUTING-->')) throw new Error('Missing legacy routing slot');
 if (!template.includes('<!--ESA_REFUND_POLICY-->')) throw new Error('Missing refund policy slot');
-const html = template.replace('<!--ESA_LEGACY_ROUTING-->', `<script data-esa-legacy-routing>${legacyHomeScript()}</script>`)
+const html = template.replace('<!--ESA_HERO_CAROUSEL-->',heroCarousel()).replace('<!--ESA_LEGACY_ROUTING-->', `<script data-esa-legacy-routing>${legacyHomeScript()}</script>`)
   .replace('<!--ESA_REFUND_POLICY-->', `<section class="refund-band"><div class="esa-wrap">${refundNotice()}</div></section>`);
 const document = parse(html);
 function find(node, predicate) {
