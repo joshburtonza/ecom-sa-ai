@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext dev",
-    "build": "node revamp/apply-pricing.mjs && node revamp/build-fast-pages.mjs && node revamp/build-growth-pages.mjs && node --experimental-strip-types revamp/build-chrome-home.mjs && node revamp/build-offer-listing.mjs && node revamp/build-chrome-purchase.mjs && node revamp/apply-pricing.mjs && node revamp/optimise-pages.mjs && vinext build",
+    "build": "node revamp/apply-pricing.mjs && node revamp/apply-package-copy.mjs && node revamp/build-fast-pages.mjs && node revamp/build-growth-pages.mjs && node --experimental-strip-types revamp/build-chrome-home.mjs && node revamp/build-offer-listing.mjs && node revamp/build-chrome-purchase.mjs && node revamp/apply-pricing.mjs && node revamp/optimise-pages.mjs && vinext build",
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
     "test": "npm run build && node --test tests/rendered-html.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",

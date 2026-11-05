@@ -1,140 +1,176 @@
 {
   "store-review": {
     "eyebrow": "STORE REVIEW",
-    "headline": "Know what to fix in your store.",
-    "blurb": "Get Josh to review your store and help you see what to improve. One payment, one store review, with direct WhatsApp contact for your review.",
-    "sections": [{
-      "title": "What you get",
-      "items": [
-        {"label": "One store review", "detail": "Feedback on your store and clear next steps."},
-        {"label": "Direct WhatsApp contact with Josh", "detail": "After payment, use the link on your confirmation page or email. Send your store URL and the questions you want help with."}
-      ]
-    }],
-    "note": "This is a once-off review, not a store build or ongoing mentorship. Courses and community membership are separate. Never send passwords or login codes. Sales are not guaranteed."
+    "headline": "Get a clearer view of what is holding your store back.",
+    "blurb": "Already launched but unsure what to improve? Get Josh to review your store and help you turn that uncertainty into practical next steps.",
+    "sections": [
+      {
+        "title": "What is included",
+        "items": [
+          {
+            "label": "One review of your existing store",
+            "detail": ""
+          },
+          {
+            "label": "Feedback on what needs attention",
+            "detail": ""
+          },
+          {
+            "label": "Clear next steps to improve your store",
+            "detail": ""
+          },
+          {
+            "label": "Direct WhatsApp contact with Josh for your review",
+            "detail": ""
+          }
+        ]
+      }
+    ],
+    "note": "One store review. Store changes, ongoing mentorship and community membership are separate."
   },
   "course": {
-    "eyebrow": "COURSE",
-    "headline": "The digital course, on its own",
-    "blurb": "One payment for the lessons. It does not include mentorship, Discord, the WhatsApp group, or the store dashboard.",
+    "eyebrow": "DIGITAL COURSE",
+    "headline": "Learn the steps. Build at your own pace.",
+    "blurb": "A practical route from store setup to selling online. Work through the course in your own time, revisit the steps you need and apply them to your own store.",
     "sections": [
       {
-        "title": "What you get",
+        "title": "What is included",
         "items": [
           {
-            "label": "My Courses",
-            "detail": "Sign in with the same email you pay with, then open the first lesson."
+            "label": "Self-paced video lessons in My Courses",
+            "detail": ""
           },
           {
-            "label": "The lessons stay yours",
-            "detail": "This is a once-off purchase for the digital course."
+            "label": "Store setup, product pages and your customer journey",
+            "detail": ""
+          },
+          {
+            "label": "Payments, delivery and the essentials of running a store",
+            "detail": ""
+          },
+          {
+            "label": "Marketing, Meta ads and understanding your sales",
+            "detail": ""
+          },
+          {
+            "label": "Watch on your phone or computer; revisit lessons as you build",
+            "detail": ""
+          },
+          {
+            "label": "Once-off access to the digital course",
+            "detail": ""
           }
         ]
       }
     ],
-    "note": "Mentorship, the community channels, and a store build are separate payments."
+    "note": "Course material only. Community channels, store tools, personal mentorship and a store build are not included."
   },
   "store": {
-    "eyebrow": "DONE FOR YOU",
-    "headline": "Your store, built and handed over",
-    "blurb": "This is the money you would otherwise spend learning what does not work. A finished, conversion-ready store in your name, built on the same structure the stores on our sales board run on.",
+    "eyebrow": "STORE BUILD",
+    "headline": "Your Shopify store, built and handed over.",
+    "blurb": "Stop getting stuck in the setup. We build your Shopify store around your brand and products, then show you how to run it in your own account.",
     "sections": [
       {
-        "title": "The build",
+        "title": "What is included",
         "items": [
           {
-            "label": "A complete Shopify store, start to finish",
-            "detail": "Theme, structure, navigation and pages. Not a template with your logo on it."
+            "label": "Shopify theme, pages and clear store navigation",
+            "detail": ""
           },
           {
-            "label": "Products loaded, priced and written",
-            "detail": "Descriptions written to sell, not copied from the supplier."
+            "label": "Products loaded with pricing and written descriptions",
+            "detail": ""
           },
           {
-            "label": "Payments, shipping and checkout configured",
-            "detail": "Tested with a real transaction before it reaches you."
+            "label": "Payments, shipping and checkout configuration",
+            "detail": ""
           },
           {
-            "label": "Built to convert on a phone first",
-            "detail": "Which is where nearly all of your traffic will actually be."
-          }
-        ]
-      },
-      {
-        "title": "The handover",
-        "items": [
-          {
-            "label": "Your own Shopify account",
-            "detail": "You own it outright. No agency holding the keys."
+            "label": "A shopping experience designed for mobile",
+            "detail": ""
           },
           {
-            "label": "A service confirmation, not a member login",
-            "detail": "The store build does not open the member dashboard. That is a separate payment."
+            "label": "3 months of mentorship and member dashboard access",
+            "detail": ""
           },
           {
-            "label": "A walkthrough of what was built and why",
-            "detail": "So you can change it yourself without breaking it."
+            "label": "A handover walkthrough, with ownership staying with you",
+            "detail": ""
           }
         ]
       }
     ],
-    "note": "The price on this page is the full store build. There is no deposit left to pay.",
-    "compare": {
-      "title": "Worth knowing",
-      "rows": [
-        {
-          "label": "Add the launch creative",
-          "amount": "R6,000",
-          "detail": "Store plus the ad assets to put in front of buyers — better value than buying them apart."
-        },
-        {
-          "label": "Add launch ads",
-          "amount": "R1,000",
-          "detail": "We build and launch the campaigns on your account."
-        }
-      ]
-    }
+    "note": "Share your complete brief and working Shopify collaborator access to begin. Shopify, apps, stock and ad spend are separate."
   },
   "store-5000": {
-    "eyebrow": "STORE BUILD",
-    "headline": "Store + management, paid in full",
-    "blurb": "A finished store build at the price on this page. That price is the whole payment. There is no deposit and nothing left to pay for the package.",
+    "eyebrow": "STORE + MANAGEMENT",
+    "headline": "A store build, with support through month one.",
+    "blurb": "Get your store built and help managing it through the first month. A single package for people who want support beyond the initial handover.",
     "sections": [
       {
-        "title": "What happens after you pay",
+        "title": "What is included",
         "items": [
           {
-            "label": "We confirm the payment",
-            "detail": "You get a service email, not a member login."
+            "label": "Your Shopify store built from your brand and product brief",
+            "detail": ""
           },
           {
-            "label": "We start from your brief",
-            "detail": "Brand, products, and the name the store should run under."
+            "label": "Store ownership stays in your Shopify account",
+            "detail": ""
+          },
+          {
+            "label": "1 month of store management",
+            "detail": ""
+          },
+          {
+            "label": "1 month of mentorship and full member dashboard access",
+            "detail": ""
+          },
+          {
+            "label": "Handover and clear next steps after the build",
+            "detail": ""
           }
         ]
       }
     ],
-    "note": "This payment does not open the member dashboard."
+    "note": "Management and mentorship are included for one month. Agree any continued service separately. Shopify, apps, stock and ad spend are extra."
   },
   "launch": {
-    "eyebrow": "LAUNCH A BUSINESS",
-    "headline": "Launch a Business, paid in full",
-    "blurb": "One flat payment for Launch a Business. The price on this page is the whole amount. There is no deposit.",
+    "eyebrow": "BUSINESS IN A BOX",
+    "headline": "Build the store. Get support for the next three months.",
+    "blurb": "For people ready to build a business but short on time to do every step alone. Bring together product research, a Shopify store build and three months of management and mentorship.",
     "sections": [
       {
-        "title": "What happens after you pay",
+        "title": "What is included",
         "items": [
           {
-            "label": "We confirm the payment",
-            "detail": "You get a service email with the next steps."
+            "label": "Product research to help you decide what to sell",
+            "detail": ""
           },
           {
-            "label": "The package is paid",
-            "detail": "Nothing further is due on this package after this payment."
+            "label": "Your Shopify store built and handed over",
+            "detail": ""
+          },
+          {
+            "label": "3 months of store management",
+            "detail": ""
+          },
+          {
+            "label": "3 months of mentorship and full member dashboard access",
+            "detail": ""
+          },
+          {
+            "label": "Your own Shopify account and ownership of the store",
+            "detail": ""
+          },
+          {
+            "label": "An agreed brief, scope and handover plan",
+            "detail": ""
           }
         ]
       }
     ],
-    "note": "This payment does not open the member dashboard."
+    "note": "R15,000 is the full package price. Shopify, apps, stock, fulfilment and advertising spend are separate. Continued management after three months is agreed separately."
   },
   "mentorship": {
     "eyebrow": "MENTORSHIP",
@@ -160,5 +196,34 @@
       }
     ],
     "note": "People who already paid the once-off community price keep that access. This payment is a new month, not a replacement for it."
+  },
+  "store-management": {
+    "eyebrow": "STORE MANAGEMENT",
+    "headline": "Keep your store moving, month after month.",
+    "blurb": "When work and family leave little room to manage your store, get ongoing help from the ESA team. Talk through your store, priorities and the monthly scope before starting.",
+    "sections": [
+      {
+        "title": "What is included",
+        "items": [
+          {
+            "label": "Ongoing store management, billed monthly",
+            "detail": ""
+          },
+          {
+            "label": "Agree the priorities and responsibilities for your store",
+            "detail": ""
+          },
+          {
+            "label": "Keep ownership of your Shopify account",
+            "detail": ""
+          },
+          {
+            "label": "Arrange your setup and next steps directly on WhatsApp",
+            "detail": ""
+          }
+        ]
+      }
+    ],
+    "note": "R1,899 per month. Scope and start date are agreed before work begins. A new store build, Shopify fees, apps, stock and ad spend are separate."
   }
 }

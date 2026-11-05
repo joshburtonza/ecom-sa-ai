@@ -13,5 +13,9 @@
 .esa-purchase .offer-community{border-top:3px solid #167648!important}
 .esa-purchase .offer-community .purchase-button{background:#166b48;color:white;border-color:#166b48}
 .esa-purchase .offer-scope{font-size:12px;line-height:1.6;color:#65746b;margin:14px 0 0}
-.esa-purchase .offer-community .purchase-points li::before{content:'✓';color:#167648;margin-right:10px}
+.esa-purchase .offer-group .purchase-points li::before{content:'✓';color:#167648;margin-right:10px}
 @media(max-width:700px){.esa-purchase .offer-shortcuts{gap:8px}.esa-purchase .offer-shortcuts a{font-size:12px;padding:9px 12px}.esa-purchase .offer-group-heading h2{font-size:25px}.esa-purchase .offer-group{margin-bottom:38px}.esa-purchase .offer-group .purchase-offer{padding:23px}}
+
+@media(min-width:701px){.esa-purchase #learn .purchase-offers,.esa-purchase #improve .purchase-offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.esa-purchase .offer-group .purchase-offer-price strong{font-size:38px;line-height:1.2;letter-spacing:-1px}
+.esa-purchase .offer-group .purchase-points li::before{flex-shrink:0}

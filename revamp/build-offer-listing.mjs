@@ -12,16 +12,17 @@ const all=n=>[n,...(n.childNodes||[]).flatMap(all)];
 const attr=(n,key)=>n.attrs?.find(a=>a.name===key)?.value;
 const hasClass=(n,name)=>(attr(n,'class')||'').split(' ').includes(name);
 const nodes=all(doc),catalog=nodes.find(n=>n.tagName==='section'&&hasClass(n,'purchase-catalog'));
+const offers=JSON.parse(readFileSync('revamp/package-offers.json','utf8'));
+const prices=JSON.parse(readFileSync('revamp/prices.json','utf8'));
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const card=tier=>{
- const found=nodes.find(n=>n.tagName==='li'&&hasClass(n,'purchase-offer')&&all(n).some(c=>c.tagName==='a'&&attr(c,'href')===`/buy/${tier}/`));
- if(!found)throw new Error('Missing offer '+tier);
- return serialize({nodeName:'#document-fragment',childNodes:[found]});
+ const o=offers.find(o=>o.tier===tier);
+ return `<li class="purchase-offer ${tier==='community'?'offer-community':''}"><div class="purchase-offer-top"><span>${esc(o.label)}</span></div><h2>${esc(o.name)}</h2><p class="purchase-offer-description">${esc(o.description)}</p><p class="purchase-offer-price"><strong data-tier-price="${tier}">R${(prices[tier]/100).toLocaleString('en-US')}</strong></p><p class="purchase-period">${esc(o.period)}</p><ul class="purchase-points">${o.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><a class="purchase-button" href="${o.href||'/buy/'+tier+'/'}">${esc(o.cta)} &#8599;</a><p class="offer-scope">${esc(o.scope)}</p></li>`;
 };
-const community=`<li class="purchase-offer offer-community"><div class="purchase-offer-top"><span>Learn with the community</span></div><h2>Community access</h2><p class="purchase-offer-description">Practical lessons, store tools and a South African community to help you build.</p><p class="purchase-offer-price" data-tier-price="community">R2,500</p><p class="purchase-period">Once off. No monthly community fee.</p><ul class="purchase-points"><li>Lessons and member dashboard</li><li>AI tools for your store</li><li>WhatsApp and Discord community</li></ul><a class="purchase-button" href="/checkout/community/">View community access ↗</a><p class="offer-scope">Personal mentorship and store builds are separate.</p></li>`;
 const groups=[
- ['learn','Learn and get support','Choose self-paced lessons, community access or a defined mentorship period.',community+card('course')+card('mentorship-2')+card('mentorship-3')],
- ['build','Get your store built','Compare the build, support and management included in each package.',card('store')+card('store-5000')+card('launch')],
- ['improve','Review or manage your store','Already have a store? Get a second opinion or ongoing help.',card('store-review')+card('store-management')]
+ ['learn','Learn your way. Build with confidence.','Choose the digital course on its own, or community access with lessons, store tools and people to ask.',card('community')+card('course')],
+ ['build','Get your store built. Choose your support.','Start with the build, add first-month management, or get three months of hands-on support.',card('store')+card('store-5000')+card('launch')],
+ ['improve','Get clarity. Keep your store moving.','A focused review for your next steps, or ongoing management for an existing store.',card('store-review')+card('store-management')]
 ];
 const groupsHtml=groups.map(([id,title,description,cards])=>`<section class="offer-group" id="${id}" aria-labelledby="${id}-title"><div class="offer-group-heading"><h2 id="${id}-title">${title}</h2><p>${description}</p></div><ul class="purchase-offers">${cards}</ul></section>`).join('');
 catalog.childNodes=catalog.childNodes.filter(n=>!(n.tagName==='ul'&&hasClass(n,'purchase-offers'))&&!hasClass(n,'offer-group'));
@@ -36,4 +37,4 @@ if(!nodes.some(n=>attr(n,'href')?.includes('/esa/chrome/offers.css'))) {
 }
 copyFileSync('revamp/chrome/offers.css','public/esa/chrome/offers.css');
 writeFileSync(path,serialize(doc));
-console.log('Grouped current offers and restored community discovery. Checkout tiers unchanged.');
+console.log('Grouped current offers and restored community discovery. Retired standalone mentorship offers removed.');

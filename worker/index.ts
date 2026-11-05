@@ -208,6 +208,11 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
+    // Retired standalone mentorship links now lead to the single community offer.
+    if (['GET','HEAD'].includes(request.method) && /^\/(?:buy|checkout)\/mentorship(?:-[123])?\/?$/.test(url.pathname)) {
+      return Response.redirect(new URL('/checkout/community/' + url.search, url.origin).href, 302);
+    }
+
     // Keep every public page on the branded domain while preserving its route.
     const isLocalDevelopment =
       url.hostname === "localhost" ||

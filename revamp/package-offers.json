@@ -1,0 +1,125 @@
+[
+  {
+    "tier": "community",
+    "name": "Community access",
+    "label": "Learn with support",
+    "headline": "Build your store. Have people to ask.",
+    "description": "Turn the lessons into a business you can run. Get practical training, connected store tools and a South African community to help you take the next step.",
+    "points": [
+      "Practical lessons on AI store setup, product pages, sales and scaling",
+      "New lesson releases and student store-review recordings",
+      "Connected Shopify dashboard, sales analytics and performance tracking",
+      "Stock and fulfilment boards to help manage orders",
+      "Ad Studio for feedback on your creative",
+      "Discord and WhatsApp community for questions and shared learning",
+      "Member sales board with context behind the numbers"
+    ],
+    "scope": "One payment for community membership. A done-for-you store and private one-to-one mentorship are not included.",
+    "period": "Once off. No monthly community fee.",
+    "cta": "Join the community",
+    "href": "/checkout/community/"
+  },
+  {
+    "tier": "course",
+    "name": "Digital course",
+    "label": "Learn at your own pace",
+    "headline": "Learn the steps. Build at your own pace.",
+    "description": "A practical route from store setup to selling online. Work through the course in your own time, revisit the steps you need and apply them to your own store.",
+    "points": [
+      "Self-paced video lessons in My Courses",
+      "Store setup, product pages and your customer journey",
+      "Payments, delivery and the essentials of running a store",
+      "Marketing, Meta ads and understanding your sales",
+      "Watch on your phone or computer; revisit lessons as you build",
+      "Once-off access to the digital course"
+    ],
+    "scope": "Course material only. Community channels, store tools, personal mentorship and a store build are not included.",
+    "period": "Once off. No course subscription.",
+    "cta": "Get the digital course"
+  },
+  {
+    "tier": "store",
+    "name": "Store build",
+    "label": "Let us handle the setup",
+    "headline": "Your Shopify store, built and handed over.",
+    "description": "Stop getting stuck in the setup. We build your Shopify store around your brand and products, then show you how to run it in your own account.",
+    "points": [
+      "Shopify theme, pages and clear store navigation",
+      "Products loaded with pricing and written descriptions",
+      "Payments, shipping and checkout configuration",
+      "A shopping experience designed for mobile",
+      "3 months of mentorship and member dashboard access",
+      "A handover walkthrough, with ownership staying with you"
+    ],
+    "scope": "Share your complete brief and working Shopify collaborator access to begin. Shopify, apps, stock and ad spend are separate.",
+    "period": "Once off. Full build price, no deposit.",
+    "cta": "Get my store built"
+  },
+  {
+    "tier": "store-5000",
+    "name": "Store + management",
+    "label": "Build it. Get help running it.",
+    "headline": "A store build, with support through month one.",
+    "description": "Get your store built and help managing it through the first month. A single package for people who want support beyond the initial handover.",
+    "points": [
+      "Your Shopify store built from your brand and product brief",
+      "Store ownership stays in your Shopify account",
+      "1 month of store management",
+      "1 month of mentorship and full member dashboard access",
+      "Handover and clear next steps after the build"
+    ],
+    "scope": "Management and mentorship are included for one month. Agree any continued service separately. Shopify, apps, stock and ad spend are extra.",
+    "period": "Once off. Build and first-month support included.",
+    "cta": "Get the build + support"
+  },
+  {
+    "tier": "launch",
+    "name": "Business in a Box",
+    "label": "Build + three months of support",
+    "headline": "Build the store. Get support for the next three months.",
+    "description": "For people ready to build a business but short on time to do every step alone. Bring together product research, a Shopify store build and three months of management and mentorship.",
+    "points": [
+      "Product research to help you decide what to sell",
+      "Your Shopify store built and handed over",
+      "3 months of store management",
+      "3 months of mentorship and full member dashboard access",
+      "Your own Shopify account and ownership of the store",
+      "An agreed brief, scope and handover plan"
+    ],
+    "scope": "R15,000 is the full package price. Shopify, apps, stock, fulfilment and advertising spend are separate. Continued management after three months is agreed separately.",
+    "period": "Once off. Full package price, no deposit.",
+    "cta": "Explore Business in a Box"
+  },
+  {
+    "tier": "store-review",
+    "name": "Store review",
+    "label": "Know what to fix next",
+    "headline": "Get a clearer view of what is holding your store back.",
+    "description": "Already launched but unsure what to improve? Get Josh to review your store and help you turn that uncertainty into practical next steps.",
+    "points": [
+      "One review of your existing store",
+      "Feedback on what needs attention",
+      "Clear next steps to improve your store",
+      "Direct WhatsApp contact with Josh for your review"
+    ],
+    "scope": "One store review. Store changes, ongoing mentorship and community membership are separate.",
+    "period": "Once off. One store review.",
+    "cta": "Get my store reviewed"
+  },
+  {
+    "tier": "store-management",
+    "name": "Store management",
+    "label": "Ongoing help for your store",
+    "headline": "Keep your store moving, month after month.",
+    "description": "When work and family leave little room to manage your store, get ongoing help from the ESA team. Talk through your store, priorities and the monthly scope before starting.",
+    "points": [
+      "Ongoing store management, billed monthly",
+      "Agree the priorities and responsibilities for your store",
+      "Keep ownership of your Shopify account",
+      "Arrange your setup and next steps directly on WhatsApp"
+    ],
+    "scope": "R1,899 per month. Scope and start date are agreed before work begins. A new store build, Shopify fees, apps, stock and ad spend are separate.",
+    "period": "Per month. Arranged through WhatsApp.",
+    "cta": "Discuss store management"
+  }
+]
