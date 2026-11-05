@@ -7,7 +7,7 @@ const has=(n,c)=>(n.attrs?.find(a=>a.name==='class')?.value||'').split(' ').incl
 const replace=(n,html)=>{n.childNodes=parseFragment(html).childNodes;n.childNodes.forEach(c=>c.parentNode=n)};
 const files=d=>readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?['cached','perf','media'].includes(e.name)?[]:files(d+'/'+e.name):/\.(html|txt)$/.test(e.name)?[d+'/'+e.name]:[]);
 for(const file of files('public')){
- const doc=parse(readFileSync(file,'utf8'));
+ const source=readFileSync(file,'utf8'); if(!/<(?:!doctype|html)[ >]/i.test(source))continue; const doc=parse(source);
  for(const n of walk(doc)){
   if(n.nodeName==='#text'&&!['script','style'].includes(n.parentNode?.tagName)){const t=n.value.trim();const tag=n.parentNode?.tagName; if(!['p','li'].includes(tag)||/^(Community access|Digital course|Store build|Store management|Store review|Business in a Box)$/i.test(t))n.value=rename(n.value);else n.value=n.value.replace(/Community access/gi,'The Unlock').replace(/Digital course/gi,'Playbook').replace(/Business in a Box/gi,'Full Make Over');}
   for(const a of n.attrs||[])if(['title','alt','aria-label'].includes(a.name)||(a.name==='content'&&n.tagName==='meta'&&n.attrs.some(x=>['name','property'].includes(x.name)&&/title|description/i.test(x.value))))a.value=rename(a.value);
