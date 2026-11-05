@@ -12,7 +12,7 @@ for(const file of files('public')){
   if(n.nodeName==='#text'&&!['script','style'].includes(n.parentNode?.tagName)){const t=n.value.trim();const tag=n.parentNode?.tagName; if(!['p','li'].includes(tag)||/^(Community access|Digital course|Store build|Store management|Store review|Business in a Box)$/i.test(t))n.value=rename(n.value);else n.value=n.value.replace(/Community access/gi,'The Unlock').replace(/Digital course/gi,'Playbook').replace(/Business in a Box/gi,'Full Make Over');}
   for(const a of n.attrs||[])if(['title','alt','aria-label'].includes(a.name)||(a.name==='content'&&n.tagName==='meta'&&n.attrs.some(x=>['name','property'].includes(x.name)&&/title|description/i.test(x.value))))a.value=rename(a.value);
  }
- if(file==='public/esa/community-landing.htm'){const h=walk(doc).find(n=>n.tagName==='h1');if(h)replace(h,'The Unlock');const title=walk(doc).find(n=>n.tagName==='title');if(title)replace(title,'The Unlock | Ecom SA');}
+ if(['public/esa/community-landing.htm','public/community/index.html','public/esa/community.txt','public/esa/affordable/community.html'].includes(file)){const h=walk(doc).find(n=>n.tagName==='h1');if(h)replace(h,'The Unlock');const title=walk(doc).find(n=>n.tagName==='title');if(title)replace(title,'The Unlock | Ecom SA');}
  if(file==='public/esa/chrome/home.txt'){
   const nodes=walk(doc),strip=nodes.find(n=>has(n,'esa-value-strip'));
   if(strip)replace(strip,'<div class="esa-wrap"><a href="/checkout/community/">The Unlock · R2,500</a><a href="/buy/store/">We Build It · R3,500</a><a href="/buy/store-review/">Reality Check · R300</a></div><p style="text-align:center;padding:12px 20px;margin:0"><a href="/buy/">We Build It and More R7,500 · Full Make Over R15,000 →</a></p>');
