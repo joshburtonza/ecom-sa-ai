@@ -94,22 +94,7 @@
         <a class="esa-creator-hero" href="https://members.joinecomsa.co.za/creators"><span class="esa-creator-dot" aria-hidden="true"></span>Creator Program <span class="esa-creator-free">Free to join</span><span aria-hidden="true">↗</span></a>
       </div>
     </section>
-    <div class="esa-value-strip"><div class="esa-wrap"><span>
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
-
-</svg>
- Learn to sell online</span><span>
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle>
-
-</svg>
- Build with a community</span><span>
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M12 16v5"></path><path d="M16 14v7"></path><path d="M20 10v11"></path><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path><path d="M4 18v3"></path><path d="M8 14v7"></path>
-
-</svg>
- Know your numbers</span></div></div><section class="esa-section esa-offers" id="esa-offers-home" aria-labelledby="esa-offer-title-home">
+    <div class="esa-value-strip"><div class="esa-wrap"><a href="/checkout/community/">The Unlock · R2,500</a><a href="/buy/store/">We Build It · R3,500</a><a href="/buy/store-review/">Reality Check · R300</a></div><p style="text-align:center;padding:12px 20px;margin:0"><a href="/buy/">We Build It and More R7,500 · Full Make Over R15,000 →</a></p></div><section class="esa-section esa-offers" id="esa-offers-home" aria-labelledby="esa-offer-title-home">
       <div class="esa-wrap">
         <div class="esa-section-heading esa-centered"><p class="esa-eyebrow">Here's how we help</p><h2 id="esa-offer-title-home">Learn. Build.<br>Get a second opinion.</h2><p>Get help with your next step: lessons and community, a store build, or a review of the store you already have.</p><a class="esa-text-link" href="/buy/">See all packages <span aria-hidden="true">→</span></a></div>
         <aside class="esa-creator-invite" aria-labelledby="esa-creator-title">
@@ -118,17 +103,17 @@
         </aside>
         <div class="esa-offer-grid">
           <article class="esa-offer esa-offer-featured">
-            <div class="esa-offer-top"><span class="esa-offer-label">Learn with us</span>
+            <div class="esa-offer-top"><span class="esa-offer-label">Stop figuring it out alone.</span>
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle>
 
 </svg>
 </div>
-            <h3>Community access</h3><p class="esa-offer-description">Turn the lessons into a business you can run. Get practical training, connected store tools and a South African community to help you take the next step.</p>
+            <h3>The Unlock</h3><p class="esa-offer-description">You want sales, not another folder of videos. Get the practical lessons, connected store tools and community to work through the next problem with you.</p>
             <p class="esa-price"><span class="esa-price-amount" data-tier-price="community">R2,500</span><span>once off</span></p>
             <p class="esa-price-note">Once off. No monthly community fee.</p>
             <ul class="esa-checklist"><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Practical lessons on AI store setup, product pages, sales and scaling</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>New lesson releases and student store-review recordings</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Connected Shopify dashboard, sales analytics and performance tracking</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Stock and fulfilment boards to help manage orders</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Ad Studio for feedback on your creative</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Discord and WhatsApp community for questions and shared learning</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Member sales board with context behind the numbers</li></ul>
-            <a class="esa-button" href="/checkout/community/">Get community access 
+            <a class="esa-button" href="/checkout/community/">Get The Unlock 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
 
@@ -142,11 +127,11 @@
 
 </svg>
 </div>
-            <h3>Store build</h3><p class="esa-offer-description">Stop getting stuck in the setup. We build your Shopify store around your brand and products, then show you how to run it in your own account.</p>
+            <h3>We Build It</h3><p class="esa-offer-description">You bring the brief and products. We build your Shopify store, hand it over and include three months of mentorship. Then you have a store to work on, not a setup job hanging over you.</p>
             <p class="esa-price"><span class="esa-price-amount" data-tier-price="store">R3,500</span><span>once off</span></p>
             <p class="esa-price-note">Once off. Full build price, no deposit.</p>
             <ul class="esa-checklist"><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Shopify theme, pages and clear store navigation</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Products loaded with pricing and written descriptions</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Payments, shipping and checkout configuration</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>A shopping experience designed for mobile</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>3 months of mentorship and member dashboard access</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>A handover walkthrough, with ownership staying with you</li></ul>
-            <a class="esa-button esa-button-outline" href="/done-for-you">See store builds 
+            <a class="esa-button esa-button-outline" href="/done-for-you">See We Build Its 
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
 
@@ -155,16 +140,11 @@
           </article>
         </div>
         <article class="esa-review-offer" aria-labelledby="esa-review-title">
-          <div><p class="esa-eyebrow">Already have a store?</p><h3 id="esa-review-title">Store Review</h3><p>Know what to fix. Get Josh to review your store and explain your next steps, with direct WhatsApp contact for your review.</p><p class="esa-fine">One store review. No store build, ongoing mentorship, courses or community membership included.</p></div>
-          <div class="esa-review-action"><p class="esa-price"><span class="esa-price-amount" data-tier-price="store-review">R300</span><span>once off</span></p><a class="esa-button" href="/buy/store-review/">Get my store reviewed <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><p class="esa-fine">Your WhatsApp link follows after payment.</p></div>
+          <div><p class="esa-eyebrow">Already have a store?</p><h3 id="esa-review-title">Reality Check</h3><p>Know what to fix. Get Josh to review your store and explain your next steps, with direct WhatsApp contact for your review.</p><p class="esa-fine">One store review. No store build, ongoing mentorship, courses or community membership included.</p></div>
+          <div class="esa-review-action"><p class="esa-price"><span class="esa-price-amount" data-tier-price="store-review">R300</span><span>once off</span></p><a class="esa-button" href="/buy/store-review/">Get my Reality Checked <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><p class="esa-fine">Your WhatsApp link follows after payment.</p></div>
         </article>
         <p class="esa-offer-costs">Shopify, your web address, paid apps, products, packing, delivery and ads cost extra. We don't promise sales or profit.</p>
-        <div class="esa-premium-route"><p>Need more help with your launch? <strong>Business in a Box: R15,000 once off.</strong></p><a class="esa-text-link" href="/buy/launch/">Talk to the team
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
-
-</svg>
-</a></div>
+        <div class="esa-premium-route"><p>We Build It and More <strong>R7,500</strong> · Full Make Over <strong>R15,000</strong></p><a class="esa-text-link" href="/buy/">Compare the packages →</a></div>
       </div>
     </section>
     <section class="esa-section esa-recognition" aria-labelledby="esa-recognition-title">
@@ -351,12 +331,12 @@
 
 </svg>
 </a></div><div class="esa-questions">
-      <details><summary>Is community access a monthly payment?
+      <details><summary>Is The Unlock a monthly payment?
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M5 12h14"></path><path d="M12 5v14"></path>
 
 </svg>
-</summary><p>No. Community access is a once-off payment for the included lessons, tools and community. Personal mentorship, Mastermind and done-for-you services are separate.</p></details>
+</summary><p>No. The Unlock is a once-off payment for the included lessons, tools and community. Personal mentorship, Mastermind and done-for-you services are separate.</p></details>
       <details><summary>Do I need to have a business already?
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M5 12h14"></path><path d="M12 5v14"></path>
@@ -368,7 +348,7 @@
 <path d="M5 12h14"></path><path d="M12 5v14"></path>
 
 </svg>
-</summary><p>Community access gives you lessons, tools and group help. A store build covers setting up your agreed store. Already have a store? The R300 Store Review gives you feedback and direct WhatsApp contact with Josh for your review. Each package is sold separately.</p></details>
+</summary><p>The Unlock gives you lessons, tools and group help. A store build covers setting up your agreed store. Already have a store? The R300 Store Review gives you feedback and direct WhatsApp contact with Josh for your review. Each package is sold separately.</p></details>
       <details><summary>How do I log in after I pay?
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 <path d="M5 12h14"></path><path d="M12 5v14"></path>
