@@ -9,12 +9,39 @@
     "kind": "landscape"
   },
   {
+    "id": "josh-car",
+    "title": "A moment with Josh",
+    "detail": "Build something worth buying",
+    "duration": "1:41",
+    "url": "/esa/media/esa-build-something-worth-buying-20261031.mp4",
+    "poster": "/esa/chrome/esa-night-drive-poster.webp",
+    "kind": "landscape"
+  },
+  {
+    "id": "omri",
+    "title": "Omri’s story",
+    "detail": "His journey with ESA",
+    "duration": "5:37",
+    "url": "/esa/media/esa-omri-story.mp4",
+    "poster": "/esa/chrome/omri-story.webp",
+    "kind": "landscape"
+  },
+  {
     "id": "johan",
     "title": "Johan’s journey",
     "detail": "A student’s experience",
     "duration": "7:12",
     "url": "/esa/media/esa-johan-journey.mp4",
     "poster": "/esa/chrome/esa-johan-journey.webp",
+    "kind": "landscape"
+  },
+  {
+    "id": "kaylan",
+    "title": "Kaylan’s story",
+    "detail": "Learning around a demanding job",
+    "duration": "6:43",
+    "url": "/esa/media/esa-kaylan-story.mp4",
+    "poster": "/esa/chrome/kaylan-story.webp",
     "kind": "landscape"
   },
   {
