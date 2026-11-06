@@ -208,6 +208,11 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
+    // Dedicated identity journey; no generic offer popup or legacy page scripts.
+    if (url.pathname === '/start' || url.pathname === '/start/') {
+      return goLiveResponse(request, '/esa/identity/', env.ASSETS);
+    }
+
     // Retired marketing pages must not expose the old black-and-green design.
     // Preserve campaign, referral and discount parameters on existing shared links.
     if (['GET', 'HEAD'].includes(request.method)) {

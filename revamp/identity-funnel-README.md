@@ -1,0 +1,45 @@
+# ESA identity journey v1
+
+Live entry: https://ecomsa.store/start/
+
+Four SPA steps use `?step=1` through `?step=4`. The homepage, generic offer popup,
+ads destinations, checkout pixel and other brands are not modified. Point new
+intentional traffic at `/start/`; existing traffic is not automatically redirected.
+
+## State contract
+
+- Session key `esa.identity.v1`: `{version:1, identity, picks:[], affirmed:[]}`.
+- Identities: `family`, `career`, `freedom`.
+- Stable tile IDs: `family-1` to `family-9`, equivalent for career/freedom.
+- URL: `identity`, comma-separated `tiles` (selection order), `affirmed` (tile IDs).
+- URL state wins over session state. Invalid IDs are discarded. Missing prerequisites
+  for a requested step return to step 1. Storage failure is safe because the URL
+  also carries state. Browser back/forward and reload restore the journey.
+- Swapping removes only that tile and its affirmation. Other picks/affirmations persist.
+- Explicit identity restart clears journey selections, not tracking parameters.
+- Exact tile copy and 27 individual bridge lines are in `public/esa/identity/data.js`.
+
+## Checkout and tracking
+
+Only offer: The Unlock, R2,500 once-off, `/checkout/community/`.
+Checkout query carries `identity`, `tiles`, JSON `tile_text`, `funnel=esa_identity_v1`.
+Existing UTMs, ref, creator and click IDs are preserved. No discount code is carried.
+The checkout click clears the old `esa-offer-claimed` session flag so a previous
+popup claim is not automatically applied to this full-price journey. The old popup
+implementation and all other journeys remain unchanged.
+
+Each step emits `PageView` if `fbq` is already initialised. Custom events:
+`IdentityPick`, `IdentityTilesSelected`, `IdentityAffirmed`, `IdentityOfferView`,
+`IdentityCheckoutClick`. No new Meta pixel initialisation is performed.
+Events also dispatch `esa:identity` CustomEvents, with `event`, `funnel`, `step`,
+`identity`, `tile_ids` (and checkout value/currency). No names/contact details collected.
+
+## Local preview
+
+From the repository run `python -m http.server 8797 --directory public`.
+Open http://127.0.0.1:8797/esa/identity/ (same SPA; production entry is `/start/`).
+Checkout links intentionally point to production; do not submit payment during QA.
+Run `node --test tests/identity-funnel.test.mjs` and the normal Sites build helper.
+
+QA: all identities, exact-three cap, deselection, affirmation gate, back/refresh,
+invalid state, keyboard focus, 390px mobile layout and checkout parameters.
