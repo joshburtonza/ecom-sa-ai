@@ -125,3 +125,5 @@ main.step-3 .funnel-body{padding:32px 24px;background:transparent;width:100%;max
 .reward-screen .text-button{color:#d8eadd;font-size:11px;margin-top:6px}
 @media(max-width:700px){.identity-embedded main.step-3 .funnel-body,main.step-3 .funnel-body{padding:22px 20px}.reward-percent{font-size:84px;margin:18px 0 16px}.reward-check{margin-bottom:12px}.reward-screen h1{font-size:27px}.reward-intro{font-size:12px}.reward-kicker{font-size:9px;margin-bottom:12px}}
 @media(max-height:650px) and (max-width:700px){.reward-check{display:none}.reward-percent{font-size:68px;margin:12px 0}.reward-screen h1{font-size:24px}.reward-code{margin:10px 0}.reward-later{margin-top:12px}.identity-embedded main.step-3 .funnel-body{padding:18px}}
+
+.reward-bnpl{border-top:1px solid #ffffff30;margin-top:18px;padding-top:16px}.reward-bnpl>strong{display:block;font-size:17px;line-height:1.3;color:#fff}.reward-bnpl>p{font-size:12px;color:#e0eee5;line-height:1.5;margin:8px 0}.reward-bnpl .reward-later{margin:10px 0;font-weight:700}

@@ -82,13 +82,13 @@ async function setupMemberCheckout() {
     document.documentElement.classList.add('esa-combined-checkout');
     const names={community:'The Unlock',store:'We Build It','store-5000':'We Build It and More'};
     funnelSummary=document.createElement('section');funnelSummary.className='funnel-checkout-summary';
-    funnelSummary.innerHTML='<p class="eyebrow">04 / 04 · YOUR CHOICES &amp; YOUR OFFER</p><ul class="funnel-choices"></ul><h1></h1><p class="funnel-original" hidden></p><p class="funnel-quote">Confirming your offer…</p><p class="funnel-saving"></p><p class="funnel-included"></p><div class="funnel-pay-later"><strong>Buy now. Pay Later.</strong><p>Want to spread the cost? Explore your repayment options at Stitch.</p><a class="funnel-payment-switch"></a><small>Subject to approval and the options offered by Stitch. Payments remain due regardless of store sales. Pay-in-full discounts exclude Pay Later.</small></div>';
+    funnelSummary.innerHTML='<p class="eyebrow">04 / 04 · YOUR CHOICES &amp; YOUR OFFER</p><ul class="funnel-choices"></ul><h1></h1><p class="funnel-original" hidden></p><p class="funnel-quote">Confirming your offer…</p><p class="funnel-saving"></p><p class="funnel-included"></p><div class="funnel-pay-later"><strong>Get access now. Don’t pay it all upfront.</strong><p>Start building today and spread the cost with Buy Now, Pay Later.</p><a class="funnel-payment-switch"></a><small>Subject to approval. Full price applies. Repayments remain due regardless of sales.</small></div>';
     try{const choices=JSON.parse(query.get('tile_text')||'[]');if(Array.isArray(choices))choices.slice(0,3).filter(t=>typeof t==='string').forEach(t=>{const li=document.createElement('li');li.textContent=t.slice(0,250);funnelSummary.querySelector('.funnel-choices').append(li);});}catch{}
     funnelSummary.querySelector('h1').textContent=names[baseTier]||'Your ESA package';
     funnelSummary.querySelector('.funnel-included').textContent=baseTier==='store'?'Your Shopify store built + 3 months of mentorship.':baseTier==='community'?'Lessons, store tools, Discord and WhatsApp community.':'Store build + 30 days management + 1 month mentorship.';
     const switchLink=funnelSummary.querySelector('a'),switchURL=new URL(location.href),later=query.get('payment')==='pay-later';
     if(later){switchURL.searchParams.delete('payment');switchURL.searchParams.set('code',baseTier==='community'?'YOURNEXT40':'BUILDFOR60');switchLink.textContent='Pay in full with my discount →';}
-    else{switchURL.searchParams.delete('code');switchURL.searchParams.set('payment','pay-later');switchLink.textContent='Choose Buy Now, Pay Later →';}
+    else{switchURL.searchParams.delete('code');switchURL.searchParams.set('payment','pay-later');switchLink.textContent='Get started. Pay over time →';}
     switchLink.href=switchURL.href;
     form.prepend(funnelSummary);
     const inclusions=document.querySelector('.checkout-inclusions');if(inclusions){inclusions.open=false;form.append(inclusions);}
