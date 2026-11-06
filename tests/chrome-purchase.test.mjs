@@ -164,3 +164,12 @@ test('invalid customer details and unsafe provider responses cannot navigate the
   f.name.value='Test Buyer';f.handlers.input();f.state.redirect='https://attacker.example/pay';
   await f.handlers.submit({preventDefault(){}});assert.equal(f.state.destination,'');assert.match(f.message.textContent,/Unexpected checkout destination/);
 });
+
+
+test('every current package submits its tier and redirects to Stitch',async()=>{
+ for(const [tier,amount] of Object.entries({community:300000,course:84900,store:350000,'store-5000':750000,launch:1500000,'store-review':30000,complete:600000,ads:100000,'store-express':450000,'complete-express':700000})){
+  const f=checkoutFixture(tier,amount);await f.ready;assert.equal(f.pay.disabled,false,tier);
+  await f.handlers.submit({preventDefault(){}});assert.equal(f.state.requests.length,1,tier);
+  assert.equal(f.state.requests[0].tier,tier);assert.equal(f.state.destination,'https://express.stitch.money/pay/fixture');
+ }
+});

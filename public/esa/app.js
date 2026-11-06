@@ -468,6 +468,8 @@ async function setupMemberCheckout() {
     sync();
   });
   form.addEventListener('change', sync);
+  form.addEventListener('focusin', sync);
+  window.addEventListener?.('pageshow', sync);
   express?.addEventListener('change', refreshQuote);
   apply.addEventListener('click', () => {
     if (rejectedCode && rejectedCode === enteredCode()) code.value = '';
