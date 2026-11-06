@@ -101,3 +101,7 @@ html{scroll-padding-top:12px}body{overflow-x:clip}header{padding:12px 4px}header
 
 /* Final offer and payment choices */
 .price del{font-size:.55em;color:#64766e;font-weight:500;margin-right:8px}.compact-pay{background:#e8f2ec;border:1px solid #b8d5c7;border-radius:16px;padding:16px!important;display:grid;gap:10px}.compact-pay strong{font-size:19px}.compact-pay>span{font-size:14px;line-height:1.5}.compact-pay a{display:block;background:#176b50;color:white!important;padding:14px;border-radius:12px;text-decoration:none!important;font-weight:700}
+
+/* Make the applicable offer unmistakable on phones. */
+.mobile-discount-banner{display:none}
+@media(max-width:700px){.compact-offer .discount-badge{display:none}.compact-offer .mobile-discount-banner{display:block;margin:18px 0 12px;padding:18px 14px;border-radius:14px;background:#176b50;color:#fff;font-size:clamp(38px,11vw,56px);font-weight:850;line-height:1;letter-spacing:-1.5px;text-align:center}.compact-offer .price{margin-top:12px}}
