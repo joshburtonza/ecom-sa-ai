@@ -4,7 +4,11 @@ const path='public/buy/index.html';
 // Imported go-live pages once referenced an orphaned hashed stylesheet.
 // Restore source CSS before every build so optimization emits the asset again.
 for(const file of [path,...readdirSync('public/buy',{withFileTypes:true}).filter(e=>e.isDirectory()).map(e=>`public/buy/${e.name}/index.html`)]){
- const html=readFileSync(file,'utf8').replace(/\/esa\/cached\/purchase-[a-zA-Z0-9]+\.css/g,'/esa/chrome/purchase.css');
+ let html=readFileSync(file,'utf8').replace(/\/esa\/cached\/purchase-[a-zA-Z0-9]+\.css/g,'/esa/chrome/purchase.css');
+ if(html.includes('class="member-payment-form"')) {
+  html=html.replace(/<form(?![^>]*\bid=)([^>]*class="member-payment-form"[^>]*)>/, '<form id="esa-payment-form"$1>');
+  if(!html.includes('class="mobile-checkout-jump"')) html=html.replace('<div class="checkout-preview">','<a class="mobile-checkout-jump" href="#esa-payment-form">Enter details &amp; pay →</a><div class="checkout-preview">');
+ }
  writeFileSync(file,html);
 }
 const doc=parse(readFileSync(path,'utf8'));

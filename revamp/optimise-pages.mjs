@@ -1,4 +1,4 @@
-import {readFileSync, writeFileSync, mkdirSync, readdirSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync} from 'node:fs';
 import {resolve, relative, basename, extname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
@@ -154,3 +154,8 @@ for(const entry of readdirSync(resolve(publicRoot,'buy'),{withFileTypes:true})) 
 }
 writeFileSync('outputs/performance-build.json',JSON.stringify(report,null,2));
 console.log(`Optimised ${report.pages.length} pages with reusable fonts, versioned assets and responsive images.`);
+
+// Also emit the virtual cached URLs as physical assets for static previews.
+// Production still uses the existing immutable asset handler.
+mkdirSync(resolve(publicRoot,'esa/cached'),{recursive:true});
+for(const file of readdirSync(output)) copyFileSync(resolve(output,file),resolve(publicRoot,'esa/cached',file));
