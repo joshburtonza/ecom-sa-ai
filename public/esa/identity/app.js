@@ -1,6 +1,11 @@
 import {winsMarkup,mountWins} from './student-wins.js';
 import {offerFor,offerCheckoutURL,discountCode} from './offers.js';
 import {identities,validState} from './data.js';
+if(new URLSearchParams(location.search).get('embed')==='1'){
+ document.documentElement.classList.add('identity-embedded');
+ const base=document.createElement('base');base.target='_top';document.head.append(base);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('esa:identity:close',location.origin)});
+}
 const KEY='esa.identity.v1',main=document.querySelector('main');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state=validState(null),step=1;
