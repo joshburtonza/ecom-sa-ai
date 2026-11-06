@@ -14,10 +14,13 @@
  function open(){if(document.querySelector('dialog[open]')&&!dialog.open)return;previousFocus=document.activeElement;dialog.showModal();save('esa-offer-seen','1');document.documentElement.classList.add('esa-offer-is-open');}
  function close(){dialog.close();}
  document.querySelectorAll('[data-esa-offer-open]').forEach(b=>b.addEventListener('click',open));
- dialog.querySelector('.esa-offer-close').addEventListener('click',close);
+ dialog.querySelectorAll('[data-offer-dismiss],.esa-offer-close').forEach(button=>button.addEventListener('click',close));
  dialog.addEventListener('close',()=>{document.documentElement.classList.remove('esa-offer-is-open');previousFocus?.focus();});
  dialog.addEventListener('click',e=>{if(e.target===dialog)close();});
- if(!read('esa-offer-seen'))setTimeout(()=>{if(document.visibilityState==='visible'&&!document.querySelector('dialog[open]')&&!Array.from(document.querySelectorAll('video')).some(v=>!v.paused))open();},6000);
+ // First landing in a browser session: show immediately, never interrupt again after dismissal.
+ function openOnArrival(){if(!read('esa-offer-seen')&&document.visibilityState==='visible')open();}
+ openOnArrival();
+ document.addEventListener('visibilitychange',openOnArrival);
  let picks=0;
  dialog.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{if(b.disabled||picks>=3)return;b.disabled=true;b.classList.add('revealed');b.textContent='40%';b.setAttribute('aria-label','40% off revealed');picks++;dialog.querySelector('.esa-pick-status').textContent=`${picks} of 3 revealed`;
  if(picks===3){dialog.querySelectorAll('[data-pick]').forEach(x=>x.disabled=true);setTimeout(()=>{dialog.querySelector('.esa-pick-grid').hidden=true;dialog.querySelector('[data-offer-intro]').hidden=true;dialog.querySelector('.esa-pick-status').hidden=true;dialog.querySelector('#esa-offer-title').textContent='Your 40% is unlocked.';dialog.querySelector('.esa-offer-choices').hidden=false;dialog.querySelector('[data-choice]').focus();},450);}}));
