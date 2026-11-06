@@ -22,12 +22,13 @@ for(const offer of offers){
  }
 }
 const home='revamp/chrome/home.html',doc=parse(readFileSync(home,'utf8')),nodes=all(doc);
-for(const tier of ['community','store']){
+for(const tier of ['course','community','store']){
  const price=nodes.find(n=>attr(n,'data-tier-price')===tier);
  let card=price;while(card&&card.tagName!=='article')card=card.parentNode;
  if(!card)throw Error('Missing home card '+tier);
  const parts=all(card),o=offers.find(o=>o.tier===tier);
  replace(parts.find(n=>n.tagName==='h3'),esc(o.name));
+ const label=parts.find(n=>cls(n,'esa-offer-label'));if(label)replace(label,esc(o.label));
  replace(parts.find(n=>cls(n,'esa-offer-description')),esc(o.description));
  replace(parts.find(n=>cls(n,'esa-price-note')),esc(o.period));
  replace(parts.find(n=>cls(n,'esa-checklist')),o.points.map(p=>`<li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>${esc(p)}</li>`).join(''));

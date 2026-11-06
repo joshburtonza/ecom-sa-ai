@@ -2,19 +2,19 @@
   {
     "tier": "community",
     "name": "The Unlock",
-    "label": "Stop figuring it out alone.",
-    "headline": "The Unlock — The lessons, tools and people to help you put your store to work.",
-    "description": "You want sales, not another folder of videos. Get the practical lessons, connected store tools and community to work through the next problem with you.",
+    "label": "Build with people doing the work.",
+    "headline": "The Unlock â€” The lessons, tools and people to help you put your store to work.",
+    "description": "Learn the AI-assisted process we use in our own stores, then bring your questions and numbers to the community. Josh reports R400k+ in store sales in one month. Learn the work behind that result.",
     "points": [
-      "Practical lessons on AI store setup, product pages, sales and scaling",
-      "New lesson releases and student store-review recordings",
+      "AI-assisted store setup, product pages and ads â€” the workflow behind Joshâ€™s reported R400k+ sales month",
+      "New lessons and real student store reviews: see what needs fixing and why",
       "Connected Shopify dashboard, sales analytics and performance tracking",
       "Stock and fulfilment boards to help manage orders",
       "Ad Studio for feedback on your creative",
       "Discord and WhatsApp community for questions and shared learning",
       "Member sales board with context behind the numbers"
     ],
-    "scope": "One payment for community membership. A done-for-you store and private one-to-one mentorship are not included.",
+    "scope": "One payment for community membership. A done-for-you store and private one-to-one mentorship are not included. Joshâ€™s figure is reported sales, not profit or a typical result. Individual results vary.",
     "period": "Once off. No monthly community fee.",
     "cta": "Get The Unlock",
     "href": "/checkout/community/"
@@ -22,12 +22,12 @@
   {
     "tier": "course",
     "name": "Playbook",
-    "label": "Know the next move.",
-    "headline": "Playbook — The steps. The tools. Your work to do.",
-    "description": "Learn how to set up, sell and run your store. Work through the lessons, use the prompts and put each step into practice.",
+    "label": "The course. Your pace. R849.",
+    "headline": "Playbook â€” The steps. The tools. Your work to do.",
+    "description": "Learn the AI-assisted methods we use to build and run our stores. Follow the lessons, use the prompts and turn an unfinished idea into a store you can put to work.",
     "points": [
-      "Self-paced video lessons in My Courses",
-      "Store setup, product pages and your customer journey",
+      "Self-paced course access: build alongside the video lessons",
+      "Use AI to work through store setup, product pages and your customer journey",
       "Payments, delivery and the essentials of running a store",
       "Marketing, Meta ads and understanding your sales",
       "Watch on your phone or computer; revisit lessons as you build",
@@ -40,12 +40,12 @@
   {
     "tier": "store",
     "name": "We Build It",
-    "label": "Get the machine built.",
-    "headline": "We Build It — Your store built. Three months of mentorship.",
-    "description": "You bring the brief and products. We build your Shopify store, hand it over and include three months of mentorship. Then you have a store to work on, not a setup job hanging over you.",
+    "label": "Stop getting stuck on setup.",
+    "headline": "We Build It â€” Your store built. Three months of mentorship.",
+    "description": "You bring the products and brief. We do the Shopify build using our AI-assisted workflow, then back you with three months of mentorship. Spend your time learning the business instead of fighting the setup.",
     "points": [
-      "Shopify theme, pages and clear store navigation",
-      "Products loaded with pricing and written descriptions",
+      "A Shopify storefront with clear pages, navigation and a mobile shopping journey",
+      "Your products loaded with pricing and descriptions that explain the offer",
       "Payments, shipping and checkout configuration",
       "A shopping experience designed for mobile",
       "3 months of mentorship and member dashboard access",
@@ -58,13 +58,13 @@
   {
     "tier": "store-5000",
     "name": "We Build It and More",
-    "label": "Built. Then backed for 30 days.",
-    "headline": "We Build It and More — The build, plus help running it.",
-    "description": "Get your Shopify store built, 30 days of management and one month of mentorship. Help beyond the handover, with a clear scope from the start.",
+    "label": "The build is only the beginning.",
+    "headline": "We Build It and More â€” The build, plus help running it.",
+    "description": "Get the store built and help running it for the first 30 days. Our AI-assisted build process, a month of management and a month of mentorship give you support beyond launch.",
     "points": [
       "Your Shopify store built from your brand and product brief",
       "Store ownership stays in your Shopify account",
-      "30 days of store management",
+      "30 days of management so support does not stop at handover",
       "1 month of mentorship and full member dashboard access",
       "Handover and clear next steps after the build"
     ],
@@ -75,9 +75,9 @@
   {
     "tier": "launch",
     "name": "Full Make Over",
-    "label": "Research. Build. Run.",
-    "headline": "Full Make Over — A complete build with three months behind it.",
-    "description": "Product research, a Shopify store build and three months of management and mentorship. For when you need the work done and help getting to grips with the business.",
+    "label": "From product direction to running the store.",
+    "headline": "Full Make Over â€” A complete build with three months behind it.",
+    "description": "Get product research, the Shopify build and three months of management and mentorship in one package. We bring our AI-assisted workflow; you stay involved in the decisions and own the business.",
     "points": [
       "Product research to help you decide what to sell",
       "Your Shopify store built and handed over",
@@ -93,13 +93,13 @@
   {
     "tier": "store-review",
     "name": "Reality Check",
-    "label": "Find what needs fixing.",
-    "headline": "Reality Check — An honest look at your store.",
-    "description": "Get Josh to review your store, point out what needs attention and give you clear next steps. Direct WhatsApp contact for your review. No sugar-coating.",
+    "label": "Stop guessing what is wrong.",
+    "headline": "Reality Check â€” An honest look at your store.",
+    "description": "Already have a store? Get Joshâ€™s eyes on it. One direct review, the issues that need attention and practical next steps â€” with WhatsApp contact for your review.",
     "points": [
       "One review of your existing store",
       "Feedback on what needs attention",
-      "Clear next steps to improve your store",
+      "Prioritised next steps so you know what to work on first",
       "Direct WhatsApp contact with Josh for your review"
     ],
     "scope": "One store review. Store changes, ongoing mentorship and community membership are separate.",
@@ -109,9 +109,9 @@
   {
     "tier": "store-management",
     "name": "We Run It",
-    "label": "Keep the machine running.",
-    "headline": "We Run It — Your store. Our help running it.",
-    "description": "Work and family already take your time. Agree the monthly priorities with us and get help managing your store. Start with a WhatsApp conversation about what needs doing.",
+    "label": "A store still needs someone running it.",
+    "headline": "We Run It â€” Your store. Our help running it.",
+    "description": "Work and family do not pause because you launched a store. Agree the priorities with us and get ongoing help with the work, while keeping ownership and visibility.",
     "points": [
       "Ongoing store management, billed monthly",
       "Agree the priorities and responsibilities for your store",
