@@ -208,6 +208,26 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
+    // Retired marketing pages must not expose the old black-and-green design.
+    // Preserve campaign, referral and discount parameters on existing shared links.
+    if (['GET', 'HEAD'].includes(request.method)) {
+      const retiredMarketing: Record<string, string> = {
+        '/community': '/checkout/community/',
+        '/membership': '/checkout/community/',
+        '/esa/community.txt': '/checkout/community/',
+        '/esa/community-landing.htm': '/checkout/community/',
+        '/esa/affordable/community.html': '/checkout/community/',
+        '/store-build': '/buy/store/',
+        '/esa/growth/store-build.html': '/buy/store/',
+      };
+      const destination = retiredMarketing[url.pathname.replace(/\/$/, '')];
+      if (destination) return Response.redirect(new URL(destination + url.search, 'https://ecomsa.store').href, 302);
+      // Older marketing links on the mirror use the same current storefront.
+      if (url.hostname === 'joinecomsa.co.za' && /^\/(?:buy(?:\/|$)|done-for-you\/?$)/.test(url.pathname)) {
+        return Response.redirect(new URL(url.pathname + url.search, 'https://ecomsa.store').href, 302);
+      }
+    }
+
     // Retired standalone mentorship links now lead to the single community offer.
     if (['GET','HEAD'].includes(request.method) && /^\/(?:buy|checkout)\/mentorship(?:-[123])?\/?$/.test(url.pathname)) {
       return Response.redirect(new URL('/checkout/community/' + url.search, url.origin).href, 302);
