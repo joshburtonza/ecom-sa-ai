@@ -2,7 +2,7 @@
 
 Live entry: https://ecomsa.store/start/
 
-Four SPA steps use `?step=1` through `?step=4`. The homepage, generic offer popup,
+Three SPA steps use `?step=1` through `?step=3`. Legacy step 4 links normalize to step 3. The final step combines selected reasons and offer; inclusions are expandable. The homepage, generic offer popup,
 ads destinations, checkout pixel and other brands are not modified. Point new
 intentional traffic at `/start/`; existing traffic is not automatically redirected.
 
