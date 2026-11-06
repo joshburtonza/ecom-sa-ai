@@ -2,7 +2,7 @@
 const MEMBERS_BUY_URL = 'https://members.joinecomsa.co.za/api/buy';
 const rand = cents => 'R' + (cents / 100).toLocaleString('en-ZA', {minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2}).replace(/\s/g, ',');
 const escapeCopy = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DISPLAY_PRICES = {"community":300000,"store":350000,"store-express":450000,"complete":600000,"complete-express":700000,"store-5000":750000,"launch":1500000,"store-management":189900,"mastermind":39900,"store-review":30000,"ads":100000,"course":84900,"mentorship":104900,"mentorship-1":104900,"mentorship-2":189900,"mentorship-3":249900};
+const DISPLAY_PRICES = {"community":300000,"store":875000,"store-express":975000,"complete":600000,"complete-express":700000,"store-5000":1875000,"launch":1500000,"store-management":189900,"mastermind":39900,"store-review":30000,"ads":100000,"course":84900,"mentorship":104900,"mentorship-1":104900,"mentorship-2":189900,"mentorship-3":249900};
 const priceSpan = tier => `<span data-tier-price="${tier}">${rand(DISPLAY_PRICES[tier])}</span>`;
 const priceRise = () => '';
 
@@ -105,6 +105,23 @@ async function setupMemberCheckout() {
   const providerNote = form.querySelector('[data-provider-note]');
   const query = new URLSearchParams(location.search);
   if (query.has('code')) code.value = query.get('code').slice(0,40);
+  const funnelMode = query.get('funnel') === 'esa_identity_v1';
+  let funnelSummary;
+  if(funnelMode){
+    document.documentElement.classList.add('esa-combined-checkout');
+    const names={community:'The Unlock',store:'We Build It','store-5000':'We Build It and More'};
+    funnelSummary=document.createElement('section');funnelSummary.className='funnel-checkout-summary';
+    funnelSummary.innerHTML='<p class="eyebrow">YOUR OFFER · CHECKOUT</p><h1></h1><p class="funnel-quote">Confirming your offer…</p><p class="funnel-saving"></p><p class="funnel-included"></p><a class="funnel-payment-switch"></a>';
+    funnelSummary.querySelector('h1').textContent=names[baseTier]||'Your ESA package';
+    funnelSummary.querySelector('.funnel-included').textContent=baseTier==='store'?'Your Shopify store built + 3 months of mentorship.':baseTier==='community'?'Lessons, store tools, Discord and WhatsApp community.':'Store build + 30 days management + 1 month mentorship.';
+    const switchLink=funnelSummary.querySelector('a'),switchURL=new URL(location.href),later=query.get('payment')==='pay-later';
+    if(later){switchURL.searchParams.delete('payment');switchURL.searchParams.set('code',baseTier==='community'?'YOURNEXT40':'BUILDFOR60');switchLink.textContent='Pay in full with my discount →';}
+    else{switchURL.searchParams.delete('code');switchURL.searchParams.set('payment','pay-later');switchLink.textContent='Prefer Pay Later? View the full-price option →';}
+    switchLink.href=switchURL.href;
+    form.prepend(funnelSummary);
+    const inclusions=document.querySelector('.checkout-inclusions');if(inclusions){inclusions.open=false;form.append(inclusions);}
+  }
+
   const cancellation = query.get('cancelled') === '1' ? 'Payment cancelled. You have not completed this purchase. ' : query.get('failed') === '1' ? 'Payment did not complete. Please try again. ' : '';
   const selectedTier = () => baseTier + (express?.checked ? '-express' : '');
   let quote = null, pricedCode = '', pricedTier = '', busy = false, request = 0;
@@ -131,6 +148,11 @@ async function setupMemberCheckout() {
       listAmount = next.listAmount;
       total.textContent = rand(next.amount);
       total.dataset.priceState = 'ready';
+      if(funnelSummary){
+        funnelSummary.querySelector('.funnel-quote').textContent=rand(next.amount)+' once off';
+        funnelSummary.querySelector('.funnel-saving').textContent=next.discount?(next.discount.label||next.discount.code)+' · '+rand(next.listAmount-next.amount)+' saved · Full price '+rand(next.listAmount)+' · Code '+next.discount.code+' applied':query.get('payment')==='pay-later'?'Full price. Pay Later subject to approval; the pay-in-full discount does not apply.':'Full price. No discount applied.';
+      }
+
       discountStatus.textContent = next.discount ? `${next.discount.label || next.discount.code}: ${rand(next.listAmount - next.amount)} saved.` : requestedCode ? 'No discount was applied.' : '';
       pay.textContent = 'Continue to Stitch';
       if (providerNote) providerNote.textContent = 'Payment opens securely on Stitch. Your confirmation and access details follow after verified payment.';
