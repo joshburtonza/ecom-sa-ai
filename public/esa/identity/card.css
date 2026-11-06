@@ -23,3 +23,26 @@ html{scroll-padding-top:12px}body{overflow-x:clip}header{padding:12px 4px}header
 @media(max-width:700px){.step-2 .actions{position:fixed;left:10px;right:10px;bottom:0;margin:0;padding:10px 14px max(6px,env(safe-area-inset-bottom));border-radius:16px 16px 0 0;box-shadow:0 -6px 24px #183f2d12;z-index:10}.step-2 .funnel-body{padding-bottom:145px}}
 
 .identity-embedded body{background:#f9fbf9;margin:0;padding:0}.identity-embedded header,.identity-embedded footer{display:none}.identity-embedded main{margin:0;max-width:none;width:100%;border-radius:0;min-height:100dvh;box-shadow:none}.identity-embedded .funnel-body{max-height:100dvh}@media(max-width:700px){.identity-embedded .funnel-body{max-height:none}}
+
+.identity-icon{display:none}.card-action svg{display:block;width:20px;height:20px}
+@media(max-width:700px){
+.identity-embedded body,.identity-embedded main{background:#fcfdfb}
+.identity-embedded .funnel-body{padding:18px 22px 22px}
+.identity-embedded .step-line>span{font-size:0}.identity-embedded .step-line>span b{font-size:11px;margin:0;letter-spacing:1px;color:#7a8e81}
+.identity-embedded .step-line ol span{height:23px;width:23px;font-size:10px}
+.identity-embedded .step-1 .intro{text-align:left;margin:26px 0 24px}
+.identity-embedded .step-1 .intro .eyebrow{font-size:9px;letter-spacing:1.5px;margin-bottom:12px;color:#178055}
+.identity-embedded .step-1 .intro h1{font-size:35px;line-height:1.08;letter-spacing:-1.4px;text-align:left;max-width:330px;margin:0}
+.identity-embedded .step-1 .intro>p:last-child{text-align:left;font-size:14px;line-height:1.6;color:#728278;margin-top:14px}
+.identity-embedded .identities{gap:12px}
+.identity-embedded .step-1 .identity{min-height:108px;padding:22px 36px 20px 76px;border:1px solid #dce5de;border-radius:18px;background:linear-gradient(115deg,#fff 45%,#f0f5f0);box-shadow:0 4px 14px #143f2510;text-align:left;box-sizing:border-box}
+.identity-embedded .step-1 .identity h2{font-size:21px;letter-spacing:-.6px;margin:0;line-height:1.2}
+.identity-embedded .step-1 .identity p{font-size:12px;line-height:1.5;margin-top:7px;padding:0;color:#6b7e71}
+.identity-embedded .identity-icon{display:grid;place-items:center;position:absolute;left:17px;top:23px;width:43px;height:43px;background:#e5f0e7;color:#267248;border-radius:13px}.identity-icon svg{width:24px;height:24px}
+.identity-embedded .step-1 .card-action{right:14px;top:25px;color:#52846a}
+.identity-embedded .step-1 .centered{font-size:11px;color:#87968c;margin:18px 0 2px}
+.identity-embedded .funnel-art{margin:0 22px 20px;padding:0 14px;border-radius:13px;background:#eef4ee}
+.identity-embedded .mobile-proof-toggle{min-height:44px;font-size:12px}.identity-embedded .mobile-proof-toggle span{font-size:11px}
+.identity-embedded main{min-height:0}.identity-embedded .step-2 .funnel-body{padding-bottom:150px}
+}
+@media(max-width:360px){.identity-embedded .funnel-body{padding-left:16px;padding-right:16px}.identity-embedded .step-1 .intro h1{font-size:31px}.identity-embedded .step-1 .identity{padding-left:68px}.identity-embedded .step-1 .identity h2{font-size:20px}.identity-embedded .identity-icon{left:14px;width:40px;height:40px}}

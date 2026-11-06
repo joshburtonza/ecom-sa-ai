@@ -5,7 +5,7 @@
  function open(){if(dialog.open||document.querySelector('dialog[open]'))return;
   const frame=dialog.querySelector('[data-identity-frame]');
   if(!frame.getAttribute('src')){const u=new URL('/esa/identity/',location.origin);u.search=location.search;u.searchParams.set('embed','1');u.searchParams.set('step','1');frame.src=u.href;}
-  previousFocus=document.activeElement;dialog.showModal();document.documentElement.classList.add('esa-offer-is-open');try{sessionStorage.setItem(key,'1')}catch{}
+  previousFocus=document.activeElement;dialog.showModal();dialog.focus({preventScroll:true});document.documentElement.classList.add('esa-offer-is-open');try{sessionStorage.setItem(key,'1')}catch{}
  }
  const close=()=>dialog.close();
  document.querySelectorAll('[data-esa-offer-open]').forEach(b=>b.addEventListener('click',open));
