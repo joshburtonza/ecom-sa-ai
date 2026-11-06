@@ -37,6 +37,6 @@ for(const tier of ['course','community','store']){
 writeFileSync(home,serialize(doc).replaceAll('Business in a Box: R10,000','Business in a Box: R15,000'));
 for(const tier of ['mentorship','mentorship-1','mentorship-2','mentorship-3']){
  const file=`public/buy/${tier}/index.html`;
- writeFileSync(file,'<!doctype html><html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/checkout/community/"><link rel="canonical" href="https://ecomsa.store/checkout/community/"><title>Community access | Ecom SA</title></head><body><p>This package has been replaced by <a href="/checkout/community/">Community access — R2,500 once off</a>.</p></body></html>');
+ writeFileSync(file,'<!doctype html><html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/checkout/community/"><link rel="canonical" href="https://ecomsa.store/checkout/community/"><title>Community access | Ecom SA</title></head><body><p>This package has been replaced by <a href="/checkout/community/">Community access — R3,000 once off</a>.</p></body></html>');
 }
 console.log('Updated package benefits, homepage cards and retired mentorship pages.');

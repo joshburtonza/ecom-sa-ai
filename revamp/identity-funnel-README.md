@@ -21,9 +21,9 @@ intentional traffic at `/start/`; existing traffic is not automatically redirect
 
 ## Checkout and tracking
 
-Family and Career: We Build It, regular R3,500; YOURNEXT30 makes it R2,450.
-Freedom: The Unlock, regular R2,500; YOURNEXT30 makes it R1,750.
-The 30% code is restricted to store and community. Pay-in-full links carry the code;
+Family and Career: We Build It, regular R3,500; no funnel discount.
+Freedom: The Unlock, regular R3,000; YOURNEXT40 makes it R1,800.
+The 40% code is restricted to community. Pay-in-full links carry the code;
 Pay Later links omit it and display regular pricing. Stitch excludes BNPL on discounted links.
 Both links clear the old popup claim flag. UTMs, creator/ref and click IDs are preserved.
 Offer mapping and tailored build bridges live in public/esa/identity/offers.js.

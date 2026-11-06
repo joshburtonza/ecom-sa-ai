@@ -15,7 +15,7 @@ for(const file of files('public')){
  if(['public/esa/community-landing.htm','public/community/index.html','public/esa/community.txt','public/esa/affordable/community.html'].includes(file)){const h=walk(doc).find(n=>n.tagName==='h1');if(h)replace(h,'The Unlock');const title=walk(doc).find(n=>n.tagName==='title');if(title)replace(title,'The Unlock | Ecom SA');}
  if(file==='public/esa/chrome/home.txt'){
   const nodes=walk(doc),strip=nodes.find(n=>has(n,'esa-value-strip'));
-  if(strip)replace(strip,'<div class="esa-wrap"><a href="/checkout/community/">The Unlock · R2,500</a><a href="/buy/store/">We Build It · R3,500</a><a href="/buy/store-review/">Reality Check · R300</a></div><p style="text-align:center;padding:12px 20px;margin:0"><a href="/buy/">We Build It and More R7,500 · Full Make Over R15,000 →</a></p>');
+  if(strip)replace(strip,'<div class="esa-wrap"><a href="/checkout/community/">The Unlock · R3,000</a><a href="/buy/store/">We Build It · R3,500</a><a href="/buy/store-review/">Reality Check · R300</a></div><p style="text-align:center;padding:12px 20px;margin:0"><a href="/buy/">We Build It and More R7,500 · Full Make Over R15,000 →</a></p>');
   const premium=nodes.find(n=>has(n,'esa-premium-route'));if(premium)replace(premium,'<p>We Build It and More <strong>R7,500</strong> · Full Make Over <strong>R15,000</strong></p><a class="esa-text-link" href="/buy/">Compare the packages →</a>');
  }
  writeFileSync(file,serialize(doc));

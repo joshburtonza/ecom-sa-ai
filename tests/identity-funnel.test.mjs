@@ -5,10 +5,10 @@ import {offerFor,offerCheckoutURL,bridgeFor} from '../public/esa/identity/offers
 test('identity selects the right package and discounted checkout; Pay Later stays full price',()=>{
  for(const identity of ['family','career','freedom']){
  const o=offerFor(identity);assert.equal(o.tier,identity==='freedom'?'community':'store');
- assert.equal(o.discounted,o.price*0.7);
+ assert.equal(o.discounted,identity==='freedom'?1800:3500);
  const q=`identity=${identity}&tiles=${identity}-1,${identity}-2,${identity}-3&code=NEXTMOVE60&utm_source=test`;
  const full=offerCheckoutURL(identity,q),later=offerCheckoutURL(identity,q,true);
- assert.equal(full.searchParams.get('code'),'YOURNEXT30');assert.equal(later.searchParams.has('code'),false);
+ assert.equal(full.searchParams.get('code'),identity==='freedom'?'YOURNEXT40':null);assert.equal(later.searchParams.has('code'),false);
  assert.equal(later.searchParams.get('payment'),'pay-later');assert.equal(full.searchParams.get('utm_source'),'test');
  for(const tile of identities[identity].tiles)assert.ok(bridgeFor(identity,tile));
  }
