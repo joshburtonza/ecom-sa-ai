@@ -29,7 +29,7 @@ popup claim is not automatically applied to this full-price journey. The old pop
 implementation and all other journeys remain unchanged.
 
 Each step emits `PageView` if `fbq` is already initialised. Custom events:
-`IdentityPick`, `IdentityTilesSelected`, `IdentityAffirmed`, `IdentityOfferView`,
+`IdentityPick`, `IdentityTilesSelected`, `IdentityReviewed`, `IdentityOfferView`,
 `IdentityCheckoutClick`. No new Meta pixel initialisation is performed.
 Events also dispatch `esa:identity` CustomEvents, with `event`, `funnel`, `step`,
 `identity`, `tile_ids` (and checkout value/currency). No names/contact details collected.
@@ -41,5 +41,8 @@ Open http://127.0.0.1:8797/esa/identity/ (same SPA; production entry is `/start/
 Checkout links intentionally point to production; do not submit payment during QA.
 Run `node --test tests/identity-funnel.test.mjs` and the normal Sites build helper.
 
-QA: all identities, exact-three cap, deselection, affirmation gate, back/refresh,
+QA: all identities, exact-three cap, deselection, review continuation, back/refresh,
 invalid state, keyboard focus, 390px mobile layout and checkout parameters.
+
+## Review update
+User removed the affirmation checkboxes. Step 3 now reviews the three statements with an immediately enabled continue button. Legacy affirmed state is accepted but never required. The enclosing card matches the existing popup styling.
