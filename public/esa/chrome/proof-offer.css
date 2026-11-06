@@ -3,3 +3,5 @@
 .esa-offer-dialog,.esa-offer-tab{font-family:"ESA Manrope",Arial,sans-serif}.esa-offer-dialog h2,.esa-offer-dialog h3,.esa-offer-art>p{font-family:"ESA Display","ESA Manrope",Arial,sans-serif}.esa-offer-tab{font-size:13px;font-weight:700}
 
 .esa-card-win{padding:16px;border-left:3px solid #208359;background:#ecf5ef;border-radius:0 12px 12px 0;font-size:12px;color:#28543e;margin:20px 0 0}.esa-card-win strong,.esa-card-win small{display:block;margin-top:5px}.esa-card-win small{font-size:10px;line-height:1.6}
+
+.esa-offer-bnpl{display:block;text-align:center;margin:16px 0;color:#225640;font-size:13px}.esa-pay-choice{font-size:12px;line-height:1.7;background:#edf5ef;padding:14px;border-radius:12px}.esa-pay-choice a{display:block;color:#155f42;font-weight:700}
