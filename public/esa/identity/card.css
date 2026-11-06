@@ -6,3 +6,5 @@ header{max-width:1000px;background:transparent;border:0;box-shadow:none;margin:0
 /* Larger statement text; keep the nine-card grid and room for swap controls. */
 .tile-pick{font-size:16px;line-height:1.5;min-height:164px}
 @media(max-width:700px){.tile-pick{font-size:14px;line-height:1.5;min-height:202px}}
+
+.offer-saving{color:#12643e;font-size:14px;font-weight:750;line-height:1.5;margin-top:16px}.discount-note{font-size:12px;line-height:1.6;padding:12px;background:#e8f2eb;border-radius:10px}.checkout-area .primary{white-space:normal;text-align:center}

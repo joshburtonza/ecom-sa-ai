@@ -21,12 +21,12 @@ intentional traffic at `/start/`; existing traffic is not automatically redirect
 
 ## Checkout and tracking
 
-Only offer: The Unlock, R2,500 once-off, `/checkout/community/`.
-Checkout query carries `identity`, `tiles`, JSON `tile_text`, `funnel=esa_identity_v1`.
-Existing UTMs, ref, creator and click IDs are preserved. No discount code is carried.
-The checkout click clears the old `esa-offer-claimed` session flag so a previous
-popup claim is not automatically applied to this full-price journey. The old popup
-implementation and all other journeys remain unchanged.
+Family and Career: We Build It, regular R3,500; YOURNEXT30 makes it R2,450.
+Freedom: The Unlock, regular R2,500; YOURNEXT30 makes it R1,750.
+The 30% code is restricted to store and community. Pay-in-full links carry the code;
+Pay Later links omit it and display regular pricing. Stitch excludes BNPL on discounted links.
+Both links clear the old popup claim flag. UTMs, creator/ref and click IDs are preserved.
+Offer mapping and tailored build bridges live in public/esa/identity/offers.js.
 
 Each step emits `PageView` if `fbq` is already initialised. Custom events:
 `IdentityPick`, `IdentityTilesSelected`, `IdentityReviewed`, `IdentityOfferView`,
