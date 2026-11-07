@@ -13,6 +13,7 @@
  dialog.addEventListener('close',()=>{document.documentElement.classList.remove('esa-offer-is-open');previousFocus?.focus()});
  dialog.addEventListener('click',e=>{if(e.target===dialog)close()});
  window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===dialog.querySelector('iframe').contentWindow&&e.data==='esa:identity:close')close()});
- function arrival(){if(!seen()&&document.visibilityState==='visible')open()}
+ let arrivalTimer;
+ function arrival(){clearTimeout(arrivalTimer);if(!seen()&&document.visibilityState==='visible')arrivalTimer=setTimeout(()=>{if(!seen()&&document.visibilityState==='visible')open()},5000)}
  arrival();document.addEventListener('visibilitychange',arrival);
 })();
