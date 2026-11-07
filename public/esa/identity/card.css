@@ -196,3 +196,10 @@ main.step-3 .funnel-body{padding:32px 24px;background:transparent;width:100%;max
 .identity-embedded .step-1 .identity{min-height:74px;padding-top:12px;padding-bottom:12px}
 @media(max-height:500px){.intro-discount .discount-number{font-size:40px}.intro .intro-discount{padding:4px 12px}.identity-embedded .step-1 .intro{margin:8px 0 10px}.identity-embedded .step-1 .identity{min-height:70px}}
 @media(forced-colors:active){.intro-discount .discount-number{-webkit-text-fill-color:CanvasText;background:none;color:CanvasText}}
+
+/* Keep the gradient glyphs and the trailing offer label clear of the badge edges. */
+.intro .intro-discount{display:inline-flex;width:max-content;max-width:100%;min-width:250px;box-sizing:border-box;justify-content:center;gap:12px;padding:5px 18px;overflow:visible;vertical-align:middle}
+.intro-discount>span,.intro-discount>strong{flex:0 0 auto}
+.intro-discount .discount-number{line-height:1.2;padding:2px 3px;letter-spacing:-1.5px}
+.intro-discount .discount-suffix{padding-right:3px;font-size:14px}
+@media(max-width:360px){.intro .intro-discount{min-width:230px;padding-left:14px;padding-right:14px;gap:9px}}
