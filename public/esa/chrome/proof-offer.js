@@ -12,7 +12,7 @@
  dialog.querySelectorAll('[data-offer-dismiss],.esa-offer-close').forEach(b=>b.addEventListener('click',close));
  dialog.addEventListener('close',()=>{document.documentElement.classList.remove('esa-offer-is-open');previousFocus?.focus()});
  dialog.addEventListener('click',e=>{if(e.target===dialog)close()});
- window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===dialog.querySelector('iframe').contentWindow&&e.data==='esa:identity:close')close()});
+ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==dialog.querySelector('iframe').contentWindow)return;if(e.data==='esa:identity:close')close();if(e.data?.type==='esa:identity:step'&&[1,2,3].includes(e.data.step))dialog.dataset.step=String(e.data.step)});
  let arrivalTimer;
  function arrival(){clearTimeout(arrivalTimer);if(!seen()&&document.visibilityState==='visible')arrivalTimer=setTimeout(()=>{if(!seen()&&document.visibilityState==='visible')open()},5000)}
  arrival();document.addEventListener('visibilitychange',arrival);

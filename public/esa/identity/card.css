@@ -127,3 +127,53 @@ main.step-3 .funnel-body{padding:32px 24px;background:transparent;width:100%;max
 @media(max-height:650px) and (max-width:700px){.reward-check{display:none}.reward-percent{font-size:68px;margin:12px 0}.reward-screen h1{font-size:24px}.reward-code{margin:10px 0}.reward-later{margin-top:12px}.identity-embedded main.step-3 .funnel-body{padding:18px}}
 
 .reward-bnpl{border-top:1px solid #ffffff30;margin-top:18px;padding-top:16px}.reward-bnpl>strong{display:block;font-size:17px;line-height:1.3;color:#fff}.reward-bnpl>p{font-size:12px;color:#e0eee5;line-height:1.5;margin:8px 0}.reward-bnpl .reward-later{margin:10px 0;font-weight:700}
+
+/* Embedded companion: one coherent layout across phone and desktop. */
+.identity-embedded body{margin:0;background:#fcfdfb}
+.identity-embedded main{display:block;width:100%;min-height:0;margin:0;padding:0;border-radius:0;background:#fcfdfb;box-shadow:none}
+.identity-embedded .funnel-art{display:none}
+.identity-embedded main .funnel-body{width:100%;padding:16px 20px;max-height:none;overflow:visible;box-sizing:border-box}
+.identity-embedded .step-line{font-size:10px;min-height:23px}
+.identity-embedded .step-line>span{font-size:0}.identity-embedded .step-line>span b{font-size:10px;letter-spacing:1px;margin:0;color:#72867a}
+.identity-embedded .step-line ol{gap:5px}.identity-embedded .step-line ol span{width:22px;height:22px;font-size:10px}
+.identity-embedded .intro,.identity-embedded .step-1 .intro,.identity-embedded .step-2 .intro{margin:14px 0;text-align:left}
+.identity-embedded .intro .eyebrow{display:none!important}
+.identity-embedded .intro h1,.identity-embedded .step-1 .intro h1,.identity-embedded .step-2 .intro h1{font-size:29px;line-height:1.08;letter-spacing:-1px;text-align:left;margin:0;max-width:none}
+.identity-embedded .intro h1 br{display:none}
+.identity-embedded .step-1 .intro>p:last-child{margin:8px 0 0;font-size:14px;line-height:1.4;color:#176b50;font-weight:700;text-align:left}
+.identity-embedded .step-2 .intro>p:last-child{display:none}
+.identity-embedded .identities{gap:9px}
+.identity-embedded .step-1 .identity{min-height:79px;padding:14px 30px 14px 62px;border:1px solid #dce6df;border-radius:15px;background:linear-gradient(120deg,#fff,#f0f6f2);box-shadow:none}
+.identity-embedded .step-1 .identity h2{font-size:19px;line-height:1.2;letter-spacing:-.5px;margin:0}
+.identity-embedded .step-1 .identity p{font-size:12px;line-height:1.4;margin:5px 0 0;padding:0}
+.identity-embedded .identity-icon{display:grid;place-items:center;position:absolute;left:14px;top:19px;width:34px;height:34px;border-radius:10px;color:#217253;background:#e6f0e9}
+.identity-embedded .identity-icon svg{width:20px;height:20px}
+.identity-embedded .step-1 .card-action{top:23px;right:12px;color:#507e68}.identity-embedded .card-action svg{width:17px;height:17px}
+.identity-embedded .step-1 .centered{display:block;margin:12px 0 0;font-size:10px;color:#6d8074}
+.identity-embedded .step-2 .selection-bar{margin:8px 0;font-size:11px;min-height:25px}
+.identity-embedded .step-2 .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.identity-embedded .step-2 .tile{border-radius:12px;min-width:0;background:#f0f5f1}
+.identity-embedded .step-2 .tile-pick{height:100%;min-height:92px;padding:9px 8px;gap:5px;justify-content:flex-start;font-size:12px;line-height:1.3;text-align:left}
+.identity-embedded .step-2 .tile-number{font-size:9px;line-height:1}
+.identity-embedded .step-2 .tile.selected{background:#176b50;color:#fff;border-color:#176b50}
+.identity-embedded .step-2 .not-me{display:none}
+.identity-embedded .step-2 .actions{position:static;inset:auto;background:transparent;backdrop-filter:none;box-shadow:none;border:0;border-radius:0;padding:0;margin:12px 0 0;gap:2px}
+.identity-embedded .step-2 .actions>.primary{width:100%;max-width:none;min-height:44px;padding:11px 16px;font-size:13px;box-sizing:border-box}
+.identity-embedded .step-2 .actions .quiet{display:none}
+.identity-embedded .step-2 .actions .text-button{min-height:30px;padding:4px;font-size:11px;margin:0}
+.identity-embedded main.step-3{background:radial-gradient(ellipse at 0 100%,#428965,transparent 70%),linear-gradient(130deg,#123c2e,#1d7152)}
+.identity-embedded main.step-3 .funnel-body{padding:20px}
+.identity-embedded .reward-kicker{font-size:9px;margin:0 0 12px}.identity-embedded .reward-check,.identity-embedded .reward-intro{display:none}
+.identity-embedded .reward-screen h1{font-size:26px;line-height:1.08;margin:0}
+.identity-embedded .reward-percent{font-size:72px;line-height:.9;letter-spacing:-3px;margin:14px 0 10px}.identity-embedded .reward-percent span{display:inline;font-size:24px;letter-spacing:0;margin-left:7px}
+.identity-embedded .reward-package{font-size:18px;margin:8px 0 4px}
+.identity-embedded .reward-price{margin:4px 0}.identity-embedded .reward-price strong{font-size:25px}.identity-embedded .reward-price>span{font-size:10px;margin-top:2px}
+.identity-embedded .reward-code{font-size:11px;line-height:1.4;margin:10px 0}
+.identity-embedded .reward-screen .reward-cta{min-height:44px;padding:12px;font-size:13px;border-radius:12px}
+.identity-embedded .reward-bnpl{margin-top:12px;padding-top:10px}.identity-embedded .reward-bnpl>strong{font-size:14px}.identity-embedded .reward-bnpl>p{display:none}.identity-embedded .reward-bnpl .reward-later{font-size:12px;margin:7px 0;min-height:28px;align-content:center}
+.identity-embedded .reward-fine{font-size:10px;line-height:1.4;margin:6px 0}
+.identity-embedded .reward-screen .text-button{min-height:28px;margin:0;padding:4px;font-size:10px}
+@media(max-height:500px){.identity-embedded main .funnel-body{padding:10px 14px}.identity-embedded .step-2 .intro{margin:9px 0}.identity-embedded .step-2 .intro h1{font-size:24px}.identity-embedded .step-2 .tile-pick{min-height:78px;font-size:11.5px;padding:7px;gap:4px}.identity-embedded .step-2 .actions{margin-top:8px}.identity-embedded main.step-3 .funnel-body{padding:14px}.identity-embedded .reward-percent{font-size:60px;margin:10px 0}.identity-embedded .reward-screen h1{font-size:23px}.identity-embedded .reward-kicker{margin-bottom:8px}}
+
+.identity-embedded main.step-1 .funnel-body,.identity-embedded main.step-2 .funnel-body{padding:16px 20px}
+@media(max-height:500px){.identity-embedded main.step-1 .funnel-body,.identity-embedded main.step-2 .funnel-body{padding:10px 14px}}
