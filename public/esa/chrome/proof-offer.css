@@ -32,3 +32,7 @@
 .esa-identity-modal[open]{animation:esa-panel-enter .2s ease-out;transition:height .2s ease}
 @keyframes esa-panel-enter{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.esa-identity-modal[open]{animation:none;transition:none}}
+
+/* Roomier desktop presentation; phone sizing follows the usable viewport. */
+@media(min-width:900px){.esa-identity-modal[open]{width:640px;max-width:calc(100vw - 64px);height:min(650px,calc(100dvh - 96px));max-height:calc(100dvh - 96px);border-radius:26px}.esa-identity-modal[open][data-step="1"]{height:min(450px,calc(100dvh - 96px))}.esa-identity-toolbar{padding:10px 22px}}
+@media(max-width:420px){.esa-identity-modal[open][data-step="1"]{height:min(520px,calc(100dvh - 112px))}.esa-identity-modal[open]{max-height:calc(100dvh - 112px);height:min(610px,calc(100dvh - 112px));width:calc(100vw - 24px)}}
