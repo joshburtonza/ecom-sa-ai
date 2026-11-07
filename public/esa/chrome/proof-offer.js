@@ -1,19 +1,21 @@
 (() => {
  const dialog=document.querySelector('.esa-identity-modal');if(!dialog)return;
- const key='esa-identity-welcome-seen';let previousFocus;
- const seen=()=>{try{return sessionStorage.getItem(key)}catch{return null}};
- function open(){if(dialog.open||document.querySelector('dialog[open]'))return;
-  const frame=dialog.querySelector('[data-identity-frame]');
-  if(!frame.getAttribute('src')){const u=new URL('/esa/identity/',location.origin);u.search=location.search;u.searchParams.set('embed','1');u.searchParams.set('step','1');frame.src=u.href;}
-  previousFocus=document.activeElement;dialog.showModal();dialog.focus({preventScroll:true});document.documentElement.classList.add('esa-offer-is-open');try{sessionStorage.setItem(key,'1')}catch{}
- }
+ const frame=dialog.querySelector('[data-identity-frame]'),key='esa-identity-welcome-seen',dismissKey='esa-identity-dismissed-at';
+ let previousFocus,arrivalTimer;
+ const read=(store,k)=>{try{return store.getItem(k)}catch{return null}};
+ const put=(store,k,v)=>{try{store.setItem(k,v)}catch{}};
+ const seen=()=>read(sessionStorage,key)||Date.now()-Number(read(localStorage,dismissKey)||0)<86400000;
+ function prepare(){if(frame.getAttribute('src'))return;const u=new URL('/esa/identity/',location.origin);u.search=location.search;u.searchParams.set('embed','1');u.searchParams.set('step',read(sessionStorage,'esa-identity-resume-step')||'1');frame.src=u.href;}
+ function open(){if(dialog.open||document.querySelector('dialog[open]'))return;clearTimeout(arrivalTimer);prepare();previousFocus=document.activeElement;dialog.showModal();dialog.focus({preventScroll:true});document.documentElement.classList.add('esa-offer-is-open');put(sessionStorage,key,'1');}
  const close=()=>dialog.close();
  document.querySelectorAll('[data-esa-offer-open]').forEach(b=>b.addEventListener('click',open));
  dialog.querySelectorAll('[data-offer-dismiss],.esa-offer-close').forEach(b=>b.addEventListener('click',close));
- dialog.addEventListener('close',()=>{document.documentElement.classList.remove('esa-offer-is-open');previousFocus?.focus()});
- dialog.addEventListener('click',e=>{if(e.target===dialog)close()});
- window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==dialog.querySelector('iframe').contentWindow)return;if(e.data==='esa:identity:close')close();if(e.data?.type==='esa:identity:step'&&[1,2,3].includes(e.data.step))dialog.dataset.step=String(e.data.step)});
- let arrivalTimer;
- function arrival(){clearTimeout(arrivalTimer);if(!seen()&&document.visibilityState==='visible')arrivalTimer=setTimeout(()=>{if(!seen()&&document.visibilityState==='visible')open()},5000)}
+ dialog.addEventListener('close',()=>{put(localStorage,dismissKey,String(Date.now()));document.documentElement.classList.remove('esa-offer-is-open');previousFocus?.focus({preventScroll:true})});
+ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});
+ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;if(e.data==='esa:identity:close')close();if(e.data?.type==='esa:identity:step'&&[1,2,3].includes(e.data.step)){dialog.dataset.step=String(e.data.step);put(sessionStorage,'esa-identity-resume-step',String(e.data.step))}});
+ function attempt(){if(seen()||document.visibilityState!=='visible')return;const busy=document.querySelector('dialog[open]')||[...document.querySelectorAll('video,audio')].some(v=>!v.paused&&!v.ended)||document.activeElement?.matches('input,textarea,select,[contenteditable="true"]');if(busy){arrivalTimer=setTimeout(attempt,2000);return}open();}
+ function arrival(){clearTimeout(arrivalTimer);if(!seen()&&document.visibilityState==='visible')arrivalTimer=setTimeout(attempt,5000)}
+ // Warm the iframe before the reveal so the first choice does not flash empty.
+ setTimeout(()=>{if(!seen()&&document.visibilityState==='visible')prepare()},1500);
  arrival();document.addEventListener('visibilitychange',arrival);
 })();

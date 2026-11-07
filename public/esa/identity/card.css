@@ -177,3 +177,12 @@ main.step-3 .funnel-body{padding:32px 24px;background:transparent;width:100%;max
 
 .identity-embedded main.step-1 .funnel-body,.identity-embedded main.step-2 .funnel-body{padding:16px 20px}
 @media(max-height:500px){.identity-embedded main.step-1 .funnel-body,.identity-embedded main.step-2 .funnel-body{padding:10px 14px}}
+
+/* Quiet feedback: selections stay in place, only new screens animate. */
+.identity-embedded .funnel-body{animation:identity-enter .18s ease-out}
+.identity-embedded .tile{transition:background-color .15s,border-color .15s,color .15s}
+.identity-embedded .tile-pick{transition:background-color .15s,color .15s}
+.identity-embedded .tile-pick:focus-visible,.identity-embedded .primary:focus-visible,.identity-embedded .identity:focus-visible{outline:2px solid #267c58;outline-offset:2px}
+.identity-embedded .step-line li span{transition:background-color .18s}
+@keyframes identity-enter{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.identity-embedded .funnel-body{animation:none}.identity-embedded .tile,.identity-embedded .tile-pick{transition:none}}
