@@ -186,3 +186,13 @@ main.step-3 .funnel-body{padding:32px 24px;background:transparent;width:100%;max
 .identity-embedded .step-line li span{transition:background-color .18s}
 @keyframes identity-enter{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.identity-embedded .funnel-body{animation:none}.identity-embedded .tile,.identity-embedded .tile-pick{transition:none}}
+
+/* Opening offer: bold emerald lettering, compact enough to keep choices visible. */
+.intro .intro-discount{display:flex;align-items:center;gap:10px;width:fit-content;padding:5px 14px 6px;border:1px solid #cce3d5;border-radius:14px;background:linear-gradient(115deg,#edf8ef,#e0f1e5 55%,#f5faf0);box-shadow:inset 0 1px 0 #fff,0 3px 12px #176b5007}
+.intro-discount .discount-prefix,.intro-discount .discount-suffix{color:#245e44;font-size:13px;font-weight:700;white-space:nowrap}
+.intro-discount .discount-number{display:block;color:#147a4c;background:linear-gradient(145deg,#0a4934 5%,#148257 45%,#58a65c 80%,#1c744b);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:Bricolage,Manrope,sans-serif;font-size:46px;font-weight:850;line-height:1.05;letter-spacing:-2px}
+.identity-embedded .step-1 .intro{margin:10px 0 12px}
+.identity-embedded .step-1 .intro>p:last-child{margin-top:8px}
+.identity-embedded .step-1 .identity{min-height:74px;padding-top:12px;padding-bottom:12px}
+@media(max-height:500px){.intro-discount .discount-number{font-size:40px}.intro .intro-discount{padding:4px 12px}.identity-embedded .step-1 .intro{margin:8px 0 10px}.identity-embedded .step-1 .identity{min-height:70px}}
+@media(forced-colors:active){.intro-discount .discount-number{-webkit-text-fill-color:CanvasText;background:none;color:CanvasText}}
