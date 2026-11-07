@@ -1,5 +1,6 @@
 import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
 import {parse,parseFragment,serialize} from 'parse5';
+import {blackFridayEnd,blackFridayOffers} from './black-friday.mjs';
 const proof=JSON.parse(readFileSync('revamp/leaderboard-proof.json','utf8'));
 const money=n=>'R'+n.toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -11,6 +12,8 @@ const proofCard=(r)=>`<article class="esa-win"><span>${esc(r.role)} · ${esc(r.n
 const board=`<section class="esa-proof-board" data-esa-marketing="proof"><p class="esa-micro">FROM INSIDE ESA</p><h2>Names. Stores. Actual sales.</h2><p>From the first orders to six figures. This is what our people are building.</p><div class="esa-win-grid">${proof.rows.filter(r=>r.role==='Student').map(proofCard).join('')}</div><details><summary>Our own stores are on the board too</summary><div class="esa-win-grid">${proof.rows.filter(r=>r.role!=='Student').map(proofCard).join('')}</div></details><p class="esa-proof-context">Dashboard snapshot checked 6 November 2026. Lifetime totals from connected stores, less recorded refunds; these are not monthly figures. Sync dates differ. Sales are not profit, and results vary. These community examples do not establish which package each person bought.</p></section>`;
 const bnpl=`<aside class="esa-split-banner" data-esa-marketing="bnpl"><div><span class="esa-micro">BUY NOW. PAY LATER.</span><h3>Start the work. Spread the cost.</h3><p>You don’t have to pay the full amount upfront when approved for Stitch Pay Later. Choose your package and see your repayment options at checkout.</p><small>Subject to approval and the options offered by Stitch. Payments remain due whether or not your store makes sales. Digital access follows confirmed payment; builds and services follow their delivery terms.</small></div><a href="/buy/">Find my package ↗</a></aside>`;
 const popup=`<button class="esa-offer-tab" type="button" data-esa-offer-open data-esa-marketing="offer">Find my next step ↗</button><dialog class="esa-offer-dialog esa-identity-modal" aria-label="Find your next step with ESA" tabindex="-1" data-esa-marketing="offer"><div class="esa-identity-toolbar"><span class="identity-brand">ECOM<span>SA</span></span><button class="esa-offer-dismiss" data-offer-dismiss type="button">Just browsing</button><button class="esa-offer-close" aria-label="Close identity popup" type="button">×</button></div><iframe title="Choose your path: family, career or freedom" data-identity-frame></iframe></dialog>`;
+const saleLink=([name,path,code,percent,price])=>`<li><a href="${esc(path+(path.includes('?')?'&':'?')+'code='+code)}"><span>${esc(name)} <small>${percent} off</small></span><strong>${price} ↗</strong></a></li>`;
+const sale=listing=>`<section class="esa-black-friday" ${listing?'id="black-friday"':''} data-esa-marketing="black-friday" data-sale-end="${blackFridayEnd}" hidden aria-label="Black Friday offers"><p>ECOM SA · BLACK FRIDAY</p><h2>Up to 60% off all once-off packages.</h2><p>Pay in full by 30 November 2026, South African time.</p>${listing?`<ul>${blackFridayOffers.slice(0,6).map(saleLink).join('')}</ul><details><summary>See express builds and launch services</summary><ul>${blackFridayOffers.slice(6).map(saleLink).join('')}</ul></details>`:'<a class="esa-bf-cta" href="/buy/#black-friday">See all Black Friday offers ↗</a>'}</section>`;
 const files=['public/buy/index.html',...readdirSync('public/buy',{withFileTypes:true}).filter(e=>e.isDirectory()).map(e=>`public/buy/${e.name}/index.html`),...readdirSync('public/esa/chrome').filter(n=>n.endsWith('.txt')&&/^(home|buy|community|done-for-you|checkout|course|store|launch)/.test(n)).map(n=>'public/esa/chrome/'+n),'public/esa/checkout-community.txt','public/esa/community.txt'];
 for(const file of new Set(files)){
  let html=readFileSync(file,'utf8');if(html.includes('http-equiv="refresh"'))continue;
@@ -21,6 +24,11 @@ for(const file of new Set(files)){
  if(!main)continue;
  inject(head,'<link data-esa-marketing="assets" rel="stylesheet" href="/esa/chrome/proof-offer.css"><script data-esa-marketing="assets" src="/esa/chrome/proof-offer.js" defer></script>');
  const isHome=file.endsWith('/home.txt'),isListing=file==='public/buy/index.html'||file.endsWith('/buy.txt');
+ if(isHome||isListing){
+   const target=nodes.find(n=>isHome?attr(n,'id')==='esa-offers-home':cls(n,'purchase-intro'));
+   const container=isHome?(target?.childNodes.find(n=>cls(n,'esa-wrap'))||target):target;
+   if(container){const [panel]=parseFragment(sale(isListing)).childNodes;panel.parentNode=container;container.childNodes.unshift(panel);}
+ }
  if(isHome){const hero=nodes.find(n=>cls(n,'esa-hero-inner'));inject(hero,'<p class="esa-hero-pay" data-esa-marketing="hero"><strong>Buy now. Pay later.</strong> Start with less upfront through Stitch, subject to approval.</p>');const offers=nodes.find(n=>attr(n,'id')==='esa-offers-home');inject(offers,bnpl+board);}
  else {inject(main,bnpl);if(isListing||file.includes('done-for-you'))inject(main,board);else{
   let tier=attr(nodes.find(n=>n.tagName==='form')||{},'data-member-tier')||(file.match(/(?:buy-|checkout-)([^/]+)\.txt$/)?.[1])||file.split('/').at(-2);

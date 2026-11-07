@@ -36,3 +36,34 @@
 /* Roomier desktop presentation; phone sizing follows the usable viewport. */
 @media(min-width:900px){.esa-identity-modal[open]{width:640px;max-width:calc(100vw - 64px);height:min(650px,calc(100dvh - 96px));max-height:calc(100dvh - 96px);border-radius:26px}.esa-identity-modal[open][data-step="1"]{height:min(450px,calc(100dvh - 96px))}.esa-identity-toolbar{padding:10px 22px}}
 @media(max-width:420px){.esa-identity-modal[open][data-step="1"]{height:min(520px,calc(100dvh - 112px))}.esa-identity-modal[open]{max-height:calc(100dvh - 112px);height:min(610px,calc(100dvh - 112px));width:calc(100vw - 24px)}}
+/* November checkout offers */
+.esa-black-friday[hidden], [data-esa-offer-open][hidden] { display: none !important; }
+.esa-black-friday {
+  scroll-margin-top: 96px;
+  margin: 0 auto 26px;
+  padding: clamp(22px, 4vw, 42px);
+  color: #f2fff7;
+  text-align: left;
+  background: radial-gradient(ellipse at top right, #2a7356 0%, transparent 65%), #11392d;
+  border-radius: 22px;
+}
+.esa-black-friday > p:first-child { font-size: 12px; letter-spacing: .14em; font-weight: 750; color: #d9faab; }
+.esa-black-friday h2 { font-size: clamp(28px, 5vw, 52px); color: #fff; line-height: 1.05; margin: 10px 0; }
+.esa-black-friday > p { color: #def0e5; margin: 0 0 14px; }
+.esa-black-friday ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.esa-black-friday li { margin: 0; }
+.esa-black-friday li a {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  border: 1px solid #a7e0be55; border-radius: 12px; padding: 11px 14px;
+  background: #ffffff0c; color: #f2fff7; text-decoration: none; min-height: 54px;
+}
+.esa-black-friday a:hover { text-decoration: underline; }
+.esa-black-friday li small { display: block; color: #d7f8ae; }
+.esa-black-friday li strong { color: #d7f8ae; white-space: nowrap; }
+.esa-black-friday details { margin-top: 18px; }
+.esa-black-friday summary { cursor: pointer; color: #eff9f0; }
+.esa-black-friday .esa-bf-cta {
+  display: inline-flex; padding: 12px 18px; color: #153d2f; background: #dcfab0;
+  border-radius: 100px; font-weight: 750; text-decoration: none; margin-top: 5px;
+}
+@media(max-width:620px) { .esa-black-friday ul { grid-template-columns: 1fr; } }

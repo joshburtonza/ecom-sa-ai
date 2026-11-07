@@ -208,6 +208,14 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
+    if (Date.now() >= 1796076000000 && /^\/(?:start|esa\/identity(?:\/index\.html)?)\/?$/.test(url.pathname)) {
+      const destination = new URL('/buy/', url);
+      for (const [key, value] of url.searchParams) {
+        if (key.startsWith('utm_')) destination.searchParams.set(key, value);
+      }
+      return Response.redirect(destination, 302);
+    }
+
     // Dedicated identity journey; no generic offer popup or legacy page scripts.
     if (url.pathname === '/start' || url.pathname === '/start/') {
       return goLiveResponse(request, '/esa/identity/', env.ASSETS);

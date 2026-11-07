@@ -71,7 +71,7 @@ function expressDetails(tier, checkout = false) {
   if (!['store','complete'].includes(tier)) return '';
   const terms = 'The 6-hour window starts after verified payment, working Shopify collaborator access and your complete brand/product brief. Arrange access immediately after payment. Never send passwords or login codes. Shopify store only; launch creative and ads are not accelerated.';
   return checkout
-    ? `<div class="express-option"><label class="purchase-consent"><input type="checkbox" name="express" data-express><span><strong>Add 6-hour Shopify delivery — R1,000 extra</strong></span></label><p class="fine">${terms}</p></div>`
+    ? `<div class="express-option"><label class="purchase-consent"><input type="checkbox" name="express" data-express><span><strong>Add 6-hour Shopify delivery</strong></span></label><p class="fine">Your total updates below. ${terms}</p></div>`
     : `<div class="express-option"><h3>Need your Shopify store in 6 hours?</h3><p>Add express delivery for <strong>R1,000 once off</strong>. Optional on this package.</p><p class="fine">${terms}</p><a class="text-link" href="/checkout/${tier}/?express=1">Choose express delivery ↗</a></div>`;
 }
 
@@ -104,8 +104,12 @@ async function setupMemberCheckout() {
   if (express) express.checked = new URLSearchParams(location.search).get('express') === '1';
   const providerNote = form.querySelector('[data-provider-note]');
   const query = new URLSearchParams(location.search);
-  if (query.has('code')) code.value = query.get('code').slice(0,40);
-  const funnelMode = query.get('funnel') === 'esa_identity_v1';
+  const saleEnded = Date.now() >= 1796076000000;
+  const linkCode = query.get('code')?.trim().toUpperCase();
+  if (query.has('code') && !(saleEnded && ['BUILDFOR60', 'YOURNEXT40'].includes(linkCode))) {
+    code.value = query.get('code').slice(0,40);
+  }
+  const funnelMode = !saleEnded && query.get('funnel') === 'esa_identity_v1';
   let funnelSummary;
   if(funnelMode){
     document.documentElement.classList.add('esa-combined-checkout');

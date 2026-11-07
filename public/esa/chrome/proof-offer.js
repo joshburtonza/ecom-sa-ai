@@ -1,12 +1,20 @@
 (() => {
+ const saleEnd=1796076000000;
+ const salePanels=document.querySelectorAll('[data-sale-end]');
+ function refreshSale(){for(const panel of salePanels)panel.hidden=Date.now()>=Number(panel.dataset.saleEnd);}
+ refreshSale();
+ document.addEventListener('visibilitychange',refreshSale);
+ const remaining=saleEnd-Date.now();
+ if(remaining>0&&remaining<=2147483647)setTimeout(refreshSale,remaining);
  const dialog=document.querySelector('.esa-identity-modal');if(!dialog)return;
+ if(Date.now()>=saleEnd){document.querySelectorAll('[data-esa-offer-open]').forEach(button=>{button.hidden=true});return;}
  const frame=dialog.querySelector('[data-identity-frame]'),key='esa-identity-welcome-seen',dismissKey='esa-identity-dismissed-at';
  let previousFocus,arrivalTimer;
  const read=(store,k)=>{try{return store.getItem(k)}catch{return null}};
  const put=(store,k,v)=>{try{store.setItem(k,v)}catch{}};
  const seen=()=>read(sessionStorage,key)||Date.now()-Number(read(localStorage,dismissKey)||0)<86400000;
  function prepare(){if(frame.getAttribute('src'))return;const u=new URL('/esa/identity/',location.origin);u.search=location.search;u.searchParams.set('embed','1');u.searchParams.set('step',read(sessionStorage,'esa-identity-resume-step')||'1');frame.src=u.href;}
- function open(){if(dialog.open||document.querySelector('dialog[open]'))return;clearTimeout(arrivalTimer);prepare();previousFocus=document.activeElement;dialog.showModal();dialog.focus({preventScroll:true});document.documentElement.classList.add('esa-offer-is-open');put(sessionStorage,key,'1');}
+ function open(){if(Date.now()>=saleEnd||dialog.open||document.querySelector('dialog[open]'))return;clearTimeout(arrivalTimer);prepare();previousFocus=document.activeElement;dialog.showModal();dialog.focus({preventScroll:true});document.documentElement.classList.add('esa-offer-is-open');put(sessionStorage,key,'1');}
  const close=()=>dialog.close();
  document.querySelectorAll('[data-esa-offer-open]').forEach(b=>b.addEventListener('click',open));
  dialog.querySelectorAll('[data-offer-dismiss],.esa-offer-close').forEach(b=>b.addEventListener('click',close));
