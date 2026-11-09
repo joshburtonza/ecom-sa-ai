@@ -3,7 +3,7 @@ import {readFile,stat} from 'node:fs/promises';
 import {resolve,extname} from 'node:path';
 import assert from 'node:assert/strict';
 const mf=new Miniflare({modules:true,scriptPath:resolve('dist/server/index.js'),modulesRules:[{type:'ESModule',include:['**/*.js','**/*.mjs'],fallthrough:true}],compatibilityDate:'2026-05-15',compatibilityFlags:['nodejs_compat'],bindings:{ESA_REVAMP_ENABLED:'true'},serviceBindings:{ASSETS:async req=>{
- let path=resolve('public','.'+new URL(req.url).pathname);
+ let path=resolve('dist/client','.'+new URL(req.url).pathname);
  try{if((await stat(path)).isDirectory())path+='/index.html';const content=await readFile(path);return new Response(content,{headers:{'content-type':({'.txt':'text/plain','.html':'text/html','.js':'text/javascript','.css':'text/css'})[extname(path)]||'application/octet-stream'}});}catch{return new Response('Not found',{status:404});}
 }}});
 try{

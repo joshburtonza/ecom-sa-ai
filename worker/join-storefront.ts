@@ -18,7 +18,7 @@ export async function joinStorefront(request: Request, render: (request: Request
   }
   // Internal routing only: visitors and links stay on joinecomsa.co.za.
   const source = new URL(url);
-  source.hostname = 'ecomsa.store';
+  if (!/^\/(?:webinar|growth-privacy)(?:\/|$)/.test(source.pathname)) source.hostname = 'ecomsa.store';
   const response = await render(new Request(source, request));
   const headers = new Headers(response.headers);
   const location = headers.get('location');

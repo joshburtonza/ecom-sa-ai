@@ -11,7 +11,7 @@ export function goLiveAsset(url: URL): string | null {
   if (url.hostname !== 'ecomsa.store') return null;
   if (url.pathname === script) return script;
   const path = url.pathname.replace(/\/$/, '');
-  return pages.has(path) ? path + '/' : null;
+  return pages.has(path) ? '/esa/routed' + path + '/' : null;
 }
 
 export async function goLiveResponse(request: Request, assetPath: string, assets: AssetStore): Promise<Response> {
