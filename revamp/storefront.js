@@ -44,6 +44,7 @@ function memberCatalog() {
 }
 
 async function memberQuote(tier, code = '') {
+  if (['joinecomsa.co.za','www.joinecomsa.co.za'].includes(location.hostname) && ['YOURNEXT40','BUILDFOR60','NEXTMOVE60','YOURNEXT30'].includes(code.trim().toUpperCase())) throw new Error('This promotion is not available on this storefront. Remove the code to continue at the regular price.');
   if (!code) return normaliseQuote(await memberCatalog(), tier);
   const response = await fetch(`${MEMBERS_BUY_URL}?tier=${encodeURIComponent(tier)}&code=${encodeURIComponent(code)}`, {
     cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(12000),
@@ -104,7 +105,7 @@ async function setupMemberCheckout() {
   if (express) express.checked = new URLSearchParams(location.search).get('express') === '1';
   const providerNote = form.querySelector('[data-provider-note]');
   const query = new URLSearchParams(location.search);
-  const saleEnded = Date.now() >= 1796076000000;
+  const saleEnded = ['joinecomsa.co.za','www.joinecomsa.co.za'].includes(location.hostname) || Date.now() >= 1796076000000;
   const linkCode = query.get('code')?.trim().toUpperCase();
   if (query.has('code') && !(saleEnded && ['BUILDFOR60', 'YOURNEXT40'].includes(linkCode))) {
     code.value = query.get('code').slice(0,40);

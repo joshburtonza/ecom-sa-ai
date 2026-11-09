@@ -9,6 +9,7 @@ import { shouldServeChromeHome } from './chrome-home';
 import { purchaseAsset } from './purchase-routes';
 import { performanceAssetResponse } from './performance-assets';
 import { goLiveAsset, goLiveResponse } from './golive-pages';
+import { joinHosts, joinStorefront } from './join-storefront';
 
 // ── ESA Mastermind funnel proxy ─────────────────────────────────────────────
 // The booking funnel is a separate Next.js app (clients/ecom-sa/funnel)
@@ -404,4 +405,13 @@ const worker = {
   },
 };
 
-export default worker;
+export default {
+  fetch(request: Request, env: Env, ctx: ExecutionContext) {
+    const url = new URL(request.url);
+    // Leave APIs, payment webhooks and POST requests on their original origin.
+    if (joinHosts.has(url.hostname) && ['GET', 'HEAD'].includes(request.method) && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/mastermind/')) {
+      return joinStorefront(request, inner => worker.fetch(inner, env, ctx));
+    }
+    return worker.fetch(request, env, ctx);
+  },
+};
