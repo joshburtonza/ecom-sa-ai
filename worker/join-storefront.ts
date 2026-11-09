@@ -33,9 +33,9 @@ export async function joinStorefront(request: Request, render: (request: Request
   const html = (await response.text()).replaceAll('https://ecomsa.store', url.origin);
   headers.delete('content-length');
   headers.delete('etag');
-  headers.set('cache-control', 'public, max-age=0, must-revalidate');
+  headers.set('cache-control', 'no-store');
   headers.set('x-esa-storefront', 'regular-price');
   return new HTMLRewriter()
-    .on('[data-esa-marketing="offer"], [data-esa-marketing="black-friday"], [data-sale-end]', {element(element) { element.remove(); }})
+    .on('.esa-identity-modal, .esa-offer-tab, .esa-black-friday, [data-esa-offer-open], [data-esa-marketing="offer"], [data-esa-marketing="black-friday"], [data-sale-end]', {element(element) { element.remove(); }})
     .transform(new Response(html, {status: response.status, headers}));
 }

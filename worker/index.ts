@@ -219,7 +219,13 @@ const worker = {
 
     // Dedicated identity journey; no generic offer popup or legacy page scripts.
     if (url.pathname === '/start' || url.pathname === '/start/') {
-      return goLiveResponse(request, '/esa/identity/', env.ASSETS);
+      return goLiveResponse(request, '/esa/routed/esa/identity/', env.ASSETS);
+    }
+
+    // Route identity assets through the host policy, rather than static bypass.
+    if (url.pathname === '/esa/identity' || url.pathname.startsWith('/esa/identity/')) {
+      const assetPath = url.pathname === '/esa/identity' ? '/esa/identity/' : url.pathname;
+      return env.ASSETS.fetch(new Request(new URL('/esa/routed' + assetPath, request.url)));
     }
 
     // Retired marketing pages must not expose the old black-and-green design.

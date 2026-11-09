@@ -1,4 +1,9 @@
 (() => {
+ if (['joinecomsa.co.za','www.joinecomsa.co.za'].includes(location.hostname)) {
+   document.querySelectorAll('.esa-identity-modal,.esa-offer-tab,.esa-black-friday,[data-esa-offer-open],[data-sale-end]').forEach(el=>el.remove());
+   document.documentElement.classList.remove('esa-offer-is-open');
+   return;
+ }
  const saleEnd=1796076000000;
  const salePanels=document.querySelectorAll('[data-sale-end]');
  function refreshSale(){for(const panel of salePanels)panel.hidden=Date.now()>=Number(panel.dataset.saleEnd);}
