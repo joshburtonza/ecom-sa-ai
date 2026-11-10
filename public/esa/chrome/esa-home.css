@@ -125,3 +125,8 @@
 .esa-journey-note{max-width:940px;margin:20px auto 0;font-size:14px;line-height:1.7;color:#35424b;text-align:center}
 .esa-journey-note a{color:#176b49;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:850px){.esa-journey-grid{grid-template-columns:minmax(0,1fr);max-width:640px}.esa-journey-card{padding:22px 20px}.esa-journey-note{text-align:left}}
+
+/* Stitch's own logo, white on their purple, supplied by the owner on 10 Nov 2026. */
+.stitch-mark{background:#5e1bdd!important;padding:0 10px!important}
+.stitch-mark img{display:block;width:auto;height:14px;max-width:none}
+@media(max-width:700px){.stitch-mark{padding:0 8px!important}.stitch-mark img{height:12px}}

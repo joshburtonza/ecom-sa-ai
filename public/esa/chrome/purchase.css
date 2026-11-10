@@ -199,3 +199,8 @@ html:not(.esa-combined-checkout) .esa-purchase .checkout-after>.build-checkout-v
 .esa-purchase .after-pay{margin-top:8px}
 .esa-purchase .after-pay-ask{margin:14px 0 0;font-size:13px;color:#58695f}
 .esa-purchase .after-pay-ask a{color:#176b49;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* Stitch's own logo, white on their purple, supplied by the owner on 10 Nov 2026. */
+.stitch-mark{background:#5e1bdd!important;padding:0 10px!important}
+.stitch-mark img{display:block;width:auto;height:14px;max-width:none}
+@media(max-width:700px){.stitch-mark{padding:0 8px!important}.stitch-mark img{height:12px}}
