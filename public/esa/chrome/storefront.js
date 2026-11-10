@@ -1,7 +1,10 @@
 (() => {
   // Reuse the existing pixel and traffic script without loading the old SPA,
   // which would replace the new homepage markup.
-  if (!window.fbq) {
+  // Local previews must not write into the production dataset.
+  const host = typeof location === 'undefined' ? '' : location.hostname;
+  const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(host) || /\.(localhost|test)$/.test(host);
+  if (!window.fbq && !local) {
     const pixel = window.fbq = function () {
       pixel.callMethod ? pixel.callMethod.apply(pixel, arguments) : pixel.queue.push(arguments);
     };
@@ -38,6 +41,16 @@
         const product = catalog.products.find(item => item.tier === node.dataset.tierPrice);
         if (!product || !Number.isSafeInteger(product.amount) || product.amount <= 0) return unavailable(node);
         node.textContent = money.format(product.amount / 100);
+      });
+      // Pay Later lines and buttons show only where the members API says the
+      // package can be paid over time, with an example from the live price.
+      document.querySelectorAll('[data-pay-later],[data-pay-later-example]').forEach(node => {
+        const tier = node.dataset.payLater || node.dataset.payLaterExample;
+        if (!tier) return;
+        const product = catalog.products.find(item => item.tier === tier);
+        const eligible = !!product && product.pay_later === true && Number.isSafeInteger(product.amount) && product.amount > 0;
+        if (node.dataset.payLaterExample) { if (eligible) { const each = Math.ceil(product.amount / 6); node.textContent = money.format(Math.floor(each / 100)) + (each % 100 ? ',' + String(each % 100).padStart(2, '0') : ''); } }
+        else node.hidden = !eligible;
       });
     } catch {
       nodes.forEach(unavailable);

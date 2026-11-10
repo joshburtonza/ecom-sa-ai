@@ -2,20 +2,18 @@
   {
     "tier": "community",
     "name": "The Unlock",
-    "label": "Build with people doing the work.",
+    "label": "Build it with us.",
     "headline": "The Unlock — The lessons, tools and people to help you put your store to work.",
-    "description": "We did R400k+ in store sales in one month. Inside The Unlock, learn the AI-assisted work behind our stores, bring your questions and build with people doing it too. The goal is sales. The work starts here.",
+    "description": "Build your store properly this time, with people to ask when you get stuck. Learn the AI-assisted way we build our own stores, then put it to work on yours.",
     "points": [
-      "The AI-assisted workflow we use for store setup, product pages and ads — behind our R400k+ sales month",
-      "New lessons and real student store reviews: see what needs fixing and why",
-      "Connected Shopify dashboard, sales analytics and performance tracking",
-      "Stock and fulfilment boards to help manage orders",
-      "Ad Studio for feedback on your creative",
-      "Discord and WhatsApp community for questions and shared learning",
-      "Member sales board with context behind the numbers"
+      "Build your store step by step with AI, alongside the lessons",
+      "Ask when you are stuck, on Discord and WhatsApp",
+      "See real student stores reviewed, and get feedback on your ads in Ad Studio",
+      "See your orders, stock and sales in one place",
+      "See what other members are selling, with the context behind the numbers"
     ],
-    "scope": "One payment for community membership. A done-for-you store and private one-to-one mentorship are not included. Our R400k+ month is a founder result. Sales are not profit; results vary.",
-    "period": "Once off. No monthly community fee.",
+    "scope": "A done-for-you store and private one-to-one mentorship are not included. Want it built for you? That is We Build It.",
+    "period": "Once off. No monthly fee to us. Shopify, apps, stock and ads are separate.",
     "cta": "Get The Unlock",
     "href": "/checkout/community/"
   },

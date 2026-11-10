@@ -1,23 +1,5 @@
 [
   {
-    "id": "josh",
-    "title": "Meet Joshua",
-    "detail": "The ESA introduction",
-    "duration": "3:12",
-    "url": "/esa/media/ecom-sa-intro-light.mp4",
-    "poster": "/esa/chrome/esa-joshua-clean.webp",
-    "kind": "landscape"
-  },
-  {
-    "id": "josh-car",
-    "title": "A moment with Josh",
-    "detail": "Build something worth buying",
-    "duration": "1:41",
-    "url": "/esa/media/esa-build-something-worth-buying-20261031.mp4",
-    "poster": "/esa/chrome/esa-night-drive-poster.webp",
-    "kind": "landscape"
-  },
-  {
     "id": "omri",
     "title": "Omri’s story",
     "detail": "His journey with ESA",
@@ -27,21 +9,21 @@
     "kind": "landscape"
   },
   {
-    "id": "johan",
-    "title": "Johan’s journey",
-    "detail": "A student’s experience",
-    "duration": "7:12",
-    "url": "/esa/media/esa-johan-journey.mp4",
-    "poster": "/esa/chrome/esa-johan-journey.webp",
-    "kind": "landscape"
-  },
-  {
     "id": "kaylan",
     "title": "Kaylan’s story",
     "detail": "Learning around a demanding job",
     "duration": "6:43",
     "url": "/esa/media/esa-kaylan-story.mp4",
     "poster": "/esa/chrome/kaylan-story.webp",
+    "kind": "landscape"
+  },
+  {
+    "id": "josh",
+    "title": "Meet Joshua",
+    "detail": "The ESA introduction",
+    "duration": "3:12",
+    "url": "/esa/media/ecom-sa-intro-light.mp4",
+    "poster": "/esa/chrome/esa-joshua-clean.webp",
     "kind": "landscape"
   },
   {
@@ -61,5 +43,23 @@
     "url": "https://pub-6fe6d77a191e4d47ab1a53023b90b099.r2.dev/ig/franz2-Franz2-NotACourse.mp4",
     "poster": "/esa/chrome/franz-support.webp",
     "kind": "portrait"
+  },
+  {
+    "id": "johan",
+    "title": "Johan’s journey",
+    "detail": "A student’s experience",
+    "duration": "7:12",
+    "url": "/esa/media/esa-johan-journey.mp4",
+    "poster": "/esa/chrome/esa-johan-journey.webp",
+    "kind": "landscape"
+  },
+  {
+    "id": "josh-car",
+    "title": "A moment with Josh",
+    "detail": "Build something worth buying",
+    "duration": "1:41",
+    "url": "/esa/media/esa-build-something-worth-buying-20261031.mp4",
+    "poster": "/esa/chrome/esa-night-drive-poster.webp",
+    "kind": "landscape"
   }
 ]

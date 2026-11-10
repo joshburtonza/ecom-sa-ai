@@ -137,3 +137,55 @@
 .funnel-original{margin:8px 0 0;color:#667970;font-size:18px}.funnel-choices{list-style:none;padding:12px 14px;background:#eef5f0;border-radius:12px;font-size:13px;line-height:1.5;margin:12px 0 20px}.funnel-choices:empty{display:none}.funnel-choices li+li{margin-top:6px}.funnel-choices li:before{content:"✓ ";color:#176b50}.funnel-pay-later{padding:16px;background:#e9f3ed;border:1px solid #b8d5c7;border-radius:14px;margin:16px 0}.funnel-pay-later>strong{font-size:20px}.funnel-pay-later p{font-size:14px;margin:8px 0}.funnel-pay-later a{display:block;padding:13px;background:#176b50;color:#fff!important;border-radius:10px;text-align:center;font-weight:700;text-decoration:none!important}.funnel-pay-later small{display:block;font-size:11px;line-height:1.5;margin-top:10px}
 
 .build-checkout-vsl{max-width:900px;margin:0 auto 32px;padding:0 20px}.build-vsl-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-size:14px}.build-vsl-heading span{font-size:12px;color:#64756e}.build-checkout-vsl video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:20px;background:#102a21;box-shadow:0 12px 35px #173a2712}.esa-combined-checkout .build-checkout-vsl{max-width:620px}@media(max-width:600px){.build-checkout-vsl{padding:0 14px;margin-bottom:20px}.build-checkout-vsl video{border-radius:14px}.build-vsl-heading{font-size:12px}.build-vsl-heading span{font-size:10px}}
+
+/* 10 Nov 2026. The price a buyer pays, what happens after paying, and on phones
+   the payment form straight after the price: three in four people who reached
+   a checkout never got as far as the form, which sat two screens down. */
+.esa-purchase .offer-deadline{margin:0 0 8px;font-size:13px;line-height:1.5;font-weight:700;color:#176b49}
+.esa-purchase .after-pay{margin:14px 0 0;padding:0 0 0 18px;font-size:12px;line-height:1.7;color:#58695f}
+.esa-purchase .after-pay li+li{margin-top:2px}
+@media(max-width:700px){
+html:not(.esa-combined-checkout) .esa-purchase .member-checkout-grid{display:flex;flex-direction:column;gap:0}
+html:not(.esa-combined-checkout) .esa-purchase .member-checkout-grid>.checkout-details{display:contents}
+html:not(.esa-combined-checkout) .esa-purchase .member-payment-form{order:2;margin:4px 0 24px}
+html:not(.esa-combined-checkout) .esa-purchase .checkout-details>.lead,html:not(.esa-combined-checkout) .esa-purchase .checkout-preview,html:not(.esa-combined-checkout) .esa-purchase .checkout-inclusions,html:not(.esa-combined-checkout) .esa-purchase .esa-package-proof,html:not(.esa-combined-checkout) .esa-purchase .checkout-after{order:3}
+html:not(.esa-combined-checkout) .esa-purchase .checkout-after{display:block;min-width:0}
+html:not(.esa-combined-checkout) .esa-purchase .mobile-checkout-jump{display:none}
+.esa-purchase .offer-deadline{font-size:14px}
+.esa-purchase .after-pay{font-size:13px}
+}
+
+/* Fewer dead ends: the code box is one tap away, and a greyed-out pay button
+   says what it is waiting for. */
+.esa-purchase .discount-control[hidden],.esa-purchase .member-payment-form label[hidden]{display:none}
+.esa-purchase .code-reveal{display:inline-flex;align-items:center;min-height:44px;margin:6px 0 2px;padding:0;border:0;background:none;color:#35424b;font:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.esa-purchase .pay-hint{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#fff6e0;color:#5c4400;font-size:13px;line-height:1.5}
+.esa-purchase .pay-hint[hidden]{display:none}
+@media(max-width:700px){
+/* Phones: where to pay comes before the film and the long copy. */
+html:not(.esa-combined-checkout) .esa-purchase .member-checkout{display:flex;flex-direction:column}
+html:not(.esa-combined-checkout) .esa-purchase .member-checkout>.build-checkout-vsl{order:2;margin-top:24px}
+html:not(.esa-combined-checkout) .esa-purchase .checkout-after>.build-checkout-vsl{padding:0;margin:0 0 22px}
+}
+
+/* Pay Later: on the package list, and beside the total at checkout. */
+.esa-purchase .purchase-pay-later,.esa-purchase .pay-later-note{margin:0 0 16px;padding:10px 12px;border:1px solid #b8d5c7;border-radius:10px;background:#e9f3ed;color:#1d4a37;font-size:12px;line-height:1.55}
+.esa-purchase .purchase-pay-later span{font-weight:700}
+.esa-purchase .pay-later-note{font-size:13px;margin:0 0 12px}
+.esa-purchase .purchase-pay-later[hidden],.esa-purchase .pay-later-note[hidden],.esa-purchase .pay-later-switch[hidden]{display:none}
+.esa-purchase .member-payment-form .pay-later-switch{display:inline;min-height:0;padding:0;border:0;background:none;color:#176b49;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.esa-purchase .purchase-period+.purchase-pay-later{margin-top:-10px}
+
+/* Pay Later as Stitch's badge: their mark, then "Up to 6 interest-free payments from R x/m". */
+.esa-purchase .purchase-pay-later .stitch-badge{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border:1px solid #d9d3fb;border-radius:16px;background:#f6f4ff;color:#1c1a33}
+.esa-purchase .purchase-pay-later .stitch-mark{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border-radius:10px;background:#5a3ff0;color:#fff;font-size:15px;font-weight:700;letter-spacing:-.02em}
+.esa-purchase .purchase-pay-later .stitch-terms{min-width:0;font-size:13px;line-height:1.4;font-weight:500}
+.esa-purchase .purchase-pay-later .stitch-terms strong{font-weight:800;white-space:nowrap}
+
+.esa-purchase .purchase-pay-later{padding:0;border:0;background:none;color:inherit}
+.esa-purchase .purchase-pay-later small{display:block;margin-top:6px;font-size:11px;line-height:1.5;color:#58695f}
+.esa-purchase .purchase-pay-later span{font-weight:inherit}
+.esa-purchase .purchase-pay-later .stitch-mark{font-weight:700}
+
+.esa-purchase .purchase-pay-later .stitch-badge{background:#fff;border-color:#d6dde1}
+.esa-purchase .purchase-pay-later .stitch-terms small{display:block;margin-top:2px;font-size:11px;font-weight:400;color:#65717a}

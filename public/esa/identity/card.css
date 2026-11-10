@@ -229,3 +229,9 @@ main.step-3 .funnel-body{padding:32px 24px;background:transparent;width:100%;max
 }
 
 @media(max-width:370px){.identity-embedded main.step-2 .funnel-body{padding:12px 14px}.identity-embedded .step-2 .intro{margin:10px 0}.identity-embedded .step-2 .intro h1{font-size:25px}.identity-embedded .step-2 .actions{margin-top:8px}.identity-embedded .step-2 .tiles{gap:6px}}
+/* The offer screen repeats the visitor's three choices before the offer. */
+.reward-said{margin:14px auto 6px;max-width:440px;text-align:left;background:#ffffff14;border:1px solid #ffffff30;border-radius:14px;padding:12px 14px}
+.reward-said p{margin:0 0 6px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#d6eade}
+.reward-said ul{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.45;color:#fff}
+.reward-said li+li{margin-top:4px}
+.reward-said li:before{content:"✓ ";color:#e3ffb9}

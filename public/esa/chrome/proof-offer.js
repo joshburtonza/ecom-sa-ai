@@ -8,6 +8,8 @@
  const salePanels=document.querySelectorAll('[data-sale-end]');
  function refreshSale(){for(const panel of salePanels)panel.hidden=Date.now()>=Number(panel.dataset.saleEnd);}
  refreshSale();
+ // While the sale runs, buttons that have a sale link use it.
+ if(Date.now()<saleEnd)document.querySelectorAll('a[data-sale-href]').forEach(a=>{a.href=a.dataset.saleHref;const label=[...a.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(label&&a.dataset.saleLabel)label.textContent=a.dataset.saleLabel+' ';});
  document.addEventListener('visibilitychange',refreshSale);
  const remaining=saleEnd-Date.now();
  if(remaining>0&&remaining<=2147483647)setTimeout(refreshSale,remaining);
@@ -18,10 +20,12 @@
  const read=(store,k)=>{try{return store.getItem(k)}catch{return null}};
  const put=(store,k,v)=>{try{store.setItem(k,v)}catch{}};
  const seen=()=>read(sessionStorage,key)||Date.now()-Number(read(localStorage,dismissKey)||0)<86400000;
- function prepare(){if(frame.getAttribute('src'))return;const u=new URL('/esa/identity/',location.origin);u.search=location.search;u.searchParams.set('embed','1');u.searchParams.set('step',read(sessionStorage,'esa-identity-resume-step')||'1');frame.src=u.href;}
- function open(){if(Date.now()>=saleEnd||dialog.open||document.querySelector('dialog[open]'))return;clearTimeout(arrivalTimer);prepare();previousFocus=document.activeElement;dialog.showModal();dialog.focus({preventScroll:true});document.documentElement.classList.add('esa-offer-is-open');put(sessionStorage,key,'1');}
+ // A visitor who picked a path on the page starts at their three choices.
+ function prepare(identity){if(frame.getAttribute('src')&&!identity)return;const u=new URL('/esa/identity/',location.origin);u.search=location.search;u.searchParams.set('embed','1');if(identity){u.searchParams.set('identity',identity);u.searchParams.set('step','2');}else u.searchParams.set('step',read(sessionStorage,'esa-identity-resume-step')||'1');frame.src=u.href;}
+ function open(event){if(Date.now()>=saleEnd||dialog.open||document.querySelector('dialog[open]'))return;clearTimeout(arrivalTimer);prepare(event?.currentTarget?.dataset?.identity);previousFocus=document.activeElement;dialog.showModal();dialog.focus({preventScroll:true});document.documentElement.classList.add('esa-offer-is-open');put(sessionStorage,key,'1');}
  const close=()=>dialog.close();
  document.querySelectorAll('[data-esa-offer-open]').forEach(b=>b.addEventListener('click',open));
+ document.querySelectorAll('[data-identity-open]').forEach(a=>a.addEventListener('click',e=>{if(Date.now()>=saleEnd)return;e.preventDefault();open(e)}));
  dialog.querySelectorAll('[data-offer-dismiss],.esa-offer-close').forEach(b=>b.addEventListener('click',close));
  dialog.addEventListener('close',()=>{put(localStorage,dismissKey,String(Date.now()));document.documentElement.classList.remove('esa-offer-is-open');previousFocus?.focus({preventScroll:true})});
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});

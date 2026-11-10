@@ -29,3 +29,79 @@
 .esa-community-count{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px 12px;width:fit-content;max-width:100%;margin:24px auto 28px;padding:11px 17px;border:1px solid #167648;border-radius:14px;background:#167648;color:#fff;font-size:13px;line-height:1.6;box-sizing:border-box}
 .esa-community-count strong{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:#fff}.esa-community-count svg{flex:none;color:#fff}.esa-community-status{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.02em;color:#e2f4e9;border-left:1px solid rgba(255,255,255,.3);padding-left:12px}.esa-community-count[data-live] .esa-community-status:before{content:"";width:5px;height:5px;background:#b9f59b;border-radius:50%}
 @media(max-width:560px){.esa-community-count{font-size:11px;gap:5px 8px;padding:10px 12px}.esa-community-count strong{font-size:15px}.esa-community-status{border:0;padding-left:0;font-size:10px}}
+
+/* 10 Nov 2026. The page reads who it is for, proof, how it works, then price. */
+.esa-path{padding-bottom:36px}
+.esa-path[hidden],.esa-sale-tag[hidden],.esa-hero-sale[hidden]{display:none}
+.esa-path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:940px;margin-inline:auto}
+.esa-path-card{display:flex;flex-direction:column;gap:8px;min-height:158px;padding:24px;border:1px solid #c8d1d8;border-radius:14px;background:#fff;color:#1d2529;font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.esa-path-card h3{font-size:22px;line-height:1.2;margin:0}
+.esa-path-card p{font-size:14px;line-height:1.6;color:#56616a;margin:0}
+.esa-path-card>span{margin-top:auto;padding-top:10px;font-size:13px;font-weight:700;color:#176b49}
+.esa-path-card:hover{border-color:#176b49;box-shadow:0 12px 40px #263b4a14}
+.esa-path-card:focus-visible,.esa-story-link:focus-visible{outline:3px solid #25825c;outline-offset:3px}
+.esa-story-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;padding:0;border:0;background:none;color:#176b49;font:inherit;font-size:13px;font-weight:700;line-height:1.5;text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.esa-sale-tag{display:block;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#dcfab0;color:#153d2f!important;font-size:12px;font-weight:700;line-height:1.5;text-decoration:none}
+.esa-sale-tag:hover{background:#cff59a}
+.esa-hero-sale{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 16px;border-radius:999px;background:#dcfab0;color:#153d2f!important;font-size:13px;font-weight:700;text-decoration:none}
+@media(max-width:850px){
+.esa-path-grid{grid-template-columns:minmax(0,1fr);max-width:640px;gap:12px}
+.esa-path-card{min-height:0;padding:20px}
+/* One recommended option first on a phone. */
+.esa-offer-grid .esa-offer-featured{order:-1}
+}
+/* Phones: six stacked screenshots were 1,400px of scrolling; swipe them. */
+@media(max-width:700px){
+.esa-result-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-inline:-18px;padding:0 18px 12px;scrollbar-width:thin}
+.esa-result-grid>.esa-result{flex:0 0 84%;scroll-snap-align:center;min-width:0}
+}
+@media(max-width:700px){
+.esa-proof-board>.esa-win-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:12px;scrollbar-width:thin}
+.esa-proof-board>.esa-win-grid>.esa-win{flex:0 0 80%;scroll-snap-align:center;min-width:0}
+.esa-results .esa-results-proof{margin-bottom:24px}
+}
+
+/* The hero button lands on the recommended package, not the section heading. */
+.esa-offer-featured{scroll-margin-top:96px}
+@media(max-width:850px){
+/* Phones: price, then the button; the full list of what is included follows. */
+.esa-offer>.esa-checklist,.esa-offer>.esa-fine,.esa-offer>.esa-card-win{order:2}
+.esa-offer>.esa-button{margin-bottom:22px}
+}
+
+/* Pay Later on every package card. Shown only when the price service confirms it. */
+.esa-pay-later{margin:0 0 14px;padding:10px 12px;border:1px solid #b8d5c7;border-radius:10px;background:#e9f3ed;color:#1d4a37;font-size:12px;line-height:1.55}
+.esa-pay-later span{font-weight:700}
+.esa-pay-later[hidden],.esa-pay-later-button[hidden]{display:none}
+.esa-offer>.esa-pay-later-button{margin-top:10px}
+@media(max-width:850px){
+.esa-offer>.esa-button{margin-bottom:0}
+.esa-offer>.esa-checklist{margin-top:22px}
+}
+
+/* Pay Later as Stitch's badge: their mark, then "Up to 6 interest-free payments from R x/m". */
+.esa-pay-later .stitch-badge{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border:1px solid #d9d3fb;border-radius:16px;background:#f6f4ff;color:#1c1a33}
+.esa-pay-later .stitch-mark{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border-radius:10px;background:#5a3ff0;color:#fff;font-size:15px;font-weight:700;letter-spacing:-.02em}
+.esa-pay-later .stitch-terms{min-width:0;font-size:13px;line-height:1.4;font-weight:500}
+.esa-pay-later .stitch-terms strong{font-weight:800;white-space:nowrap}
+
+.esa-pay-later{padding:0;border:0;background:none;color:inherit}
+.esa-pay-later small{display:block;margin-top:6px;font-size:11px;line-height:1.5;color:#58695f}
+.esa-pay-later span{font-weight:inherit}
+.esa-pay-later .stitch-mark{font-weight:700}
+
+/* 10 Nov 2026, second pass: one buyer and three reasons; a calmer package card. */
+.esa-path-card{text-decoration:none}
+.esa-path-card ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:#2b363d}
+.esa-story-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 22px;max-width:940px;margin:22px auto 0}
+.esa-story-row p{margin:0;font-size:13px;color:#56616a}
+.esa-story-row .esa-story-link{margin-top:0}
+.esa-pay-later{margin:0 0 14px}
+.esa-pay-later .stitch-badge{background:#fff;border-color:#d6dde1}
+.esa-pay-later .stitch-terms small{display:block;margin-top:2px;font-size:11px;font-weight:400;color:#65717a}
+.esa-pay-later>small{display:none}
+.esa-sale-note{margin:10px 0 0;font-size:11px;line-height:1.5;color:#58695f}
+.esa-sale-note[hidden]{display:none}
+@media(min-width:851px){.esa-offers .esa-offer-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:940px}}
+@media(max-width:850px){.esa-offer>.esa-sale-note{order:1;margin:10px 0 0}.esa-story-row{justify-content:flex-start}}
+.esa-offer>.esa-pay-later{margin:0 0 12px}

@@ -1,6 +1,7 @@
 // Published storefronts share pricing and checkout with the members application.
 const MEMBERS_BUY_URL = 'https://members.joinecomsa.co.za/api/buy';
 const rand = cents => 'R' + (cents / 100).toLocaleString('en-ZA', {minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2}).replace(/\s/g, ',');
+const payLaterFrom = cents => { const each = Math.ceil(cents / 6); return 'R' + Math.floor(each / 100).toLocaleString('en-US') + (each % 100 ? '.' + String(each % 100).padStart(2, '0') : ''); };
 const escapeCopy = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DISPLAY_PRICES = {"community":300000,"store":875000,"store-express":975000,"complete":600000,"complete-express":700000,"store-5000":1875000,"launch":1500000,"store-management":189900,"mastermind":39900,"store-review":30000,"ads":100000,"course":84900,"mentorship":104900,"mentorship-1":104900,"mentorship-2":189900,"mentorship-3":249900};
 const priceSpan = tier => `<span data-tier-price="${tier}">${rand(DISPLAY_PRICES[tier])}</span>`;
@@ -17,7 +18,7 @@ function normaliseQuote(data, tier) {
   if (!Number.isSafeInteger(amount) || amount <= 0 || !Number.isSafeInteger(listAmount) || listAmount < amount) {
     throw new Error('We could not confirm the price. Please try again.');
   }
-  return {amount, listAmount, discount: data.discount || null, provider: product?.provider || data.provider || null};
+  return {amount, listAmount, discount: data.discount || null, provider: product?.provider || data.provider || null, payLater: (product ? product.pay_later : data.pay_later) === true};
 }
 
 function paymentDestination(raw, provider) {
@@ -52,6 +53,28 @@ async function memberQuote(tier, code = '') {
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || 'We could not confirm the price. Please try again.');
   return normaliseQuote(data, tier);
+}
+
+// Meta's browser id (_fbp) and ad click id (_fbc), sent with the order so the
+// members API can attach them to its server-side InitiateCheckout and Purchase.
+// Without them Meta receives the sale but cannot tie it to the ad that earned
+// it. An ad click whose cookie was not written (blocked, or the pixel had not
+// loaded yet) is rebuilt from the fbclid in the landing URL, in Meta's format.
+function metaSignals() {
+  const out = {};
+  try {
+    const cookie = name => (document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)')) || [])[1] || '';
+    const shape = /^fb\.\d\.\d{10,13}\.[A-Za-z0-9_.-]{1,400}$/;
+    const fbp = cookie('_fbp');
+    let fbc = cookie('_fbc');
+    if (!fbc) {
+      const clickId = new URLSearchParams(location.search).get('fbclid');
+      if (clickId && /^[A-Za-z0-9_-]{10,400}$/.test(clickId)) fbc = 'fb.1.' + Date.now() + '.' + clickId;
+    }
+    if (shape.test(fbp)) out.fbp = fbp;
+    if (shape.test(fbc)) out.fbc = fbc;
+  } catch { /* an ads signal must never stop a payment */ }
+  return out;
 }
 
 function valueStack(tier) {
@@ -104,6 +127,22 @@ async function setupMemberCheckout() {
   const express = form.querySelector('[data-express]');
   if (express) express.checked = new URLSearchParams(location.search).get('express') === '1';
   const providerNote = form.querySelector('[data-provider-note]');
+  // The headline price is the price this buyer pays. A code applied in the form
+  // used to leave the full price showing at the top of the page.
+  const headline = form.closest?.('.member-checkout-grid')?.querySelector('.checkout-details .offer-price [data-tier-price]');
+  const showHeadline = next => {
+    if (!headline || express?.checked) return;
+    const box = headline.closest('.offer-price');
+    let was = box.querySelector('del[data-list-price]'), note = box.parentNode.querySelector('[data-offer-deadline]');
+    headline.textContent = rand(next.amount); headline.dataset.priceState = 'ready'; headline.dataset.quoted = '';
+    if (!next.discount || next.listAmount <= next.amount) { was?.remove(); note?.remove(); return; }
+    if (!was) { was = document.createElement('del'); was.dataset.listPrice = ''; box.prepend(was); }
+    was.textContent = rand(next.listAmount); was.setAttribute('aria-label', 'Full price ' + rand(next.listAmount));
+    if (!note) { note = document.createElement('p'); note.className = 'offer-deadline'; note.dataset.offerDeadline = ''; box.after(note); }
+    const code = String(next.discount.code || '').toUpperCase(), label = next.discount.label || code;
+    note.textContent = 'You save ' + rand(next.listAmount - next.amount) + (label ? ' (' + label + ')' : '') + '.'
+      + (['BUILDFOR60', 'YOURNEXT40'].includes(code) ? ' Black Friday price: pay in full by 30 November 2026.' : '');
+  };
   const query = new URLSearchParams(location.search);
   const saleEnded = ['joinecomsa.co.za','www.joinecomsa.co.za'].includes(location.hostname) || Date.now() >= 1796076000000;
   const linkCode = query.get('code')?.trim().toUpperCase();
@@ -111,6 +150,59 @@ async function setupMemberCheckout() {
     code.value = query.get('code').slice(0,40);
   }
   const funnelMode = !saleEnded && query.get('funnel') === 'esa_identity_v1';
+  // An empty code box invites a buyer to leave and hunt for a code. It stays
+  // one tap away; a code that arrived with the link is shown as before.
+  const codeLabel = form.querySelector('label[for="payment-code"]'), codeBox = code.parentNode;
+  if (codeLabel && codeBox && !code.value) {
+    const reveal = document.createElement('button');
+    reveal.type = 'button'; reveal.className = 'code-reveal'; reveal.textContent = 'Have a discount code?';
+    codeLabel.hidden = codeBox.hidden = true;
+    reveal.addEventListener('click', () => { codeLabel.hidden = codeBox.hidden = false; reveal.remove(); code.focus(); });
+    codeLabel.before(reveal);
+  }
+  // "I can't afford it right now" is the reason buyers give most. Pay Later
+  // answers it, so say whether it applies to this exact total. The members API
+  // reports it per quote, and it is off whenever a discount code is applied.
+  const laterNote = document.createElement('p');
+  laterNote.className = 'pay-later-note'; laterNote.hidden = true;
+  const laterText = document.createElement('span'), laterSwitch = document.createElement('button');
+  laterSwitch.type = 'button'; laterSwitch.className = 'pay-later-switch'; laterSwitch.hidden = true;
+  laterSwitch.textContent = 'Pay over time instead';
+  laterSwitch.onclick = () => { code.value = ''; refreshQuote(); };
+  laterNote.append(laterText, laterSwitch);
+  pay.before(laterNote);
+  // Stitch's own wording for its interest-free split of two to six payments.
+  const payLaterExample = amount => 'up to 6 interest-free payments from ' + payLaterFrom(amount) + ' a month. Subject to approval by Stitch.';
+  const showPayLater = next => {
+    laterSwitch.hidden = true;
+    if (next.payLater) {
+      laterText.textContent = 'Want to pay over time? Choose Pay Later on the Stitch page: ' + payLaterExample(next.amount);
+      laterNote.hidden = false;
+      return;
+    }
+    laterNote.hidden = true;
+    if (!next.discount) return;
+    // A discounted total cannot be paid over time; the full price may be.
+    const tier = selectedTier();
+    memberCatalog().then(data => {
+      const product = data.products?.find(item => item.tier === tier);
+      if (quote !== next || product?.pay_later !== true) return;
+      laterText.textContent = 'Pay Later is not available with this discount. At the full price of ' + rand(product.amount) + ' you can pay over time: ' + payLaterExample(product.amount) + ' ';
+      laterSwitch.hidden = false; laterNote.hidden = false;
+    }).catch(() => {});
+  };
+  // The pay button stays off until the details are valid. Say what is missing,
+  // so a greyed-out button is never a dead end.
+  const consent = form.querySelector('#purchase-consent');
+  const payHint = document.createElement('p');
+  payHint.className = 'pay-hint'; payHint.hidden = true;
+  pay.before(payHint);
+  let touched = false;
+  const missing = () => {
+    const {buyer_name: name, email, whatsapp: phone} = form.elements;
+    return name.validationMessage || email.validationMessage || phone.validationMessage
+      || (consent && !consent.checked ? 'Tick the box to accept the Terms & Conditions.' : '');
+  };
   let funnelSummary;
   if(funnelMode){
     document.documentElement.classList.add('esa-combined-checkout');
@@ -140,12 +232,20 @@ async function setupMemberCheckout() {
     const number = phone.value.trim(), digits = number.replace(/\D/g, '');
     phone.setCustomValidity((!number && !phone.required) || (/^\+?[0-9 ()-]+$/.test(number) && digits.length >= 7 && digits.length <= 15) ? '' : 'Enter a valid WhatsApp number, including the country code.');
   };
-  const sync = () => {validateDetails(); pay.disabled = busy || !quote || enteredCode() !== pricedCode || selectedTier() !== pricedTier || !form.checkValidity(); apply.disabled = busy; if (express) express.disabled = busy;};
+  const sync = () => {
+    validateDetails();
+    const priced = !busy && quote && enteredCode() === pricedCode && selectedTier() === pricedTier;
+    pay.disabled = !priced || !form.checkValidity();
+    const hint = touched && priced && pay.disabled ? missing() : '';
+    payHint.textContent = hint; payHint.hidden = !hint;
+    apply.disabled = busy; if (express) express.disabled = busy;
+  };
   const refreshQuote = async () => {
     const id = ++request, requestedCode = enteredCode(), tier = selectedTier();
     if (pricedTier !== tier) listAmount = null;
     rejectedCode = ''; apply.textContent = 'Apply';
     quote = null; sync(); total.textContent = 'Checking price'; total.dataset.priceState = 'loading'; discountStatus.textContent = '';
+    laterNote.hidden = true;
     try {
       const next = await memberQuote(tier, requestedCode);
       if (id !== request || !form.isConnected || requestedCode !== enteredCode() || tier !== selectedTier()) return null;
@@ -161,7 +261,9 @@ async function setupMemberCheckout() {
       }
 
       discountStatus.textContent = next.discount ? `${next.discount.label || next.discount.code}: ${rand(next.listAmount - next.amount)} saved.` : requestedCode ? 'No discount was applied.' : '';
-      pay.textContent = 'Continue to Stitch';
+      pay.textContent = 'Pay ' + rand(next.amount) + ' securely';
+      showHeadline(next);
+      showPayLater(next);
       if (providerNote) providerNote.textContent = 'Payment opens securely on Stitch. Your confirmation and access details follow after verified payment.';
       message.textContent = cancellation + (baseTier === 'mentorship' ? 'One month of access. No automatic renewal.' : express?.checked ? 'Includes 6-hour Shopify delivery. One payment.' : 'One payment. No subscription.');
       return next;
@@ -184,6 +286,7 @@ async function setupMemberCheckout() {
     } finally {if (id === request) sync();}
   };
   form.addEventListener('input', event => {
+    touched = true;
     if (event?.target === code) {
       rejectedCode = ''; apply.textContent = 'Apply';
       if (!enteredCode()) return refreshQuote();
@@ -191,8 +294,8 @@ async function setupMemberCheckout() {
     if (enteredCode() !== pricedCode) {quote = null; total.textContent = 'Apply code to confirm total'; total.dataset.priceState = 'loading'; discountStatus.textContent = ''; }
     sync();
   });
-  form.addEventListener('change', sync);
-  form.addEventListener('focusin', sync);
+  form.addEventListener('change', () => { touched = true; sync(); });
+  form.addEventListener('focusin', () => { touched = true; sync(); });
   window.addEventListener?.('pageshow', sync);
   express?.addEventListener('change', refreshQuote);
   apply.addEventListener('click', () => {
@@ -217,6 +320,7 @@ async function setupMemberCheckout() {
       const response = await fetch(MEMBERS_BUY_URL, {method:'POST', credentials:'omit', headers:{'Content-Type':'application/json'}, signal:AbortSignal.timeout(20000), body:JSON.stringify({
         tier:pricedTier, buyer_name:form.elements.buyer_name.value.trim(), email:form.elements.email.value.trim(), whatsapp:form.elements.whatsapp.value.trim(), code:pricedCode,
         recovery_consent: reminderInput.checked,
+        ...metaSignals(),
       })});
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Checkout could not open. Please try again.');
@@ -224,6 +328,31 @@ async function setupMemberCheckout() {
       if (form.isConnected) window.location.assign(destination);
     } catch (error) {message.textContent = error.message || 'Checkout could not open. Please try again.'; busy = false; sync();}
   });
+  // Say what happens after the button, so paying is not a leap of faith.
+  const digital = ['community', 'course', 'mentorship'].includes(baseTier.replace(/-\d$/, ''));
+  const steps = document.createElement('ol');
+  steps.className = 'after-pay';
+  steps.ariaLabel = 'What happens next';
+  for (const text of [
+    'Pay on Stitch’s secure page.',
+    digital ? 'Your confirmation and sign-in code arrive at the email you entered.' : 'Your confirmation and next steps arrive at the email you entered.',
+    digital ? 'Sign in to the ESA members platform with that same email.' : baseTier === 'store-review' ? 'Your WhatsApp link for the review follows after payment.' : 'We confirm your brief with you before work starts.',
+  ]) { const step = document.createElement('li'); step.textContent = text; steps.append(step); }
+  (providerNote?.after ? providerNote : pay).after?.(steps);
+  // On a phone the form follows the price; what is included and the proof come
+  // after it. The stylesheet already shows them in that order, so this move only
+  // makes reading and keyboard order match what is on screen.
+  if (!funnelMode && window.matchMedia?.('(max-width:700px)').matches) {
+    const after = document.createElement('div');
+    after.className = 'checkout-after';
+    document.querySelectorAll?.('.checkout-details > .lead, .checkout-details > .checkout-preview, .checkout-details > .checkout-inclusions, .checkout-details > .esa-package-proof')
+      .forEach(node => after.append(node));
+    // Josh's video follows the form too: a buyer at the checkout sees where to
+    // pay first, and the reasons are one scroll below.
+    const film = form.closest?.('.member-checkout')?.querySelector('.build-checkout-vsl');
+    if (film) after.prepend(film);
+    if (after.childNodes.length) form.after(after);
+  }
   await refreshQuote();
 }
 
