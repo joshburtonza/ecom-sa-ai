@@ -112,3 +112,16 @@
 .esa-pay-later .stitch-terms{font-size:12px;line-height:1.35;color:#1c1a33}
 .esa-pay-later .stitch-terms strong{display:inline;white-space:nowrap}
 .esa-pay-later-terms{max-width:940px;margin:18px auto 0;font-size:11px;line-height:1.6;color:#58695f;text-align:center}
+
+/* What happens after you pay: the journey for each way of joining. */
+.esa-journey-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:940px;margin-inline:auto}
+.esa-journey-card{padding:28px;border:1px solid #d6dde1;border-radius:14px;background:#fff;min-width:0}
+.esa-journey-card .esa-eyebrow{margin:0 0 18px}
+.esa-journey-steps{list-style:none;counter-reset:step;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:16px}
+.esa-journey-steps li{counter-increment:step;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px}
+.esa-journey-steps li:before{content:counter(step);grid-row:1/span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e9f3ed;color:#176b49;font-size:13px;font-weight:700}
+.esa-journey-steps strong{font-size:15px;line-height:1.4}
+.esa-journey-steps span{font-size:13px;line-height:1.6;color:#56616a}
+.esa-journey-note{max-width:940px;margin:20px auto 0;font-size:14px;line-height:1.7;color:#35424b;text-align:center}
+.esa-journey-note a{color:#176b49;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:850px){.esa-journey-grid{grid-template-columns:minmax(0,1fr);max-width:640px}.esa-journey-card{padding:22px 20px}.esa-journey-note{text-align:left}}

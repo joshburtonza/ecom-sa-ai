@@ -299,17 +299,37 @@ async function setupMemberCheckout() {
       if (form.isConnected) window.location.assign(destination);
     } catch (error) {message.textContent = error.message || 'Checkout could not open. Please try again.'; busy = false; sync();}
   });
-  // Say what happens after the button, so paying is not a leap of faith.
-  const digital = ['community', 'course', 'mentorship'].includes(baseTier.replace(/-\d$/, ''));
+  // Say what happens after the button, so paying is not a leap of faith. Each
+  // step is what the members site does after payment: its access email, its
+  // thank-you page and its handover email.
+  const journey = ['community', 'course', 'mentorship'].includes(baseTier.replace(/-\d$/, '')) ? [
+    'Pay on Stitch’s secure page.',
+    'Your confirmation and sign-in code arrive at the email you entered. Nothing within the hour? Message us.',
+    'Sign in with that email and open My Courses. Start with one lesson.',
+    baseTier === 'course' ? 'Revisit any lesson as you build.' : 'Ask in the Discord and WhatsApp groups when you are stuck.',
+  ] : baseTier === 'store-review' ? [
+    'Pay on Stitch’s secure page.',
+    'Your WhatsApp link for the review follows after payment.',
+    'Send Josh your store link and your questions. He tells you what to fix first.',
+  ] : [
+    'Pay on Stitch’s secure page.',
+    'Your confirmation and next steps arrive at the email you entered.',
+    'We contact you for your brief and Shopify collaborator access. Never a password.',
+    'We build, then walk you through the handover. The store stays yours.',
+  ];
   const steps = document.createElement('ol');
   steps.className = 'after-pay';
   steps.ariaLabel = 'What happens next';
-  for (const text of [
-    'Pay on Stitch’s secure page.',
-    digital ? 'Your confirmation and sign-in code arrive at the email you entered.' : 'Your confirmation and next steps arrive at the email you entered.',
-    digital ? 'Sign in to the ESA members platform with that same email.' : baseTier === 'store-review' ? 'Your WhatsApp link for the review follows after payment.' : 'We confirm your brief with you before work starts.',
-  ]) { const step = document.createElement('li'); step.textContent = text; steps.append(step); }
-  (providerNote?.after ? providerNote : pay).after?.(steps);
+  for (const text of journey) { const step = document.createElement('li'); step.textContent = text; steps.append(step); }
+  const stepsTitle = document.createElement('p');
+  stepsTitle.className = 'after-pay-title'; stepsTitle.textContent = 'What happens next';
+  // Trust in a real person is a reason people buy; keep Josh one tap away.
+  const ask = document.createElement('p'), askLink = document.createElement('a');
+  ask.className = 'after-pay-ask'; ask.textContent = 'A question before you pay? ';
+  askLink.href = 'https://wa.me/27812705358'; askLink.textContent = 'WhatsApp Josh'; askLink.target = '_blank'; askLink.rel = 'noopener';
+  ask.append(askLink);
+  const afterPay = providerNote?.after ? providerNote : pay;
+  afterPay.after?.(stepsTitle, steps, ask);
   // On a phone the form follows the price; what is included and the proof come
   // after it. The stylesheet already shows them in that order, so this move only
   // makes reading and keyboard order match what is on screen.

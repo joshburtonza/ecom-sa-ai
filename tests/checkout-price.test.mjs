@@ -15,7 +15,7 @@ const checkout = script.slice(script.indexOf('async function setupMemberCheckout
 function page({tier = 'community', search = '', phone = false, payLater = true} = {}) {
   const node = (extra = {}) => ({dataset: {}, style: {}, children: [], textContent: '', get childNodes() { return this.children; },
     append(...nodes) { this.children.push(...nodes); }, prepend(child) { this.children.unshift(child); },
-    after(sibling) { (this.siblings ??= []).push(sibling); }, before() {}, remove() { this.removed = true; },
+    after(...nodes) { (this.siblings ??= []).push(...nodes); }, before() {}, remove() { this.removed = true; },
     setAttribute(name, value) { this[name] = value; }, addEventListener() {}, ...extra});
   const notes = [];
   const box = node({
@@ -72,16 +72,27 @@ test('a full-price checkout shows one price and no saving', async () => {
 });
 
 test('the page says what happens after paying, in words that fit the product', async () => {
+  const journey = f => { const [title, list, ask] = f.note.siblings; return {title: title.textContent, steps: list.children.map(step => step.textContent), ask}; };
   const membership = page();
   await membership.ready;
-  const steps = membership.note.siblings[0].children.map(step => step.textContent);
-  assert.equal(steps.length, 3);
-  assert.match(steps[1], /sign-in code/);
+  const member = journey(membership);
+  assert.equal(member.title, 'What happens next');
+  assert.equal(member.steps.length, 4);
+  assert.match(member.steps[1], /sign-in code arrive.*Nothing within the hour\? Message us\./);
+  assert.match(member.steps[2], /My Courses.*one lesson/);
+  assert.match(member.steps[3], /Discord and WhatsApp/);
+  // Josh is one tap away from the pay button.
+  assert.equal(member.ask.children[0].href, 'https://wa.me/27812705358');
   const review = page({tier: 'store-review'});
   await review.ready;
-  const reviewSteps = review.note.siblings[0].children.map(step => step.textContent);
+  const reviewSteps = journey(review).steps;
   assert.doesNotMatch(reviewSteps.join(' '), /sign-in code/);
-  assert.match(reviewSteps[2], /WhatsApp link/);
+  assert.match(reviewSteps[1], /WhatsApp link/);
+  const build = page({tier: 'store'});
+  await build.ready;
+  const buildSteps = journey(build).steps;
+  assert.match(buildSteps[2], /brief and Shopify collaborator access\. Never a password\./);
+  assert.match(buildSteps[3], /handover\. The store stays yours\./);
 });
 
 test('on a phone the long copy moves after the form; on a desktop nothing moves', async () => {

@@ -62,7 +62,7 @@ test('homepage is self-contained, indexable and linked to existing sales systems
   assert.doesNotMatch(html,/Volume negates luck|Control the controllable/);
   assert.match(html,/rel="canonical" href="https:\/\/ecomsa.store\/"/);
   assert.doesNotMatch(html,/noindex|myshopify\.com|cdn\.shopify|\{%|href="\.\/|free webinar/i);
-  for(const path of ['/checkout/community/','/done-for-you','/community/','/terms/','https://members.joinecomsa.co.za/']) assert.ok(html.includes(`href="${path}"`),path);
+  for(const path of ['/checkout/community/','/done-for-you','/terms/','https://members.joinecomsa.co.za/']) assert.ok(html.includes(`href="${path}"`),path);
   assert.match(html,/\/esa\/track\.js/);
   assert.match(html,/storefront-traffic\.js/);
   assert.doesNotMatch(html,/src="\/esa\/app\.js/);
@@ -94,6 +94,11 @@ test('homepage reads who it is for, proof, the price, then how it works', () => 
   // Pay Later sits beside the price, in Stitch's own wording, hidden until the price service confirms it.
   assert.equal((html.match(/class="esa-pay-later" data-pay-later="(?:community|store)" hidden=""/g)||[]).length,2);
   assert.match(html,/Split your purchase with interest-free payments from <strong><span data-pay-later-example="community"><\/span>\/m<\/strong>/);
+  // The journey after paying, for each way of joining, in the site's own post-payment steps.
+  assert.match(html,/What happens<br>after you pay\./);
+  assert.equal((html.match(/class="esa-journey-card"/g)||[]).length,2);
+  assert.match(html,/six-digit code we send you\. No password to remember\./);
+  assert.match(html,/Shopify collaborator access\. Never a password\./);
   // Said once per page: the Pay Later terms, and the member board. Not a banner
   // on every page or a result line under every package.
   assert.equal((html.match(/class="esa-pay-later-terms"/g)||[]).length,1);

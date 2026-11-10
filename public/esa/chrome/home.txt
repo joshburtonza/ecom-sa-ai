@@ -7,7 +7,7 @@
     };
     preserveLegacyRoute();
     window.addEventListener('hashchange', preserveLegacyRoute);
-  })();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Build your online business with Ecom SA. Practical lessons, community support and done-for-you business setup in South Africa."><meta name="theme-color" content="#f3f5f6"><title>Ecom SA | Build your online business</title><style>html{scroll-behavior:auto;background:#f3f5f6}body{margin:0}button,a,summary{-webkit-tap-highlight-color:transparent}</style><link rel="canonical" href="https://ecomsa.store/"><link rel="icon" href="/favicon.png"><meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b"><meta property="og:image" content="https://ecomsa.store/og.png"><link data-esa-marketing="assets" rel="stylesheet" href="/esa/cached/proof-offer-VKMRLJRF.css"><script defer="" src="/esa/cached/nov2-countdown-615327634c2d8c36.js"></script><link rel="stylesheet" href="/esa/cached/esa-home-ET54HAHV.css"><link rel="stylesheet" href="/esa/cached/esa-glass-A37AA7LT.css"><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-manrope-regular-Y44GZLNG.woff2" crossorigin=""><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-bricolage-latin-XV2ZJLIL.woff2" crossorigin=""><link rel="preconnect" href="https://members.joinecomsa.co.za" crossorigin=""><script src="/esa/cached/storefront-214f2a8d77be2d12.js" defer=""></script><script data-esa-marketing="assets" src="/esa/cached/proof-offer-076ca2ef5b8a4567.js" defer=""></script><script src="/esa/cached/esa-home-c6e64f8cd5fc5820.js" defer=""></script><script src="/esa/track.js?v=20260927" defer=""></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer=""></script></head><body>
+  })();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Build your online business with Ecom SA. Practical lessons, community support and done-for-you business setup in South Africa."><meta name="theme-color" content="#f3f5f6"><title>Ecom SA | Build your online business</title><style>html{scroll-behavior:auto;background:#f3f5f6}body{margin:0}button,a,summary{-webkit-tap-highlight-color:transparent}</style><link rel="canonical" href="https://ecomsa.store/"><link rel="icon" href="/favicon.png"><meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b"><meta property="og:image" content="https://ecomsa.store/og.png"><link data-esa-marketing="assets" rel="stylesheet" href="/esa/cached/proof-offer-VKMRLJRF.css"><script defer="" src="/esa/cached/nov2-countdown-615327634c2d8c36.js"></script><link rel="stylesheet" href="/esa/cached/esa-home-MIHVDUOU.css"><link rel="stylesheet" href="/esa/cached/esa-glass-A37AA7LT.css"><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-manrope-regular-Y44GZLNG.woff2" crossorigin=""><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-bricolage-latin-XV2ZJLIL.woff2" crossorigin=""><link rel="preconnect" href="https://members.joinecomsa.co.za" crossorigin=""><script src="/esa/cached/storefront-214f2a8d77be2d12.js" defer=""></script><script data-esa-marketing="assets" src="/esa/cached/proof-offer-076ca2ef5b8a4567.js" defer=""></script><script src="/esa/cached/esa-home-c6e64f8cd5fc5820.js" defer=""></script><script src="/esa/track.js?v=20260927" defer=""></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer=""></script></head><body>
 
 
 
@@ -276,39 +276,14 @@
       </div>
     <p class="esa-pay-later-terms" data-esa-marketing="bnpl">Pay Later is provided by Stitch and subject to approval. Payments stay due whether or not your store makes sales.</p></section>
     <section class="esa-section esa-learning" id="esa-learning-home" aria-labelledby="esa-learning-title-home">
-      <div class="esa-wrap esa-learning-grid">
-        <div class="esa-learning-intro"><p class="esa-eyebrow">Less watching. More doing.</p><h2 id="esa-learning-title-home">Know what<br>to do next.</h2><p>Pick a product. Build the store. Learn to sell it. Use AI to help with the work, and check your costs before you spend more.</p><a class="esa-text-link" href="/community/">See what you get 
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
-
-</svg>
-</a><div class="esa-learning-meta"><strong>17</strong><span>practical lessons<br>plus new releases</span></div></div>
-        <div class="esa-lessons">
-          <details open=""><summary><span class="esa-lesson-number">01</span><span>Build your store<small>Store setup and help from AI</small></span>
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14"></path><path d="M12 5v14"></path>
-
-</svg>
-</summary><div>Set up your store, explain what you sell and make it easy to buy. Use AI to help write and build. You still check the work and make the decisions.</div></details>
-          <details><summary><span class="esa-lesson-number">02</span><span>Learn to sell<small>Your offer, photos, videos and ads</small></span>
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14"></path><path d="M12 5v14"></path>
-
-</svg>
-</summary><div>Learn how to explain why someone should buy. Look at your photos, videos and ads. Ask for help before spending more money.</div></details>
-          <details><summary><span class="esa-lesson-number">03</span><span>Know your numbers<small>Your dashboard &amp; store tools</small></span>
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14"></path><path d="M12 5v14"></path>
-
-</svg>
-</summary><div>Connect your store. Check your orders, sales, stock and deliveries. Learn the difference between money coming in and money left after costs.</div></details>
-          <details><summary><span class="esa-lesson-number">04</span><span>Ask for help<small>Our WhatsApp and Discord groups</small></span>
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14"></path><path d="M12 5v14"></path>
-
-</svg>
-</summary><div>Share your question, store page or problem with the group. Get help through the ESA community on WhatsApp and Discord.</div></details>
+      <div class="esa-wrap">
+        <div class="esa-section-heading esa-centered"><p class="esa-eyebrow">No surprises</p><h2 id="esa-learning-title-home">What happens<br>after you pay.</h2><p>You have paid for promises before. This is what you get from us, step by step.</p></div>
+        <div class="esa-journey-grid">
+          <article class="esa-journey-card"><p class="esa-eyebrow">Build it with us · The Unlock</p><ol class="esa-journey-steps"><li><strong>Straight after you pay</strong><span>Your confirmation and your access email arrive. Nothing within the hour? Message us and we sort it out.</span></li><li><strong>Sign in</strong><span>Use your email and the six-digit code we send you. No password to remember.</span></li><li><strong>Do one lesson</strong><span>Open My Courses and work through your first step. You do not need to finish your store today.</span></li><li><strong>Ask when you are stuck</strong><span>Bring the part you are stuck on to the Discord and WhatsApp groups.</span></li><li><strong>When your store is live</strong><span>Connect it to see your orders and stock in one place, and get your ads looked at in Ad Studio.</span></li></ol><a class="esa-text-link" href="#esa-unlock-home">See The Unlock <span aria-hidden="true">→</span></a></article>
+          <article class="esa-journey-card"><p class="esa-eyebrow">We build it for you · We Build It</p><ol class="esa-journey-steps"><li><strong>Straight after you pay</strong><span>Your build joins our queue and we contact you on WhatsApp or email.</span></li><li><strong>Send us your brief</strong><span>Your brand, your products and the name for your store, plus Shopify collaborator access. Never a password.</span></li><li><strong>We build it</strong><span>Pages, products, payments and delivery, made for phones.</span></li><li><strong>Handover</strong><span>We walk you through the store and confirm your access. It is in your account and it stays yours.</span></li><li><strong>Three months with us</strong><span>Mentorship and the member dashboard while you learn to run it.</span></li></ol><a class="esa-text-link" href="/done-for-you">See We Build It <span aria-hidden="true">→</span></a></article>
         </div>
+        <p class="esa-journey-note"><strong>Already have a store?</strong> A Reality Check opens a WhatsApp chat with Josh straight after payment. Send your store link and your questions, and he tells you what to fix first.</p>
+        <p class="esa-journey-note">Want to ask something before you pay? <a href="https://wa.me/27812705358">WhatsApp Josh</a>.</p>
       </div>
     </section>
     <section class="esa-webinar" aria-labelledby="esa-about-title-home">
