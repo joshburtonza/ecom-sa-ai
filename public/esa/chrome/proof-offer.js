@@ -1,5 +1,5 @@
 (() => {
- if (['joinecomsa.co.za','www.joinecomsa.co.za'].includes(location.hostname)) {
+ if (location.hostname === 'joinecomsa.co.za') {
    document.querySelectorAll('.esa-identity-modal,.esa-offer-tab,.esa-black-friday,[data-esa-offer-open],[data-sale-end]').forEach(el=>el.remove());
    document.documentElement.classList.remove('esa-offer-is-open');
    return;

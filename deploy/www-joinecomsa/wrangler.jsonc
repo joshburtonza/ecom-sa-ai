@@ -1,0 +1,19 @@
+{
+  // The student storefront on the owner's own Cloudflare account. Pages only:
+  // no database, no secrets. Run `npm run build` in the repository root first,
+  // then `npx wrangler deploy` from this folder.
+  "name": "esa-storefront-www",
+  "main": "worker.js",
+  "compatibility_date": "2026-05-22",
+  "account_id": "338cf776ec747b0f4bc5a2582ea22b41",
+  "workers_dev": true,
+  // Only www: the bare joinecomsa.co.za still runs the Mastermind payments.
+  // This is a route, which needs the zone's `www` DNS record set to Proxied.
+  // (A custom domain is refused while that record points at the old hosting.)
+  "routes": [{ "pattern": "www.joinecomsa.co.za/*", "zone_name": "joinecomsa.co.za" }],
+  "assets": {
+    "directory": "../../public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}
