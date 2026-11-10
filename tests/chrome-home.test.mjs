@@ -99,6 +99,11 @@ test('homepage reads who it is for, proof, the price, then how it works', () => 
   assert.equal((html.match(/class="esa-journey-card"/g)||[]).length,2);
   assert.match(html,/six-digit code we send you\. No password to remember\./);
   assert.match(html,/Shopify collaborator access\. Never a password\./);
+  // The owner's three time commitments, stated where the buyer decides.
+  assert.match(html,/We reply in about 15 minutes on average\./);
+  assert.match(html,/We build it in 5 to 7 days/);
+  assert.match(html,/You hear from us every 2 to 3 days while we build\./);
+  assert.match(html,/a check-in every Saturday/);
   // Said once per page: the Pay Later terms, and the member board. Not a banner
   // on every page or a result line under every package.
   assert.equal((html.match(/class="esa-pay-later-terms"/g)||[]).length,1);

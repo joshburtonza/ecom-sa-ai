@@ -335,7 +335,7 @@ async function setupMemberCheckout() {
     'Pay on Stitch’s secure page.',
     'Your confirmation and sign-in code arrive at the email you entered. Nothing within the hour? Message us.',
     'Sign in with that email and open My Courses. Start with one lesson.',
-    baseTier === 'course' ? 'Revisit any lesson as you build.' : 'Ask in the Discord and WhatsApp groups when you are stuck.',
+    baseTier === 'course' ? 'Revisit any lesson as you build.' : 'Ask in the Discord and WhatsApp groups when you are stuck. We reply in about 15 minutes on average.',
   ] : baseTier === 'store-review' ? [
     'Pay on Stitch’s secure page.',
     'Your WhatsApp link for the review follows after payment.',
@@ -344,7 +344,9 @@ async function setupMemberCheckout() {
     'Pay on Stitch’s secure page.',
     'Your confirmation and next steps arrive at the email you entered.',
     'We contact you for your brief and Shopify collaborator access. Never a password.',
-    'We build, then walk you through the handover. The store stays yours.',
+    // The 5 to 7 days is the owner's commitment for We Build It only.
+    baseTier === 'store' ? 'We build it in 5 to 7 days from your complete brief (6 hours with express delivery), with an update every 2 to 3 days.' : 'We build it and keep you updated.',
+    'We walk you through the handover. The store stays yours.',
   ];
   const steps = document.createElement('ol');
   steps.className = 'after-pay';

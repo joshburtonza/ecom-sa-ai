@@ -80,7 +80,7 @@ test('the page says what happens after paying, in words that fit the product', a
   assert.equal(member.steps.length, 4);
   assert.match(member.steps[1], /sign-in code arrive.*Nothing within the hour\? Message us\./);
   assert.match(member.steps[2], /My Courses.*one lesson/);
-  assert.match(member.steps[3], /Discord and WhatsApp/);
+  assert.match(member.steps[3], /Discord and WhatsApp groups when you are stuck\. We reply in about 15 minutes on average\./);
   // Josh is one tap away from the pay button.
   assert.equal(member.ask.children[0].href, 'https://wa.me/27812705358');
   const review = page({tier: 'store-review'});
@@ -92,7 +92,12 @@ test('the page says what happens after paying, in words that fit the product', a
   await build.ready;
   const buildSteps = journey(build).steps;
   assert.match(buildSteps[2], /brief and Shopify collaborator access\. Never a password\./);
-  assert.match(buildSteps[3], /handover\. The store stays yours\./);
+  assert.match(buildSteps[3], /5 to 7 days from your complete brief \(6 hours with express delivery\), with an update every 2 to 3 days\./);
+  assert.match(buildSteps[4], /handover\. The store stays yours\./);
+  // The build time is promised for We Build It only, not for every service.
+  const other = page({tier: 'store-5000'});
+  await other.ready;
+  assert.doesNotMatch(journey(other).steps.join(' '), /5 to 7 days/);
 });
 
 test('on a phone the long copy moves after the form; on a desktop nothing moves', async () => {
