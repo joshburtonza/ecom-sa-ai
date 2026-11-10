@@ -12,7 +12,7 @@ const script = readFileSync('revamp/storefront.js', 'utf8');
 const pricing = script.slice(0, script.indexOf('function valueStack('));
 const checkout = script.slice(script.indexOf('async function setupMemberCheckout('), script.indexOf('function storefrontHtml('));
 
-function page({tier = 'community', search = '', phone = false, payLater = true} = {}) {
+function page({tier = 'community', search = '', phone = false, payLater = true, saleLater = false} = {}) {
   const node = (extra = {}) => ({dataset: {}, style: {}, children: [], textContent: '', get childNodes() { return this.children; },
     append(...nodes) { this.children.push(...nodes); }, prepend(child) { this.children.unshift(child); },
     after(...nodes) { (this.siblings ??= []).push(...nodes); }, before() {}, remove() { this.removed = true; },
@@ -42,12 +42,12 @@ function page({tier = 'community', search = '', phone = false, payLater = true} 
     async fetch(url) {
       const code = new URL(url).searchParams.get('code');
       return Response.json(code
-        ? {amount: 180000, list_amount: 300000, pay_later: false, discount: {code, label: '40% off'}}
+        ? {amount: 180000, list_amount: 300000, pay_later: saleLater, discount: {code, label: '40% off'}}
         : {products: [{tier, provider: 'stitch', amount: 300000, pay_later: payLater}]});
     },
   };
   const ready = runInNewContext(pricing + checkout + ';setupMemberCheckout();', context);
-  return {ready, box, headline, notes, pay, note, form, moved, film, consent, name, hints, later};
+  return {ready, box, headline, notes, pay, note, form, moved, film, consent, name, hints, later, code: fields['#payment-code']};
 }
 
 test('a discounted link shows the price to pay at the top, with the full price struck through', async () => {
@@ -147,6 +147,33 @@ test('a discounted total says Pay Later is off, and offers the full price over t
   assert.equal(note.hidden, false);
   assert.match(text.textContent, /not available with this discount\. At the full price of R3,000/);
   assert.equal(change.hidden, false);
+});
+
+test('a sale price the members site lets buyers pay over time is offered that way', async () => {
+  const f = page({search: '?code=YOURNEXT40', saleLater: true});
+  await f.ready;
+  // "Pay in full" is not the condition here, so the deadline does not say it.
+  assert.equal(f.notes[0].textContent, 'You save R1,200 (40% off). Black Friday price: order by 30 November 2026.');
+  const note = f.later(), [text, change] = note.children;
+  assert.equal(note.hidden, false);
+  assert.match(text.textContent, /^Want to pay over time\? Choose Pay Later on the Stitch page: up to 6 interest-free payments from R300 a month\./);
+  assert.equal(change.hidden, true);
+});
+
+test('a Pay Later link gets the sale price where both are allowed, and the full price where not', async () => {
+  const both = page({search: '?payment=pay-later', saleLater: true});
+  await both.ready;
+  assert.equal(both.code.value, 'YOURNEXT40');
+  assert.equal(both.pay.textContent, 'Pay R1,800 securely');
+  assert.equal(both.later().hidden, false);
+  const fullPrice = page({search: '?payment=pay-later'});
+  await fullPrice.ready;
+  assert.equal(fullPrice.code.value, '');
+  assert.equal(fullPrice.pay.textContent, 'Pay R3,000 securely');
+  // A buyer who did not ask to pay over time is never given a code they did not bring.
+  const plain = page({saleLater: true});
+  await plain.ready;
+  assert.equal(plain.code.value, '');
 });
 
 test('a package that cannot be paid over time shows no Pay Later note', async () => {

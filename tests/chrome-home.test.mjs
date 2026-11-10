@@ -88,6 +88,9 @@ test('homepage reads who it is for, proof, the price, then how it works', () => 
   // The sale is a button label and one line, not a separate coloured box.
   assert.doesNotMatch(html,/esa-sale-tag/);
   assert.equal((html.match(/class="esa-sale-note"/g)||[]).length,3);
+  // The card's default is the cautious one. It names the package and code the
+  // page script asks the members site about before saying anything more.
+  assert.match(html,/<p class="esa-sale-note" data-sale-end="\d+" data-sale-tier="store" data-sale-code="BUILDFOR60" data-sale-later-text="60% off ends 30 November 2026\. Pay in full or over time\." data-sale-later-label="Pay over time · 60% off" hidden="">60% off ends 30 November 2026 when you pay in full\. Pay Later is at the full price\.<\/p>/);
   // Three packages on the homepage; the course-only Playbook stays on /buy/.
   assert.doesNotMatch(html,/esa-course-offer|data-tier-price="course"/);
   for(const tier of ['community','store','store-review']) assert.ok(html.includes(`data-tier-price="${tier}"`),tier);
@@ -143,6 +146,48 @@ test('live backend prices override the design snapshot', async () => {
   const nodes=await quoteFixture({available:true,products:[{tier:'community',amount:124900},{tier:'store',amount:250000}]});
   assert.equal(nodes[0].textContent.replace(/\D/g,''),'1249');
   assert.equal(nodes[1].textContent.replace(/\D/g,''),'2500');
+});
+
+// The members site decides whether a sale price can be paid over time. The
+// card repeats its answer and never says more than it was told.
+async function saleCard(payLater) {
+  const note={dataset:{saleTier:'store',saleCode:'BUILDFOR60',saleEnd:String(Date.now()+86400000),saleLaterText:'60% off ends 30 November 2026. Pay in full or over time.',saleLaterLabel:'Pay over time · 60% off'},textContent:'default'};
+  const example={dataset:{payLaterExample:'store'},textContent:''};
+  const label={nodeType:3,textContent:'Pay over time '};
+  const link={dataset:{payLater:'store'},hidden:true,childNodes:[label],href:'/buy/store/?payment=pay-later',getAttribute(){return '/buy/store/?payment=pay-later';}};
+  const asked=[];
+  runInNewContext(readFileSync('public/esa/chrome/storefront.js','utf8'),{
+    window:{fbq(){}},location:{hostname:'ecomsa.store',href:'https://ecomsa.store/'},URL,AbortSignal,
+    document:{querySelectorAll(selector){
+      if(selector==='[data-sale-later-text]')return[note];
+      if(selector==='[data-pay-later],[data-pay-later-example]')return[example,link];
+      if(selector==='[data-pay-later-example="store"]')return[example];
+      if(selector==='a.esa-pay-later-button[data-pay-later="store"]')return[link];
+      return[];
+    }},
+    fetch:async url=>{asked.push(url);return{ok:true,json:async()=>new URL(url).searchParams.has('code')
+      ?{tier:'store',amount:350000,list_amount:875000,pay_later:payLater,discount:{code:'BUILDFOR60',label:'60% off'}}
+      :{available:true,products:[{tier:'store',amount:875000,pay_later:true}]}};},
+  });
+  await new Promise(resolve=>setTimeout(resolve,20));
+  return {note,example,label,link,asked};
+}
+
+test('a sale price that can be paid over time is shown that way on the card',async()=>{
+  const card=await saleCard(true);
+  assert.equal(card.asked[1],'https://members.joinecomsa.co.za/api/buy?tier=store&code=BUILDFOR60');
+  assert.equal(card.note.textContent,'60% off ends 30 November 2026. Pay in full or over time.');
+  assert.equal(card.example.textContent,'R583.34');
+  assert.equal(card.link.href,'/buy/store/?payment=pay-later&code=BUILDFOR60');
+  assert.equal(card.label.textContent,'Pay over time · 60% off ');
+});
+
+test('a sale price that must be paid in full keeps the cautious card',async()=>{
+  const card=await saleCard(false);
+  assert.equal(card.note.textContent,'default');
+  assert.equal(card.example.textContent,'R1,458.34');
+  assert.equal(card.link.href,'/buy/store/?payment=pay-later');
+  assert.equal(card.label.textContent,'Pay over time ');
 });
 
 test('unavailable or invalid quotes do not advertise stale prices',async()=>{

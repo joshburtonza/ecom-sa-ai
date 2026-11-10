@@ -40,7 +40,12 @@ for (const link of walk(offers).filter(node => node.tagName === 'a' && /esa-butt
   link.attrs.push({name: 'data-sale-href', value: `${sale[1]}?code=${sale[2]}`});
   // With a Pay Later button beside it, the first button is the pay-in-full choice.
   link.attrs.push({name: 'data-sale-label', value: later ? `Pay in full · ${sale[3]} off` : `${sale[3]} off until 30 November`});
-  const [note] = parseFragment(`<p class="esa-sale-note" data-sale-end="${blackFridayEnd}" hidden>${sale[3]} off ends 30 November 2026 when you pay in full.${later ? ' Pay Later is at the full price.' : ''}</p>`).childNodes;
+  // The cautious wording is the default. Where the members site lets this
+  // package's sale price be paid over time, the homepage script swaps in the
+  // second wording, the sale instalment and a Pay Later link that keeps the code.
+  const tier = later && attr(later, 'data-pay-later');
+  const both = tier ? ` data-sale-tier="${tier}" data-sale-code="${sale[2]}" data-sale-later-text="${sale[3]} off ends 30 November 2026. Pay in full or over time." data-sale-later-label="Pay over time · ${sale[3]} off"` : '';
+  const [note] = parseFragment(`<p class="esa-sale-note" data-sale-end="${blackFridayEnd}"${both} hidden>${sale[3]} off ends 30 November 2026 when you pay in full.${later ? ' Pay Later is at the full price.' : ''}</p>`).childNodes;
   note.parentNode = link.parentNode;
   siblings.splice(siblings.indexOf(later || link) + 1, 0, note);
 }

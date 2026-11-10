@@ -22,9 +22,10 @@
   }
 
   const nodes = document.querySelectorAll('[data-tier-price]');
-  const money = new Intl.NumberFormat('en-ZA', {
-    style:'currency', currency:'ZAR', minimumFractionDigits:0, maximumFractionDigits:2,
-  });
+  // One way of writing money on every page: R3,000 and R583.34, as the
+  // checkout and its pay button do.
+  const rand = cents => 'R' + Math.floor(cents / 100).toLocaleString('en-US') + (cents % 100 ? '.' + String(cents % 100).padStart(2, '0') : '');
+  const instalment = cents => rand(Math.ceil(cents / 6));
   const unavailable = node => {
     node.textContent = 'See checkout';
     node.setAttribute('data-price-unavailable', '');
@@ -40,7 +41,7 @@
       nodes.forEach(node => {
         const product = catalog.products.find(item => item.tier === node.dataset.tierPrice);
         if (!product || !Number.isSafeInteger(product.amount) || product.amount <= 0) return unavailable(node);
-        node.textContent = money.format(product.amount / 100);
+        node.textContent = rand(product.amount);
       });
       // Pay Later lines and buttons show only where the members API says the
       // package can be paid over time, with an example from the live price.
@@ -49,9 +50,33 @@
         if (!tier) return;
         const product = catalog.products.find(item => item.tier === tier);
         const eligible = !!product && product.pay_later === true && Number.isSafeInteger(product.amount) && product.amount > 0;
-        if (node.dataset.payLaterExample) { if (eligible) { const each = Math.ceil(product.amount / 6); node.textContent = money.format(Math.floor(each / 100)) + (each % 100 ? ',' + String(each % 100).padStart(2, '0') : ''); } }
+        if (node.dataset.payLaterExample) { if (eligible) node.textContent = instalment(product.amount); }
         else node.hidden = !eligible;
       });
+      // Black Friday: the card says by default that Pay Later is at the full
+      // price. Where the members API lets a package's sale price be paid over
+      // time, the card says that instead, shows the instalment at the sale
+      // price, and its Pay Later button keeps the code.
+      if (host !== 'joinecomsa.co.za') for (const note of document.querySelectorAll('[data-sale-later-text]')) {
+        const tier = note.dataset.saleTier, code = note.dataset.saleCode;
+        if (!tier || !code || Date.now() >= Number(note.dataset.saleEnd)) continue;
+        try {
+          const quoted = await fetch('https://members.joinecomsa.co.za/api/buy?tier=' + encodeURIComponent(tier) + '&code=' + encodeURIComponent(code), {
+            credentials:'omit', cache:'no-store', signal:AbortSignal.timeout(12000),
+          });
+          const sale = await quoted.json();
+          if (!quoted.ok || sale.pay_later !== true || !sale.discount || !Number.isSafeInteger(sale.amount) || sale.amount <= 0) continue;
+          note.textContent = note.dataset.saleLaterText;
+          document.querySelectorAll('[data-pay-later-example="' + tier + '"]').forEach(node => { node.textContent = instalment(sale.amount); });
+          document.querySelectorAll('a.esa-pay-later-button[data-pay-later="' + tier + '"]').forEach(link => {
+            const target = new URL(link.getAttribute('href'), location.href);
+            target.searchParams.set('code', code);
+            link.href = target.pathname + target.search;
+            const label = [...link.childNodes].find(child => child.nodeType === 3 && child.textContent.trim());
+            if (label && note.dataset.saleLaterLabel) label.textContent = note.dataset.saleLaterLabel + ' ';
+          });
+        } catch { /* the cautious default stays */ }
+      }
     } catch {
       nodes.forEach(unavailable);
     }

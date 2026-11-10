@@ -446,13 +446,22 @@ async function setupMemberCheckout() {
     if (!note) { note = document.createElement('p'); note.className = 'offer-deadline'; note.dataset.offerDeadline = ''; box.after(note); }
     const code = String(next.discount.code || '').toUpperCase(), label = next.discount.label || code;
     note.textContent = 'You save ' + rand(next.listAmount - next.amount) + (label ? ' (' + label + ')' : '') + '.'
-      + (['BUILDFOR60', 'YOURNEXT40'].includes(code) ? ' Black Friday price: pay in full by 30 November 2026.' : '');
+      // Some sale prices can be paid over time (the members site says which),
+      // so "pay in full" is only said where that is the condition.
+      + (['BUILDFOR60', 'YOURNEXT40'].includes(code) ? ' Black Friday price: ' + (next.payLater ? 'order' : 'pay in full') + ' by 30 November 2026.' : '');
   };
   const query = new URLSearchParams(location.search);
   const saleEnded = location.hostname === 'joinecomsa.co.za' || Date.now() >= 1796076000000;
   const linkCode = query.get('code')?.trim().toUpperCase();
   if (query.has('code') && !(saleEnded && ['BUILDFOR60', 'YOURNEXT40'].includes(linkCode))) {
     code.value = query.get('code').slice(0,40);
+  }
+  // A Pay Later link carries no code, because most sale prices must be paid in
+  // full. Where the members site lets this package's sale price be paid over
+  // time, the buyer who chose to pay over time gets the sale price as well.
+  if (!saleEnded && !code.value && query.get('payment') === 'pay-later') {
+    const saleCode = ['community', 'course', 'store-review'].includes(baseTier) ? 'YOURNEXT40' : 'BUILDFOR60';
+    try { const sale = await memberQuote(baseTier, saleCode); if (sale.discount && sale.payLater) code.value = saleCode; } catch { /* no sale price for this package */ }
   }
   const funnelMode = !saleEnded && query.get('funnel') === 'esa_identity_v1';
   // An empty code box invites a buyer to leave and hunt for a code. It stays
@@ -467,7 +476,7 @@ async function setupMemberCheckout() {
   }
   // "I can't afford it right now" is the reason buyers give most. Pay Later
   // answers it, so say whether it applies to this exact total. The members API
-  // reports it per quote, and it is off whenever a discount code is applied.
+  // reports it per quote: most discounted totals lose it, some keep it.
   const laterNote = document.createElement('p');
   laterNote.className = 'pay-later-note'; laterNote.hidden = true;
   const laterText = document.createElement('span'), laterSwitch = document.createElement('button');
@@ -487,7 +496,7 @@ async function setupMemberCheckout() {
     }
     laterNote.hidden = true;
     if (!next.discount) return;
-    // A discounted total cannot be paid over time; the full price may be.
+    // This discounted total cannot be paid over time; the full price may be.
     const tier = selectedTier();
     memberCatalog().then(data => {
       const product = data.products?.find(item => item.tier === tier);
@@ -562,6 +571,12 @@ async function setupMemberCheckout() {
       if(funnelSummary){
         funnelSummary.querySelector('.funnel-quote').textContent=rand(next.amount)+' once off';
         const original=funnelSummary.querySelector('.funnel-original');original.replaceChildren();original.hidden=!next.discount;if(next.discount){const label=document.createElement('span');label.textContent='Full price ';const del=document.createElement('del');del.textContent=rand(next.listAmount);original.append(label,del);} 
+        // Where the sale price itself can be paid over time, there is nothing to
+        // switch between: one price, paid in full or over time on Stitch's page.
+        const laterBox=funnelSummary.querySelector('.funnel-pay-later'),both=!!next.discount&&next.payLater;
+        laterBox.querySelector('a').hidden=both;
+        laterBox.querySelector('p').textContent=both?'Pay '+rand(next.amount)+' over time: up to 6 interest-free payments from '+payLaterFrom(next.amount)+' a month. Choose Pay Later on the Stitch page.':'Start building today and spread the cost with Buy Now, Pay Later.';
+        laterBox.querySelector('small').textContent=both?'Subject to approval by Stitch. Repayments remain due regardless of sales.':'Subject to approval. Full price applies. Repayments remain due regardless of sales.';
         funnelSummary.querySelector('.funnel-saving').textContent=next.discount?(next.discount.label||next.discount.code)+' · '+rand(next.listAmount-next.amount)+' saved · Full price '+rand(next.listAmount)+' · Code '+next.discount.code+' applied':query.get('payment')==='pay-later'?'Full price. Pay Later subject to approval; the pay-in-full discount does not apply.':'Full price. No discount applied.';
       }
 
