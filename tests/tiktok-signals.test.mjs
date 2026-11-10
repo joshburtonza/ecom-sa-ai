@@ -24,6 +24,11 @@ function signals({ search = '', cookie = '', stored = null, now = 1_800_000_000_
 test('the order carries the click id from the URL, the pixel cookie or the kept copy', () => {
   assert.deepEqual(signals({ search: '?ttclid=' + CLICK, cookie: '_ttp=2abcDEF123_xyz-456' }), { ttclid: CLICK, ttp: '2abcDEF123_xyz-456' });
   assert.deepEqual(signals({ cookie: 'a=1; ttclid=' + CLICK }), { ttclid: CLICK });
+  // The forms the live pixel cookies take (seen on a test order, 10 Nov 2026).
+  const PIXEL = 'ttclid=' + CLICK + '.1794329041333; _ttp=01ABCDEFGHJKMNPQRSTVWXYZ12_.tt.1.1794329041333';
+  assert.deepEqual(signals({ cookie: PIXEL }), { ttclid: CLICK, ttp: '01ABCDEFGHJKMNPQRSTVWXYZ12_.tt.1.1794329041333' });
+  // The copy kept from the landing URL is the click id itself, so it wins over the cookie.
+  assert.equal(signals({ cookie: 'ttclid=other-click-id-000.1794329041333', stored: { id: CLICK, at: 1_800_000_000_000 - 1000 } }).ttclid, CLICK);
   assert.deepEqual(signals({ stored: { id: CLICK, at: 1_800_000_000_000 - 3 * 24 * 3600 * 1000 } }), { ttclid: CLICK });
 });
 

@@ -85,14 +85,18 @@ function tiktokSignals() {
   const out = {};
   try {
     const cookie = name => (document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)')) || [])[1] || '';
-    let ttclid = new URLSearchParams(location.search).get('ttclid') || cookie('ttclid');
+    let ttclid = new URLSearchParams(location.search).get('ttclid');
     if (!ttclid) {
       const kept = JSON.parse(localStorage.getItem('esa_ttclid') || 'null');
       if (kept && Date.now() - kept.at < 7 * 24 * 3600 * 1000) ttclid = kept.id;
     }
+    // Last, the pixel's own cookie. It holds <click id>.<13-digit ms>; TikTok
+    // matches on the click id alone, so the time it was written is dropped.
+    if (!ttclid) ttclid = cookie('ttclid').replace(/\.\d{13}$/, '');
+    // The browser id is sent as the cookie holds it: <id>.tt.1.<ms>, dots included.
     const ttp = cookie('_ttp');
     if (/^[A-Za-z0-9_.-]{10,600}$/.test(ttclid || '')) out.ttclid = ttclid;
-    if (/^[A-Za-z0-9_-]{10,100}$/.test(ttp)) out.ttp = ttp;
+    if (/^[A-Za-z0-9_.-]{10,120}$/.test(ttp)) out.ttp = ttp;
   } catch { /* an ads signal must never stop a payment */ }
   return out;
 }
