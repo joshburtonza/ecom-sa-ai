@@ -382,6 +382,25 @@ function metaSignals() {
   return out;
 }
 
+// TikTok's equivalents, sent with the order for the same reason: ttclid is the
+// ad click id and _ttp the browser id. The click id is only ever in the landing
+// URL, so track.js keeps it for seven days and it is read back here.
+function tiktokSignals() {
+  const out = {};
+  try {
+    const cookie = name => (document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)')) || [])[1] || '';
+    let ttclid = new URLSearchParams(location.search).get('ttclid') || cookie('ttclid');
+    if (!ttclid) {
+      const kept = JSON.parse(localStorage.getItem('esa_ttclid') || 'null');
+      if (kept && Date.now() - kept.at < 7 * 24 * 3600 * 1000) ttclid = kept.id;
+    }
+    const ttp = cookie('_ttp');
+    if (/^[A-Za-z0-9_.-]{10,600}$/.test(ttclid || '')) out.ttclid = ttclid;
+    if (/^[A-Za-z0-9_-]{10,100}$/.test(ttp)) out.ttp = ttp;
+  } catch { /* an ads signal must never stop a payment */ }
+  return out;
+}
+
 function valueStack(tier) {
   const copy = BUY_COPY[tier];
   const items = list => `<ul class="value-items">${list.map(item => `<li><strong>${escapeCopy(item.label)}</strong>${item.detail ? `<p>${escapeCopy(item.detail)}</p>` : ''}</li>`).join('')}</ul>`;
@@ -641,6 +660,7 @@ async function setupMemberCheckout() {
         tier:pricedTier, buyer_name:form.elements.buyer_name.value.trim(), email:form.elements.email.value.trim(), whatsapp:form.elements.whatsapp.value.trim(), code:pricedCode,
         recovery_consent: reminderInput.checked,
         ...metaSignals(),
+        ...tiktokSignals(),
       })});
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Checkout could not open. Please try again.');

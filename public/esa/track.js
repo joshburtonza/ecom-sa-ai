@@ -60,6 +60,18 @@
   } catch (e) { /* never let tracking throw */ }
 
   // --------------------------------------------------------------------------
+  // TikTok ad click id. TikTok adds ttclid to the landing URL only, so by the
+  // time a visitor reaches a checkout page it is gone. Kept here for seven days
+  // so the checkout can send it with the order (revamp/storefront.js), which is
+  // how a sale gets credited to the ad. The same job Meta's _fbc cookie does.
+
+  try {
+    var ttclid = new URLSearchParams(location.search).get('ttclid');
+    if (ttclid && /^[A-Za-z0-9_.-]{10,600}$/.test(ttclid))
+      localStorage.setItem('esa_ttclid', JSON.stringify({ id: ttclid, at: Date.now() }));
+  } catch (e) { /* never let tracking throw */ }
+
+  // --------------------------------------------------------------------------
   // Plumbing
 
   var pending = [];
