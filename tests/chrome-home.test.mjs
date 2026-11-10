@@ -79,7 +79,7 @@ test('homepage reads who it is for, proof, the price, then how it works', () => 
   const html=readFileSync('public/esa/chrome/home.txt','utf8');
   // Who it is for and the proof come before the price; how it works follows.
   const at=name=>{const index=html.indexOf(name);assert.ok(index>=0,name);return index;};
-  const order=['class="esa-value-strip"','id="esa-path-home"','id="esa-results-home"','id="esa-offers-home"','id="esa-learning-home"','class="refund-band"','class="esa-last"'].map(at);
+  const order=['class="esa-value-strip"','id="esa-path-home"','id="esa-offers-home"','id="esa-results-home"','id="esa-learning-home"','class="refund-band"','class="esa-last"'].map(at);
   assert.deepEqual(order,[...order].sort((a,b)=>a-b));
   // The strip under the hero is three plain benefits, not a price list.
   assert.doesNotMatch(html.slice(at('class="esa-value-strip"'),at('id="esa-path-home"')),/R\d/);
@@ -172,6 +172,22 @@ async function saleCard(payLater) {
   await new Promise(resolve=>setTimeout(resolve,20));
   return {note,example,label,link,asked};
 }
+
+test('the hero names the live price, and keeps its general line without one',async()=>{
+  const run=async products=>{
+    const text={textContent:'general'},line={dataset:{heroPrice:'community'},querySelector:()=>text};
+    runInNewContext(readFileSync('public/esa/chrome/storefront.js','utf8'),{
+      window:{fbq(){}},location:{hostname:'ecomsa.store',href:'https://ecomsa.store/'},URL,AbortSignal,
+      document:{querySelectorAll:selector=>selector==='[data-hero-price]'?[line]:[]},
+      fetch:async()=>({ok:true,json:async()=>({available:true,products})}),
+    });
+    await new Promise(resolve=>setTimeout(resolve,20));
+    return text.textContent;
+  };
+  assert.equal(await run([{tier:'community',amount:300000,pay_later:true}]),'From R500 a month through Stitch, subject to approval. Or R3,000 once off.');
+  assert.equal(await run([{tier:'community',amount:300000,pay_later:false}]),'From R3,000 once off.');
+  assert.equal(await run([{tier:'store',amount:875000,pay_later:true}]),'general');
+});
 
 test('a sale price that can be paid over time is shown that way on the card',async()=>{
   const card=await saleCard(true);

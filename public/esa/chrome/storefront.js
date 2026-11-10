@@ -53,6 +53,17 @@
         if (node.dataset.payLaterExample) { if (eligible) node.textContent = instalment(product.amount); }
         else node.hidden = !eligible;
       });
+      // The hero names the price a visitor is most likely to ask about, from
+      // the live catalogue. Without it the general line stays.
+      document.querySelectorAll('[data-hero-price]').forEach(line => {
+        const product = catalog.products.find(item => item.tier === line.dataset.heroPrice);
+        if (!product || !Number.isSafeInteger(product.amount) || product.amount <= 0) return;
+        const text = line.querySelector('[data-hero-price-text]');
+        if (!text) return;
+        text.textContent = product.pay_later === true
+          ? 'From ' + instalment(product.amount) + ' a month through Stitch, subject to approval. Or ' + rand(product.amount) + ' once off.'
+          : 'From ' + rand(product.amount) + ' once off.';
+      });
       // Black Friday: the card says by default that Pay Later is at the full
       // price. Where the members API lets a package's sale price be paid over
       // time, the card says that instead, shows the instalment at the sale

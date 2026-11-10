@@ -21,7 +21,7 @@ if (!offers || offers.parentNode !== main) throw new Error('Missing homepage off
 // The page reads in the order a stranger needs: who it is for, proof, the
 // price, then how it works. Until 10 Nov 2026 pricing followed the hero, and the
 // copy that tells a visitor "this is for you" sat ten screens down on a phone.
-const order = ['esa-hero', 'esa-value-strip', 'esa-section esa-path', 'esa-section esa-results', 'esa-section esa-offers', 'esa-section esa-learning', 'esa-section esa-faq', 'refund-band', 'esa-last'];
+const order = ['esa-hero', 'esa-value-strip', 'esa-section esa-path', 'esa-section esa-offers', 'esa-section esa-results', 'esa-section esa-learning', 'esa-section esa-faq', 'refund-band', 'esa-last'];
 const sections = main.childNodes.map(node => attr(node, 'class')).filter(Boolean);
 const positions = order.map(name => sections.indexOf(name));
 if (positions.includes(-1) || positions.some((at, i) => i && at < positions[i - 1])) throw new Error('Homepage sections are out of order: ' + sections.join(' | '));
