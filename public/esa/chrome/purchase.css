@@ -189,3 +189,8 @@ html:not(.esa-combined-checkout) .esa-purchase .checkout-after>.build-checkout-v
 
 .esa-purchase .purchase-pay-later .stitch-badge{background:#fff;border-color:#d6dde1}
 .esa-purchase .purchase-pay-later .stitch-terms small{display:block;margin-top:2px;font-size:11px;font-weight:400;color:#65717a}
+
+.esa-purchase .purchase-pay-later .stitch-badge{gap:10px;padding:6px 12px 6px 6px;border-radius:12px}
+.esa-purchase .purchase-pay-later .stitch-mark{min-height:32px;padding:0 12px;border-radius:8px;font-size:14px}
+.esa-purchase .purchase-pay-later .stitch-terms{font-size:12px;line-height:1.35}
+.esa-purchase .esa-pay-later-terms{max-width:1060px;margin:28px auto 0;padding:0 20px;font-size:11px;line-height:1.6;color:#65717a}

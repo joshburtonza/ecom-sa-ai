@@ -14,8 +14,8 @@ for(const offer of offers){
   const doc=parse(readFileSync(file,'utf8')),nodes=all(doc);
   replace(nodes.find(n=>n.tagName==='h1'),esc(offer.headline));
   replace(nodes.find(n=>cls(n,'lead')),esc(offer.description));
-  const benefits=offer.tier==='community'?rich.sections.map(s=>`<section class="value-group"><h3>${esc(s.title)}</h3><ul class="value-items">${s.items.map(i=>`<li><strong>${esc(i.label.replace('17 lessons + new releases','Practical lessons + new releases'))}</strong><p>${esc(i.detail||'')}</p></li>`).join('')}</ul></section>`).join(''):`<section class="value-group"><h3>What you get</h3><ul class="value-items">${offer.points.map(p=>`<li><strong>${esc(p)}</strong></li>`).join('')}</ul></section>`;
-  replace(nodes.find(n=>cls(n,'checkout-inclusions')),`<summary>Everything included</summary><div class="value-stack">${benefits}<p class="notice">${esc(offer.scope)}</p></div>`);
+  const benefits=`<section class="value-group"><h3>What you get</h3><ul class="value-items">${offer.points.map(p=>`<li><strong>${esc(p)}</strong></li>`).join('')}</ul></section>`;
+  replace(nodes.find(n=>cls(n,'checkout-inclusions')),`<summary>Everything included</summary><div class="value-stack">${benefits}<p class="notice">${esc(offer.scope)} Shopify, apps, stock and ads are separate.</p></div>`);
   // Put the real benefits in view before checkout; these are not hidden behind a click.
   const details=nodes.find(n=>cls(n,'checkout-inclusions'));if(!details.attrs.some(a=>a.name==='open'))details.attrs.push({name:'open',value:''});
   writeFileSync(file,serialize(doc));

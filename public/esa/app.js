@@ -477,7 +477,7 @@ async function setupMemberCheckout() {
   laterNote.append(laterText, laterSwitch);
   pay.before(laterNote);
   // Stitch's own wording for its interest-free split of two to six payments.
-  const payLaterExample = amount => 'up to 6 interest-free payments from ' + payLaterFrom(amount) + ' a month. Subject to approval by Stitch.';
+  const payLaterExample = amount => 'up to 6 interest-free payments from ' + payLaterFrom(amount) + ' a month. Subject to approval by Stitch. Payments stay due whether or not your store makes sales.';
   const showPayLater = next => {
     laterSwitch.hidden = true;
     if (next.payLater) {

@@ -93,7 +93,13 @@ test('homepage reads who it is for, proof, the price, then how it works', () => 
   for(const tier of ['community','store','store-review']) assert.ok(html.includes(`data-tier-price="${tier}"`),tier);
   // Pay Later sits beside the price, in Stitch's own wording, hidden until the price service confirms it.
   assert.equal((html.match(/class="esa-pay-later" data-pay-later="(?:community|store)" hidden=""/g)||[]).length,2);
-  assert.match(html,/Up to 6 interest-free payments from <strong data-pay-later-example="community"><\/strong>\/m/);
+  assert.match(html,/Split your purchase with interest-free payments from <strong><span data-pay-later-example="community"><\/span>\/m<\/strong>/);
+  // Said once per page: the Pay Later terms, and the member board. Not a banner
+  // on every page or a result line under every package.
+  assert.equal((html.match(/class="esa-pay-later-terms"/g)||[]).length,1);
+  assert.match(html,/Payments stay due whether or not your store makes sales\./);
+  assert.doesNotMatch(html,/esa-split-banner|esa-card-win/);
+  assert.equal((html.match(/class="esa-proof-board"/g)||[]).length,1);
   assert.match(html,/href="\/checkout\/community\/\?payment=pay-later">Pay over time/);
 });
 

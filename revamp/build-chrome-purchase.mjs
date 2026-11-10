@@ -47,7 +47,9 @@ writeFileSync(`${root}/buy.txt`,shell('Find your next step','/buy/',`<section cl
 
 for (const offer of offers) {
   if (offer.tier === 'community') continue; // Uses the existing once-off checkout and inclusions.
-  const tier = offer.tier, detail = copy[tier];
+  const tier = offer.tier;
+  const detail = {...copy[tier], headline: offer.headline, blurb: offer.description, note: offer.scope + (tier === 'store-management' ? '' : ' Shopify, apps, stock and ads are separate.'),
+    sections: [{title: 'What you get', items: offer.points.map(label => ({label}))}]};
   const sections = detail.sections.map(section=>`<section class="value-group"><h3>${esc(section.title)}</h3><ul class="value-items">${section.items.map(item=>`<li><strong>${esc(item.label)}</strong>${item.detail?`<p>${esc(item.detail)}</p>`:''}</li>`).join('')}</ul></section>`).join('');
   let form = modernForm(formSource,'stitch').replace('data-member-tier="community"',`data-member-tier="${tier}"`).replace('minlength="2"','minlength="3"').replace('maxlength="25" minlength="7" required','maxlength="25" minlength="7"').replace('WhatsApp number<input','WhatsApp number (optional)<input');
   if (!['mentorship','course'].includes(tier)) form=form.replace('Your purchase confirmation and sign-in code go here.','Your service confirmation and next steps go here.');
