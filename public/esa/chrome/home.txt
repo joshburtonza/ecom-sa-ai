@@ -21,7 +21,7 @@
 <meta property="og:title" content="Ecom SA | Build your online business">
 <meta property="og:description" content="Practical lessons, community support and done-for-you We Build Its for South Africans.">
 <meta property="og:image" content="https://ecomsa.store/og.png">
-<link rel="stylesheet" href="/esa/cached/esa-FKOTNFE2.css">
+<link rel="stylesheet" href="/esa/cached/esa-OMWC25DL.css">
 
 
 

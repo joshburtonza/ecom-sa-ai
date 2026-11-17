@@ -10,7 +10,7 @@
 <meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b">
 <meta property="og:title" content="Purchase terms | Ecom SA">
 <meta property="og:image" content="https://joinecomsa.co.za/og.png">
-<link rel="stylesheet" href="/esa/cached/esa-FKOTNFE2.css">
+<link rel="stylesheet" href="/esa/cached/esa-OMWC25DL.css">
 
 
 

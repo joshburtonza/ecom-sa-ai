@@ -212,6 +212,26 @@ test("the founder's small photo is the full-resolution portrait, never the shrun
   for (const sheet of ['esa.css', 'purchase.css', 'checkout.css']) assert.doesNotMatch(read('public/esa/v2/' + sheet), /transform:\s*scale\(2\)|object-position:\s*73%/, sheet);
 });
 
+test('the falling notes and hero glow paint in front of the page background', () => {
+  // Both sit behind the hero's words with z-index -1. A parent that does not isolate lets them
+  // fall behind the page background as well, which hid the notes on the first publish: the
+  // built pages give <html> its own background colour, the prototype did not.
+  const css = read('public/esa/v2/esa.css');
+  assert.match(css, /\n\.hero__notes \{[^}]*z-index: -1;/);
+  assert.match(css, /\n\.hero \{ position: relative; isolation: isolate;/);
+  assert.match(read('public/esa/v2/purchase.css'), /\n\.dfy-hero \{ position: relative; isolation: isolate;/);
+  // The pages that carry the notes: twelve on the home page, eight behind each page hero.
+  for (const [page, notes] of [['public/esa/chrome/home.txt', 12], ['public/esa/mastermind.txt', 8], ['public/esa/contact.txt', 8]]) {
+    const html = read(page);
+    assert.match(html, /<html[^>]*>\s*<head>[\s\S]*<style>html\{background:#F3F5F6\}<\/style>/, page);
+    assert.equal((html.match(/<span class="note" style="/g) || []).length, notes, page);
+    assert.match(html, /<symbol id="note" viewBox="0 0 120 58">/, page);
+    assert.match(html, /<section class="hero[ "]/, page);
+  }
+  // Reduced motion still switches them off.
+  assert.match(css.slice(css.lastIndexOf('@media (prefers-reduced-motion: reduce)')), /\.hero__notes \{ display: none; \}/);
+});
+
 test('every buying page loads the v2 stylesheet through the name the builders link to', () => {
   const entry = read('public/esa/chrome/purchase.css');
   assert.deepEqual([...entry.matchAll(/@import '([^']+)';/g)].map(match => match[1]), ['../v2/core.css', '../v2/purchase.css', '../v2/checkout.css']);

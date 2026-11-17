@@ -30,7 +30,10 @@
 }
 
 /* ---------- hero ---------- */
-.hero { position: relative; padding-top: clamp(40px, 7vw, 88px); padding-bottom: var(--s-8); text-align: center; }
+/* isolation keeps the glow and the falling notes (both z-index -1) inside the
+   hero: behind its words, in front of the page background. Without it they
+   drop behind the page background whenever <html> has a colour of its own. */
+.hero { position: relative; isolation: isolate; padding-top: clamp(40px, 7vw, 88px); padding-bottom: var(--s-8); text-align: center; }
 .hero::before {
   content: ""; position: absolute; inset: 22% 0 0; z-index: -1; pointer-events: none;
   background:

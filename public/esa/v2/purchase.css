@@ -127,7 +127,7 @@
 
 /* ---------- done for you ---------- */
 .dfy-wrap { width: min(100% - 2 * var(--gutter), 1200px); margin-inline: auto; }
-.dfy-hero { position: relative; padding-block: clamp(40px, 7vw, 88px) var(--s-6); text-align: center; }
+.dfy-hero { position: relative; isolation: isolate; padding-block: clamp(40px, 7vw, 88px) var(--s-6); text-align: center; }
 .dfy-backdrop { position: absolute; inset: 22% 0 0; z-index: -1; pointer-events: none;
   background: radial-gradient(46% 42% at 50% 78%, rgb(30 154 94 / 0.20), transparent 72%), radial-gradient(34% 38% at 12% 70%, rgb(142 224 176 / 0.26), transparent 70%), radial-gradient(34% 40% at 88% 64%, rgb(22 118 72 / 0.16), transparent 70%); }
 .dfy-hero-inner { display: grid; justify-items: center; gap: var(--s-5); }
