@@ -1,5 +1,14 @@
 [
   {
+    "id": "josh",
+    "title": "Meet Joshua",
+    "detail": "The ESA introduction",
+    "duration": "3:12",
+    "url": "/esa/media/ecom-sa-intro-light.mp4",
+    "poster": "/esa/chrome/esa-joshua-clean.webp",
+    "kind": "landscape"
+  },
+  {
     "id": "omri",
     "title": "Omri’s story",
     "detail": "His journey with ESA",
@@ -15,15 +24,6 @@
     "duration": "6:43",
     "url": "/esa/media/esa-kaylan-story.mp4",
     "poster": "/esa/chrome/kaylan-story.webp",
-    "kind": "landscape"
-  },
-  {
-    "id": "josh",
-    "title": "Meet Joshua",
-    "detail": "The ESA introduction",
-    "duration": "3:12",
-    "url": "/esa/media/ecom-sa-intro-light.mp4",
-    "poster": "/esa/chrome/esa-joshua-clean.webp",
     "kind": "landscape"
   },
   {

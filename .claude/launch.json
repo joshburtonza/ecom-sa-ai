@@ -2,10 +2,23 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "esa-redesign",
+      "name": "esa-built",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["redesign/preview.mjs"],
-      "port": 4173
+      "runtimeArgs": [
+        "redesign/preview.mjs",
+        "--built"
+      ],
+      "port": 4174
+    },
+    {
+      "name": "esa-built-live",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "redesign/preview.mjs",
+        "--built",
+        "--live-css"
+      ],
+      "port": 4175
     }
   ]
 }

@@ -29,14 +29,14 @@ for(const file of new Set(files)){
  const isHome=file.endsWith('/home.txt'),isListing=file==='public/buy/index.html'||file.endsWith('/buy.txt');
  if(isHome||isListing){
    const target=nodes.find(n=>isHome?attr(n,'id')==='esa-offers-home':cls(n,'purchase-intro'));
-   const container=isHome?(target?.childNodes.find(n=>cls(n,'esa-wrap'))||target):target;
+   const container=isHome?(target?.childNodes.find(n=>cls(n,'wrap'))||target):target;
    if(container){const [panel]=parseFragment(sale(isListing)).childNodes;panel.parentNode=container;container.childNodes.unshift(panel);}
  }
  if(isHome){const hero=nodes.find(n=>cls(n,'esa-hero-inner'));// The price line sits with the buttons, above the videos, so a visitor
    // sees what it costs on the first screen.
-   {const [pay]=parseFragment('<p class="esa-hero-pay" data-esa-marketing="hero" data-hero-price="community"><strong>Buy now. Pay later.</strong> <span data-hero-price-text>Start with less upfront through Stitch, subject to approval.</span></p>').childNodes,after=hero.childNodes.findIndex(n=>cls(n,'esa-hero-actions'));pay.parentNode=hero;hero.childNodes.splice(after<0?hero.childNodes.length:after+1,0,pay);}
-   // The offers now sit lower on the page, so the sale is announced in the hero.
-   inject(hero,`<a class="esa-hero-sale" data-esa-marketing="hero-sale" data-sale-end="${blackFridayEnd}" hidden href="#esa-offers-home">Black Friday: up to 60% off until 30 November <span aria-hidden="true">↓</span></a>`);const offers=nodes.find(n=>attr(n,'id')==='esa-offers-home');inject(offers,bnpl);
+   // Under the buttons: the sale, while it runs, then what it costs.
+   {const under=parseFragment(`<a class="salechip esa-hero-sale" data-esa-marketing="hero-sale" data-sale-end="${blackFridayEnd}" hidden href="#esa-offers-home">Lock in up to 60% off before 30 November <svg class="i" aria-hidden="true"><use href="#i-arrow-d"></use></svg></a><p class="hero__pay esa-hero-pay" data-esa-marketing="hero" data-hero-price="community"><strong>Buy now. Pay later.</strong> <span data-hero-price-text>Start with less upfront through Stitch, subject to approval.</span></p>`).childNodes,after=hero.childNodes.findIndex(n=>cls(n,'esa-hero-actions'));under.forEach(n=>n.parentNode=hero);hero.childNodes.splice(after<0?hero.childNodes.length:after+1,0,...under);}
+   const offers=nodes.find(n=>attr(n,'id')==='esa-offers-home');inject(offers,bnpl);
    // Proof sits together: the member board follows the screenshots, before the price.
    inject(nodes.find(n=>attr(n,'id')==='esa-results-home')||offers,board);}
  else {if(isListing||file.includes('done-for-you')){inject(main,bnpl);inject(main,board);}else{

@@ -31,8 +31,11 @@
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});
  window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;if(e.data==='esa:identity:close')close();if(e.data?.type==='esa:identity:step'&&[1,2,3].includes(e.data.step)){dialog.dataset.step=String(e.data.step);put(sessionStorage,'esa-identity-resume-step',String(e.data.step))}});
  function attempt(){if(seen()||document.visibilityState!=='visible')return;const busy=document.querySelector('dialog[open]')||[...document.querySelectorAll('video,audio')].some(v=>!v.paused&&!v.ended)||document.activeElement?.matches('input,textarea,select,[contenteditable="true"]');if(busy){arrivalTimer=setTimeout(attempt,2000);return}open();}
- function arrival(){clearTimeout(arrivalTimer);if(!seen()&&document.visibilityState==='visible')arrivalTimer=setTimeout(attempt,5000)}
+ // The owner asked on 17 Nov 2026 for the quiz to arrive sooner: two seconds
+ // after landing, not five. It still waits for a film, an open dialog or a
+ // form field in use, shows once per visit, and stays away for a day once closed.
+ function arrival(){clearTimeout(arrivalTimer);if(!seen()&&document.visibilityState==='visible')arrivalTimer=setTimeout(attempt,2000)}
  // Warm the iframe before the reveal so the first choice does not flash empty.
- setTimeout(()=>{if(!seen()&&document.visibilityState==='visible')prepare()},1500);
+ setTimeout(()=>{if(!seen()&&document.visibilityState==='visible')prepare()},300);
  arrival();document.addEventListener('visibilitychange',arrival);
 })();

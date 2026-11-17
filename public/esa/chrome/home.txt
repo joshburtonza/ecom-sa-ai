@@ -7,362 +7,438 @@
     };
     preserveLegacyRoute();
     window.addEventListener('hashchange', preserveLegacyRoute);
-  })();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Build your online business with Ecom SA. Practical lessons, community support and done-for-you business setup in South Africa."><meta name="theme-color" content="#f3f5f6"><title>Ecom SA | Build your online business</title><style>html{scroll-behavior:auto;background:#f3f5f6}body{margin:0}button,a,summary{-webkit-tap-highlight-color:transparent}</style><link rel="canonical" href="https://ecomsa.store/"><link rel="icon" href="/favicon.png"><meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b"><meta property="og:image" content="https://ecomsa.store/og.png"><link data-esa-marketing="assets" rel="stylesheet" href="/esa/cached/proof-offer-VKMRLJRF.css"><script defer="" src="/esa/cached/nov2-countdown-615327634c2d8c36.js"></script><link rel="stylesheet" href="/esa/cached/esa-home-V6QMLOU2.css"><link rel="stylesheet" href="/esa/cached/esa-glass-5XQEFS3Z.css"><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-manrope-regular-Y44GZLNG.woff2" crossorigin=""><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-bricolage-latin-XV2ZJLIL.woff2" crossorigin=""><link rel="preconnect" href="https://members.joinecomsa.co.za" crossorigin=""><script src="/esa/cached/storefront-0adeba329a1b8fbf.js" defer=""></script><script data-esa-marketing="assets" src="/esa/cached/proof-offer-d91210bd44986fab.js" defer=""></script><script src="/esa/cached/esa-home-c6e64f8cd5fc5820.js" defer=""></script><script src="/esa/track.js?v=20260927" defer=""></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer=""></script></head><body>
+  })();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Build your online business with Ecom SA. Practical lessons, community support and done-for-you business setup in South Africa.">
+<meta name="theme-color" content="#F3F5F6">
+<title>Ecom SA | Build your online business</title>
+<style>html{background:#F3F5F6}</style>
+<link rel="canonical" href="https://ecomsa.store/">
+<link rel="icon" href="/favicon.png">
+<meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ecom SA | Build your online business">
+<meta property="og:description" content="Practical lessons, community support and done-for-you We Build Its for South Africans.">
+<meta property="og:image" content="https://ecomsa.store/og.png">
+<link rel="stylesheet" href="/esa/cached/esa-FKOTNFE2.css">
 
 
 
-<div class="esa" id="esa-home" data-esa-home="">
-  <a class="esa-whatsapp-float" href="https://wa.me/27812705358" target="_blank" rel="noopener noreferrer" aria-label="Chat with ESA on WhatsApp (opens in a new tab)" title="Chat with ESA on WhatsApp">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.449A11.81 11.81 0 0 0 12.045 0C5.495 0 .16 5.335.154 11.893c0 2.096.547 4.142 1.588 5.945L.057 24l6.3-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.55 0 11.884-5.335 11.89-11.893a11.821 11.821 0 0 0-3.415-8.452zM12.045 21.79h-.004a9.86 9.86 0 0 1-5.032-1.378l-.361-.214-3.739.981.998-3.648-.235-.374a9.858 9.858 0 0 1-1.51-5.264C2.168 6.443 6.6 2.01 12.05 2.01a9.817 9.817 0 0 1 6.988 2.9 9.825 9.825 0 0 1 2.889 6.99c-.003 5.45-4.435 9.89-9.882 9.89zm5.425-7.393c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.669.15-.198.297-.768.966-.941 1.164-.174.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.654-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.496.099-.199.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.009-.371-.01-.57-.01-.198 0-.52.075-.792.372-.273.298-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.693.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.005-1.413.248-.694.248-1.289.174-1.413-.075-.124-.273-.198-.57-.347z"></path></svg>
-    <span>WhatsApp me</span>
-  </a>
-  <a class="esa-skip" href="#esa-content-home">Skip to content</a>
-  <header class="esa-header esa-glass">
-    <a class="esa-logo" href="/" aria-label="Ecom SA home">ECOM<span>SA</span><span class="esa-logo-mark" aria-hidden="true">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
 
+<link data-esa-marketing="assets" rel="stylesheet" href="/esa/cached/proof-offer-Z6INOZIT.css"><script defer="" src="/esa/cached/nov2-countdown-615327634c2d8c36.js"></script><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-bricolage-latin-XV2ZJLIL.woff2" crossorigin=""><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-manrope-regular-Y44GZLNG.woff2" crossorigin=""><link rel="preconnect" href="https://members.joinecomsa.co.za" crossorigin=""><script src="/esa/cached/esa-485be021156906ff.js" defer=""></script><script src="/esa/cached/storefront-0adeba329a1b8fbf.js" defer=""></script><script data-esa-marketing="assets" src="/esa/cached/proof-offer-f4e43554f288a349.js" defer=""></script><script src="/esa/track.js?v=20260927" defer=""></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer=""></script></head>
+<body data-esa-home="">
+<svg width="0" height="0" hidden="" aria-hidden="true">
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"></path></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol>
+  <symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"></path></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"></path></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"></path></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"></path></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"></path></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"></path></symbol>
+  <symbol id="note" viewBox="0 0 120 58">
+    <rect x="1" y="1" width="118" height="56" rx="7" fill="#F3FBF6" stroke="#167648" stroke-opacity="0.42"></rect>
+    <rect x="7" y="7" width="106" height="44" rx="4" fill="none" stroke="#167648" stroke-opacity="0.24"></rect>
+    <circle cx="60" cy="29" r="14" fill="#E3F6EB" stroke="#167648" stroke-opacity="0.4"></circle>
+    <path d="M54.5 37V21h6.2c3.1 0 5 1.9 5 4.6 0 2.2-1.3 3.8-3.4 4.3l4 7.1h-3.4l-3.6-6.7h-2V37z M57.3 27.9h3.1c1.5 0 2.4-.9 2.4-2.2s-.9-2.2-2.4-2.2h-3.1z" fill="#167648" fill-opacity="0.62" fill-rule="evenodd"></path>
+    <circle cx="22" cy="29" r="4.5" fill="none" stroke="#167648" stroke-opacity="0.3"></circle>
+    <circle cx="98" cy="29" r="4.5" fill="none" stroke="#167648" stroke-opacity="0.3"></circle>
+    <path d="M12 13h14M94 45h14" stroke="#167648" stroke-opacity="0.3" stroke-linecap="round"></path>
+  </symbol>
 </svg>
-</span></a>
-    <nav class="esa-desktop-nav" aria-label="Main navigation">
-      <a href="#esa-offers-home">Join ESA</a>
-      <a href="#esa-results-home">Results</a>
-      <a href="#esa-learning-home">What you get</a>
-    </nav>
-    <a class="esa-login" href="https://members.joinecomsa.co.za/">Member login 
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
 
-</svg>
-</a>
-    <button class="esa-menu-button esa-icon-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="esa-nav-home" title="Open navigation">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path>
+<a class="skip" href="#esa-content-home">Skip to content</a>
 
-</svg>
-</button>
-    <nav class="esa-mobile-nav esa-glass" id="esa-nav-home" aria-label="Mobile navigation" hidden="">
-      <a href="#esa-offers-home">Join ESA</a><a href="#esa-results-home">Results</a><a href="#esa-learning-home">What you get</a><a href="https://members.joinecomsa.co.za/">Member login</a>
-    </nav>
-  </header>
-  <main id="esa-content-home">
-    <section class="esa-hero" aria-labelledby="esa-title-home">
-      <div class="esa-backdrop" aria-hidden="true">
-        
-          <img class="esa-hero-image" src="/esa/cached/esa-workspace-1600-f951bc2eb16a453f.webp" alt="" width="1600" height="1200" fetchpriority="low" srcset="/esa/cached/esa-workspace-480-6b441c1ff694f300.webp 480w, /esa/cached/esa-workspace-960-a617a60dce362004.webp 960w, /esa/cached/esa-workspace-1600-f951bc2eb16a453f.webp 1600w" sizes="100vw" decoding="async">
-        
+<header class="nav" data-nav="">
+  <div class="wrap">
+    <div class="nav__bar">
+      <a class="logo" href="/" aria-label="Ecom SA home">ECOM<b>SA</b><svg class="i"><use href="#i-arrow-ur"></use></svg></a>
+      <nav class="nav__links" aria-label="Main navigation">
+        <a href="#esa-offers-home">Packages</a>
+        <a href="#esa-results-home">Results</a>
+        <a href="#esa-learning-home">What you get</a>
+      </nav>
+      <div class="nav__end">
+        <a class="nav__login" href="https://members.joinecomsa.co.za/">Member login</a>
+        <a class="btn btn--primary btn--sm nav__cta" href="#esa-offers-home">Count me in</a>
+        <button class="nav__toggle" type="button" data-nav-toggle="" aria-expanded="false" aria-controls="esa-nav-home" aria-label="Open navigation"><svg class="i"><use href="#i-menu"></use></svg></button>
       </div>
-      <div class="esa-hero-inner esa-wrap">
-        <p class="esa-eyebrow esa-hero-label"><span class="esa-live-dot" aria-hidden="true"></span> Ecom SA. Put your ambition to work.</p>
-        <h1 id="esa-title-home">You have always known.<br><span>You deserve more.</span></h1>
-        <p class="esa-hero-lead">You tried a course or a store and got nowhere. This time, build it properly, with the help you were promised.</p>
-        <p class="esa-community-count" data-community-counter="" title="Updates after confirmed new community signups.">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M18 15a5 5 0 0 1 3 4v2"></path></svg>
-          <span><strong data-student-count="">93</strong> students in our Discord community</span>
-          <span class="esa-community-status" data-community-status="">Confirmed count</span>
-        </p>
-        <div class="esa-hero-actions"><a class="esa-button" href="#esa-unlock-home">I'm ready for more. 
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+    </div>
+    <nav class="nav__panel chrome" id="esa-nav-home" aria-label="Mobile navigation">
+      <a href="#esa-offers-home">Packages <svg class="i"><use href="#i-arrow-r"></use></svg></a>
+      <a href="#esa-results-home">Results <svg class="i"><use href="#i-arrow-r"></use></svg></a>
+      <a href="#esa-learning-home">What you get <svg class="i"><use href="#i-arrow-r"></use></svg></a>
+      <a href="https://members.joinecomsa.co.za/">Member login <svg class="i"><use href="#i-arrow-ur"></use></svg></a>
+    </nav>
+  </div>
+</header>
 
-</svg>
-</a><a class="esa-quiet-link" href="https://wa.me/27812705358">Questions? WhatsApp me 
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+<main id="esa-content-home">
 
-</svg>
-</a></div><p class="esa-hero-pay" data-esa-marketing="hero" data-hero-price="community"><strong>Buy now. Pay later.</strong> <span data-hero-price-text="">Start with less upfront through Stitch, subject to approval.</span></p>
-        <section class="esa-story-carousel" aria-label="Meet ESA and hear from students" aria-roledescription="carousel" data-story-carousel="">
- <div class="esa-story-stage"><article class="esa-story-slide" data-story-slide="" data-title="Omri’s story" data-position="active" aria-label="1 of 7: Omri’s story" aria-roledescription="slide">
- <div class="esa-story-frame "><button type="button" class="esa-story-play" aria-label="Watch Omri’s story"><img src="/esa/cached/omri-story-960-b792991d3332f018.webp" width="960" height="540" alt="Omri’s story" loading="eager" srcset="/esa/cached/omri-story-480-dbe5ff256cf10c73.webp 480w, /esa/cached/omri-story-960-b792991d3332f018.webp 960w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async"><span class="esa-story-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span></button><video hidden="" controls="" playsinline="" preload="none" poster="/esa/cached/omri-story-960-b792991d3332f018.webp" data-src="/esa/media/esa-omri-story.mp4" aria-label="Omri’s story"></video></div>
- <div class="esa-story-caption"><strong>Omri’s story</strong><span>His journey with ESA · 5:37</span></div><p class="esa-story-error" hidden="">Video unavailable. <a href="/esa/media/esa-omri-story.mp4" target="_blank" rel="noopener">Open the video</a></p></article><article class="esa-story-slide" data-story-slide="" data-title="Kaylan’s story" data-position="next" aria-label="2 of 7: Kaylan’s story" aria-roledescription="slide">
- <div class="esa-story-frame "><button type="button" class="esa-story-play" aria-label="Watch Kaylan’s story"><img src="/esa/cached/kaylan-story-960-256e6f482b32e284.webp" width="960" height="540" alt="Kaylan’s story" loading="lazy" srcset="/esa/cached/kaylan-story-480-0244e787c45506db.webp 480w, /esa/cached/kaylan-story-960-256e6f482b32e284.webp 960w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async"><span class="esa-story-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span></button><video hidden="" controls="" playsinline="" preload="none" poster="/esa/cached/kaylan-story-960-256e6f482b32e284.webp" data-src="/esa/media/esa-kaylan-story.mp4" aria-label="Kaylan’s story"></video></div>
- <div class="esa-story-caption"><strong>Kaylan’s story</strong><span>Learning around a demanding job · 6:43</span></div><p class="esa-story-error" hidden="">Video unavailable. <a href="/esa/media/esa-kaylan-story.mp4" target="_blank" rel="noopener">Open the video</a></p></article><article class="esa-story-slide" data-story-slide="" data-title="Meet Joshua" data-position="hidden" hidden="" aria-label="3 of 7: Meet Joshua" aria-roledescription="slide">
- <div class="esa-story-frame "><button type="button" class="esa-story-play" aria-label="Watch Meet Joshua"><img src="/esa/cached/esa-joshua-clean-1280-a128d546f0ac9045.webp" width="960" height="540" alt="Meet Joshua" loading="lazy" srcset="/esa/cached/esa-joshua-clean-480-c7b6794e57e3d9e4.webp 480w, /esa/cached/esa-joshua-clean-960-0942f73350c36cdb.webp 960w, /esa/cached/esa-joshua-clean-1280-a128d546f0ac9045.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async"><span class="esa-story-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span></button><video hidden="" controls="" playsinline="" preload="none" poster="/esa/cached/esa-joshua-clean-960-0942f73350c36cdb.webp" data-src="/esa/media/ecom-sa-intro-light.mp4" aria-label="Meet Joshua"></video></div>
- <div class="esa-story-caption"><strong>Meet Joshua</strong><span>The ESA introduction · 3:12</span></div><p class="esa-story-error" hidden="">Video unavailable. <a href="/esa/media/ecom-sa-intro-light.mp4" target="_blank" rel="noopener">Open the video</a></p></article><article class="esa-story-slide" data-story-slide="" data-title="Genevieve’s story" data-position="hidden" hidden="" aria-label="4 of 7: Genevieve’s story" aria-roledescription="slide">
- <div class="esa-story-frame is-portrait"><button type="button" class="esa-story-play" aria-label="Watch Genevieve’s story"><img src="/esa/cached/genevieve-story-360-e29851e796f71e42.webp" width="960" height="540" alt="Genevieve’s story" loading="lazy" srcset="/esa/cached/genevieve-story-360-e29851e796f71e42.webp 360w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async"><span class="esa-story-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span></button><video hidden="" controls="" playsinline="" preload="none" poster="/esa/cached/genevieve-story-960-e29851e796f71e42.webp" data-src="https://pub-6fe6d77a191e4d47ab1a53023b90b099.r2.dev/ig/genevieve-08_member_story.mp4" aria-label="Genevieve’s story"></video></div>
- <div class="esa-story-caption"><strong>Genevieve’s story</strong><span>Building around a busy life · 0:55</span></div><p class="esa-story-error" hidden="">Video unavailable. <a href="https://pub-6fe6d77a191e4d47ab1a53023b90b099.r2.dev/ig/genevieve-08_member_story.mp4" target="_blank" rel="noopener">Open the video</a></p></article><article class="esa-story-slide" data-story-slide="" data-title="Franz on getting support" data-position="hidden" hidden="" aria-label="5 of 7: Franz on getting support" aria-roledescription="slide">
- <div class="esa-story-frame is-portrait"><button type="button" class="esa-story-play" aria-label="Watch Franz on getting support"><img src="/esa/cached/franz-support-360-1eff8941d874beae.webp" width="960" height="540" alt="Franz on getting support" loading="lazy" srcset="/esa/cached/franz-support-360-1eff8941d874beae.webp 360w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async"><span class="esa-story-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span></button><video hidden="" controls="" playsinline="" preload="none" poster="/esa/cached/franz-support-960-1eff8941d874beae.webp" data-src="https://pub-6fe6d77a191e4d47ab1a53023b90b099.r2.dev/ig/franz2-Franz2-NotACourse.mp4" aria-label="Franz on getting support"></video></div>
- <div class="esa-story-caption"><strong>Franz on getting support</strong><span>In his own words · 0:33</span></div><p class="esa-story-error" hidden="">Video unavailable. <a href="https://pub-6fe6d77a191e4d47ab1a53023b90b099.r2.dev/ig/franz2-Franz2-NotACourse.mp4" target="_blank" rel="noopener">Open the video</a></p></article><article class="esa-story-slide" data-story-slide="" data-title="Johan’s journey" data-position="hidden" hidden="" aria-label="6 of 7: Johan’s journey" aria-roledescription="slide">
- <div class="esa-story-frame "><button type="button" class="esa-story-play" aria-label="Watch Johan’s journey"><img src="/esa/cached/esa-johan-journey-960-891a018624fb49c4.webp" width="960" height="540" alt="Johan’s journey" loading="lazy" srcset="/esa/cached/esa-johan-journey-480-d6fb827fdc749a94.webp 480w, /esa/cached/esa-johan-journey-960-891a018624fb49c4.webp 960w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async"><span class="esa-story-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span></button><video hidden="" controls="" playsinline="" preload="none" poster="/esa/cached/esa-johan-journey-960-891a018624fb49c4.webp" data-src="/esa/media/esa-johan-journey.mp4" aria-label="Johan’s journey"></video></div>
- <div class="esa-story-caption"><strong>Johan’s journey</strong><span>A student’s experience · 7:12</span></div><p class="esa-story-error" hidden="">Video unavailable. <a href="/esa/media/esa-johan-journey.mp4" target="_blank" rel="noopener">Open the video</a></p></article><article class="esa-story-slide" data-story-slide="" data-title="A moment with Josh" data-position="previous" aria-label="7 of 7: A moment with Josh" aria-roledescription="slide">
- <div class="esa-story-frame "><button type="button" class="esa-story-play" aria-label="Watch A moment with Josh"><img src="/esa/cached/esa-night-drive-poster-1280-fb615e53ef0f4f67.webp" width="960" height="540" alt="A moment with Josh" loading="lazy" srcset="/esa/cached/esa-night-drive-poster-480-edf2ef40e1f7de48.webp 480w, /esa/cached/esa-night-drive-poster-960-449404effe0a7275.webp 960w, /esa/cached/esa-night-drive-poster-1280-fb615e53ef0f4f67.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async"><span class="esa-story-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span></button><video hidden="" controls="" playsinline="" preload="none" poster="/esa/cached/esa-night-drive-poster-960-449404effe0a7275.webp" data-src="/esa/media/esa-build-something-worth-buying-20261031.mp4" aria-label="A moment with Josh"></video></div>
- <div class="esa-story-caption"><strong>A moment with Josh</strong><span>Build something worth buying · 1:41</span></div><p class="esa-story-error" hidden="">Video unavailable. <a href="/esa/media/esa-build-something-worth-buying-20261031.mp4" target="_blank" rel="noopener">Open the video</a></p></article></div>
- <div class="esa-story-controls"><button type="button" data-story-prev="" aria-label="Previous video">←</button><div class="esa-story-dots" aria-label="Choose a video"><button type="button" data-story-index="0" aria-label="Select Omri’s story" aria-pressed="true"><span></span></button><button type="button" data-story-index="1" aria-label="Select Kaylan’s story" aria-pressed="false"><span></span></button><button type="button" data-story-index="2" aria-label="Select Meet Joshua" aria-pressed="false"><span></span></button><button type="button" data-story-index="3" aria-label="Select Genevieve’s story" aria-pressed="false"><span></span></button><button type="button" data-story-index="4" aria-label="Select Franz on getting support" aria-pressed="false"><span></span></button><button type="button" data-story-index="5" aria-label="Select Johan’s journey" aria-pressed="false"><span></span></button><button type="button" data-story-index="6" aria-label="Select A moment with Josh" aria-pressed="false"><span></span></button></div><button type="button" data-story-next="" aria-label="Next video">→</button></div>
- <p class="esa-story-selection" aria-live="polite" aria-atomic="true" data-story-selection="">1 / 7 · Omri’s story</p>
- <p class="esa-story-note">Real people, in their own words. Individual experiences vary.</p></section>
-        
-      <a class="esa-hero-sale" data-esa-marketing="hero-sale" data-sale-end="1796076000000" hidden="" href="#esa-offers-home">Black Friday: up to 60% off until 30 November <span aria-hidden="true">↓</span></a></div>
-    </section>
-    <div class="esa-value-strip"><div class="esa-wrap"><span>
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
-
-</svg>
- Learn to sell online</span><span>
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle>
-
-</svg>
- Build with a community</span><span>
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M12 16v5"></path><path d="M16 14v7"></path><path d="M20 10v11"></path><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path><path d="M4 18v3"></path><path d="M8 14v7"></path>
-
-</svg>
- Know your numbers</span></div></div>
-    <section class="esa-section esa-path" id="esa-path-home" aria-labelledby="esa-path-title">
-      <div class="esa-wrap">
-        <div class="esa-section-heading esa-centered"><p class="esa-eyebrow">Before the store. Your reason.</p><h2 id="esa-path-title">The store was<br>never the point.</h2><p>You didn't try because you wanted a website. You tried because of this.</p></div>
-        <div class="esa-path-grid">
-          <a class="esa-path-card" href="#esa-unlock-home" data-identity-open="" data-identity="family"><h3>For my family</h3><ul><li>I don't want to miss them growing up.</li><li>I want them proud of what I built.</li><li>I want to leave them something I built.</li></ul><span>This is me <span aria-hidden="true">→</span></span></a>
-          <a class="esa-path-card" href="#esa-unlock-home" data-identity-open="" data-identity="career"><h3>For something of my own</h3><ul><li>I don't want my job to be my only story.</li><li>I don't want to retire with nothing to show.</li><li>I want to be the one who built something.</li></ul><span>This is me <span aria-hidden="true">→</span></span></a>
-          <a class="esa-path-card" href="#esa-unlock-home" data-identity-open="" data-identity="freedom"><h3>For my freedom</h3><ul><li>I don't want to trade every hour for a wage.</li><li>I want out of the paycheck-to-paycheck loop.</li><li>I want to say yes to life without asking first.</li></ul><span>This is me <span aria-hidden="true">→</span></span></a>
-        </div>
-        <div class="esa-story-row"><p>Hear it from members:</p><button class="esa-story-link" type="button" data-video-open="" data-video-url="https://pub-6fe6d77a191e4d47ab1a53023b90b099.r2.dev/ig/genevieve-08_member_story.mp4" data-video-title="Genevieve’s story">Genevieve, building around a busy life <span aria-hidden="true">→</span></button><button class="esa-story-link" type="button" data-video-open="" data-video-url="/esa/media/esa-kaylan-story.mp4" data-video-title="Kaylan’s story">Kaylan, learning around a demanding job <span aria-hidden="true">→</span></button><button class="esa-story-link" type="button" data-video-open="" data-video-url="/esa/media/esa-omri-story.mp4" data-video-title="Omri’s story">Omri, who tried two courses first <span aria-hidden="true">→</span></button></div>
+  <!-- 1. Hero: the founder, the promise, one action, the films, the numbers -->
+  <section class="hero" data-section="hero" aria-labelledby="esa-title-home">
+    <div class="hero__notes" aria-hidden="true">
+      <span class="note" style="--x:3%;--s:1.05;--d:22s;--delay:-3s;--r:-24deg;--spin:70deg;--drift:46px;--o:0.8"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:12%;--s:0.72;--d:27s;--delay:-15s;--r:18deg;--spin:-60deg;--drift:-30px;--o:0.6"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:21%;--s:1.2;--d:19s;--delay:-9s;--r:-8deg;--spin:110deg;--drift:38px;--o:0.85"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:31%;--s:0.82;--d:25s;--delay:-21s;--r:30deg;--spin:-80deg;--drift:-44px;--o:0.6"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:41%;--s:0.95;--d:21s;--delay:-1s;--r:-36deg;--spin:64deg;--drift:28px;--o:0.7"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:52%;--s:0.7;--d:28s;--delay:-12s;--r:14deg;--spin:-100deg;--drift:-36px;--o:0.55"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:61%;--s:1.12;--d:20s;--delay:-17s;--r:-18deg;--spin:86deg;--drift:52px;--o:0.8"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:71%;--s:0.8;--d:26s;--delay:-6s;--r:26deg;--spin:-58deg;--drift:-26px;--o:0.6"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:80%;--s:1.24;--d:18s;--delay:-13s;--r:-30deg;--spin:96deg;--drift:34px;--o:0.85"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:89%;--s:0.9;--d:24s;--delay:-19s;--r:10deg;--spin:-72deg;--drift:-48px;--o:0.7"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:95%;--s:0.74;--d:29s;--delay:-8s;--r:-14deg;--spin:120deg;--drift:22px;--o:0.6"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:47%;--s:1.0;--d:23s;--delay:-24s;--r:34deg;--spin:-90deg;--drift:40px;--o:0.7"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+    </div>
+    <div class="wrap">
+      <div class="hero__copy esa-hero-inner">
+        <p class="live" data-community-counter="" title="Updates after confirmed new community signups."><span class="live__pic"><img src="/esa/cached/esa-joshua-portrait-288-81b51a7e0f831d06.webp" width="28" height="28" alt="" srcset="/esa/cached/esa-joshua-portrait-192-c85cde116f7bb4de.webp 192w, /esa/cached/esa-joshua-portrait-288-81b51a7e0f831d06.webp 288w" sizes="28px" decoding="async"></span><span><strong>Joshua Burton</strong> · <span data-student-count="">93</span> students<span class="live__status"> in my Discord community · <span data-community-status="">Confirmed count</span></span></span><span class="live__dot" aria-hidden="true"></span></p>
+        <h1 class="display" id="esa-title-home"><span>You have always known.</span><span class="grad">You deserve more.</span></h1>
+        <p class="lead">You tried a course or a store and got nowhere. That is on the course, not on you. This time you build it properly, with the help you were promised.</p>
+        <div class="actions actions--center esa-hero-actions">
+          <a class="btn btn--primary" href="#esa-unlock-home">I'm ready for more <svg class="i"><use href="#i-arrow-d"></use></svg></a>
+          <a class="btn btn--chrome" href="https://wa.me/27812705358">Questions? WhatsApp me <svg class="i"><use href="#i-chat"></use></svg></a>
+        </div><a class="salechip esa-hero-sale" data-esa-marketing="hero-sale" data-sale-end="1796076000000" hidden="" href="#esa-offers-home">Lock in up to 60% off before 30 November <svg class="i" aria-hidden="true"><use href="#i-arrow-d"></use></svg></a><p class="hero__pay esa-hero-pay" data-esa-marketing="hero" data-hero-price="community"><strong>Buy now. Pay later.</strong> <span data-hero-price-text="">Start with less upfront through Stitch, subject to approval.</span></p>
       </div>
-    </section>
-    <section class="esa-section esa-offers" id="esa-offers-home" aria-labelledby="esa-offer-title-home">
-      <div class="esa-wrap"><section class="esa-black-friday" data-esa-marketing="black-friday" data-sale-end="1796076000000" hidden="" aria-label="Black Friday offers"><p>ECOM SA · BLACK FRIDAY</p><h2>Up to 60% off</h2><p>Ends 30 November 2026, South African time. Full Make Over excluded.</p><a class="esa-bf-cta" href="/buy/#black-friday">See all Black Friday offers ↗</a></section>
-        <div class="esa-section-heading esa-centered"><p class="esa-eyebrow">Here's how we help</p><h2 id="esa-offer-title-home">Learn. Build.<br>Get a second opinion.</h2><p>Get help with your next step: lessons and community, a store build, or a review of the store you already have.</p><a class="esa-button esa-packages-cta" href="/buy/">Compare all packages &amp; prices <span aria-hidden="true">→</span></a></div>
-        <div class="esa-offer-grid"><article class="esa-offer esa-offer-featured" id="esa-unlock-home">
-            <div class="esa-offer-top"><span class="esa-offer-label">Build it with us.</span>
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle>
+    </div>
 
-</svg>
-</div>
-            <h3>The Unlock</h3><p class="esa-offer-description">Build your store properly this time, with people to ask when you get stuck.</p>
-            <p class="esa-price"><span class="esa-price-amount" data-tier-price="community">R3,000</span><span>once off</span></p>
-            <p class="esa-price-note">Once off. No monthly fee.</p><p class="esa-pay-later" data-pay-later="community" hidden=""><span class="stitch-badge"><span class="stitch-mark"><img src="/esa/cached/stitch-logo-white-288-2e2dd6d4e9ab2274.webp" alt="Stitch" width="84" height="16" srcset="/esa/cached/stitch-logo-white-192-6d2dac70c74fdeb9.webp 192w, /esa/cached/stitch-logo-white-288-2e2dd6d4e9ab2274.webp 288w" sizes="84px" decoding="async"></span><span class="stitch-terms">Split your purchase with interest-free payments from <strong><span data-pay-later-example="community"></span>/m</strong></span></span></p>
-            <ul class="esa-checklist"><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Step-by-step lessons to build your store with AI</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Discord and WhatsApp for when you are stuck. Replies in about 15 minutes on average</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Reviews of student stores, and feedback on your ads</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Your orders, stock and sales in one dashboard</li></ul>
-            <a class="esa-button" href="/checkout/community/" data-sale-href="/checkout/community/?code=YOURNEXT40" data-sale-label="Pay in full · 40% off">Get The Unlock 
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
+    <div class="wrap wrap--wide">
+      <div class="stage green" data-stories="" aria-label="Meet Joshua and hear from students">
+ <div class="player" data-story-player="" data-src="/esa/media/ecom-sa-intro-light.mp4">
+ <img src="/esa/cached/esa-joshua-clean-1280-a128d546f0ac9045.webp" width="960" height="540" alt="Meet Joshua" fetchpriority="high" srcset="/esa/cached/esa-joshua-clean-480-c7b6794e57e3d9e4.webp 480w, /esa/cached/esa-joshua-clean-960-0942f73350c36cdb.webp 960w, /esa/cached/esa-joshua-clean-1280-a128d546f0ac9045.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async">
+ <video controls="" playsinline="" preload="none" aria-label="Selected film"></video>
+ <button class="player__ui" type="button" data-story-play="" aria-label="Watch Meet Joshua"><span class="player__play"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg></span><span class="player__cap"><strong data-story-title="">Meet Joshua</strong><span data-story-meta="">The ESA introduction · 3:12</span></span></button>
+ </div>
+ <div class="playlist" role="group" aria-label="Choose a film"><button class="story" type="button" data-story="" aria-pressed="true" data-title="Meet Joshua" data-meta="The ESA introduction · 3:12" data-src="/esa/media/ecom-sa-intro-light.mp4" data-poster="/esa/chrome/esa-joshua-clean.webp"><img src="/esa/cached/esa-joshua-clean-288-9baf49d056999259.webp" width="72" height="44" alt="" loading="lazy" srcset="/esa/cached/esa-joshua-clean-192-727ed236435ffd0e.webp 192w, /esa/cached/esa-joshua-clean-288-9baf49d056999259.webp 288w" sizes="72px" decoding="async"><span><strong>Meet Joshua</strong><small>The ESA introduction · 3:12</small></span></button><button class="story" type="button" data-story="" aria-pressed="false" data-title="Omri’s story" data-meta="His journey with ESA · 5:37" data-src="/esa/media/esa-omri-story.mp4" data-poster="/esa/chrome/omri-story.webp"><img src="/esa/cached/omri-story-288-53a2df0058b2229d.webp" width="72" height="44" alt="" loading="lazy" srcset="/esa/cached/omri-story-192-cd250371681dd21f.webp 192w, /esa/cached/omri-story-288-53a2df0058b2229d.webp 288w" sizes="72px" decoding="async"><span><strong>Omri’s story</strong><small>His journey with ESA · 5:37</small></span></button><button class="story" type="button" data-story="" aria-pressed="false" data-title="Kaylan’s story" data-meta="Learning around a demanding job · 6:43" data-src="/esa/media/esa-kaylan-story.mp4" data-poster="/esa/chrome/kaylan-story.webp"><img src="/esa/cached/kaylan-story-288-9d1f1ca129bfdc59.webp" width="72" height="44" alt="" loading="lazy" srcset="/esa/cached/kaylan-story-192-9f9073792ea40927.webp 192w, /esa/cached/kaylan-story-288-9d1f1ca129bfdc59.webp 288w" sizes="72px" decoding="async"><span><strong>Kaylan’s story</strong><small>Learning around a demanding job · 6:43</small></span></button><button class="story" type="button" data-story="" aria-pressed="false" data-title="Genevieve’s story" data-meta="Building around a busy life · 0:55" data-src="https://pub-6fe6d77a191e4d47ab1a53023b90b099.r2.dev/ig/genevieve-08_member_story.mp4" data-poster="/esa/chrome/genevieve-story.webp"><img src="/esa/cached/genevieve-story-288-2f71e64127100d3c.webp" width="72" height="44" alt="" loading="lazy" srcset="/esa/cached/genevieve-story-192-728e8ca37e76b5df.webp 192w, /esa/cached/genevieve-story-288-2f71e64127100d3c.webp 288w" sizes="72px" decoding="async"><span><strong>Genevieve’s story</strong><small>Building around a busy life · 0:55</small></span></button><button class="story" type="button" data-story="" aria-pressed="false" data-title="Franz on getting support" data-meta="In his own words · 0:33" data-src="https://pub-6fe6d77a191e4d47ab1a53023b90b099.r2.dev/ig/franz2-Franz2-NotACourse.mp4" data-poster="/esa/chrome/franz-support.webp"><img src="/esa/cached/franz-support-288-dea9dc2496aa7e03.webp" width="72" height="44" alt="" loading="lazy" srcset="/esa/cached/franz-support-192-b252ac735608a3e8.webp 192w, /esa/cached/franz-support-288-dea9dc2496aa7e03.webp 288w" sizes="72px" decoding="async"><span><strong>Franz on getting support</strong><small>In his own words · 0:33</small></span></button><button class="story" type="button" data-story="" aria-pressed="false" data-title="Johan’s journey" data-meta="A student’s experience · 7:12" data-src="/esa/media/esa-johan-journey.mp4" data-poster="/esa/chrome/esa-johan-journey.webp"><img src="/esa/cached/esa-johan-journey-288-5a7372a88fd27099.webp" width="72" height="44" alt="" loading="lazy" srcset="/esa/cached/esa-johan-journey-192-dd41431213753a0f.webp 192w, /esa/cached/esa-johan-journey-288-5a7372a88fd27099.webp 288w" sizes="72px" decoding="async"><span><strong>Johan’s journey</strong><small>A student’s experience · 7:12</small></span></button><button class="story" type="button" data-story="" aria-pressed="false" data-title="A moment with Josh" data-meta="Build something worth buying · 1:41" data-src="/esa/media/esa-build-something-worth-buying-20261031.mp4" data-poster="/esa/chrome/esa-night-drive-poster.webp"><img src="/esa/cached/esa-night-drive-poster-288-3e05e36a4ab96d91.webp" width="72" height="44" alt="" loading="lazy" srcset="/esa/cached/esa-night-drive-poster-192-2d47587115ab5402.webp 192w, /esa/cached/esa-night-drive-poster-288-3e05e36a4ab96d91.webp 288w" sizes="72px" decoding="async"><span><strong>A moment with Josh</strong><small>Build something worth buying · 1:41</small></span></button></div>
+ <p class="fine stage__note">Real people, in their own words. Individual experiences vary. <span data-story-error="" hidden="">Film not loading? <a href="/esa/media/ecom-sa-intro-light.mp4" target="_blank" rel="noopener">Open it directly</a>.</span></p>
+ </div>
+    </div>
 
-</svg>
-</a><a class="esa-button esa-button-outline esa-pay-later-button" data-pay-later="community" hidden="" href="/checkout/community/?payment=pay-later">Pay over time <span aria-hidden="true">→</span></a><p class="esa-sale-note" data-sale-end="1796076000000" data-sale-tier="community" data-sale-code="YOURNEXT40" data-sale-later-text="40% off ends 30 November 2026. Pay in full or over time." data-sale-later-label="Pay over time · 40% off" hidden="">40% off ends 30 November 2026 when you pay in full. Pay Later is at the full price.</p><p class="esa-fine">No done-for-you build or private mentorship. Want it built for you? See We Build It.</p>
-          </article>
-          <article class="esa-offer">
-            <div class="esa-offer-top"><span class="esa-offer-label">Stop getting stuck on setup.</span>
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"></path><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"></path><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"></path>
+    <div class="wrap">
+      <ul class="creds" aria-label="In numbers">
+        <li><strong class="num">R1.7m</strong><span>Community store sales, in 2 months</span></li>
+        <li><strong class="num">R400k+</strong><span>Our own stores, in one month</span></li>
+        <li><strong class="num">R225&nbsp;314</strong><span>Franz S, a student, lifetime store sales</span></li>
+        <li><strong class="num">15 min</strong><span>Average reply when you are stuck</span></li>
+      </ul>
+      <p class="fine creds__note">Sales, not profit. Separate stores and periods. Individual results vary.</p>
+    </div>
+  </section>
 
-</svg>
-</div>
-            <h3>We Build It</h3><p class="esa-offer-description">Send us your products and brief. We build your Shopify store, then mentor you for three months.</p>
-            <p class="esa-price"><span class="esa-price-amount" data-tier-price="store">R8,750</span><span>once off</span></p>
-            <p class="esa-price-note">Once off. No deposit.</p><p class="esa-pay-later" data-pay-later="store" hidden=""><span class="stitch-badge"><span class="stitch-mark"><img src="/esa/cached/stitch-logo-white-288-2e2dd6d4e9ab2274.webp" alt="Stitch" width="84" height="16" srcset="/esa/cached/stitch-logo-white-192-6d2dac70c74fdeb9.webp 192w, /esa/cached/stitch-logo-white-288-2e2dd6d4e9ab2274.webp 288w" sizes="84px" decoding="async"></span><span class="stitch-terms">Split your purchase with interest-free payments from <strong><span data-pay-later-example="store"></span>/m</strong></span></span></p>
-            <ul class="esa-checklist"><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Your Shopify store, built for phones: pages, products, payments and delivery</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Ready in 5 to 7 days from your complete brief, with an update every 2 to 3 days</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>A handover walkthrough. The store stays yours</li><li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>3 months of mentorship, with a check-in every Saturday</li></ul>
-            <a class="esa-button esa-button-outline" href="/done-for-you" data-sale-href="/buy/store/?code=BUILDFOR60" data-sale-label="Pay in full · 60% off">Explore We Build It 
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
+  <!-- 2. Two packages, straight to checkout -->
+  <section class="section section--tight" id="esa-offers-home" data-section="offers" aria-labelledby="esa-offer-title-home" data-dock-hide="">
+    <div class="wrap"><section class="esa-black-friday" data-esa-marketing="black-friday" data-sale-end="1796076000000" hidden="" aria-label="Black Friday offers"><p>ECOM SA · BLACK FRIDAY</p><h2>Up to 60% off</h2><p>Ends 30 November 2026, South African time. Full Make Over excluded.</p><a class="esa-bf-cta" href="/buy/#black-friday">See all Black Friday offers ↗</a></section>
+      <div class="head head--center reveal">
+        <p class="eyebrow">Your first win starts here</p>
+        <h2 class="title" id="esa-offer-title-home"><span>Build it with us.</span><span>Or we build it for you.</span></h2>
+        <p class="lead">Two ways in, and you are not alone in either. Build it yourself with lessons and a community, or get a finished store with three months of mentorship.</p>
+      </div>
 
-</svg>
-</a><a class="esa-button esa-button-outline esa-pay-later-button" data-pay-later="store" hidden="" href="/buy/store/?payment=pay-later">Pay over time <span aria-hidden="true">→</span></a><p class="esa-sale-note" data-sale-end="1796076000000" data-sale-tier="store" data-sale-code="BUILDFOR60" data-sale-later-text="60% off ends 30 November 2026. Pay in full or over time." data-sale-later-label="Pay over time · 60% off" hidden="">60% off ends 30 November 2026 when you pay in full. Pay Later is at the full price.</p><p class="esa-fine">We start once we have your brief and Shopify access.</p>
-          </article>
-        </div>
-        <article class="esa-review-offer" aria-labelledby="esa-review-title">
-          <div><p class="esa-eyebrow">Already have a store?</p><h3 id="esa-review-title">Reality Check</h3><p>Stop guessing what is wrong. Get one direct review from Josh, prioritised next steps and WhatsApp contact for your review.</p><p class="esa-fine">One store review. No store build, ongoing mentorship, courses or community membership included.</p></div>
-          <div class="esa-review-action"><p class="esa-price"><span class="esa-price-amount" data-tier-price="store-review">R300</span><span>once off</span></p><a class="esa-button" href="/buy/store-review/" data-sale-href="/buy/store-review/?code=YOURNEXT40" data-sale-label="40% off until 30 November">Get a Reality Check <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><p class="esa-sale-note" data-sale-end="1796076000000" hidden="">40% off ends 30 November 2026 when you pay in full.</p><p class="esa-fine">Your WhatsApp link follows after payment.</p></div>
+      <div class="plans">
+        <!-- data-copy marks what revamp/apply-package-copy.mjs fills from package-offers.json;
+             data-buy marks the links revamp/build-chrome-home.mjs gives the sale code and label. -->
+        <article class="plan plan--featured green reveal" id="esa-unlock-home" data-plan="community">
+          <div class="plan__top">
+            <span class="badge">Start here</span>
+            <p class="plan__tag" data-copy="label">Build it with us.</p>
+            <h3 class="plan__name">The Unlock</h3>
+            <p class="plan__desc" data-copy="description">Build your store properly this time, with people to ask when you get stuck.</p>
+          </div>
+          <div>
+            <p class="plan__price"><span class="plan__amount" data-tier-price="community">R3,000</span><span class="plan__meta">once off</span></p>
+            <p class="plan__meta" data-copy="period">Once off. No monthly fee.</p>
+          </div>
+          <p class="plan__later" data-pay-later="community" hidden=""><span class="stitch"><img src="/esa/cached/stitch-logo-white-288-2e2dd6d4e9ab2274.webp" width="84" height="16" alt="Stitch" srcset="/esa/cached/stitch-logo-white-192-6d2dac70c74fdeb9.webp 192w, /esa/cached/stitch-logo-white-288-2e2dd6d4e9ab2274.webp 288w" sizes="84px" decoding="async"></span><span>Split your purchase with interest-free payments from <strong><span data-pay-later-example="community"></span>/m</strong></span></p>
+          <ul class="checks" data-copy="points"><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Step-by-step lessons to build your store with AI</li><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Discord and WhatsApp for when you are stuck. Replies in about 15 minutes on average</li><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Reviews of student stores, and feedback on your ads</li><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Your orders, stock and sales in one dashboard</li></ul>
+          <div class="plan__cta">
+            <a class="btn btn--light btn--block" data-buy="" href="/checkout/community/" data-sale-href="/checkout/community/?code=YOURNEXT40" data-sale-label="Claim 40% off · Pay in full">Unlock my store <svg class="i" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+            <a class="link esa-pay-later-button" data-pay-later="community" hidden="" href="/checkout/community/?payment=pay-later">Pay over time <svg class="i" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a><p class="fine esa-sale-note" data-sale-end="1796076000000" data-sale-tier="community" data-sale-code="YOURNEXT40" data-sale-later-text="40% off ends 30 November 2026. Pay in full or over time." data-sale-later-label="Pay over time · 40% off" hidden="">40% off ends 30 November 2026 when you pay in full. Pay Later is at the full price.</p>
+            <p class="plan__win"><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Your access email arrives straight after you pay.</p>
+            <a class="link" href="https://wa.me/27812705358?text=Hi%20Josh%2C%20I'd%20like%20to%20talk%20about%20The%20Unlock%20before%20I%20buy.">Rather talk first? WhatsApp Josh <svg class="i" aria-hidden="true"><use href="#i-chat"></use></svg></a>
+            <p class="fine" data-copy="scope">No done-for-you build or private mentorship. Want it built for you? See We Build It.</p>
+          </div>
         </article>
-        <p class="esa-offer-costs">Shopify, your web address, paid apps, products, packing, delivery and ads cost extra. We don't promise sales or profit.</p>
-        <div class="esa-premium-route"><p>We Build It and More <strong>R18,750</strong> · Full Make Over <strong>R15,000</strong></p><a class="esa-text-link" href="/buy/">Compare the packages →</a></div>
+
+        <article class="plan chrome reveal" data-plan="store">
+          <div class="plan__top">
+            <p class="plan__tag" data-copy="label">Stop getting stuck on setup.</p>
+            <h3 class="plan__name">We Build It</h3>
+            <p class="plan__desc" data-copy="description">Send us your products and brief. We build your Shopify store, then mentor you for three months.</p>
+          </div>
+          <div>
+            <p class="plan__price"><span class="plan__amount" data-tier-price="store">R8,750</span><span class="plan__meta">once off</span></p>
+            <p class="plan__meta" data-copy="period">Once off. No deposit.</p>
+          </div>
+          <p class="plan__later" data-pay-later="store" hidden=""><span class="stitch"><img src="/esa/cached/stitch-logo-white-288-2e2dd6d4e9ab2274.webp" width="84" height="16" alt="Stitch" srcset="/esa/cached/stitch-logo-white-192-6d2dac70c74fdeb9.webp 192w, /esa/cached/stitch-logo-white-288-2e2dd6d4e9ab2274.webp 288w" sizes="84px" decoding="async"></span><span>Split your purchase with interest-free payments from <strong><span data-pay-later-example="store"></span>/m</strong></span></p>
+          <ul class="checks" data-copy="points"><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Your Shopify store, built for phones: pages, products, payments and delivery</li><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Ready in 5 to 7 days from your complete brief, with an update every 2 to 3 days</li><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>A handover walkthrough. The store stays yours</li><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>3 months of mentorship, with a check-in every Saturday</li></ul>
+          <div class="plan__cta">
+            <a class="btn btn--primary btn--block" href="https://wa.me/27812705358?text=Hi%20Josh%2C%20I'd%20like%20to%20talk%20about%20We%20Build%20It%20before%20I%20buy.">Talk to Josh first <svg class="i" aria-hidden="true"><use href="#i-chat"></use></svg></a>
+            <p class="plan__talk">A quick chat on WhatsApp. Ask anything before you pay.</p>
+            <a class="link" data-buy="" data-sale-prefix="Ready now? " href="/buy/store/" data-sale-href="/buy/store/?code=BUILDFOR60" data-sale-label="Ready now? Claim 60% off · Pay in full">Ready now? Pay in full <svg class="i" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a>
+            <a class="link esa-pay-later-button" data-pay-later="store" hidden="" href="/buy/store/?payment=pay-later">Pay over time <svg class="i" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a><p class="fine esa-sale-note" data-sale-end="1796076000000" data-sale-tier="store" data-sale-code="BUILDFOR60" data-sale-later-text="60% off ends 30 November 2026. Pay in full or over time." data-sale-later-label="Pay over time · 60% off" hidden="">60% off ends 30 November 2026 when you pay in full. Pay Later is at the full price.</p>
+            <p class="fine" data-copy="scope">We start once we have your brief and Shopify access.</p>
+          </div>
+        </article>
       </div>
-    <p class="esa-pay-later-terms" data-esa-marketing="bnpl">Pay Later is provided by Stitch and subject to approval. Payments stay due whether or not your store makes sales.</p></section>
-    <section class="esa-section esa-results" id="esa-results-home" aria-labelledby="esa-results-title-home">
-      <div class="esa-wrap">
-        <div class="esa-section-heading"><div><p class="esa-eyebrow">See for yourself</p><h2 id="esa-results-title-home">Real people.<br>Real sales.</h2></div><p>They started with a store and did the work. Open their screenshots. See the orders. Hear their stories.</p></div>
-        <div class="esa-results-proof"><p class="esa-eyebrow">The work behind the numbers</p><h3>We use AI. Our stores make sales. So do our students.</h3><div class="esa-proof-metrics"><p><strong>R400k+</strong><span>Our stores. R400k+ in one month.</span></p><p><strong>R103,329</strong><span>Janko’s shared report · 19 Aug–3 Sep 2026</span></p></div><p class="esa-fine">Separate stores and reporting periods. Sales, not profit. Individual results vary. <a href="#esa-results-home">See student screenshots and context →</a></p></div>
-        <div class="esa-result-grid">
-          
-            
-            <figure class="esa-result">
-              <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-janko-20260903.webp" data-proof-caption="19 August to 3 September 2026. Janko's shared Shopify sales report." aria-label="View Janko's full result">
-                
-                  <img src="/esa/cached/esa-janko-20260903-1280-e14346f28b7e4780.webp" alt="19 August to 3 September 2026. Janko's shared Shopify sales report." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/cached/esa-janko-20260903-480-af8877230e1d0cfa.webp 480w, /esa/cached/esa-janko-20260903-960-7b081d25e64bf143.webp 960w, /esa/cached/esa-janko-20260903-1280-e14346f28b7e4780.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
-                
-                <span class="esa-result-zoom" aria-hidden="true">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="m15 15 6 6"></path><path d="m15 9 6-6"></path><path d="M21 16v5h-5"></path><path d="M21 8V3h-5"></path><path d="M3 16v5h5"></path><path d="m3 21 6-6"></path><path d="M3 8V3h5"></path><path d="M9 9 3 3"></path>
 
-</svg>
-</span>
-              </button>
-              <figcaption><h3>Janko <span>Community member</span></h3><div class="esa-result-line"><strong>R103,329</strong><span>store sales</span></div><p>19 Aug - 3 Sep 2026</p></figcaption>
-            </figure>
-          
-            
-            <figure class="esa-result">
-              <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-franz-20260831.webp" data-proof-caption="69 orders in this shared dashboard. The reporting period is not established here." aria-label="View Franz's full result">
-                
-                  <img src="/esa/cached/esa-franz-20260831-1169-890e211f79c994c9.webp" alt="69 orders in this shared dashboard. The reporting period is not established here." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/cached/esa-franz-20260831-480-061265552164e1f0.webp 480w, /esa/cached/esa-franz-20260831-960-ea8813be499f9b32.webp 960w, /esa/cached/esa-franz-20260831-1169-890e211f79c994c9.webp 1169w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
-                
-                <span class="esa-result-zoom" aria-hidden="true">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="m15 15 6 6"></path><path d="m15 9 6-6"></path><path d="M21 16v5h-5"></path><path d="M21 8V3h-5"></path><path d="M3 16v5h5"></path><path d="m3 21 6-6"></path><path d="M3 8V3h5"></path><path d="M9 9 3 3"></path>
+      <div class="plans__foot reveal">
+        <button class="link" type="button" data-esa-offer-open="">Not sure which one? Find my next step <svg class="i" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></button>
+        <p class="more chrome"><span>Need more hands on it?</span><span>Full Make Over <strong data-tier-price="launch">R15,000</strong></span><span>We Build It and More <strong data-tier-price="store-5000">R18,750</strong></span><a class="link" href="/buy/#build">Compare, then talk to Josh <svg class="i" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a></p>
+        <p class="fine">Already have a store? A once-off <a href="/buy/store-review/">Reality Check</a> is <span data-tier-price="store-review">R300</span>. Shopify, your web address, paid apps, products, packing, delivery and ads cost extra. We don't promise sales or profit.</p>
+        <a class="link" href="/buy/">See all packages <svg class="i" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a>
+      </div>
+    </div>
+  <p class="esa-pay-later-terms" data-esa-marketing="bnpl">Pay Later is provided by Stitch and subject to approval. Payments stay due whether or not your store makes sales.</p></section>
 
-</svg>
-</span>
-              </button>
-              <figcaption><h3>Franz <span>Community member</span></h3><div class="esa-result-line"><strong>R50,004</strong><span>store sales</span></div><p>69 orders. Period not confirmed.</p></figcaption>
-            </figure>
-          
-            
-            <figure class="esa-result">
-              <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-desire-20260810.webp" data-proof-caption="55 orders across the 90-day view in this member-shared Shopify report." aria-label="View Desire's full result">
-                
-                  <img src="/esa/cached/esa-desire-20260810-1280-88b9bdd29326d8ac.webp" alt="55 orders across the 90-day view in this member-shared Shopify report." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/cached/esa-desire-20260810-480-19f36905cd767165.webp 480w, /esa/cached/esa-desire-20260810-960-e07f08e7f7d08a1f.webp 960w, /esa/cached/esa-desire-20260810-1280-88b9bdd29326d8ac.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
-                
-                <span class="esa-result-zoom" aria-hidden="true">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="m15 15 6 6"></path><path d="m15 9 6-6"></path><path d="M21 16v5h-5"></path><path d="M21 8V3h-5"></path><path d="M3 16v5h5"></path><path d="m3 21 6-6"></path><path d="M3 8V3h5"></path><path d="M9 9 3 3"></path>
-
-</svg>
-</span>
-              </button>
-              <figcaption><h3>Desire <span>Community member</span></h3><div class="esa-result-line"><strong>R31,297</strong><span>store sales</span></div><p>55 orders across a 90-day view</p></figcaption>
-            </figure>
-          
-            
-            <figure class="esa-result">
-              <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-genevieve-20260820.webp" data-proof-caption="Four orders in this member-shared Shopify overview. Sales, not take-home profit." aria-label="View Genevieve's full result">
-                
-                  <img src="/esa/cached/esa-genevieve-20260820-838-598b427369b89bdd.webp" alt="Four orders in this member-shared Shopify overview. Sales, not take-home profit." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/cached/esa-genevieve-20260820-480-25de0d1bea33349a.webp 480w, /esa/cached/esa-genevieve-20260820-838-598b427369b89bdd.webp 838w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
-                
-                <span class="esa-result-zoom" aria-hidden="true">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="m15 15 6 6"></path><path d="m15 9 6-6"></path><path d="M21 16v5h-5"></path><path d="M21 8V3h-5"></path><path d="M3 16v5h5"></path><path d="m3 21 6-6"></path><path d="M3 8V3h5"></path><path d="M9 9 3 3"></path>
-
-</svg>
-</span>
-              </button>
-              <figcaption><h3>Genevieve <span>Community member</span></h3><div class="esa-result-line"><strong>R4,585</strong><span>store sales</span></div><p>Four orders in this shared report</p></figcaption>
-            </figure>
-          
-            
-            <figure class="esa-result">
-              <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-derik-supplied-20260906-01.webp" data-proof-caption="Operator example, not a student result. Today is selected; the graph plots sessions, not sales." aria-label="View Derik's full result">
-                
-                  <img src="/esa/cached/esa-derik-supplied-20260906-01-1125-7d96cfee363f8f2c.webp" alt="Operator example, not a student result. Today is selected; the graph plots sessions, not sales." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/cached/esa-derik-supplied-20260906-01-480-5f33c3a09b81d3d9.webp 480w, /esa/cached/esa-derik-supplied-20260906-01-960-cb1e7db641b40a09.webp 960w, /esa/cached/esa-derik-supplied-20260906-01-1125-7d96cfee363f8f2c.webp 1125w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
-                
-                <span class="esa-result-zoom" aria-hidden="true">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="m15 15 6 6"></path><path d="m15 9 6-6"></path><path d="M21 16v5h-5"></path><path d="M21 8V3h-5"></path><path d="M3 16v5h5"></path><path d="m3 21 6-6"></path><path d="M3 8V3h5"></path><path d="M9 9 3 3"></path>
-
-</svg>
-</span>
-              </button>
-              <figcaption><h3>Derik <span>ESA operator</span></h3><div class="esa-result-line"><strong>R12,486</strong><span>store sales</span></div><p>Operator example. Today selected.</p></figcaption>
-            </figure>
-          
-            
-            <figure class="esa-result">
-              <button class="esa-result-image" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-mohamed-20260906-02.webp" data-proof-caption="A shared order notification for two items, with identifying details already obscured." aria-label="View Mohamed's full result">
-                
-                  <img src="/esa/cached/esa-mohamed-20260906-02-1080-1a32b562d9f3d935.webp" alt="A shared order notification for two items, with identifying details already obscured." width="800" height="500" loading="lazy" decoding="async" srcset="/esa/cached/esa-mohamed-20260906-02-480-163a454c60b5b633.webp 480w, /esa/cached/esa-mohamed-20260906-02-960-ecb261ba71b46e73.webp 960w, /esa/cached/esa-mohamed-20260906-02-1080-1a32b562d9f3d935.webp 1080w" sizes="(max-width: 700px) calc(100vw - 40px), 680px">
-                
-                <span class="esa-result-zoom" aria-hidden="true">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="m15 15 6 6"></path><path d="m15 9 6-6"></path><path d="M21 16v5h-5"></path><path d="M21 8V3h-5"></path><path d="M3 16v5h5"></path><path d="m3 21 6-6"></path><path d="M3 8V3h5"></path><path d="M9 9 3 3"></path>
-
-</svg>
-</span>
-              </button>
-              <figcaption><h3>Mohamed <span>Community member</span></h3><div class="esa-result-line"><strong>R878</strong><span>order notification</span></div><p>One order. Two items.</p></figcaption>
-            </figure>
-          
+  <!-- 3. Student results: cards that stack into a scoreboard as you scroll -->
+  <section class="section" id="esa-results-home" data-section="results" aria-labelledby="esa-results-title-home">
+    <div class="wrap wrap--wide">
+      <div class="results green">
+        <div class="head head--split reveal">
+          <div>
+            <p class="eyebrow">My students</p>
+            <h2 class="title" id="esa-results-title-home"><span>Real people.</span><span>Real sales.</span></h2>
+          </div>
+          <p class="lead">They started with a store and did the work. Open their screenshots. See the orders. Then picture your own first order.</p>
         </div>
-        <div class="esa-proof-note">Real stores. Real orders. Different journeys. These screenshots show individual sales results, not profit or a promise of what you will earn. Periods differ and can overlap; totals should not be added together.</div>
+        <ol class="stack" style="--n:5">
+          <li class="win" style="--i:0">
+            <div class="win__bar"><span class="win__rank">01</span><p class="win__who"><strong>Janko</strong><span>Community member</span></p><span class="win__n">R103,329</span></div>
+            <div class="win__body">
+              <button class="win__shot" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-janko-20260903.webp" data-proof-caption="19 August to 3 September 2026. Janko's shared Shopify sales report." aria-label="View Janko's full result">
+                <img src="/esa/cached/esa-janko-20260903-1280-e14346f28b7e4780.webp" alt="19 August to 3 September 2026. Janko's shared Shopify sales report." width="800" height="500" loading="lazy" srcset="/esa/cached/esa-janko-20260903-480-af8877230e1d0cfa.webp 480w, /esa/cached/esa-janko-20260903-960-7b081d25e64bf143.webp 960w, /esa/cached/esa-janko-20260903-1280-e14346f28b7e4780.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async"><span class="zoom"><svg class="i"><use href="#i-zoom"></use></svg></span>
+              </button>
+              <div class="win__copy">
+                <p class="win__what">R103,329 in store sales in 16 days.</p>
+                <p class="win__ctx">19 August to 3 September 2026, from Janko's own shared Shopify sales report.</p>
+              </div>
+            </div>
+          </li>
+          <li class="win win--dark" style="--i:1">
+            <div class="win__bar"><span class="win__rank">02</span><p class="win__who"><strong>Franz</strong><span>Community member</span></p><span class="win__n">R50,004</span></div>
+            <div class="win__body">
+              <button class="win__shot" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-franz-20260831.webp" data-proof-caption="69 orders in this shared dashboard. The reporting period is not established here." aria-label="View Franz's full result">
+                <img src="/esa/cached/esa-franz-20260831-1169-890e211f79c994c9.webp" alt="69 orders in this shared dashboard. The reporting period is not established here." width="800" height="500" loading="lazy" srcset="/esa/cached/esa-franz-20260831-480-061265552164e1f0.webp 480w, /esa/cached/esa-franz-20260831-960-ea8813be499f9b32.webp 960w, /esa/cached/esa-franz-20260831-1169-890e211f79c994c9.webp 1169w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async"><span class="zoom"><svg class="i"><use href="#i-zoom"></use></svg></span>
+              </button>
+              <div class="win__copy">
+                <p class="win__what">R50,004 in store sales from 69 orders.</p>
+                <p class="win__ctx">From Franz's shared dashboard. The reporting period is not confirmed.</p>
+                <button class="link" type="button" data-video-open="" data-video-url="https://pub-6fe6d77a191e4d47ab1a53023b90b099.r2.dev/ig/franz2-Franz2-NotACourse.mp4" data-video-title="Franz on getting support">Hear Franz, in his own words · 0:33 <svg class="i"><use href="#i-play"></use></svg></button>
+              </div>
+            </div>
+          </li>
+          <li class="win win--dark" style="--i:2">
+            <div class="win__bar"><span class="win__rank">03</span><p class="win__who"><strong>Desire</strong><span>Community member</span></p><span class="win__n">R31,297</span></div>
+            <div class="win__body">
+              <button class="win__shot" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-desire-20260810.webp" data-proof-caption="55 orders across the 90-day view in this member-shared Shopify report." aria-label="View Desire's full result">
+                <img src="/esa/cached/esa-desire-20260810-1280-88b9bdd29326d8ac.webp" alt="55 orders across the 90-day view in this member-shared Shopify report." width="800" height="500" loading="lazy" srcset="/esa/cached/esa-desire-20260810-480-19f36905cd767165.webp 480w, /esa/cached/esa-desire-20260810-960-e07f08e7f7d08a1f.webp 960w, /esa/cached/esa-desire-20260810-1280-88b9bdd29326d8ac.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async"><span class="zoom"><svg class="i"><use href="#i-zoom"></use></svg></span>
+              </button>
+              <div class="win__copy">
+                <p class="win__what">R31,297 in store sales from 55 orders.</p>
+                <p class="win__ctx">Across the 90-day view in Desire's shared Shopify report.</p>
+              </div>
+            </div>
+          </li>
+          <li class="win" style="--i:3">
+            <div class="win__bar"><span class="win__rank">04</span><p class="win__who"><strong>Genevieve</strong><span>Community member</span></p><span class="win__n">R4,585</span></div>
+            <div class="win__body">
+              <button class="win__shot" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-genevieve-20260820.webp" data-proof-caption="Four orders in this member-shared Shopify overview. Sales, not take-home profit." aria-label="View Genevieve's full result">
+                <img src="/esa/cached/esa-genevieve-20260820-838-598b427369b89bdd.webp" alt="Four orders in this member-shared Shopify overview. Sales, not take-home profit." width="800" height="500" loading="lazy" srcset="/esa/cached/esa-genevieve-20260820-480-25de0d1bea33349a.webp 480w, /esa/cached/esa-genevieve-20260820-838-598b427369b89bdd.webp 838w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async"><span class="zoom"><svg class="i"><use href="#i-zoom"></use></svg></span>
+              </button>
+              <div class="win__copy">
+                <p class="win__what">R4,585 from four orders.</p>
+                <p class="win__ctx">From Genevieve's shared Shopify overview. Sales, not take-home profit.</p>
+                <button class="link" type="button" data-video-open="" data-video-url="https://pub-6fe6d77a191e4d47ab1a53023b90b099.r2.dev/ig/genevieve-08_member_story.mp4" data-video-title="Genevieve’s story">Hear Genevieve's story · 0:55 <svg class="i"><use href="#i-play"></use></svg></button>
+              </div>
+            </div>
+          </li>
+          <li class="win win--cover" style="--i:4">
+            <div class="win__bar"><span class="win__rank">05</span><p class="win__who"><strong>Mohamed</strong><span>Community member</span></p><span class="win__n">R878</span></div>
+            <div class="win__body">
+              <button class="win__shot" type="button" data-proof-open="" data-proof-url="/esa/chrome/esa-mohamed-20260906-02.webp" data-proof-caption="A shared order notification for two items, with identifying details already obscured." aria-label="View Mohamed's full result">
+                <img src="/esa/cached/esa-mohamed-20260906-02-1080-1a32b562d9f3d935.webp" alt="A shared order notification for two items, with identifying details already obscured." width="800" height="500" loading="lazy" srcset="/esa/cached/esa-mohamed-20260906-02-480-163a454c60b5b633.webp 480w, /esa/cached/esa-mohamed-20260906-02-960-ecb261ba71b46e73.webp 960w, /esa/cached/esa-mohamed-20260906-02-1080-1a32b562d9f3d935.webp 1080w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async"><span class="zoom"><svg class="i"><use href="#i-zoom"></use></svg></span>
+              </button>
+              <div class="win__copy">
+                <p class="win__what">One order. Two items. R878.</p>
+                <p class="win__ctx">Mohamed's shared order notification, with identifying details obscured.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <p class="fine">Real stores. Real orders. Different journeys. These screenshots show individual sales results, not profit or a promise of what you will earn. Periods differ and can overlap; totals should not be added together.</p>
       </div>
-    <section class="esa-proof-board" data-esa-marketing="proof"><p class="esa-micro">FROM INSIDE ESA</p><h2>Names. Stores. Actual sales.</h2><p>From the first orders to six figures. This is what our people are building.</p><div class="esa-win-grid"><article class="esa-win"><span>Student · Franz S</span><strong>R225&nbsp;314,40</strong><p>Lifetime store sales, less refunds · 299 orders · 1 store</p><small>Latest stored sync: 2026-09-12</small></article><article class="esa-win"><span>Student · Genevieve van der Merwe</span><strong>R155&nbsp;948,99</strong><p>Lifetime store sales, less refunds · 129 orders · 2 stores</p><small>Latest stored sync: 2026-10-21</small></article><article class="esa-win"><span>Student · Conrad</span><strong>R44&nbsp;904,16</strong><p>Lifetime store sales, less refunds · 70 orders · 2 stores</p><small>Latest stored sync: 2026-10-05</small></article><article class="esa-win"><span>Student · Ivan Bezuidenhout</span><strong>R9&nbsp;470,05</strong><p>Lifetime store sales, less refunds · 16 orders · 1 store</p><small>Latest stored sync: 2026-10-19</small></article><article class="esa-win"><span>Student · Fumani Baloyi</span><strong>R5&nbsp;142,75</strong><p>Lifetime store sales, less refunds · 9 orders · 1 store</p><small>Latest stored sync: 2026-09-27</small></article></div><details><summary>Our own stores are on the board too</summary><div class="esa-win-grid"><article class="esa-win"><span>Founder · Josh</span><strong>R586&nbsp;787,11</strong><p>Lifetime store sales, less refunds · 709 orders · 4 stores</p><small>Latest stored sync: 2026-11-06</small></article><article class="esa-win"><span>ESA operator · Derik Bezuidenhout</span><strong>R551&nbsp;624,05</strong><p>Lifetime store sales, less refunds · 602 orders · 3 stores</p><small>Latest stored sync: 2026-09-18</small></article></div></details><p class="esa-proof-context">Dashboard snapshot checked 6 November 2026. Lifetime totals from connected stores, less recorded refunds; these are not monthly figures. Sync dates differ. Sales are not profit, and results vary. These community examples do not establish which package each person bought.</p></section></section>
-    <section class="esa-section esa-learning" id="esa-learning-home" aria-labelledby="esa-learning-title-home">
-      <div class="esa-wrap">
-        <div class="esa-section-heading esa-centered"><p class="esa-eyebrow">No surprises</p><h2 id="esa-learning-title-home">What happens<br>after you pay.</h2><p>You have paid for promises before. This is what you get from us, step by step.</p></div>
-        <div class="esa-journey-grid">
-          <article class="esa-journey-card"><p class="esa-eyebrow">Build it with us · The Unlock</p><ol class="esa-journey-steps"><li><strong>Straight after you pay</strong><span>Your confirmation and your access email arrive. Nothing within the hour? Message us and we sort it out.</span></li><li><strong>Sign in</strong><span>Use your email and the six-digit code we send you. No password to remember.</span></li><li><strong>Do one lesson</strong><span>Open My Courses and work through your first step. You do not need to finish your store today.</span></li><li><strong>Ask when you are stuck</strong><span>Bring the part you are stuck on to the Discord and WhatsApp groups. We reply in about 15 minutes on average.</span></li><li><strong>When your store is live</strong><span>Connect it to see your orders and stock in one place, and get your ads looked at in Ad Studio.</span></li></ol><a class="esa-text-link" href="#esa-unlock-home">See The Unlock <span aria-hidden="true">→</span></a></article>
-          <article class="esa-journey-card"><p class="esa-eyebrow">We build it for you · We Build It</p><ol class="esa-journey-steps"><li><strong>Straight after you pay</strong><span>Your build joins our queue and we contact you on WhatsApp or email.</span></li><li><strong>Send us your brief</strong><span>Your brand, your products and the name for your store, plus Shopify collaborator access. Never a password.</span></li><li><strong>We build it in 5 to 7 days</strong><span>Pages, products, payments and delivery, made for phones. You hear from us every 2 to 3 days while we build.</span></li><li><strong>Handover</strong><span>We walk you through the store and confirm your access. It is in your account and it stays yours.</span></li><li><strong>Three months with us</strong><span>Mentorship and the member dashboard while you learn to run it, with a check-in every Saturday.</span></li></ol><a class="esa-text-link" href="/done-for-you">See We Build It <span aria-hidden="true">→</span></a></article>
+    </div>
+  <section class="esa-proof-board" data-esa-marketing="proof"><p class="esa-micro">FROM INSIDE ESA</p><h2>Names. Stores. Actual sales.</h2><p>From the first orders to six figures. This is what our people are building.</p><div class="esa-win-grid"><article class="esa-win"><span>Student · Franz S</span><strong>R225&nbsp;314,40</strong><p>Lifetime store sales, less refunds · 299 orders · 1 store</p><small>Latest stored sync: 2026-09-12</small></article><article class="esa-win"><span>Student · Genevieve van der Merwe</span><strong>R155&nbsp;948,99</strong><p>Lifetime store sales, less refunds · 129 orders · 2 stores</p><small>Latest stored sync: 2026-10-21</small></article><article class="esa-win"><span>Student · Conrad</span><strong>R44&nbsp;904,16</strong><p>Lifetime store sales, less refunds · 70 orders · 2 stores</p><small>Latest stored sync: 2026-10-05</small></article><article class="esa-win"><span>Student · Ivan Bezuidenhout</span><strong>R9&nbsp;470,05</strong><p>Lifetime store sales, less refunds · 16 orders · 1 store</p><small>Latest stored sync: 2026-10-19</small></article><article class="esa-win"><span>Student · Fumani Baloyi</span><strong>R5&nbsp;142,75</strong><p>Lifetime store sales, less refunds · 9 orders · 1 store</p><small>Latest stored sync: 2026-09-27</small></article></div><details><summary>Our own stores are on the board too</summary><div class="esa-win-grid"><article class="esa-win"><span>Founder · Josh</span><strong>R586&nbsp;787,11</strong><p>Lifetime store sales, less refunds · 709 orders · 4 stores</p><small>Latest stored sync: 2026-11-06</small></article><article class="esa-win"><span>ESA operator · Derik Bezuidenhout</span><strong>R551&nbsp;624,05</strong><p>Lifetime store sales, less refunds · 602 orders · 3 stores</p><small>Latest stored sync: 2026-09-18</small></article></div></details><p class="esa-proof-context">Dashboard snapshot checked 6 November 2026. Lifetime totals from connected stores, less recorded refunds; these are not monthly figures. Sync dates differ. Sales are not profit, and results vary. These community examples do not establish which package each person bought.</p></section></section>
+
+  <!-- 4. What happens after you pay -->
+  <section class="section" id="esa-learning-home" data-section="learning" aria-labelledby="esa-learning-title-home">
+    <div class="wrap">
+      <div class="head head--center reveal">
+        <p class="eyebrow">No surprises</p>
+        <h2 class="title" id="esa-learning-title-home"><span>What happens</span><span>after you pay.</span></h2>
+        <p class="lead">You have paid for promises before. This is what you get from us, step by step.</p>
+      </div>
+      <div class="grid-2">
+        <article class="journey chrome reveal">
+          <p class="eyebrow">Build it with us · The Unlock</p>
+          <ol class="steps">
+            <li><strong>You're in</strong><span>Your confirmation and your access email arrive straight after you pay. Nothing within the hour? Message us and we sort it out.</span></li>
+            <li><strong>Sign in</strong><span>Use your email and the six-digit code we send you. No password to remember.</span></li>
+            <li><strong>Your first win: one lesson</strong><span>Open My Courses and work through your first step. You do not need to finish your store today.</span></li>
+            <li><strong>Stuck? You get an answer</strong><span>Bring the part you are stuck on to the Discord and WhatsApp groups. We reply in about 15 minutes on average.</span></li>
+            <li><strong>Your store goes live</strong><span>Connect it to see your orders and stock in one place, and get your ads looked at in Ad Studio.</span></li>
+          </ol>
+          <a class="link" href="#esa-unlock-home">See The Unlock <svg class="i"><use href="#i-arrow-r"></use></svg></a>
+        </article>
+        <article class="journey chrome reveal">
+          <p class="eyebrow">We build it for you · We Build It</p>
+          <ol class="steps">
+            <li><strong>You're in the queue</strong><span>Straight after you pay, your build joins our queue and we contact you on WhatsApp or email.</span></li>
+            <li><strong>Send us your brief</strong><span>Your brand, your products and the name for your store, plus Shopify collaborator access. Never a password.</span></li>
+            <li><strong>We build it in 5 to 7 days</strong><span>Pages, products, payments and delivery, made for phones. You hear from us every 2 to 3 days while we build.</span></li>
+            <li><strong>The keys are yours</strong><span>We walk you through the store and confirm your access. It is in your account and it stays yours.</span></li>
+            <li><strong>Three months with us</strong><span>Mentorship and the member dashboard while you learn to run it, with a check-in every Saturday.</span></li>
+          </ol>
+          <a class="link" href="/done-for-you">See We Build It <svg class="i"><use href="#i-arrow-r"></use></svg></a>
+        </article>
+      </div>
+      <div class="aside reveal">
+        <p>Want to ask something before you pay? <a class="link" href="https://wa.me/27812705358">WhatsApp Josh <svg class="i"><use href="#i-chat"></use></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. The person behind it -->
+  <section class="section section--tight" data-section="meet" aria-labelledby="esa-about-title-home">
+    <div class="wrap meet">
+      <div class="meet__copy reveal">
+        <p class="eyebrow">The person behind it</p>
+        <h2 class="title" id="esa-about-title-home"><span>Meet Josh.</span></h2>
+        <p class="lead">Get to know me before you join. Watch me talk about selling online in South Africa. Then ask me your questions.</p>
+        <div class="founder chrome">
+          <span class="founder__pic"><img src="/esa/cached/esa-joshua-portrait-288-81b51a7e0f831d06.webp" width="64" height="64" alt="Joshua Burton" loading="lazy" srcset="/esa/cached/esa-joshua-portrait-192-c85cde116f7bb4de.webp 192w, /esa/cached/esa-joshua-portrait-288-81b51a7e0f831d06.webp 288w" sizes="64px" decoding="async"></span>
+          <p><strong>Joshua Burton</strong>, founder<br><span>AI and e-commerce execution. Using tools to get work done, then understanding the numbers behind it.</span></p>
         </div>
-        <p class="esa-journey-note"><strong>Already have a store?</strong> A Reality Check opens a WhatsApp chat with Josh straight after payment. Send your store link and your questions, and he tells you what to fix first.</p>
-        <p class="esa-journey-note">Want to ask something before you pay? <a href="https://wa.me/27812705358">WhatsApp Josh</a>.</p>
+        <a class="btn btn--chrome" href="https://wa.me/27812705358">Ask me on WhatsApp <svg class="i"><use href="#i-chat"></use></svg></a>
       </div>
-    </section>
-    <section class="esa-webinar" aria-labelledby="esa-about-title-home">
-      <div class="esa-wrap esa-webinar-grid"><div><p class="esa-eyebrow">Meet Ecom SA</p><h2 id="esa-about-title-home">Meet the people<br>behind ESA.</h2><p>Get to know us before you join. Watch us talk about selling online in South Africa. Then ask us your questions.</p><a class="esa-button esa-button-dark" href="#esa-offers-home">See ways to join 
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+      <div class="reveal">
+        <button class="watch" type="button" data-video-open="" data-video-url="/esa/media/ecommerce-south-africa.mp4" data-video-title="E-commerce in South Africa" aria-label="Play the e-commerce in South Africa conversation">
+          <img src="/esa/cached/esa-sa-conversation-960-d4d9a70d6c00ea42.webp" width="960" height="540" loading="lazy" alt="A conversation about e-commerce in South Africa" srcset="/esa/cached/esa-sa-conversation-480-1e0714324f0c0b00.webp 480w, /esa/cached/esa-sa-conversation-960-d4d9a70d6c00ea42.webp 960w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async">
+          <span class="player__play"><svg class="i"><use href="#i-play"></use></svg></span>
+        </button>
+        <p class="caption">E-commerce in South Africa. An honest conversation.</p>
+      </div>
+    </div>
+  </section>
 
-</svg>
-</a></div><div class="esa-conversation"><button class="esa-watch esa-conversation-video" type="button" data-video-open="" data-video-url="/esa/media/ecommerce-south-africa.mp4" data-video-title="E-commerce in South Africa" aria-label="Play the e-commerce in South Africa conversation"><img class="esa-watch-poster" src="/esa/cached/esa-sa-conversation-960-d4d9a70d6c00ea42.webp" width="960" height="540" loading="lazy" alt="An Ecom SA conversation about e-commerce in South Africa" srcset="/esa/cached/esa-sa-conversation-480-1e0714324f0c0b00.webp 480w, /esa/cached/esa-sa-conversation-960-d4d9a70d6c00ea42.webp 960w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async"><span class="esa-play esa-glass" aria-hidden="true">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path>
+  <!-- 6. Your reason: the way into the discount quiz -->
+  <section class="section" id="esa-path-home" data-section="path" aria-labelledby="esa-path-title">
+    <div class="wrap">
+      <div class="head head--center reveal">
+        <p class="eyebrow">Before the store. Your reason.</p>
+        <h2 class="title" id="esa-path-title"><span>The store was</span><span>never the point.</span></h2>
+        <p class="lead">You didn't try because you wanted a website. You tried because of this.</p>
+      </div>
+      <div class="grid-3">
+        <a class="reason chrome reveal" href="#esa-unlock-home" data-identity-open="" data-identity="family">
+          <h3>For my family</h3>
+          <ul><li>I don't want to miss them growing up.</li><li>I want them proud of what I built.</li><li>I want to leave them something I built.</li></ul>
+          <span class="link">This is me <svg class="i"><use href="#i-arrow-r"></use></svg></span>
+        </a>
+        <a class="reason chrome reveal" href="#esa-unlock-home" data-identity-open="" data-identity="career">
+          <h3>For something of my own</h3>
+          <ul><li>I don't want my job to be my only story.</li><li>I don't want to retire with nothing to show.</li><li>I want to be the one who built something.</li></ul>
+          <span class="link">This is me <svg class="i"><use href="#i-arrow-r"></use></svg></span>
+        </a>
+        <a class="reason chrome reveal" href="#esa-unlock-home" data-identity-open="" data-identity="freedom">
+          <h3>For my freedom</h3>
+          <ul><li>I don't want to trade every hour for a wage.</li><li>I want out of the paycheck-to-paycheck loop.</li><li>I want to say yes to life without asking first.</li></ul>
+          <span class="link">This is me <svg class="i"><use href="#i-arrow-r"></use></svg></span>
+        </a>
+      </div>
+      <p class="hear">Hear it from members:
+        <button class="link" type="button" data-video-open="" data-video-url="/esa/media/esa-kaylan-story.mp4" data-video-title="Kaylan’s story">Kaylan, learning around a demanding job <svg class="i"><use href="#i-play"></use></svg></button>
+        <button class="link" type="button" data-video-open="" data-video-url="/esa/media/esa-omri-story.mp4" data-video-title="Omri’s story">Omri, who tried two courses first <svg class="i"><use href="#i-play"></use></svg></button>
+      </p>
+    </div>
+  </section>
 
-</svg>
-</span></button><p class="esa-conversation-caption">E-commerce in South Africa. An honest conversation.</p></div></div>
-    </section>
-    <section class="esa-section esa-faq" aria-labelledby="esa-faq-title-home"><div class="esa-wrap esa-faq-grid"><div><p class="esa-eyebrow">Good to know</p><h2 id="esa-faq-title-home">A few answers.<br>No guesswork.</h2><a class="esa-text-link" href="https://wa.me/27812705358">Ask us on WhatsApp 
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path>
+  <!-- 7. Questions -->
+  <section class="section section--tight" data-section="faq" aria-labelledby="esa-faq-title-home">
+    <div class="wrap faq">
+      <div class="faq__head reveal">
+        <p class="eyebrow">Good to know</p>
+        <h2 class="title" id="esa-faq-title-home"><span>A few answers.</span><span>No guesswork.</span></h2>
+        <a class="link" href="https://wa.me/27812705358">Ask me on WhatsApp <svg class="i"><use href="#i-chat"></use></svg></a>
+      </div>
+      <div class="reveal">
+        <details class="qa"><summary>Is The Unlock a monthly payment? <span class="qa__icon"><svg class="i"><use href="#i-plus"></use></svg></span></summary><p>No. The Unlock is a once-off payment for the included lessons, tools and community. Personal mentorship, Mastermind and done-for-you services are separate.</p></details>
+        <details class="qa"><summary>Do I need to have a business already? <span class="qa__icon"><svg class="i"><use href="#i-plus"></use></svg></span></summary><p>No. Start with an idea, or use the lessons to work on a store that hasn't sold. Check your product, offer and costs before spending more on ads. You need time to do the work and money for the costs of running the store.</p></details>
+        <details class="qa"><summary>Which option should I choose? <span class="qa__icon"><svg class="i"><use href="#i-plus"></use></svg></span></summary><p>The Unlock gives you lessons, tools and group help. A store build covers setting up your agreed store. Already have a store? The R300 Reality Check gives you feedback and direct WhatsApp contact with Josh for your review. Each package is sold separately.</p></details>
+        <details class="qa"><summary>How do I log in after I pay? <span class="qa__icon"><svg class="i"><use href="#i-plus"></use></svg></span></summary><p>Use the same email you used at checkout to sign in to the ESA members platform. Keep your payment reference. If you need help with access, contact the team.</p></details>
+        <details class="qa"><summary>Will I make money from this? <span class="qa__icon"><svg class="i"><use href="#i-plus"></use></svg></span></summary><p>No one can promise that. It depends on what you sell, who wants it, your costs and the work you do. The examples here show individual sales, not profit or what you will earn.</p></details>
+      </div>
+    </div>
+  </section>
 
-</svg>
-</a></div><div class="esa-questions">
-      <details><summary>Is The Unlock a monthly payment?
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14"></path><path d="M12 5v14"></path>
+  <!-- 8. Refund policy, stated plainly: filled by revamp/build-chrome-home.mjs -->
+  <section class="section--tight" data-section="refund"><div class="wrap"><aside class="refund-notice refund chrome" aria-label="Refund policy"><h2>Refund policy</h2><p>ESA does not offer discretionary refunds on digital products or services. Please review your package and its inclusions before purchasing.</p><a href="/refund-policy/">Read the full refund policy</a></aside></div></section>
 
-</svg>
-</summary><p>No. The Unlock is a once-off payment for the included lessons, tools and community. Personal mentorship, Mastermind and done-for-you services are separate.</p></details>
-      <details><summary>Do I need to have a business already?
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14"></path><path d="M12 5v14"></path>
+  <!-- 9. Close -->
+  <section class="section section--tight" data-section="closing" data-dock-hide="">
+    <div class="wrap wrap--wide">
+      <div class="closing green reveal">
+        <p class="eyebrow">Put your ambition to work.</p>
+        <h2 class="display"><span>Don't just</span><span>save this page.</span></h2>
+        <p class="lead">You don't need to quit your job tomorrow. You need a clear plan, a budget you can afford and one step you can take today. That step is your first win.</p>
+        <div class="actions actions--center">
+          <a class="btn btn--light" href="#esa-offers-home">Count me in <svg class="i"><use href="#i-arrow-r"></use></svg></a>
+          <a class="btn btn--glass" href="https://wa.me/27812705358">WhatsApp Josh <svg class="i"><use href="#i-chat"></use></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
-</svg>
-</summary><p>No. Start with an idea, or use the lessons to work on a store that hasn't sold. Check your product, offer and costs before spending more on ads. You need time to do the work and money for the costs of running the store.</p></details>
-      <details><summary>Which option should I choose?
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14"></path><path d="M12 5v14"></path>
+<footer class="footer" data-dock-hide="">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="logo" href="/" aria-label="Ecom SA home">ECOM<b>SA</b><svg class="i"><use href="#i-arrow-ur"></use></svg></a>
+        <p>South African e-commerce education &amp; support.</p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="https://members.joinecomsa.co.za/">Member login</a>
+        <a href="/terms/">Terms &amp; costs</a>
+        <a href="/refund-policy/">Refund policy</a>
+        <a href="https://members.joinecomsa.co.za/creators">Creator Program</a>
+        <a href="https://joinecomsa.co.za/growth-privacy/">Privacy</a>
+        <a href="https://wa.me/27812705358">Contact</a>
+      </nav>
+    </div>
+    <p class="footer__legal">Prices in ZAR. Your business, your decisions. Results are not guaranteed.</p>
+  </div>
+</footer>
 
-</svg>
-</summary><p>The Unlock gives you lessons, tools and group help. A store build covers setting up your agreed store. Already have a store? The R300 Store Review gives you feedback and direct WhatsApp contact with Josh for your review. Each package is sold separately.</p></details>
-      <details><summary>How do I log in after I pay?
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14"></path><path d="M12 5v14"></path>
-
-</svg>
-</summary><p>Use the same email you used at checkout to sign in to the ESA members platform. Keep your payment reference. If you need help with access, contact the team.</p></details>
-      <details><summary>Will I make money from this?
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14"></path><path d="M12 5v14"></path>
-
-</svg>
-</summary><p>No one can promise that. It depends on what you sell, who wants it, your costs and the work you do. The examples here show individual sales, not profit or what you will earn.</p></details>
-    </div></div></section>
-    <section class="refund-band"><div class="esa-wrap"><aside class="refund-notice" aria-label="Refund policy"><h2>Refund policy</h2><p>ESA does not offer discretionary refunds on digital products or services. Please review your package and its inclusions before purchasing.</p><a href="/refund-policy/">Read the full refund policy</a></aside></div></section>
-    <section class="esa-last"><div class="esa-wrap"><p class="esa-eyebrow">Put your ambition to work.</p><h2>Don't just<br>save this page.</h2><p class="esa-last-copy">You don't need to quit your job tomorrow. Start with a clear plan, a budget you can afford and one step you can take today.</p><a class="esa-button" href="#esa-offers-home">Get started 
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
-
-</svg>
-</a></div></section>
-  </main>
-  <footer class="esa-footer"><div class="esa-wrap"><div><a class="esa-logo" href="/">ECOM<span>SA</span>
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M7 7h10v10"></path><path d="M7 17 17 7"></path>
-
-</svg>
-</a><p>South African e-commerce education &amp; support.</p></div><nav aria-label="Footer"><a href="https://members.joinecomsa.co.za/">Member login</a><a href="/terms/">Terms &amp; costs</a><a href="/refund-policy/">Refund policy</a><a href="https://members.joinecomsa.co.za/creators">Creator Program</a><a href="https://joinecomsa.co.za/growth-privacy/">Privacy</a><a href="https://wa.me/27812705358">Contact</a></nav><p class="esa-footer-note">Prices in ZAR. Your business, your decisions. Results are not guaranteed.</p></div></footer>
-  <dialog class="esa-dialog esa-video-dialog" aria-label="Ecom SA introduction"><div class="esa-dialog-bar"><span data-video-label="" aria-live="polite">Meet Joshua</span><button class="esa-icon-button" type="button" data-dialog-close="" aria-label="Close video" title="Close video">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
-
-</svg>
-</button></div><video controls="" playsinline="" preload="none"></video><p data-video-error="" hidden="">Video not loading? <a href="/esa/media/ecom-sa-intro-light.mp4" target="_blank" rel="noopener">Open the video directly</a>.</p></dialog>
-  <dialog class="esa-dialog esa-proof-dialog" aria-label="Community result"><div class="esa-dialog-bar"><span>Shared by the ESA community</span><button class="esa-icon-button" type="button" data-dialog-close="" aria-label="Close result" title="Close result">
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
-
-</svg>
-</button></div><img alt="" width="1600" height="1000"><p data-proof-label=""></p><p class="esa-fine">Sales are not profit. Individual examples, not guaranteed outcomes.</p></dialog>
+<div class="dock" data-dock="">
+  <a class="btn btn--chrome dock__wa" href="https://wa.me/27812705358" target="_blank" rel="noopener noreferrer" aria-label="Chat with ESA on WhatsApp (opens in a new tab)"><svg class="i"><use href="#i-chat"></use></svg></a>
+  <a class="btn btn--primary" href="#esa-offers-home">Count me in <svg class="i"><use href="#i-arrow-r"></use></svg></a>
 </div>
+
+<dialog class="modal" data-video-dialog="" aria-label="Film">
+  <div class="modal__bar"><span data-video-label="">Film</span><button class="modal__close" type="button" data-dialog-close="" aria-label="Close video"><svg class="i"><use href="#i-x"></use></svg></button></div>
+  <video controls="" playsinline="" preload="none"></video>
+  <p class="modal__note" data-video-error="" hidden="">Video not loading? <a href="/esa/media/ecom-sa-intro-light.mp4" target="_blank" rel="noopener">Open the video directly</a>.</p>
+</dialog>
+<dialog class="modal" data-proof-dialog="" aria-label="Community result">
+  <div class="modal__bar"><span>Shared by the ESA community</span><button class="modal__close" type="button" data-dialog-close="" aria-label="Close result"><svg class="i"><use href="#i-x"></use></svg></button></div>
+  <img alt="" width="1600" height="1000">
+  <p class="modal__note"><span data-proof-label=""></span> Sales are not profit. Individual examples, not guaranteed outcomes.</p>
+</dialog>
 
 
 <button class="esa-offer-tab" type="button" data-esa-offer-open="" data-esa-marketing="offer">Find my next step ↗</button><dialog class="esa-offer-dialog esa-identity-modal" aria-label="Find your next step with ESA" tabindex="-1" data-esa-marketing="offer"><div class="esa-identity-toolbar"><span class="identity-brand">ECOM<span>SA</span></span><button class="esa-offer-dismiss" data-offer-dismiss="" type="button">Just browsing</button><button class="esa-offer-close" aria-label="Close identity popup" type="button">×</button></div><iframe title="Choose your path: family, career or freedom" data-identity-frame=""></iframe></dialog></body></html>

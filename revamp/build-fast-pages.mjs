@@ -15,13 +15,22 @@ for(const [start,end] of [['const MEMBERS_BUY_URL','function valueStack('],['fun
 const stitchForm=html=>html.replaceAll('Continue to Yoco ${arrow}', 'Continue to Stitch ${arrow}')
  .replaceAll('Card details are entered securely on Yoco. You will return to the Ecom SA members site after payment.', 'Payment opens securely on Stitch. Your confirmation follows after verified payment.');
 script=stitchForm(script);
+// The form that carries data-yoco-product is the Mastermind's, and it pays
+// through Yoco: the script refuses any other payment page. Its button must say
+// so, like the heading above it and the line below it.
+script=script.replace('data-yoco-product="${key}" aria-describedby="purchase-acceptance-note payment-message">Continue to Stitch ${arrow}','data-yoco-product="${key}" aria-describedby="purchase-acceptance-note payment-message">Continue to Yoco ${arrow}');
 if(!script.includes("main.dataset.staticRoute!==route"))script=script.replace('main.innerHTML=paymentReturn?',"if(!initial||main.dataset.staticRoute!==route)main.innerHTML=paymentReturn?");
 script=script.replaceAll('preload="metadata"','preload="none"');
 writeFileSync(scriptPath,script);
 let css=['style.css','storefront.css','mobile.css'].map(file=>readFileSync('public/esa/'+file,'utf8')).join('\n').replaceAll("url('assets/", "url('/esa/assets/");
 // Keep fonts reusable across pages instead of embedding them in every document.
+// Mastermind, its checkout, contact and terms are v2 pages (revamp/build-v2-pages.mjs). They
+// carry their own stylesheet and script, so their copies are made as they are:
+// inlining the old styles or adding the old app script would break them.
+const v2=new Set(['mastermind','contact','terms','checkout-mastermind']);
 for(const [route,path] of Object.entries(pages)){
  let html=readFileSync('public/esa/'+route+'.txt','utf8');
+ if(!v2.has(route)){
  if(['checkout-community','checkout-store','checkout-complete','checkout-ads'].includes(route))html=stitchForm(html).replace(/Continue to Yoco/g,'Continue to Stitch');
  html=html.replace(/<link rel="stylesheet" href="\/esa\/(?:style|storefront|mobile)\.css[^\"]*">/g,'');
  html=html.replace('</head>',`<style data-esa-critical>${css}</style><link rel="preconnect" href="https://members.joinecomsa.co.za"></head>`);
@@ -29,6 +38,7 @@ for(const [route,path] of Object.entries(pages)){
  html=html.replace(/<script src="\/esa\/app.js[^\"]*"><\/script>/,'<script src="/esa/app.js?v=20261026-stitch" defer></script>');
  html=html.replace(/(<video[^>]*data-intro-video[^>]*>)/g,m=>m.replace('preload="metadata"','preload="none"'));
  html=html.replace(/(<img[^>]*src="\/esa\/assets\/shopify-proof.png"[^>]*)(>)/,'$1 loading="lazy" decoding="async"$2');
+ }
  const file='public/'+path;mkdirSync(dirname(file),{recursive:true});writeFileSync(file,html);
  // Keep optimized legacy offers independently addressable after premium generation.
  const affordable=html.replaceAll('https://joinecomsa.co.za','https://ecomsa.store');

@@ -1,0 +1,70 @@
+/* Ecom SA design system v2: chrome white with gradient greens.
+   tokens.css: fonts and design tokens only. Safe to import anywhere.
+   One type scale, one action colour, one spacing scale. Mobile first.
+   Every component reads tokens; no raw values below the token block. */
+
+@font-face { font-family: "ESA Display"; src: url("/esa/chrome/esa-bricolage-latin.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "ESA Manrope"; src: url("/esa/chrome/esa-manrope-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "ESA Manrope"; src: url("/esa/chrome/esa-manrope-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* chrome whites */
+  --paper: #F3F5F6;
+  --chrome-0: #FFFFFF;
+  --chrome-1: #F8FAFA;
+  --chrome-2: #EDF1F2;
+  --chrome-3: #DFE5E7;
+  --line: rgb(17 27 24 / 0.10);
+  --line-strong: rgb(17 27 24 / 0.18);
+
+  /* ink */
+  --ink: #111B18;
+  --ink-2: #3B4845;
+  --ink-3: #596763;
+
+  /* greens */
+  --green-950: #071C16;
+  --green-900: #0B2A21;
+  --green-800: #10392D;
+  --green-700: #135A3E;
+  --green-600: #167648;
+  --green-500: #1E9A5E;
+  --green-300: #8EE0B0;
+  --lime: #DCFAB0;
+
+  /* gradients */
+  --g-action: linear-gradient(180deg, #1A8554 0%, #136B45 52%, #0E4F38 100%);
+  --g-deep: radial-gradient(120% 130% at 88% -10%, #2F8A62 0%, #17624A 26%, #0E3B2E 58%, #071C16 100%);
+  --g-text: linear-gradient(100deg, #0C3A2B 0%, #167648 48%, #1E9A5E 100%);
+  --g-chrome: linear-gradient(180deg, #FFFFFF 0%, #F6F8F9 58%, #EBEFF1 100%);
+  --g-sheen: linear-gradient(115deg, rgb(255 255 255 / 0.14) 0%, rgb(255 255 255 / 0) 38%);
+
+  /* type */
+  --display: "ESA Display", "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "ESA Manrope", Manrope, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --t-display: clamp(2.5rem, 1.2rem + 6.2vw, 5.75rem);
+  --t-h1: clamp(2.125rem, 1.45rem + 3vw, 3.75rem);
+  --t-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --t-h3: 1.25rem;
+  --t-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --t-body: 1rem;
+  --t-small: 0.875rem;
+  --t-eyebrow: 0.8125rem;
+
+  /* space (8-point) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section: clamp(56px, 10vw, 136px);
+
+  /* shape, depth, motion */
+  --r-xl: 28px;   /* full-width panels */
+  --r: 20px;      /* cards and media */
+  --r-sm: 12px;   /* thumbnails, inputs, nested items */
+  --pill: 999px;
+  --edge: inset 0 1px 0 rgb(255 255 255 / 0.95);
+  --float: 0 24px 60px -28px rgb(7 28 22 / 0.45);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 120ms;
+  --base: 260ms;
+}

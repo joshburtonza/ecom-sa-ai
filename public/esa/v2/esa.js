@@ -4,9 +4,7 @@
   const d = document;
   const $ = (selector, root = d) => root.querySelector(selector);
   const $$ = (selector, root = d) => [...root.querySelectorAll(selector)];
-  const read = (store, key) => { try { return store.getItem(key); } catch { return null; } };
-  const write = (store, key, value) => { try { store.setItem(key, value); } catch {} };
-  // ?esa_quiet=1 holds back the automatic popup, for screenshots and reviews.
+  // ?esa_quiet=1 shows every section at once, for screenshots and reviews.
   const quiet = new URLSearchParams(location.search).has('esa_quiet');
   d.documentElement.classList.add('js');
 
@@ -23,7 +21,40 @@
     d.addEventListener('keydown', event => { if (event.key === 'Escape') set(false); });
   }
 
-  // Story player: the visitor picks and starts every film. Nothing autoplays.
+  // Live member count. The number in the page is the last confirmed one; it is
+  // replaced only by a valid answer from the members site, and says which it is.
+  const counter = $('[data-community-counter]');
+  if (counter) {
+    const number = $('[data-student-count]', counter);
+    const status = $('[data-community-status]', counter);
+    let pending = false;
+    const refresh = async () => {
+      if (pending || d.hidden) return;
+      pending = true;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 8000);
+      try {
+        const response = await fetch('https://members.joinecomsa.co.za/api/community-count', {credentials: 'omit', cache: 'no-store', signal: controller.signal});
+        if (!response.ok) throw new Error('Count unavailable');
+        const result = await response.json();
+        if (!Number.isSafeInteger(result.count) || result.count < 0) throw new Error('Invalid count');
+        number.textContent = result.count.toLocaleString('en-ZA');
+        status.textContent = 'Live count';
+        counter.dataset.live = 'true';
+      } catch {
+        status.textContent = 'Last confirmed count';
+        delete counter.dataset.live;
+      } finally { clearTimeout(timeout); pending = false; }
+    };
+    refresh();
+    let interval = setInterval(refresh, 30000);
+    d.addEventListener('visibilitychange', () => { if (!d.hidden) refresh(); });
+    addEventListener('pagehide', () => clearInterval(interval));
+    addEventListener('pageshow', event => { if (event.persisted) { interval = setInterval(refresh, 30000); refresh(); } });
+  }
+
+  // Story player: the visitor picks and starts every film. Nothing autoplays,
+  // and a film that ends stays ended: one never rolls into the next.
   const stage = $('[data-stories]');
   if (stage) {
     const player = $('[data-story-player]', stage);
@@ -33,11 +64,20 @@
     const title = $('[data-story-title]', stage);
     const meta = $('[data-story-meta]', stage);
     const stories = $$('[data-story]', stage);
+    const failed = $('[data-story-error]', stage);
     const start = () => {
+      if (failed) failed.hidden = true;
       video.src = player.dataset.src;
       player.setAttribute('data-playing', '');
       video.play().catch(() => {});
     };
+    // A film that will not load hands the visitor the file itself.
+    video.addEventListener('error', () => {
+      if (!failed || !video.getAttribute('src')) return;
+      $('a', failed).href = player.dataset.src;
+      failed.hidden = false;
+      player.removeAttribute('data-playing');
+    });
     const select = story => {
       stories.forEach(item => item.setAttribute('aria-pressed', String(item === story)));
       video.pause();
@@ -45,6 +85,10 @@
       video.load();
       player.removeAttribute('data-playing');
       player.dataset.src = story.dataset.src;
+      // The build gives the first poster a srcset; without clearing it the
+      // browser would keep showing that picture whatever src says.
+      poster.removeAttribute('srcset');
+      poster.removeAttribute('sizes');
       poster.src = story.dataset.poster;
       poster.alt = story.dataset.title;
       title.textContent = story.dataset.title;
@@ -61,13 +105,16 @@
   const videoDialog = $('[data-video-dialog]');
   if (videoDialog?.showModal) {
     const film = $('video', videoDialog);
+    const broken = $('[data-video-error]', videoDialog);
     closeOnBackdrop(videoDialog);
     $$('[data-video-open]').forEach(button => button.addEventListener('click', () => {
       $('[data-video-label]', videoDialog).textContent = button.dataset.videoTitle;
+      if (broken) { broken.hidden = true; $('a', broken).href = button.dataset.videoUrl; }
       film.src = button.dataset.videoUrl;
       videoDialog.showModal();
       film.play().catch(() => {});
     }));
+    film.addEventListener('error', () => { if (broken && film.getAttribute('src')) broken.hidden = false; });
     videoDialog.addEventListener('close', () => { film.pause(); film.removeAttribute('src'); film.load(); });
   }
   const proofDialog = $('[data-proof-dialog]');
@@ -82,75 +129,8 @@
     }));
   }
 
-  // Dated sale: labels and links switch only while the sale is really on.
-  const saleEnd = Number($('[data-sale-end]')?.dataset.saleEnd || 0);
-  const onSale = saleEnd > 0 && Date.now() < saleEnd;
-  if (onSale) {
-    $$('a[data-sale-href]').forEach(link => {
-      link.href = link.dataset.saleHref;
-      const label = $('[data-label]', link);
-      if (label && link.dataset.saleLabel) label.textContent = link.dataset.saleLabel;
-    });
-  } else {
-    $$('[data-sale-end]').forEach(element => { element.hidden = true; });
-  }
-
-  // Discount quiz. It opens early, once per visit, never over a playing film
-  // or an open dialog, and stays away for a day after it is dismissed.
-  const QUIZ_DELAY = 2000;
-  const quiz = $('[data-identity-modal]');
-  if (quiz?.showModal && onSale) {
-    const frame = $('[data-identity-frame]', quiz);
-    const SEEN = 'esa-identity-welcome-seen';
-    const DISMISSED = 'esa-identity-dismissed-at';
-    const RESUME = 'esa-identity-resume-step';
-    const seen = () => read(sessionStorage, SEEN) || Date.now() - Number(read(localStorage, DISMISSED) || 0) < 864e5;
-    const load = identity => {
-      if (frame.getAttribute('src') && !identity) return;
-      const url = new URL('/esa/identity/', location.origin);
-      url.search = location.search;
-      url.searchParams.set('embed', '1');
-      if (identity) {
-        url.searchParams.set('identity', identity);
-        url.searchParams.set('step', '2');
-      } else {
-        url.searchParams.set('step', read(sessionStorage, RESUME) || '1');
-      }
-      frame.src = url.href;
-    };
-    const open = identity => {
-      if (quiz.open || $('dialog[open]')) return;
-      load(identity);
-      quiz.showModal();
-      write(sessionStorage, SEEN, '1');
-    };
-    const busy = () => $('dialog[open]') || $$('video').some(film => !film.paused && !film.ended) ||
-      d.activeElement?.matches('input,textarea,select');
-    const auto = () => {
-      if (seen() || d.visibilityState !== 'visible') return;
-      if (busy()) { setTimeout(auto, 2000); return; }
-      open();
-    };
-    $$('[data-esa-offer-open]').forEach(button => button.addEventListener('click', () => open()));
-    $$('[data-identity-open]').forEach(link => link.addEventListener('click', event => {
-      event.preventDefault();
-      open(link.dataset.identity);
-    }));
-    $$('[data-offer-dismiss]', quiz).forEach(button => button.addEventListener('click', () => quiz.close()));
-    closeOnBackdrop(quiz);
-    quiz.addEventListener('close', () => write(localStorage, DISMISSED, String(Date.now())));
-    window.addEventListener('message', event => {
-      if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
-      if (event.data === 'esa:identity:close') quiz.close();
-      if (event.data?.type === 'esa:identity:step') write(sessionStorage, RESUME, String(event.data.step));
-    });
-    if (!quiet) {
-      setTimeout(() => { if (!seen()) load(); }, 300);
-      setTimeout(auto, QUIZ_DELAY);
-    }
-  } else {
-    $$('[data-esa-offer-open]').forEach(button => { button.hidden = true; });
-  }
+  // The dated sale (labels, links, what shows while it runs) and the discount
+  // quiz popup are run by chrome/proof-offer.js on the pages that have them.
 
   // Join bar: arrives on the first scroll or after two seconds, and steps
   // aside only while the packages, the closing button or the footer are on screen.
@@ -174,14 +154,14 @@
   // Mastermind clock. The class runs every Wednesday at 19:00 SAST and bookings
   // close the Tuesday before at 22:00 SAST; after that the next Wednesday is
   // shown. Real dates only: the countdown is the true time left to book.
-  const sessionLabel = $('[data-session-long]');
-  if (sessionLabel) {
+  const sessionLabels = $$('[data-session-long]');
+  if (sessionLabels.length) {
     const SAST = 2 * 3600e3; // UTC+2 all year
     const DAY = 24 * 3600e3;
     const format = (time, options) => new Intl.DateTimeFormat('en-ZA', {timeZone: 'UTC', ...options}).format(new Date(time));
     const pad = value => String(value).padStart(2, '0');
-    const parts = {days: $('[data-days]'), hours: $('[data-hours]'), minutes: $('[data-minutes]'), seconds: $('[data-seconds]')};
-    const cutoffLabel = $('[data-cutoff-long]');
+    // A page may show the date and the countdown more than once; every copy is filled.
+    const fill = (selector, value) => $$(selector).forEach(element => { element.textContent = value; });
     const render = () => {
       const local = Date.now() + SAST; // South African wall clock, read with getUTC*
       const today = new Date(local);
@@ -189,13 +169,13 @@
       let session = midnight + ((3 - today.getUTCDay() + 7) % 7) * DAY; // this week's Wednesday
       let cutoff = session - DAY + 22 * 3600e3; // Tuesday 22:00
       if (local >= cutoff) { session += 7 * DAY; cutoff += 7 * DAY; }
-      sessionLabel.textContent = format(session, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
-      if (cutoffLabel) cutoffLabel.textContent = `${format(cutoff, {weekday: 'long', day: 'numeric', month: 'short'})} at 22:00 SAST`;
+      fill('[data-session-long]', format(session, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}));
+      fill('[data-cutoff-long]', `${format(cutoff, {weekday: 'long', day: 'numeric', month: 'short'})} at 22:00 SAST`);
       const left = Math.max(0, Math.floor((cutoff - local) / 1000));
-      if (parts.days) parts.days.textContent = pad(Math.floor(left / 86400));
-      if (parts.hours) parts.hours.textContent = pad(Math.floor((left % 86400) / 3600));
-      if (parts.minutes) parts.minutes.textContent = pad(Math.floor((left % 3600) / 60));
-      if (parts.seconds) parts.seconds.textContent = pad(left % 60);
+      fill('[data-days]', pad(Math.floor(left / 86400)));
+      fill('[data-hours]', pad(Math.floor((left % 86400) / 3600)));
+      fill('[data-minutes]', pad(Math.floor((left % 3600) / 60)));
+      fill('[data-seconds]', pad(left % 60));
     };
     render();
     setInterval(render, 1000);

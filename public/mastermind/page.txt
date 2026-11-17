@@ -310,15 +310,9 @@ html,body{margin:0;padding:0;background:#000}
   <section>
     <div class="w">
       <p class="kick">Who's teaching it</p>
-      <h2>Two named people. <span class="g">Not one guru.</span></h2>
+      <h2>A named person. <span class="g">Not a faceless brand.</span></h2>
       <div class="rule"></div>
-      <div class="grid g2">
-        <div class="card">
-          <div class="n">FUNNELS · BRAND · THE PART EVERYONE SKIPS</div>
-          <h3>Johannes de Wet</h3>
-          <p>Johannes builds what sits behind the sale — sales funnels, online marketing, and brands people actually remember. He opens the night with how e-commerce really works here, then hands over what the community has learnt the hard way, so you don't pay to learn it twice.</p>
-          <p class="cred">Ten years fixing what's broken inside businesses and scaling what works. A first store is the same problem — just smaller, and cheaper to get wrong.</p>
-        </div>
+      <div class="grid">
         <div class="card">
           <div class="n">AI · DOING THE WORK OF A TEAM</div>
           <h3>Joshua Burton</h3>
@@ -341,7 +335,7 @@ html,body{margin:0;padding:0;background:#000}
         <div class="pnote">once off · seat guaranteed on payment</div>
         <p style="text-align:left;margin-top:26px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--grn)">Everything you walk away with</p>
         <ul class="ticks" style="text-align:left;margin-top:12px">
-          <li><b>The 2-hour live masterclass</b> — two experts, one night. Johannes on how e-commerce really works and the order to do it in; Joshua on making AI carry the heavy lifting</li>
+          <li><b>The 2-hour live masterclass</b> — how e-commerce really works, the order to do it in, and making AI carry the heavy lifting</li>
           <li><b>Live member showcases</b> — real Shopify dashboards, real margins, and your questions answered on the spot</li>
           <li><b>The Brand Startup Checklist</b> — the internal roadmap we use to take a brand from zero to first sale, every step in order. Yours to keep</li>
           <li><b>The Ecom SA WhatsApp community</b> — ongoing e-commerce teaching and insider insight, and first access to every offer we run</li>
@@ -401,7 +395,7 @@ html,body{margin:0;padding:0;background:#000}
         <details><summary>Is this just a pitch for something more expensive?</summary>
           <p>There's an offer at the end — we're not going to pretend otherwise. But the two hours stand on their own, and the checklist is yours whether you buy anything else or not.</p></details>
         <details><summary>Who's actually teaching it?</summary>
-          <p>Johannes de Wet and Joshua Burton. Johannes has spent ten years fixing and scaling businesses — he takes how e-commerce works and the exact order to do it in. Joshua runs his own store on the same AI stack he teaches — he takes using AI to do the work of a team.</p></details>
+          <p>Joshua Burton. He runs his own store on the same AI stack he teaches, and takes you through how e-commerce works, the order to do it in, and using AI to do the work of a team.</p></details>
       </div>
     </div>
   </section>

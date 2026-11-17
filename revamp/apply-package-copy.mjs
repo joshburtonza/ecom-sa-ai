@@ -26,15 +26,17 @@ for(const tier of ['course','community','store']){
  const price=nodes.find(n=>attr(n,'data-tier-price')===tier);
  let card=price;while(card&&card.tagName!=='article')card=card.parentNode;
  if(!card){if(tier==='course')continue;throw Error('Missing home card '+tier);} // Playbook left the homepage on 10 Nov 2026.
- const parts=all(card),o=offers.find(o=>o.tier===tier);
+ // Each part of a home card names itself with data-copy, so the copy can be
+ // refreshed from package-offers.json without depending on how the card is styled.
+ const parts=all(card),o=offers.find(o=>o.tier===tier),part=name=>parts.find(n=>attr(n,'data-copy')===name);
  replace(parts.find(n=>n.tagName==='h3'),esc(o.name));
- const label=parts.find(n=>cls(n,'esa-offer-label'));if(label)replace(label,esc(o.label));
- replace(parts.find(n=>cls(n,'esa-offer-description')),esc(o.description));
- replace(parts.find(n=>cls(n,'esa-price-note')),esc(o.period));
- replace(parts.find(n=>cls(n,'esa-checklist')),o.points.map(p=>`<li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>${esc(p)}</li>`).join(''));
- const fine=parts.find(n=>cls(n,'esa-fine'));if(fine)replace(fine,esc(o.scope));
+ const label=part('label');if(label)replace(label,esc(o.label));
+ replace(part('description'),esc(o.description));
+ replace(part('period'),esc(o.period));
+ replace(part('points'),o.points.map(p=>`<li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>${esc(p)}</li>`).join(''));
+ const fine=part('scope');if(fine)replace(fine,esc(o.scope));
 }
-writeFileSync(home,serialize(doc).replaceAll('Business in a Box: R10,000','Business in a Box: R15,000'));
+writeFileSync(home,serialize(doc));
 for(const tier of ['mentorship','mentorship-1','mentorship-2','mentorship-3']){
  const file=`public/buy/${tier}/index.html`;
  writeFileSync(file,'<!doctype html><html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/checkout/community/"><link rel="canonical" href="https://ecomsa.store/checkout/community/"><title>Community access | Ecom SA</title></head><body><p>This package has been replaced by <a href="/checkout/community/">Community access — R3,000 once off</a>.</p></body></html>');

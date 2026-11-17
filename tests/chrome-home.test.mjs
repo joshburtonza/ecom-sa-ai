@@ -41,22 +41,23 @@ test('new homepage anchors stay on the new design and hash changes preserve lega
 test('homepage is self-contained, indexable and linked to existing sales systems', () => {
   const html=readFileSync('public/esa/chrome/home.txt','utf8');
   // The owner's headline keeps the feeling; the line under it names the buyer who tried before.
-  assert.match(html,/<h1 id="esa-title-home">You have always known\.<br><span>You deserve more\.<\/span><\/h1>/);
-  assert.match(html,/You tried a course or a store and got nowhere\. This time, build it properly, with the help you were promised\./);
+  assert.match(html,/<h1 class="display" id="esa-title-home"><span>You have always known\.<\/span><span class="grad">You deserve more\.<\/span><\/h1>/);
+  assert.match(html,/You tried a course or a store and got nowhere\. That is on the course, not on you\. This time you build it properly, with the help you were promised\./);
   assert.doesNotMatch(html,/habits holding you back/);
   assert.doesNotMatch(html,/Violence Is|Not against people|Not against yourself/);
-  // The hero button lands on the recommended package, with its price and button on screen.
-  assert.match(html, /class="esa-hero-actions"><a class="esa-button" href="#esa-unlock-home">I'm ready for more\./);
-  assert.match(html, /<article class="esa-offer esa-offer-featured" id="esa-unlock-home">/);
-  // One buyer button in the hero: the affiliate programme lives in the footer.
+  // The hero's first button lands on the recommended package, with its price and button on screen.
+  assert.match(html, /class="actions actions--center esa-hero-actions">\s*<a class="btn btn--primary" href="#esa-unlock-home">I'm ready for more /);
+  assert.match(html, /<article class="plan plan--featured green reveal" id="esa-unlock-home" data-plan="community">/);
+  // One filled button in the hero: the affiliate programme lives in the footer.
+  assert.equal((html.slice(html.indexOf('data-section="hero"'),html.indexOf('data-section="offers"')).match(/btn--primary/g)||[]).length,1);
   assert.doesNotMatch(html,/esa-creator-hero|esa-creator-invite/);
   assert.match(html,/<a href="https:\/\/members\.joinecomsa\.co\.za\/creators">Creator Program<\/a>/);
   // One buyer, three reasons: family, something of their own, freedom. Each
   // card opens the quiz at that reason, and is a plain link without it.
-  assert.match(html,/The store was<br>never the point\./);
-  for(const identity of ['family','career','freedom']) assert.ok(html.includes(`<a class="esa-path-card" href="#esa-unlock-home" data-identity-open="" data-identity="${identity}">`),identity);
+  assert.match(html,/<span>The store was<\/span><span>never the point\.<\/span>/);
+  for(const identity of ['family','career','freedom']) assert.ok(html.includes(`<a class="reason chrome reveal" href="#esa-unlock-home" data-identity-open="" data-identity="${identity}">`),identity);
   assert.match(html,/I want to leave them something I built\./);
-  for(const film of ['/esa/media/esa-omri-story.mp4','/esa/media/esa-kaylan-story.mp4']) assert.ok(html.includes(`class="esa-story-link" type="button" data-video-open="" data-video-url="${film}"`),film);
+  for(const film of ['/esa/media/esa-omri-story.mp4','/esa/media/esa-kaylan-story.mp4']) assert.ok(html.includes(`<button class="link" type="button" data-video-open="" data-video-url="${film}"`),film);
   // The six mixed "Sound familiar?" cards and the lecture section are gone.
   assert.doesNotMatch(html,/esa-recognition|You built the store\. It didn't sell\.|A Meta ads outage is outside your control|esa-principles/);
   assert.doesNotMatch(html,/Volume negates luck|Control the controllable/);
@@ -66,40 +67,57 @@ test('homepage is self-contained, indexable and linked to existing sales systems
   assert.match(html,/\/esa\/track\.js/);
   assert.match(html,/storefront-traffic\.js/);
   assert.doesNotMatch(html,/src="\/esa\/app\.js/);
-  const behaviour=html.match(/src="(\/esa\/cached\/esa-home-[a-f0-9]+\.js)"/);
+  // The old home script and styles are gone; the v2 script runs after the legacy routing.
+  assert.doesNotMatch(html,/esa-home-|esa-glass-/);
+  const behaviour=html.match(/src="(\/esa\/cached\/esa-[a-f0-9]+\.js)"/);
   assert.ok(behaviour);
   assert.ok(html.indexOf('data-esa-legacy-routing')<html.indexOf(behaviour[1]));
-  for(const [,asset] of html.matchAll(/(?:src|href|data-proof-url)="(\/esa\/(?:chrome|cached)\/[^"?]+)(?:\?[^" ]*)?"/g)) assert.ok(existsSync('public'+asset.replace('/esa/cached/','/esa/perf/')),asset);
-  assert.equal((html.match(/data-proof-open/g)||[]).length,6);
-  assert.match(html, /class="esa-whatsapp-float" href="https:\/\/wa\.me\/27812705358" target="_blank" rel="noopener noreferrer"/);
+  for(const [,asset] of html.matchAll(/(?:src|href|data-proof-url|data-poster)="(\/esa\/(?:chrome|cached)\/[^"?]+)(?:\?[^" ]*)?"/g)) assert.ok(existsSync('public'+asset.replace('/esa/cached/','/esa/perf/')),asset);
+  // Five student results, each with its full screenshot behind it.
+  assert.equal((html.match(/data-proof-open/g)||[]).length,5);
+  // The stacked cards are students only; the team's own stores sit on the board, labelled as such.
+  assert.doesNotMatch(html.slice(html.indexOf('<ol class="stack"'),html.indexOf('</ol>',html.indexOf('<ol class="stack"'))),/ESA operator|Operator example|Founder/);
+  // WhatsApp stays one tap away on a phone, in the join bar, and opens in a new tab.
+  assert.match(html, /class="btn btn--chrome dock__wa" href="https:\/\/wa\.me\/27812705358" target="_blank" rel="noopener noreferrer"/);
   assert.match(html, /aria-label="Chat with ESA on WhatsApp \(opens in a new tab\)"/);
 });
 
-test('homepage reads who it is for, proof, the price, then how it works', () => {
+test('homepage reads the founder, the packages, the proof, then how it works', () => {
   const html=readFileSync('public/esa/chrome/home.txt','utf8');
-  // Who it is for and the proof come before the price; how it works follows.
+  // The order the owner set on 17 Nov 2026. Each section names itself.
+  assert.deepEqual([...html.matchAll(/<section[^>]* data-section="([a-z]+)"/g)].map(match=>match[1]),
+    ['hero','offers','results','learning','meet','path','faq','refund','closing']);
   const at=name=>{const index=html.indexOf(name);assert.ok(index>=0,name);return index;};
-  const order=['class="esa-value-strip"','id="esa-path-home"','id="esa-offers-home"','id="esa-results-home"','id="esa-learning-home"','class="refund-band"','class="esa-last"'].map(at);
-  assert.deepEqual(order,[...order].sort((a,b)=>a-b));
-  // The strip under the hero is three plain benefits, not a price list.
-  assert.doesNotMatch(html.slice(at('class="esa-value-strip"'),at('id="esa-path-home"')),/R\d/);
+  // The strip under the films is the owner's four numbers, each with what it
+  // measures, and the line that says what they are not. No package prices here.
+  const strip=html.slice(at('<ul class="creds"'),at('id="esa-offers-home"'));
+  for(const text of ['R1.7m','Community store sales, in 2 months','R400k+','Our own stores, in one month','Franz S, a student, lifetime store sales','Average reply when you are stuck','Sales, not profit. Separate stores and periods. Individual results vary.']) assert.ok(strip.includes(text),text);
+  assert.doesNotMatch(strip,/data-tier-price/);
   // While the sale runs the homepage buttons carry the Black Friday codes.
-  assert.match(html,/href="\/checkout\/community\/" data-sale-href="\/checkout\/community\/\?code=YOURNEXT40" data-sale-label="Pay in full · 40% off"/);
-  // The sale is a button label and one line, not a separate coloured box.
+  assert.match(html,/data-buy="" href="\/checkout\/community\/" data-sale-href="\/checkout\/community\/\?code=YOURNEXT40" data-sale-label="Claim 40% off · Pay in full">Unlock my store /);
+  assert.match(html,/data-sale-prefix="Ready now\? " href="\/buy\/store\/" data-sale-href="\/buy\/store\/\?code=BUILDFOR60" data-sale-label="Ready now\? Claim 60% off · Pay in full">Ready now\? Pay in full /);
+  // The sale is a button label and one line, not a separate coloured box on the card.
   assert.doesNotMatch(html,/esa-sale-tag/);
-  assert.equal((html.match(/class="esa-sale-note"/g)||[]).length,3);
+  assert.equal((html.match(/class="fine esa-sale-note"/g)||[]).length,2);
   // The card's default is the cautious one. It names the package and code the
   // page script asks the members site about before saying anything more.
-  assert.match(html,/<p class="esa-sale-note" data-sale-end="\d+" data-sale-tier="store" data-sale-code="BUILDFOR60" data-sale-later-text="60% off ends 30 November 2026\. Pay in full or over time\." data-sale-later-label="Pay over time · 60% off" hidden="">60% off ends 30 November 2026 when you pay in full\. Pay Later is at the full price\.<\/p>/);
-  // Three packages on the homepage; the course-only Playbook stays on /buy/.
+  assert.match(html,/<p class="fine esa-sale-note" data-sale-end="\d+" data-sale-tier="store" data-sale-code="BUILDFOR60" data-sale-later-text="60% off ends 30 November 2026\. Pay in full or over time\." data-sale-later-label="Pay over time · 60% off" hidden="">60% off ends 30 November 2026 when you pay in full\. Pay Later is at the full price\.<\/p>/);
+  // Two packages on the homepage, as the owner asked; the rest are named with
+  // their live prices and live on /buy/. The course-only Playbook stays there too.
+  assert.equal((html.match(/<article class="plan /g)||[]).length,2);
   assert.doesNotMatch(html,/esa-course-offer|data-tier-price="course"/);
-  for(const tier of ['community','store','store-review']) assert.ok(html.includes(`data-tier-price="${tier}"`),tier);
+  for(const tier of ['community','store','launch','store-5000','store-review']) assert.ok(html.includes(`data-tier-price="${tier}"`),tier);
+  // The bigger package starts with a conversation; paying straight away comes second.
+  const store=html.slice(at('data-plan="store"'),at('class="plans__foot'));
+  assert.ok(store.indexOf('Talk to Josh first')<store.indexOf('data-buy'));
+  assert.match(store,/<a class="btn btn--primary btn--block" href="https:\/\/wa\.me\/27812705358\?text=/);
   // Pay Later sits beside the price, in Stitch's own wording, hidden until the price service confirms it.
-  assert.equal((html.match(/class="esa-pay-later" data-pay-later="(?:community|store)" hidden=""/g)||[]).length,2);
+  assert.equal((html.match(/class="plan__later" data-pay-later="(?:community|store)" hidden=""/g)||[]).length,2);
   assert.match(html,/Split your purchase with interest-free payments from <strong><span data-pay-later-example="community"><\/span>\/m<\/strong>/);
+  assert.equal((html.match(/class="link esa-pay-later-button" data-pay-later="(?:community|store)" hidden=""/g)||[]).length,2);
   // The journey after paying, for each way of joining, in the site's own post-payment steps.
-  assert.match(html,/What happens<br>after you pay\./);
-  assert.equal((html.match(/class="esa-journey-card"/g)||[]).length,2);
+  assert.match(html,/<span>What happens<\/span><span>after you pay\.<\/span>/);
+  assert.equal((html.match(/class="journey chrome reveal"/g)||[]).length,2);
   assert.match(html,/six-digit code we send you\. No password to remember\./);
   assert.match(html,/Shopify collaborator access\. Never a password\./);
   // The owner's three time commitments, stated where the buyer decides.
@@ -114,21 +132,31 @@ test('homepage reads who it is for, proof, the price, then how it works', () => 
   assert.doesNotMatch(html,/esa-split-banner|esa-card-win/);
   assert.equal((html.match(/class="esa-proof-board"/g)||[]).length,1);
   assert.match(html,/href="\/checkout\/community\/\?payment=pay-later">Pay over time/);
+  // The sale and the price are announced under the hero buttons, hidden until the page script confirms the date.
+  assert.match(html,/<a class="salechip esa-hero-sale" data-esa-marketing="hero-sale" data-sale-end="\d+" hidden="" href="#esa-offers-home">Lock in up to 60% off before 30 November /);
+  assert.match(html,/<p class="hero__pay esa-hero-pay" data-esa-marketing="hero" data-hero-price="community">/);
 });
 
 test('homepage offers independent videos', () => {
   const html=readFileSync('public/esa/chrome/home.txt','utf8');
+  // One player and a playlist: the introduction first, and every film chosen by the visitor.
+  const stage=html.slice(html.indexOf('data-stories'),html.indexOf('<ul class="creds"'));
+  assert.match(stage,/data-story-player="" data-src="\/esa\/media\/ecom-sa-intro-light\.mp4"/);
+  const films=[...stage.matchAll(/data-story="" aria-pressed="(true|false)" data-title="([^"]+)" data-meta="[^"]+" data-src="([^"]+)"/g)];
+  assert.equal(films.length,7);
+  assert.deepEqual(films.map(film=>film[1]),['true','false','false','false','false','false','false']);
+  assert.equal(films[0][3],'/esa/media/ecom-sa-intro-light.mp4');
   const film='/esa/media/esa-build-something-worth-buying-20261031.mp4';
-  assert.ok(html.includes(`data-video-url="${film}"`));
-  assert.match(html,/data-video-url="\/esa\/media\/ecom-sa-intro-light.mp4"/);
-  assert.match(html,/href="\/esa\/media\/ecom-sa-intro-light.mp4"/);
-  assert.match(html,/data-video-url="\/esa\/media\/esa-johan-journey.mp4"/);
-  assert.doesNotMatch(html,/data-video-next|Skip to the new video|2 videos|followed by/);
+  for(const url of [film,'/esa/media/esa-johan-journey.mp4','/esa/media/esa-omri-story.mp4','/esa/media/esa-kaylan-story.mp4']) assert.ok(films.some(item=>item[3]===url),url);
+  // A film that will not load offers the file itself.
+  assert.match(stage,/data-story-error="" hidden="">Film not loading\? <a href="\/esa\/media\/ecom-sa-intro-light\.mp4"/);
+  assert.match(html,/data-video-error="" hidden="">Video not loading\? <a href="\/esa\/media\/ecom-sa-intro-light\.mp4"/);
+  assert.doesNotMatch(html,/data-video-next|Skip to the new video|2 videos|followed by|autoplay/);
   assert.ok(statSync('public'+film).size<25*1024*1024);
   const pricing=html.indexOf('id="esa-offers-home"');
-  assert.ok(html.indexOf('class="esa-hero"')<pricing);
+  assert.ok(html.indexOf('data-stories')<pricing);
   assert.match(html,/href="\/buy\/">See all packages/);
-  assert.match(html,/<video controls="" playsinline="" preload="none"/);
+  for(const video of html.match(/<video[^>]*>/g)) assert.match(video,/^<video controls="" playsinline="" preload="none"/);
 });
 
 async function quoteFixture(result, ok=true) {
