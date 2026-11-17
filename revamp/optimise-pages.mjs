@@ -1,4 +1,4 @@
-import {readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, existsSync} from 'node:fs';
 import {resolve, relative, basename, extname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
@@ -27,6 +27,18 @@ function localFile(url) {
   if (!url?.startsWith('/esa/') || url.startsWith('/esa/cached/')) return null;
   const path = resolve(publicRoot, '.' + url.split('?')[0]);
   return path.startsWith(publicRoot + '/') || path.startsWith(publicRoot + '\\') ? path : null;
+}
+// A page that no build step rewrites (a retired page, a hand-kept one) is
+// committed with the hashed links an earlier build gave it. Left alone, it
+// would depend on files that exist only where older builds have run, and a
+// clean checkout would fail to build or would publish dead links. Such a link
+// is pointed back at its source, so every build bundles what its pages link.
+function sourceOf(url) {
+  const sheet = /^\/esa\/cached\/([a-z0-9-]+)-[A-Z0-9]{8}\.css$/.exec(url || '');
+  const script = /^\/esa\/cached\/([a-z0-9-]+)-[a-f0-9]{16}\.js$/.exec(url || '');
+  const candidates = sheet ? [`/esa/chrome/${sheet[1]}.css`, `/esa/v2/${sheet[1]}.css`]
+    : script ? [`/esa/chrome/${script[1]}.js`, `/esa/v2/${script[1]}.js`, `/esa/${script[1]}.js`] : [];
+  return candidates.find(candidate => existsSync(resolve(publicRoot, '.' + candidate))) || url;
 }
 function emit(name, bytes, extension) {
   const hash = createHash('sha256').update(bytes).digest('hex').slice(0,16);
@@ -88,6 +100,7 @@ async function optimise(path) {
       const href=await stylesheet(source,'site');
       node.tagName=node.nodeName='link'; node.attrs=[{name:'rel',value:'stylesheet'},{name:'href',value:href}]; node.childNodes=[];
     } else if (node.tagName==='link' && attr(node,'rel')==='stylesheet') {
+      set(node,'href',sourceOf(attr(node,'href')));
       const path=localFile(attr(node,'href'));
       if (path) set(node,'href',await stylesheet(`@import ${JSON.stringify(attr(node,'href').split('?')[0])};`,basename(path,'.css')));
     }
@@ -97,6 +110,7 @@ async function optimise(path) {
       for (const url of css.match(/\/esa\/cached\/[^)"'\s]+\.woff2/g)||[]) fonts.add(url);
     }
     if (node.tagName==='script' && attr(node,'src')) {
+      set(node,'src',sourceOf(attr(node,'src')));
       const source=attr(node,'src'), path=localFile(source);
       if (path && !source.startsWith('/esa/track.js')) set(node,'src',await scriptAsset(path));
       if (attr(node,'defer')!==undefined) scripts.push(node);
