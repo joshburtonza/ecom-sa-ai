@@ -1,0 +1,157 @@
+/* Checkout, v2. Loads after esa.css.
+   This file restyles the checkout markup exactly as the live site renders it,
+   including everything purchase.js injects at runtime (code reveal, pay-later
+   note, what-happens-next list). No id, name, data attribute or class is
+   renamed, so the payment script keeps working untouched. */
+
+.esa-purchase main { display: block; }
+
+/* One grid for the whole page. The two wrappers dissolve so the title block,
+   the form, the film and the details can be ordered freely: on a phone the
+   form comes straight after the price. */
+.checkout.member-checkout { width: min(100% - 2 * var(--gutter), 1120px); margin-inline: auto; padding-block: var(--s-6) var(--s-9); display: grid; grid-template-columns: minmax(0, 1fr); }
+.member-checkout-grid, .checkout-details { display: contents; }
+.checkout-details > .text-link { order: 1; }
+.checkout-details > .eyebrow { order: 2; }
+.checkout-details > h1 { order: 3; }
+.checkout-details > .offer-price { order: 4; }
+.checkout-details > .buy-paylater { order: 5; }
+.checkout-details > .lead { order: 6; }
+.member-payment-form { order: 7; }
+.build-checkout-vsl { order: 8; }
+.checkout-details > .checkout-preview { order: 9; }
+.checkout-details > .checkout-inclusions { order: 10; }
+.checkout-details > .esa-package-proof { order: 11; }
+.mobile-checkout-jump { display: none; }
+
+/* ---------- title block ---------- */
+.text-link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-small); font-weight: 700; color: var(--ink-3); text-decoration: none; }
+.text-link:hover { color: var(--ink); }
+.checkout-details > .eyebrow { margin-top: var(--s-2); }
+.checkout-details > h1 { margin-top: var(--s-3); font: 700 clamp(1.875rem, 1.4rem + 2.2vw, 3rem)/1.06 var(--display); letter-spacing: -0.028em; word-spacing: 0.04em; text-wrap: balance; }
+.offer-price { margin-top: var(--s-5); display: flex; align-items: baseline; gap: var(--s-2); }
+.offer-price strong { font: 700 clamp(2.75rem, 2rem + 3vw, 3.75rem)/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.offer-price > span { font-size: var(--t-small); color: var(--ink-3); }
+.buy-paylater { margin-top: var(--s-3); justify-self: start; padding: var(--s-2) var(--s-3); border-radius: var(--r-sm); font-size: var(--t-small); font-weight: 700; color: var(--green-700); background: rgb(22 118 72 / 0.08); }
+.checkout-details > .lead { margin-top: var(--s-4); }
+
+/* ---------- film ---------- */
+.build-checkout-vsl { margin-top: var(--s-7); display: grid; gap: var(--s-3); }
+.build-vsl-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2); }
+.build-vsl-heading strong { font-size: 1.0625rem; }
+.build-vsl-heading span { font-size: var(--t-small); color: var(--ink-3); }
+.build-checkout-vsl video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--r); background: var(--green-950); box-shadow: var(--float); }
+
+/* ---------- details ---------- */
+.checkout-preview { margin-top: var(--s-5); display: grid; grid-template-columns: 56px 1fr; gap: var(--s-4); align-items: center; padding: var(--s-4); background: var(--g-chrome); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--edge); }
+.checkout-preview img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.checkout-preview strong { display: block; }
+.checkout-preview span { font-size: var(--t-small); color: var(--ink-3); }
+.checkout-inclusions { margin-top: var(--s-5); padding: var(--s-2) var(--s-5); background: var(--g-chrome); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--edge); }
+.checkout-inclusions summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; font-weight: 700; font-size: 1.0625rem; cursor: pointer; list-style: none; }
+.checkout-inclusions summary::-webkit-details-marker { display: none; }
+.checkout-inclusions summary::after { content: "+"; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-strong); font-weight: 400; font-size: 1.25rem; line-height: 1; transition: transform var(--base) var(--ease); }
+.checkout-inclusions[open] summary::after { transform: rotate(45deg); }
+.value-stack { display: grid; gap: var(--s-4); padding: var(--s-2) 0 var(--s-5); }
+.value-group h3 { font: 700 var(--t-eyebrow)/1.3 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-700); margin-bottom: var(--s-3); }
+.value-items { display: grid; gap: var(--s-3); }
+.value-items li { position: relative; padding-left: var(--s-6); }
+.value-items li::before { content: ""; position: absolute; left: 4px; top: 0.3em; width: 7px; height: 13px; border: solid var(--green-600); border-width: 0 2.25px 2.25px 0; transform: rotate(45deg); }
+.value-items strong { font-weight: 400; }
+.notice { font-size: var(--t-small); line-height: 1.55; color: var(--ink-3); }
+.esa-package-proof { margin-top: var(--s-5); display: grid; gap: var(--s-3); padding: var(--s-5); color: var(--chrome-0); background: var(--g-deep); border-radius: var(--r); }
+.esa-micro { font: 700 var(--t-eyebrow)/1.3 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--lime); }
+.esa-win { display: grid; gap: 2px; }
+.esa-win span { font-size: var(--t-small); color: rgb(255 255 255 / 0.8); }
+.esa-win strong { font: 700 2.25rem/1.1 var(--display); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; background: linear-gradient(100deg, var(--chrome-0), var(--lime)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.esa-win p { color: rgb(255 255 255 / 0.88); }
+.esa-package-proof small { font-size: var(--t-small); line-height: 1.5; color: rgb(255 255 255 / 0.72); }
+
+/* ---------- the form ---------- */
+.member-payment-form { margin-top: var(--s-5); align-self: start; display: grid; padding: var(--s-4); background: var(--chrome-0); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--edge), var(--float); scroll-margin-top: 104px; }
+.member-payment-form > h2 { font: 700 var(--t-h2)/1.15 var(--display); letter-spacing: -0.025em; }
+.payment-email { display: block; margin-top: var(--s-3); font-size: var(--t-small); font-weight: 700; }
+.payment-email[hidden], .discount-control[hidden], .pay-later-switch[hidden], .pay-hint[hidden] { display: none; }
+.member-payment-form input[type="text"], .member-payment-form input[type="email"], .member-payment-form input[type="tel"] {
+  display: block; width: 100%; min-height: 50px; margin-top: 6px; padding: 0 var(--s-4);
+  font: 400 1rem/1.2 var(--body); color: var(--ink); background: var(--chrome-1);
+  border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+  transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+.member-payment-form input::placeholder { color: var(--ink-3); opacity: 0.75; }
+.member-payment-form input:focus-visible { outline: none; background: var(--chrome-0); border-color: var(--green-600); box-shadow: 0 0 0 3px rgb(22 118 72 / 0.18); }
+.member-payment-form .fine { margin-top: 6px; line-height: 1.4; }
+.code-reveal { justify-self: start; min-height: 44px; margin-top: 0; font-size: var(--t-small); font-weight: 700; color: var(--green-700); text-decoration: underline; text-underline-offset: 0.2em; }
+.discount-control { display: grid; grid-template-columns: 1fr auto; gap: var(--s-2); align-items: end; }
+.discount-control button { min-height: 52px; padding: 0 var(--s-5); border-radius: var(--r-sm); font-weight: 700; background: linear-gradient(180deg, var(--chrome-0), var(--chrome-2)); border: 1px solid var(--line-strong); }
+.discount-status { font-size: var(--t-small); font-weight: 700; color: var(--green-700); }
+.summary-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); margin-top: var(--s-1); padding-block: var(--s-3); border-block: 1px solid var(--line); }
+.summary-row span { font-size: var(--t-small); color: var(--ink-3); }
+.summary-row strong { font: 700 2rem/1 var(--display); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.refund-notice { margin-top: var(--s-3); display: grid; gap: 0; font-size: var(--t-small); line-height: 1.45; color: var(--ink-2); }
+.refund-notice h2 { font: 700 var(--t-small)/1.4 var(--body); color: var(--ink); }
+.refund-notice a { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--green-700); }
+
+/* The one thing that unlocks the pay button gets the visitor's eye until it is done. */
+.purchase-consent { display: grid; grid-template-columns: 24px 1fr; gap: var(--s-3); align-items: start; margin-top: 0; padding: var(--s-3); border-radius: var(--r-sm); border: 1px solid var(--line-strong); cursor: pointer; transition: background var(--base) var(--ease), border-color var(--base) var(--ease); }
+.purchase-consent:has(input:not(:checked)) { background: rgb(220 250 176 / 0.4); border-color: var(--green-500); }
+.purchase-consent input, .member-payment-form input[name="recovery_consent"] { width: 24px !important; height: 24px !important; margin: 0 !important; accent-color: var(--green-600) !important; }
+.purchase-consent a { font-weight: 700; color: var(--green-700); }
+#payment-message { margin-top: var(--s-2); font-size: var(--t-small); font-weight: 700; color: var(--green-700); }
+/* purchase.js sets this label's look inline, so these need !important. */
+.member-payment-form label:has(> input[name="recovery_consent"]) { display: grid !important; grid-template-columns: 24px 1fr; gap: var(--s-3) !important; align-items: start !important; margin: var(--s-3) 0 0 !important; padding-inline: var(--s-3); font-size: var(--t-small) !important; line-height: 1.5 !important; color: var(--ink-3) !important; }
+
+.pay-later-note { margin-top: var(--s-3); display: grid; grid-template-columns: 1fr; gap: var(--s-2); align-items: center; padding: var(--s-3); font-size: var(--t-small); line-height: 1.4; color: var(--ink-2); background: rgb(17 27 24 / 0.04); border: 1px solid var(--line); border-radius: var(--r-sm); }
+.pay-later-note::before { content: ""; width: 64px; height: 32px; border-radius: var(--s-2); background: #5E1BDD url("/esa/v2/stitch-logo-white.webp") center / 48px auto no-repeat; }
+.pay-later-switch { justify-self: start; min-height: 44px; font-weight: 700; color: var(--green-700); text-decoration: underline; text-underline-offset: 0.2em; }
+.pay-hint { margin-top: var(--s-3); font-size: var(--t-small); font-weight: 700; color: var(--green-700); }
+
+/* The pay button: the same win signal as every buying button on the site.
+   While it is locked it stays calm; the halo starts the moment it unlocks. */
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 0.6em; min-height: 58px; padding: var(--s-3) 1.6rem; border-radius: var(--pill); font: 700 1.0625rem/1.2 var(--body); text-align: center; text-decoration: none; color: var(--chrome-0); position: relative; isolation: isolate; border: 1px solid transparent; animation: halo 5.5s linear infinite; transition: transform var(--fast) var(--ease), filter var(--base) var(--ease), opacity var(--base) var(--ease); }
+.cta.full { width: 100%; margin-top: var(--s-4); }
+.cta::before { content: ""; position: absolute; inset: -1px; z-index: -1; border: 1px solid transparent; border-radius: inherit;
+  background: var(--g-action) padding-box,
+    conic-gradient(from var(--halo, 0deg), #B7C8C0 0deg, #FFFFFF 16deg, #E6FFEF 32deg, #DCFAB0 50deg, #B7C8C0 78deg, #B7C8C0 360deg) border-box;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 1px 2px rgb(7 28 22 / 0.3), 0 10px 22px -14px rgb(19 107 69 / 0.55); }
+.cta::after { content: ""; position: absolute; inset: -2px; z-index: -2; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--halo, 0deg), transparent 0deg, rgb(214 255 232 / 0.95) 22deg, rgb(220 250 176 / 0.9) 46deg, transparent 80deg, transparent 360deg);
+  filter: blur(5px); opacity: 0.6; }
+.cta:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); }
+.cta:active:not(:disabled) { transform: scale(0.98); }
+.cta:disabled { cursor: not-allowed; opacity: 0.5; filter: saturate(0.7); animation: none; }
+.cta:disabled::after { display: none; }
+[data-provider-note] { margin-top: var(--s-3); text-align: center; }
+
+.after-pay-title { margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--line); font: 700 var(--t-eyebrow)/1.3 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-700); }
+.after-pay { counter-reset: step; display: grid; gap: var(--s-3); margin-top: var(--s-4); }
+.after-pay li { counter-increment: step; position: relative; padding-left: 44px; min-height: 28px; color: var(--ink-2); }
+.after-pay li::before { content: counter(step); position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font: 700 var(--t-small)/1 var(--body); color: var(--chrome-0); background: var(--g-action); }
+.after-pay-ask { margin-top: var(--s-5); color: var(--ink-2); }
+.after-pay-ask a { font-weight: 700; color: var(--green-700); }
+
+/* Combined checkout from the discount quiz: keep it legible in the new system. */
+.funnel-checkout-summary { order: 3; display: grid; gap: var(--s-3); margin-top: var(--s-3); }
+.funnel-checkout-summary h1 { font: 700 clamp(1.875rem, 1.4rem + 2.2vw, 3rem)/1.06 var(--display); letter-spacing: -0.028em; }
+.funnel-choices { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.funnel-choices li { padding: var(--s-1) var(--s-3); border-radius: var(--pill); font-size: var(--t-small); font-weight: 700; background: var(--g-chrome); border: 1px solid var(--line); }
+.funnel-original { color: var(--ink-3); text-decoration: line-through; }
+.funnel-quote { font: 700 clamp(2.25rem, 1.8rem + 2.4vw, 3.25rem)/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.funnel-saving { font-weight: 700; color: var(--green-700); }
+.funnel-included, .offer-deadline { font-size: var(--t-small); color: var(--ink-2); }
+
+/* ---------- desktop: details left, form right ---------- */
+@media (min-width: 990px) {
+  .checkout.member-checkout { grid-template-columns: minmax(0, 1fr) minmax(400px, 460px); column-gap: var(--s-9); padding-top: var(--s-7); }
+  .checkout-details > *, .build-checkout-vsl { grid-column: 1; }
+  .member-payment-form { grid-column: 2; grid-row: 1 / span 14; margin-top: 0; padding: var(--s-6); }
+  .payment-email { margin-top: var(--s-4); }
+  .summary-row { margin-top: var(--s-3); padding-block: var(--s-4); }
+  .pay-later-note { grid-template-columns: auto 1fr; gap: var(--s-3); }
+  .pay-later-note::before { width: 76px; height: 36px; background-size: 56px auto; }
+  .pay-later-switch { grid-column: 2; }
+  .cta.full { margin-top: var(--s-5); }
+  .build-checkout-vsl { margin-top: var(--s-6); }
+}
+
+@media (prefers-reduced-motion: reduce) { .cta { animation: none; } }

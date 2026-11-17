@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "esa-redesign",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["redesign/preview.mjs"],
+      "port": 4173
+    }
+  ]
+}
