@@ -1,72 +1,39 @@
 {
   "community": {
     "eyebrow": "MEMBERSHIP",
-    "headline": "Build your store. Have people to ask.",
-    "blurb": "Turn the lessons into a business you can run. Get practical training, connected store tools and a South African community to help you take the next step. One payment. No monthly community fee.",
+    "headline": "The Unlock — The lessons, tools and people to help you put your store to work.",
+    "blurb": "We did R400k+ in store sales in one month. Inside The Unlock, learn the AI-assisted work behind our stores, bring your questions and build with people doing it too. The goal is sales. The work starts here.",
     "sections": [
       {
-        "title": "Know what to work on next",
-        "summary": "From store setup to understanding your first orders",
+        "title": "What you get",
         "items": [
           {
-            "label": "AI Store Setup",
-            "detail": "Work through the setup instead of staring at an unfinished store. Use AI to help with the work, not replace your decisions."
+            "label": "The AI-assisted workflow we use for store setup, product pages and ads — behind our R400k+ sales month",
+            "detail": ""
           },
           {
-            "label": "Build a Store That Converts",
-            "detail": "Learn to explain your product, review your pricing and make checkout easier for customers."
+            "label": "New lessons and real student store reviews: see what needs fixing and why",
+            "detail": ""
           },
           {
-            "label": "Sales and Scaling",
-            "detail": "Learn what to review after an order before deciding to spend more."
+            "label": "Connected Shopify dashboard, sales analytics and performance tracking",
+            "detail": ""
           },
           {
-            "label": "17 lessons + new releases",
-            "detail": "Watch on your phone. New lessons are added to your account at no extra charge."
-          }
-        ]
-      },
-      {
-        "title": "Understand what is happening in your store",
-        "summary": "Make decisions from your numbers, not guesswork",
-        "items": [
-          {
-            "label": "Live Shopify dashboard",
-            "detail": "Check your connected Shopify orders and revenue without piecing together separate screens."
+            "label": "Stock and fulfilment boards to help manage orders",
+            "detail": ""
           },
           {
-            "label": "Store analytics",
-            "detail": "See which products sell so you can decide what deserves attention."
+            "label": "Ad Studio for feedback on your creative",
+            "detail": ""
           },
           {
-            "label": "Stock and fulfilment boards",
-            "detail": "Keep track of stock and unshipped orders as sales come in."
+            "label": "Discord and WhatsApp community for questions and shared learning",
+            "detail": ""
           },
           {
-            "label": "Performance tracking",
-            "detail": "Compare your store's numbers over time before deciding what to change."
-          },
-          {
-            "label": "Ad Studio",
-            "detail": "Request feedback on your ad creative before putting money behind it."
-          }
-        ]
-      },
-      {
-        "title": "Ask instead of staying stuck",
-        "summary": "Share the question or store page you need help with",
-        "items": [
-          {
-            "label": "The community channels",
-            "detail": "Show what you are working on and ask other members for feedback."
-          },
-          {
-            "label": "Direct access for questions",
-            "detail": "Ask about the step you do not understand before committing more time or money."
-          },
-          {
-            "label": "The live sales board",
-            "detail": "Explore member-shared source totals with context. Sales are not profit, sources can overlap, and results are not guaranteed."
+            "label": "Member sales board with context behind the numbers",
+            "detail": ""
           }
         ]
       }
@@ -95,50 +62,40 @@
         }
       ],
       "footer": "Membership is the learn-it-yourself option: R849 once off. Store builds are separate."
-    }
+    },
+    "note": "One payment for community membership. A done-for-you store and private one-to-one mentorship are not included. Our R400k+ month is a founder result. Sales are not profit; results vary."
   },
   "store": {
     "eyebrow": "DONE FOR YOU",
-    "headline": "Your store, built and handed over",
-    "blurb": "Get help with the setup that is holding you back: products, pages, payments and shipping in your own Shopify account. A handover walkthrough helps you understand what has been built.",
+    "headline": "We Build It — Your store built. Three months of mentorship.",
+    "blurb": "Your store should be working, not sitting on your to-do list. Bring the products and brief. We handle the Shopify build with our AI-assisted workflow, then give you three months of mentorship to work on what comes next.",
     "sections": [
       {
-        "title": "The store build",
-        "summary": "Pages, products, payments and shipping",
+        "title": "What you get",
         "items": [
           {
-            "label": "Complete Shopify store",
-            "detail": "Get your theme, navigation and pages set up so you are not figuring out every technical step yourself."
+            "label": "A Shopify storefront with clear pages, navigation and a mobile shopping journey",
+            "detail": ""
           },
           {
-            "label": "Products loaded, priced and written",
-            "detail": "Give customers a clear explanation of your products, with descriptions and pricing set up in your store."
+            "label": "Your products loaded with pricing and descriptions that explain the offer",
+            "detail": ""
           },
           {
-            "label": "Payments, shipping and checkout",
-            "detail": "Tested with a real transaction before it reaches you."
+            "label": "Payments, shipping and checkout configuration",
+            "detail": ""
           },
           {
-            "label": "Mobile-first layout",
-            "detail": "Product pages and checkout designed for phone shoppers."
-          }
-        ]
-      },
-      {
-        "title": "Ownership and handover",
-        "summary": "Your account, dashboard and walkthrough",
-        "items": [
-          {
-            "label": "Your own Shopify account",
-            "detail": "You own it outright. No agency holding the keys."
+            "label": "A shopping experience designed for mobile",
+            "detail": ""
           },
           {
-            "label": "Connected to the Ecom SA dashboard",
-            "detail": "Your numbers track from day one instead of starting blind."
+            "label": "3 months of mentorship and member dashboard access",
+            "detail": ""
           },
           {
-            "label": "Store walkthrough",
-            "detail": "Learn where to make everyday changes after handover."
+            "label": "A handover walkthrough, with ownership staying with you",
+            "detail": ""
           }
         ]
       }
@@ -157,10 +114,11 @@
           "detail": "We build and launch the campaigns on your account."
         }
       ]
-    }
+    },
+    "note": "Share your complete brief and working Shopify collaborator access to begin. Shopify, apps, stock and ad spend are separate."
   },
   "complete": {
-    "eyebrow": "DONE FOR YOU \u2014 COMPLETE",
+    "eyebrow": "DONE FOR YOU — COMPLETE",
     "headline": "Your store + launch creative",
     "blurb": "Need help with both the store and what to say in your ads? Get the Shopify build, product creative and a launch plan in one service. Your accounts stay yours. Ad spend is extra.",
     "sections": [

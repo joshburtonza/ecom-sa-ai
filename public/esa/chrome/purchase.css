@@ -117,3 +117,90 @@
 @media(max-width:700px){.esa-purchase .purchase-header{width:calc(100% - 32px);margin-top:16px;padding:9px 10px 9px 18px;min-height:60px;gap:12px}.esa-purchase .purchase-brand{font-size:19px;gap:4px}.esa-purchase .purchase-header nav>a:not(.purchase-login){display:none}.esa-purchase .purchase-login{font-size:11px;padding:9px 13px}.esa-purchase .purchase-intro{margin:38px 20px 25px}.esa-purchase .purchase-intro h1{font-size:38px}.esa-purchase .purchase-catalog{margin:0 20px}.esa-purchase .purchase-offers{grid-template-columns:minmax(0,1fr);gap:16px}.esa-purchase .purchase-offer{padding:25px}.esa-purchase .purchase-offer-description{min-height:0}.esa-purchase .purchase-offer h2{font-size:28px}.esa-purchase .purchase-offer-price{font-size:38px}.esa-purchase .purchase-offer-top{margin-bottom:18px}.esa-purchase .purchase-footer{margin:32px 20px 0;padding:24px 0}.esa-purchase .buy-page,.esa-purchase .member-checkout-grid{grid-template-columns:minmax(0,1fr);margin:30px 20px 0;gap:26px}.esa-purchase h1{font-size:34px;margin:10px 0 16px}.esa-purchase .checkout-details>.text-link,.esa-purchase .purchase-back{margin-bottom:22px}.esa-purchase .checkout-preview{margin:22px 0 0;padding-top:20px}.esa-purchase .checkout-preview img{width:68px}.esa-purchase .checkout-inclusions,.esa-purchase .purchase-inclusions{margin-bottom:0}.esa-purchase .buy-blurb,.esa-purchase .lead{margin:16px 0 20px}.esa-purchase .offer-price,.esa-purchase .buy-price{font-size:38px;margin-top:20px}.esa-purchase .buy-checkout,.esa-purchase .member-payment-form{padding:24px 20px}.esa-purchase .buy-form input:not([type=checkbox]),.esa-purchase .member-payment-form input:not([type=checkbox]){font-size:16px}.esa-purchase .purchase-guidance{gap:15px;grid-template-columns:80px minmax(0,1fr)}.esa-purchase .purchase-guidance img{width:80px}.esa-purchase .purchase-guidance h2{font-size:20px}.esa-purchase .purchase-guidance p{font-size:12px}.esa-purchase .purchase-guidance>.purchase-button{grid-column:1/-1;justify-self:stretch}.esa-purchase .purchase-total strong,.esa-purchase .summary-row strong{font-size:28px}}
 @media(prefers-reduced-motion:no-preference){.esa-purchase .purchase-button,.esa-purchase .purchase-offer,.esa-purchase #member-pay{transition:background .2s,border-color .2s,box-shadow .2s}.esa-purchase .purchase-offer:hover{border-color:#acbec9;box-shadow:0 12px 40px #263b4a0a}}
 
+
+.mobile-checkout-jump{display:none}
+@media(max-width:700px){
+.esa-purchase{overflow-x:clip}.esa-purchase .member-checkout-grid{margin:22px 12px 0;gap:18px}.esa-purchase .checkout-details{min-width:0}.esa-purchase h1{font-size:28px;line-height:1.15}.esa-purchase .lead{font-size:15px;line-height:1.6}.esa-purchase .mobile-checkout-jump{display:flex;align-items:center;justify-content:center;min-height:48px;margin:16px 0;border-radius:30px;background:#176b49;color:white;font-size:15px;font-weight:700;text-decoration:none}.esa-purchase .checkout-preview{display:none}.esa-purchase .checkout-inclusions summary{padding:14px 0;min-height:44px;box-sizing:border-box}.esa-purchase .member-payment-form{scroll-margin-top:16px;padding:22px 16px;border-radius:18px;min-width:0}.esa-purchase .member-payment-form label{font-size:14px}.esa-purchase .member-payment-form input:not([type=checkbox]){font-size:16px;min-height:48px;box-sizing:border-box;max-width:100%}.esa-purchase .member-payment-form button{min-height:48px;touch-action:manipulation}.esa-purchase #member-pay{min-height:56px;font-size:16px;background:#176b49;border-color:#176b49;color:white;box-shadow:none}.esa-purchase #member-pay:disabled{opacity:.58}.esa-purchase .purchase-consent{font-size:13px;line-height:1.6;min-height:44px;padding:8px 0}.esa-purchase .purchase-consent input{width:20px;height:20px}.esa-purchase #payment-message{font-size:13px;line-height:1.5}.esa-purchase .purchase-offer{padding:22px 18px}.esa-purchase .purchase-button{min-height:48px}.esa-purchase .purchase-footer nav{flex-wrap:wrap}.esa-purchase .esa-checkout-win{margin-top:12px;padding:12px}.esa-purchase .purchase-total{gap:8px}.esa-purchase .purchase-total strong{font-size:27px}}
+
+.esa-combined-checkout .checkout-details,.esa-combined-checkout .esa-split-banner,.esa-combined-checkout .mobile-checkout-jump{display:none!important}
+.esa-combined-checkout .member-checkout-grid{display:block;max-width:620px;margin:auto}
+.esa-combined-checkout .member-payment-form{width:100%}
+.funnel-checkout-summary{border-bottom:1px solid #dbe5df;padding-bottom:18px;margin-bottom:20px}
+.funnel-checkout-summary h1{font-size:30px;line-height:1.1;margin:8px 0}
+.funnel-quote{font-size:30px;font-weight:800;color:#175b3f;margin:12px 0 8px}
+.funnel-saving{font-size:13px;line-height:1.6;padding:12px;background:#e9f4eb;border-radius:12px;color:#185d3e}
+.funnel-included{font-size:13px;line-height:1.5;color:#56695e}
+.funnel-payment-switch{font-size:12px;display:inline-block;padding:10px 0;color:#176b49}
+.esa-combined-checkout .member-payment-form>.checkout-inclusions{margin-top:22px}
+@media(max-width:700px){.esa-combined-checkout .purchase-header{margin:8px 12px;padding:12px 16px}.esa-combined-checkout .member-checkout{padding-top:8px}.esa-combined-checkout .member-payment-form{padding:20px}.funnel-checkout-summary h1{font-size:27px}.funnel-quote{font-size:28px}}
+
+.funnel-original{margin:8px 0 0;color:#667970;font-size:18px}.funnel-choices{list-style:none;padding:12px 14px;background:#eef5f0;border-radius:12px;font-size:13px;line-height:1.5;margin:12px 0 20px}.funnel-choices:empty{display:none}.funnel-choices li+li{margin-top:6px}.funnel-choices li:before{content:"✓ ";color:#176b50}.funnel-pay-later{padding:16px;background:#e9f3ed;border:1px solid #b8d5c7;border-radius:14px;margin:16px 0}.funnel-pay-later>strong{font-size:20px}.funnel-pay-later p{font-size:14px;margin:8px 0}.funnel-pay-later a[hidden]{display:none}.funnel-pay-later a{display:block;padding:13px;background:#176b50;color:#fff!important;border-radius:10px;text-align:center;font-weight:700;text-decoration:none!important}.funnel-pay-later small{display:block;font-size:11px;line-height:1.5;margin-top:10px}
+
+.build-checkout-vsl{max-width:900px;margin:0 auto 32px;padding:0 20px}.build-vsl-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-size:14px}.build-vsl-heading span{font-size:12px;color:#64756e}.build-checkout-vsl video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:20px;background:#102a21;box-shadow:0 12px 35px #173a2712}.esa-combined-checkout .build-checkout-vsl{max-width:620px}@media(max-width:600px){.build-checkout-vsl{padding:0 14px;margin-bottom:20px}.build-checkout-vsl video{border-radius:14px}.build-vsl-heading{font-size:12px}.build-vsl-heading span{font-size:10px}}
+
+/* 10 Nov 2026. The price a buyer pays, what happens after paying, and on phones
+   the payment form straight after the price: three in four people who reached
+   a checkout never got as far as the form, which sat two screens down. */
+.esa-purchase .offer-deadline{margin:0 0 8px;font-size:13px;line-height:1.5;font-weight:700;color:#176b49}
+.esa-purchase .after-pay{margin:14px 0 0;padding:0 0 0 18px;font-size:12px;line-height:1.7;color:#58695f}
+.esa-purchase .after-pay li+li{margin-top:2px}
+@media(max-width:700px){
+html:not(.esa-combined-checkout) .esa-purchase .member-checkout-grid{display:flex;flex-direction:column;gap:0}
+html:not(.esa-combined-checkout) .esa-purchase .member-checkout-grid>.checkout-details{display:contents}
+html:not(.esa-combined-checkout) .esa-purchase .member-payment-form{order:2;margin:4px 0 24px}
+html:not(.esa-combined-checkout) .esa-purchase .checkout-details>.lead,html:not(.esa-combined-checkout) .esa-purchase .checkout-preview,html:not(.esa-combined-checkout) .esa-purchase .checkout-inclusions,html:not(.esa-combined-checkout) .esa-purchase .esa-package-proof,html:not(.esa-combined-checkout) .esa-purchase .checkout-after{order:3}
+html:not(.esa-combined-checkout) .esa-purchase .checkout-after{display:block;min-width:0}
+html:not(.esa-combined-checkout) .esa-purchase .mobile-checkout-jump{display:none}
+.esa-purchase .offer-deadline{font-size:14px}
+.esa-purchase .after-pay{font-size:13px}
+}
+
+/* Fewer dead ends: the code box is one tap away, and a greyed-out pay button
+   says what it is waiting for. */
+.esa-purchase .discount-control[hidden],.esa-purchase .member-payment-form label[hidden]{display:none}
+.esa-purchase .code-reveal{display:inline-flex;align-items:center;min-height:44px;margin:6px 0 2px;padding:0;border:0;background:none;color:#35424b;font:inherit;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.esa-purchase .pay-hint{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#fff6e0;color:#5c4400;font-size:13px;line-height:1.5}
+.esa-purchase .pay-hint[hidden]{display:none}
+@media(max-width:700px){
+/* Phones: where to pay comes before the film and the long copy. */
+html:not(.esa-combined-checkout) .esa-purchase .member-checkout{display:flex;flex-direction:column}
+html:not(.esa-combined-checkout) .esa-purchase .member-checkout>.build-checkout-vsl{order:2;margin-top:24px}
+html:not(.esa-combined-checkout) .esa-purchase .checkout-after>.build-checkout-vsl{padding:0;margin:0 0 22px}
+}
+
+/* Pay Later: on the package list, and beside the total at checkout. */
+.esa-purchase .purchase-pay-later,.esa-purchase .pay-later-note{margin:0 0 16px;padding:10px 12px;border:1px solid #b8d5c7;border-radius:10px;background:#e9f3ed;color:#1d4a37;font-size:12px;line-height:1.55}
+.esa-purchase .purchase-pay-later span{font-weight:700}
+.esa-purchase .pay-later-note{font-size:13px;margin:0 0 12px}
+.esa-purchase .purchase-pay-later[hidden],.esa-purchase .pay-later-note[hidden],.esa-purchase .pay-later-switch[hidden]{display:none}
+.esa-purchase .member-payment-form .pay-later-switch{display:inline;min-height:0;padding:0;border:0;background:none;color:#176b49;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.esa-purchase .purchase-period+.purchase-pay-later{margin-top:-10px}
+
+/* Pay Later as Stitch's badge: their mark, then "Up to 6 interest-free payments from R x/m". */
+.esa-purchase .purchase-pay-later .stitch-badge{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border:1px solid #d9d3fb;border-radius:16px;background:#f6f4ff;color:#1c1a33}
+.esa-purchase .purchase-pay-later .stitch-mark{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border-radius:10px;background:#5a3ff0;color:#fff;font-size:15px;font-weight:700;letter-spacing:-.02em}
+.esa-purchase .purchase-pay-later .stitch-terms{min-width:0;font-size:13px;line-height:1.4;font-weight:500}
+.esa-purchase .purchase-pay-later .stitch-terms strong{font-weight:800;white-space:nowrap}
+
+.esa-purchase .purchase-pay-later{padding:0;border:0;background:none;color:inherit}
+.esa-purchase .purchase-pay-later small{display:block;margin-top:6px;font-size:11px;line-height:1.5;color:#58695f}
+.esa-purchase .purchase-pay-later span{font-weight:inherit}
+.esa-purchase .purchase-pay-later .stitch-mark{font-weight:700}
+
+.esa-purchase .purchase-pay-later .stitch-badge{background:#fff;border-color:#d6dde1}
+.esa-purchase .purchase-pay-later .stitch-terms small{display:block;margin-top:2px;font-size:11px;font-weight:400;color:#65717a}
+
+.esa-purchase .purchase-pay-later .stitch-badge{gap:10px;padding:6px 12px 6px 6px;border-radius:12px}
+.esa-purchase .purchase-pay-later .stitch-mark{min-height:32px;padding:0 12px;border-radius:8px;font-size:14px}
+.esa-purchase .purchase-pay-later .stitch-terms{font-size:12px;line-height:1.35}
+.esa-purchase .esa-pay-later-terms{max-width:1060px;margin:28px auto 0;padding:0 20px;font-size:11px;line-height:1.6;color:#65717a}
+
+.esa-purchase .after-pay-title{margin:18px 0 0;font-size:13px;font-weight:700;color:#1d2529}
+.esa-purchase .after-pay{margin-top:8px}
+.esa-purchase .after-pay-ask{margin:14px 0 0;font-size:13px;color:#58695f}
+.esa-purchase .after-pay-ask a{color:#176b49;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* Stitch's own logo, white on their purple, supplied by the owner on 10 Nov 2026. */
+.stitch-mark{background:#5e1bdd!important;padding:0 10px!important}
+.stitch-mark img{display:block;width:auto;height:14px;max-width:none}
+@media(max-width:700px){.stitch-mark{padding:0 8px!important}.stitch-mark img{height:12px}}

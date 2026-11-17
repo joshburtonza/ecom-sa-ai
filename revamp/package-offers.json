@@ -2,124 +2,109 @@
   {
     "tier": "community",
     "name": "The Unlock",
-    "label": "Stop figuring it out alone.",
-    "headline": "The Unlock — The lessons, tools and people to help you put your store to work.",
-    "description": "You want sales, not another folder of videos. Get the practical lessons, connected store tools and community to work through the next problem with you.",
+    "label": "Build it with us.",
+    "headline": "The Unlock: lessons, tools and people to ask.",
+    "description": "Build your store properly this time, with people to ask when you get stuck.",
     "points": [
-      "Practical lessons on AI store setup, product pages, sales and scaling",
-      "New lesson releases and student store-review recordings",
-      "Connected Shopify dashboard, sales analytics and performance tracking",
-      "Stock and fulfilment boards to help manage orders",
-      "Ad Studio for feedback on your creative",
-      "Discord and WhatsApp community for questions and shared learning",
-      "Member sales board with context behind the numbers"
+      "Step-by-step lessons to build your store with AI",
+      "Discord and WhatsApp for when you are stuck. Replies in about 15 minutes on average",
+      "Reviews of student stores, and feedback on your ads",
+      "Your orders, stock and sales in one dashboard"
     ],
-    "scope": "One payment for community membership. A done-for-you store and private one-to-one mentorship are not included.",
-    "period": "Once off. No monthly community fee.",
+    "scope": "No done-for-you build or private mentorship. Want it built for you? See We Build It.",
+    "period": "Once off. No monthly fee.",
     "cta": "Get The Unlock",
     "href": "/checkout/community/"
   },
   {
     "tier": "course",
     "name": "Playbook",
-    "label": "Know the next move.",
-    "headline": "Playbook — The steps. The tools. Your work to do.",
-    "description": "Learn how to set up, sell and run your store. Work through the lessons, use the prompts and put each step into practice.",
+    "label": "The lessons on their own.",
+    "headline": "Playbook: the lessons, at your pace.",
+    "description": "Build your store with AI at your own pace, lesson by lesson.",
     "points": [
-      "Self-paced video lessons in My Courses",
-      "Store setup, product pages and your customer journey",
-      "Payments, delivery and the essentials of running a store",
-      "Marketing, Meta ads and understanding your sales",
-      "Watch on your phone or computer; revisit lessons as you build",
-      "Once-off access to the digital course"
+      "Self-paced video lessons and prompts",
+      "Store setup, product pages, payments and delivery",
+      "Marketing, Meta ads and reading your sales"
     ],
-    "scope": "Course material only. Community channels, store tools, personal mentorship and a store build are not included.",
-    "period": "Once off. No course subscription.",
+    "scope": "Lessons only. No community, store tools or mentorship.",
+    "period": "Once off.",
     "cta": "Get Playbook"
   },
   {
     "tier": "store",
     "name": "We Build It",
-    "label": "Get the machine built.",
-    "headline": "We Build It — Your store built. Three months of mentorship.",
-    "description": "You bring the brief and products. We build your Shopify store, hand it over and include three months of mentorship. Then you have a store to work on, not a setup job hanging over you.",
+    "label": "Stop getting stuck on setup.",
+    "headline": "We Build It: your store built, then three months of mentorship.",
+    "description": "Send us your products and brief. We build your Shopify store, then mentor you for three months.",
     "points": [
-      "Shopify theme, pages and clear store navigation",
-      "Products loaded with pricing and written descriptions",
-      "Payments, shipping and checkout configuration",
-      "A shopping experience designed for mobile",
-      "3 months of mentorship and member dashboard access",
-      "A handover walkthrough, with ownership staying with you"
+      "Your Shopify store, built for phones: pages, products, payments and delivery",
+      "Ready in 5 to 7 days from your complete brief, with an update every 2 to 3 days",
+      "A handover walkthrough. The store stays yours",
+      "3 months of mentorship, with a check-in every Saturday"
     ],
-    "scope": "Share your complete brief and working Shopify collaborator access to begin. Shopify, apps, stock and ad spend are separate.",
-    "period": "Once off. Full build price, no deposit.",
+    "scope": "We start once we have your brief and Shopify access.",
+    "period": "Once off. No deposit.",
     "cta": "Choose We Build It"
   },
   {
     "tier": "store-5000",
     "name": "We Build It and More",
-    "label": "Built. Then backed for 30 days.",
-    "headline": "We Build It and More — The build, plus help running it.",
-    "description": "Get your Shopify store built, 30 days of management and one month of mentorship. Help beyond the handover, with a clear scope from the start.",
+    "label": "The build, plus help running it.",
+    "headline": "We Build It and More: the build, plus a month of help.",
+    "description": "We build your store, manage it for 30 days and mentor you for a month.",
     "points": [
-      "Your Shopify store built from your brand and product brief",
-      "Store ownership stays in your Shopify account",
+      "Your Shopify store built from your brief",
       "30 days of store management",
-      "1 month of mentorship and full member dashboard access",
-      "Handover and clear next steps after the build"
+      "1 month of mentorship and member dashboard access"
     ],
-    "scope": "Management and mentorship are included for one month. Agree any continued service separately. Shopify, apps, stock and ad spend are extra.",
-    "period": "Once off. Build and first-month support included.",
+    "scope": "Continued management is agreed separately.",
+    "period": "Once off.",
     "cta": "Choose We Build It and More"
   },
   {
     "tier": "launch",
     "name": "Full Make Over",
-    "label": "Research. Build. Run.",
-    "headline": "Full Make Over — A complete build with three months behind it.",
-    "description": "Product research, a Shopify store build and three months of management and mentorship. For when you need the work done and help getting to grips with the business.",
+    "label": "From product choice to a running store.",
+    "headline": "Full Make Over: research, build and three months behind it.",
+    "description": "Product research, the store build, and three months of management and mentorship.",
     "points": [
-      "Product research to help you decide what to sell",
+      "Product research to decide what to sell",
       "Your Shopify store built and handed over",
-      "3 months of store management",
-      "3 months of mentorship and full member dashboard access",
-      "Your own Shopify account and ownership of the store",
-      "An agreed brief, scope and handover plan"
+      "3 months of store management and mentorship"
     ],
-    "scope": "R15,000 is the full package price. Shopify, apps, stock, fulfilment and advertising spend are separate. Continued management after three months is agreed separately.",
-    "period": "Once off. Full package price, no deposit.",
+    "scope": "Scope and handover are agreed before we start.",
+    "period": "Once off. No deposit.",
     "cta": "Explore Full Make Over"
   },
   {
     "tier": "store-review",
     "name": "Reality Check",
-    "label": "Find what needs fixing.",
-    "headline": "Reality Check — An honest look at your store.",
-    "description": "Get Josh to review your store, point out what needs attention and give you clear next steps. Direct WhatsApp contact for your review. No sugar-coating.",
+    "label": "Stop guessing what is wrong.",
+    "headline": "Reality Check: an honest look at your store.",
+    "description": "Josh reviews your store and tells you what to fix first.",
     "points": [
-      "One review of your existing store",
-      "Feedback on what needs attention",
-      "Clear next steps to improve your store",
-      "Direct WhatsApp contact with Josh for your review"
+      "One review of your store",
+      "Prioritised next steps",
+      "WhatsApp contact with Josh for the review"
     ],
-    "scope": "One store review. Store changes, ongoing mentorship and community membership are separate.",
-    "period": "Once off. One store review.",
+    "scope": "One review. Changes to the store are separate.",
+    "period": "Once off.",
     "cta": "Get a Reality Check"
   },
   {
     "tier": "store-management",
     "name": "We Run It",
-    "label": "Keep the machine running.",
-    "headline": "We Run It — Your store. Our help running it.",
-    "description": "Work and family already take your time. Agree the monthly priorities with us and get help managing your store. Start with a WhatsApp conversation about what needs doing.",
+    "label": "A store needs someone running it.",
+    "headline": "We Run It: your store, our help running it.",
+    "description": "We run your store with you, month to month.",
     "points": [
-      "Ongoing store management, billed monthly",
-      "Agree the priorities and responsibilities for your store",
-      "Keep ownership of your Shopify account",
-      "Arrange your setup and next steps directly on WhatsApp"
+      "Ongoing store management",
+      "Priorities agreed with you",
+      "You keep ownership of your Shopify account"
     ],
-    "scope": "R1,899 per month. Scope and start date are agreed before work begins. A new store build, Shopify fees, apps, stock and ad spend are separate.",
-    "period": "Per month. Arranged through WhatsApp.",
+    "scope": "Scope and start date are agreed first. A new build is separate.",
+    "period": "Per month. Arranged on WhatsApp.",
     "cta": "Discuss We Run It"
   }
 ]

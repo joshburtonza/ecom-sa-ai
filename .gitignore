@@ -43,3 +43,6 @@ next-env.d.ts
 /tmp/
 /.firecrawl/
 /public/esa/perf/
+
+/public/esa/cached/*
+!/public/esa/cached/purchase-pay-later.js

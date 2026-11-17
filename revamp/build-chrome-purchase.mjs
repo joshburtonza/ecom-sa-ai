@@ -11,7 +11,7 @@ const icons = JSON.parse(readFileSync('revamp/chrome/purchase-icons.json','utf8'
 const icon = name => icons[name];
 const header = `<header class="purchase-header"><a class="purchase-brand" href="/" aria-label="Ecom SA home">ECOM<span>SA</span>${icon('arrow')}</a><nav aria-label="Main navigation"><a href="/buy/">Explore offers</a><a href="https://wa.me/27812705358">Talk to us</a><a class="purchase-login" href="https://members.joinecomsa.co.za/">Member login ${icon('arrow')}</a></nav></header>`;
 const footer = `<footer class="purchase-footer"><span>ECOM SA &middot; Built for South African business.</span><nav aria-label="Footer"><a href="/terms/">Terms &amp; costs</a><a href="/refund-policy/">Refund policy</a><a href="https://wa.me/27812705358">Need help?</a></nav></footer>`;
-const portrait = `<div class="checkout-preview"><img src="/esa/chrome/esa-joshua-clean.webp" alt="Joshua from Ecom SA" width="92" height="92"><div><strong>Build with people who do the work.</strong><span>E-commerce education and business services,<br>right here in South Africa.</span></div></div>`;
+const portrait = `<a class="mobile-checkout-jump" href="#esa-payment-form">Enter details &amp; pay →</a><div class="checkout-preview"><img src="/esa/chrome/esa-joshua-clean.webp" alt="Joshua from Ecom SA" width="92" height="92"><div><strong>Build with people who do the work.</strong><span>E-commerce education and business services,<br>right here in South Africa.</span></div></div>`;
 function shell(title,path,main,checkout=false) {
   if (path === '/buy/') main += `<section class="purchase-catalog">${refundNotice()}</section>`;
   return `<!doctype html><html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7f9"><title>${esc(title)} | Ecom SA</title><meta name="description" content="Choose your Ecom SA course, mentorship or business package. Review the full price and what's included before payment."><link rel="canonical" href="https://ecomsa.store${path}"><link rel="icon" href="/favicon.png">${checkout?'<meta name="robots" content="noindex,nofollow">':''}<link rel="preload" as="font" type="font/woff2" href="/esa/chrome/esa-manrope-regular.woff2" crossorigin><link rel="stylesheet" href="/esa/chrome/purchase.css?v=20261026-2"><script src="/esa/track.js?v=20260927" defer></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer></script><script src="/esa/chrome/purchase.js?v=20261026-stitch" defer></script></head><body class="esa-purchase"><a class="skip" href="#content">Skip to content</a>${header}<main id="content" tabindex="-1">${main}</main>${footer}</body></html>`;
@@ -19,6 +19,7 @@ function shell(title,path,main,checkout=false) {
 const formSource = readFileSync('public/esa/checkout-community.txt','utf8').match(/<form class="member-payment-form"[\s\S]*?<\/form>/)?.[0];
 if (!formSource) throw new Error('Checkout form source is missing');
 const modernForm = form => form
+  .replace('<form ','<form id="esa-payment-form" ')
   .replace('<label class="purchase-consent"><input type="checkbox" id="purchase-consent"', refundNotice()+'<label class="purchase-consent"><input type="checkbox" id="purchase-consent"')
   .replace('data-member-tier=','data-provider="stitch" data-member-tier=')
   .replace('minlength="2"','minlength="3"')
@@ -36,6 +37,7 @@ for (const tier of ['community','store','complete','ads']) {
   main = main.replace(/<a class="text-link"[^>]*>[^<]*<\/a>/,'<a class="text-link" href="/buy/">&larr; Explore all offers</a>')
     .replace('<details class="checkout-inclusions">',portrait+'<details class="checkout-inclusions">')
     .replace(/<form class="member-payment-form"[\s\S]*?<\/form>/,modernForm);
+  if (tier === 'community') main = main.replace('<section class="checkout member-checkout">', '<section class="checkout member-checkout"><section class="build-checkout-vsl" aria-label="A quick word from Josh"><div class="build-vsl-heading"><strong>A quick word from Josh</strong><span>42 seconds &middot; The Unlock</span></div><video controls playsinline preload="metadata" poster="/esa/media/the-unlock-vsl-poster.jpg" width="1280" height="720" aria-label="Josh explains The Unlock"><source src="/esa/media/the-unlock-vsl-v1.mp4" type="video/mp4"><a href="/esa/media/the-unlock-vsl-v1.mp4">Watch the video</a></video></section>');
   writeFileSync(`${root}/checkout-${tier}.txt`,shell(tier==='community'?'Community membership':'Your Ecom SA checkout',`/checkout/${tier}/`,main,true));
 }
 
@@ -45,12 +47,17 @@ writeFileSync(`${root}/buy.txt`,shell('Find your next step','/buy/',`<section cl
 
 for (const offer of offers) {
   if (offer.tier === 'community') continue; // Uses the existing once-off checkout and inclusions.
-  const tier = offer.tier, detail = copy[tier];
+  const tier = offer.tier;
+  const detail = {...copy[tier], headline: offer.headline, blurb: offer.description, note: offer.scope + (tier === 'store-management' ? '' : ' Shopify, apps, stock and ads are separate.'),
+    sections: [{title: 'What you get', items: offer.points.map(label => ({label}))}]};
   const sections = detail.sections.map(section=>`<section class="value-group"><h3>${esc(section.title)}</h3><ul class="value-items">${section.items.map(item=>`<li><strong>${esc(item.label)}</strong>${item.detail?`<p>${esc(item.detail)}</p>`:''}</li>`).join('')}</ul></section>`).join('');
   let form = modernForm(formSource,'stitch').replace('data-member-tier="community"',`data-member-tier="${tier}"`).replace('minlength="2"','minlength="3"').replace('maxlength="25" minlength="7" required','maxlength="25" minlength="7"').replace('WhatsApp number<input','WhatsApp number (optional)<input');
   if (!['mentorship','course'].includes(tier)) form=form.replace('Your purchase confirmation and sign-in code go here.','Your service confirmation and next steps go here.');
-  const main = `<section class="checkout member-checkout"><div class="wrap member-checkout-grid"><div class="checkout-details"><a class="text-link" href="/buy/">&larr; Explore all offers</a><p class="eyebrow">Ecom SA / ${esc(detail.eyebrow)}</p><h1>${esc(detail.headline)}</h1><div class="offer-price"><strong data-tier-price="${tier}">Checking price</strong><span>${tier==='mentorship'?'per month':'once off'}</span></div><p class="lead">${esc(detail.blurb)}</p>${portrait}<details class="checkout-inclusions"><summary>Everything included</summary><div class="value-stack">${sections}${detail.note?`<p class="notice">${esc(detail.note)}</p>`:''}</div></details></div>${form}</div></section>`;
+  const buildVsl = ['store','store-5000'].includes(tier) ? `<section class="build-checkout-vsl" aria-label="A quick word from Josh"><div class="build-vsl-heading"><strong>A quick word from Josh</strong><span>53 seconds · We Build It</span></div><video controls playsinline preload="metadata" poster="/esa/media/we-build-it-vsl-poster.jpg" width="1280" height="720" aria-label="Josh explains We Build It"><source src="/esa/media/we-build-it-vsl-sync-v1.mp4" type="video/mp4"><a href="/esa/media/we-build-it-vsl-sync-v1.mp4">Watch the video</a></video></section>` : '';
+  const main = `<section class="checkout member-checkout">${buildVsl}<div class="wrap member-checkout-grid"><div class="checkout-details"><a class="text-link" href="/buy/">&larr; Explore all offers</a><p class="eyebrow">Ecom SA / ${esc(detail.eyebrow)}</p><h1>${esc(detail.headline)}</h1><div class="offer-price"><strong data-tier-price="${tier}">Checking price</strong><span>${tier==='mentorship'?'per month':'once off'}</span></div><p class="lead">${esc(detail.blurb)}</p>${portrait}<details class="checkout-inclusions"><summary>Everything included</summary><div class="value-stack">${sections}${detail.note?`<p class="notice">${esc(detail.note)}</p>`:''}</div></details></div>${form}</div></section>`;
   writeFileSync(`${root}/buy-${tier}.txt`,shell(offer.name,`/buy/${tier}/`,main,true));
+  if(buildVsl){const livePath=`public/buy/${tier}/index.html`;let live=readFileSync(livePath,'utf8');if(!live.includes('class="build-checkout-vsl"'))live=live.replace('<section class="checkout member-checkout">','<section class="checkout member-checkout">'+buildVsl);writeFileSync(livePath,live);}
+
 }
 
 // Use the existing quote, coupon and checkout functions, without the old SPA shell.

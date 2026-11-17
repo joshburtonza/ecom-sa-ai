@@ -9,6 +9,7 @@ import { shouldServeChromeHome } from './chrome-home';
 import { purchaseAsset } from './purchase-routes';
 import { performanceAssetResponse } from './performance-assets';
 import { goLiveAsset, goLiveResponse } from './golive-pages';
+import { joinHosts, joinStorefront } from './join-storefront';
 
 // ── ESA Mastermind funnel proxy ─────────────────────────────────────────────
 // The booking funnel is a separate Next.js app (clients/ecom-sa/funnel)
@@ -208,6 +209,45 @@ const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
+    if (Date.now() >= 1796076000000 && /^\/(?:start|esa\/identity(?:\/index\.html)?)\/?$/.test(url.pathname)) {
+      const destination = new URL('/buy/', url);
+      for (const [key, value] of url.searchParams) {
+        if (key.startsWith('utm_')) destination.searchParams.set(key, value);
+      }
+      return Response.redirect(destination, 302);
+    }
+
+    // Dedicated identity journey; no generic offer popup or legacy page scripts.
+    if (url.pathname === '/start' || url.pathname === '/start/') {
+      return goLiveResponse(request, '/esa/routed/esa/identity/', env.ASSETS);
+    }
+
+    // Route identity assets through the host policy, rather than static bypass.
+    if (url.pathname === '/esa/identity' || url.pathname.startsWith('/esa/identity/')) {
+      const assetPath = url.pathname === '/esa/identity' ? '/esa/identity/' : url.pathname;
+      return env.ASSETS.fetch(new Request(new URL('/esa/routed' + assetPath, request.url)));
+    }
+
+    // Retired marketing pages must not expose the old black-and-green design.
+    // Preserve campaign, referral and discount parameters on existing shared links.
+    if (['GET', 'HEAD'].includes(request.method)) {
+      const retiredMarketing: Record<string, string> = {
+        '/community': '/checkout/community/',
+        '/membership': '/checkout/community/',
+        '/esa/community.txt': '/checkout/community/',
+        '/esa/community-landing.htm': '/checkout/community/',
+        '/esa/affordable/community.html': '/checkout/community/',
+        '/store-build': '/buy/store/',
+        '/esa/growth/store-build.html': '/buy/store/',
+      };
+      const destination = retiredMarketing[url.pathname.replace(/\/$/, '')];
+      if (destination) return Response.redirect(new URL(destination + url.search, 'https://ecomsa.store').href, 302);
+      // Older marketing links on the mirror use the same current storefront.
+      if (url.hostname === 'joinecomsa.co.za' && /^\/(?:buy(?:\/|$)|done-for-you\/?$)/.test(url.pathname)) {
+        return Response.redirect(new URL(url.pathname + url.search, 'https://ecomsa.store').href, 302);
+      }
+    }
+
     // Retired standalone mentorship links now lead to the single community offer.
     if (['GET','HEAD'].includes(request.method) && /^\/(?:buy|checkout)\/mentorship(?:-[123])?\/?$/.test(url.pathname)) {
       return Response.redirect(new URL('/checkout/community/' + url.search, url.origin).href, 302);
@@ -371,4 +411,13 @@ const worker = {
   },
 };
 
-export default worker;
+export default {
+  fetch(request: Request, env: Env, ctx: ExecutionContext) {
+    const url = new URL(request.url);
+    // Leave APIs, payment webhooks and POST requests on their original origin.
+    if (joinHosts.has(url.hostname) && ['GET', 'HEAD'].includes(request.method) && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/mastermind/')) {
+      return joinStorefront(request, inner => worker.fetch(inner, env, ctx));
+    }
+    return worker.fetch(request, env, ctx);
+  },
+};

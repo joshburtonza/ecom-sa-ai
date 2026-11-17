@@ -5,9 +5,12 @@
  * directly is wiped on the next rebuild. The <script> tag loading this file
  * sits in each page's <head>, which update-checkout.mjs preserves.
  *
- * Loaded with `defer`, so it runs after app.js — which is what defines
- * window.fbq and fires the base PageView. This file never initialises the
- * pixel itself: defining fbq here first would make app.js skip its own init.
+ * Loaded with `defer`, after the page's own scripts. The homepage
+ * (chrome/storefront.js) and the old SPA (app.js) define window.fbq and fire
+ * the base PageView themselves. The offer and checkout pages load neither, so
+ * from 29 Oct to 10 Nov 2026 they had no pixel at all and every event below
+ * was dropped. This file now bootstraps the pixel when nobody else has; the
+ * other loaders all guard on `!window.fbq`, so it can never initialise twice.
  *
  * What goes where:
  *   Meta pixel   — events that feed ad optimisation and retargeting audiences
@@ -28,6 +31,45 @@
   // secret. Empty = TikTok stays off. The purchase itself is reported from the
   // members site's payment-received page, which carries the same id.
   var TIKTOK_PIXEL_ID = 'DASHA9RC77U5PB60C50G';
+
+  // Meta pixel (dataset) id. Public, not a secret. Must match the id in
+  // chrome/storefront.js and the members site.
+  var META_PIXEL_ID = '2082331702411905';
+
+  // Local previews must not write into the production dataset.
+  var LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ||
+    /\.(localhost|test)$/.test(location.hostname);
+
+  // --------------------------------------------------------------------------
+  // Pixel bootstrap — only when no earlier script on the page did it.
+
+  try {
+    if (META_PIXEL_ID && !LOCAL_HOST && typeof window.fbq !== 'function') {
+      var px = window.fbq = function () {
+        px.callMethod ? px.callMethod.apply(px, arguments) : px.queue.push(arguments);
+      };
+      if (!window._fbq) window._fbq = px;
+      px.push = px; px.loaded = true; px.version = '2.0'; px.queue = [];
+      var pxScript = document.createElement('script');
+      pxScript.async = true;
+      pxScript.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(pxScript);
+      px('init', META_PIXEL_ID);
+      px('track', 'PageView');
+    }
+  } catch (e) { /* never let tracking throw */ }
+
+  // --------------------------------------------------------------------------
+  // TikTok ad click id. TikTok adds ttclid to the landing URL only, so by the
+  // time a visitor reaches a checkout page it is gone. Kept here for seven days
+  // so the checkout can send it with the order (revamp/storefront.js), which is
+  // how a sale gets credited to the ad. The same job Meta's _fbc cookie does.
+
+  try {
+    var ttclid = new URLSearchParams(location.search).get('ttclid');
+    if (ttclid && /^[A-Za-z0-9_.-]{10,600}$/.test(ttclid))
+      localStorage.setItem('esa_ttclid', JSON.stringify({ id: ttclid, at: Date.now() }));
+  } catch (e) { /* never let tracking throw */ }
 
   // --------------------------------------------------------------------------
   // Plumbing
@@ -81,30 +123,67 @@
       '/terms': 'terms',
     };
     if (byPath[path]) return byPath[path];
-    var m = path.match(/^\/checkout\/([a-z-]+)$/);
+    var m = path.match(/^\/checkout\/([a-z0-9-]+)$/);
     if (m) return 'checkout-' + m[1];
+    m = path.match(/^\/buy(?:\/([a-z0-9-]+))?$/);
+    if (m) return m[1] ? 'buy-' + m[1] : 'buy';
     return (location.hash || '').replace('#', '') || path.replace(/^\//, '') || 'home';
+  }
+
+  // A page with the payment form is a checkout, whatever its URL. The tier is
+  // the one the members API prices, so it is the name Meta sees on the
+  // server-side InitiateCheckout and Purchase too.
+  function checkoutForm() {
+    return document.querySelector('form.member-payment-form');
+  }
+  function checkoutTier() {
+    var form = checkoutForm();
+    return form ? (form.getAttribute('data-member-tier') || '') : '';
+  }
+
+  // The price the visitor is actually shown, in rand. Never hard-coded: prices
+  // change with promotions and a stale value here misleads the ad platform.
+  function shownPrice(tier) {
+    var nodes = document.querySelectorAll('[data-tier-price]');
+    for (var i = 0; i < nodes.length; i++) {
+      if (tier && nodes[i].getAttribute('data-tier-price') !== tier) continue;
+      var m = (nodes[i].textContent || '').replace(/[\s\u00a0]/g, '').match(/^R(\d[\d,]*)(?:[.,](\d{2}))?$/);
+      if (!m) continue;
+      var rand = parseInt(m[1].replace(/,/g, ''), 10);
+      if (rand > 0) return rand + (m[2] ? parseInt(m[2], 10) / 100 : 0);
+    }
+    return 0;
   }
 
   // --------------------------------------------------------------------------
   // 1. Offer views — ViewContent, so Meta learns who reads the offer.
 
-  var OFFER_VALUE = { community: 849, mastermind: 399 };
-  var OFFERS = { community: 1, 'done-for-you': 1, mastermind: 1 };
+  var OFFERS = { community: 1, 'done-for-you': 1, mastermind: 1, buy: 1 };
+  var loadedAt = Date.now();
 
   var viewedOffer = {};
   var offerView = safe(function () {
     var page = pageName();
-    if (!OFFERS[page] || viewedOffer[page]) return;
+    var tier = checkoutTier();
+    if (!(OFFERS[page] || tier) || viewedOffer[page]) return;
+    // Prices arrive from the members API a moment after load. Wait briefly for
+    // the real figure (the MutationObserver below re-runs this when it lands),
+    // then send the view without a value rather than not at all.
+    var value = tier ? shownPrice(tier) : 0;
+    if (tier && !value && Date.now() - loadedAt < 3000) {
+      setTimeout(offerView, 3100 - (Date.now() - loadedAt));
+      return;
+    }
     viewedOffer[page] = 1;
-    var params = { content_name: page, content_category: 'offer' };
-    if (OFFER_VALUE[page]) { params.value = OFFER_VALUE[page]; params.currency = 'ZAR'; }
+    var name = tier || page;
+    var params = { content_name: name, content_category: 'offer' };
+    if (value) { params.value = value; params.currency = 'ZAR'; }
     fb('track', 'ViewContent', params);
     tt('ViewContent', {
-      contents: [{ content_id: page, content_type: 'product', content_name: page }],
-      value: OFFER_VALUE[page] || 0, currency: 'ZAR',
+      contents: [{ content_id: name, content_type: 'product', content_name: name }],
+      value: value, currency: 'ZAR',
     });
-    clarity('set', 'offer_viewed', page);
+    clarity('set', 'offer_viewed', name);
   });
 
   // --------------------------------------------------------------------------
@@ -119,10 +198,10 @@
   var checkoutViewed = {};
   var checkoutView = safe(function () {
     var page = pageName();
-    if (page.indexOf('checkout-') !== 0 || checkoutViewed[page]) return;
+    var tier = checkoutTier();
+    if (!checkoutForm() || checkoutViewed[page]) return;
     checkoutViewed[page] = 1;
-    var tier = page.slice('checkout-'.length);
-    fb('trackCustom', 'CheckoutView', { content_name: tier });
+    fb('trackCustom', 'CheckoutView', { content_name: tier || page });
     clarity('set', 'checkout', tier);
     clarity('event', 'checkout_view');
   });
@@ -292,7 +371,7 @@
   // --------------------------------------------------------------------------
   // 7. Clarity loader.
 
-  if (CLARITY_ID) {
+  if (CLARITY_ID && !LOCAL_HOST) {
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
       t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
@@ -304,7 +383,7 @@
   // --------------------------------------------------------------------------
   // 8. TikTok pixel loader (TikTok's standard snippet).
 
-  if (TIKTOK_PIXEL_ID) {
+  if (TIKTOK_PIXEL_ID && !LOCAL_HOST) {
     (function (w, d, t) {
       w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || [];
       ttq.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie', 'holdConsent', 'revokeConsent', 'grantConsent'];

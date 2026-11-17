@@ -1,30 +1,55 @@
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {legacyHomeScript} from '../worker/chrome-home.ts';
 import {refundNotice} from './chrome/refund-policy.mjs';
-import {parse, serialize} from 'parse5';
+import {parse, parseFragment, serialize} from 'parse5';
 import {heroCarousel} from './chrome/hero-carousel.mjs';
+import {blackFridayEnd, blackFridayOffers} from './black-friday.mjs';
 
 const template = readFileSync('revamp/chrome/home.html', 'utf8');
 if (!template.includes('<!--ESA_LEGACY_ROUTING-->')) throw new Error('Missing legacy routing slot');
 if (!template.includes('<!--ESA_REFUND_POLICY-->')) throw new Error('Missing refund policy slot');
 const html = template.replace('<!--ESA_HERO_CAROUSEL-->',heroCarousel()).replace('<!--ESA_LEGACY_ROUTING-->', `<script data-esa-legacy-routing>${legacyHomeScript()}</script>`)
-  .replace('<!--ESA_REFUND_POLICY-->', `<section class="refund-band"><div class="esa-wrap">${refundNotice()}</div></section>`);
+  .replace('<!--ESA_REFUND_POLICY-->', `<section class="refund-band"><div class="esa-wrap">${refundNotice()}</div></section>`)
+  .replaceAll('<!--ESA_SALE_END-->', String(blackFridayEnd));
 const document = parse(html);
-function find(node, predicate) {
-  if (predicate(node)) return node;
-  for (const child of node.childNodes || []) {
-    const match = find(child, predicate);
-    if (match) return match;
-  }
+const walk = node => [node, ...(node.childNodes || []).flatMap(walk)];
+const attr = (node, name) => node.attrs?.find(item => item.name === name)?.value;
+const main = walk(document).find(node => attr(node, 'id') === 'esa-content-home');
+const offers = walk(main).find(node => attr(node, 'id') === 'esa-offers-home');
+if (!offers || offers.parentNode !== main) throw new Error('Missing homepage offers');
+
+// The page reads in the order a stranger needs: who it is for, proof, the
+// price, then how it works. Until 10 Nov 2026 pricing followed the hero, and the
+// copy that tells a visitor "this is for you" sat ten screens down on a phone.
+const order = ['esa-hero', 'esa-value-strip', 'esa-section esa-path', 'esa-section esa-offers', 'esa-section esa-results', 'esa-section esa-learning', 'esa-section esa-faq', 'refund-band', 'esa-last'];
+const sections = main.childNodes.map(node => attr(node, 'class')).filter(Boolean);
+const positions = order.map(name => sections.indexOf(name));
+if (positions.includes(-1) || positions.some((at, i) => i && at < positions[i - 1])) throw new Error('Homepage sections are out of order: ' + sections.join(' | '));
+
+// While the sale runs, the homepage buttons carry the same code as the Black
+// Friday tiles on /buy/. Before this, a visitor who clicked a homepage button
+// paid full price and one who clicked a tile did not. The sale lives in the
+// button label and one line under it, not in a separate coloured box.
+const percent = value => /^\d+%$/.test(value) ? value : null;
+for (const link of walk(offers).filter(node => node.tagName === 'a' && /esa-button/.test(attr(node, 'class') || '') && !/esa-pay-later-button/.test(attr(node, 'class')))) {
+  const href = attr(link, 'href');
+  const sale = blackFridayOffers.find(([, path]) => path === href) || (href === '/done-for-you' && blackFridayOffers.find(([, path]) => path === '/buy/store/'));
+  if (!sale || !percent(sale[3])) continue;
+  const siblings = link.parentNode.childNodes;
+  const later = siblings.find(node => /esa-pay-later-button/.test(attr(node, 'class') || ''));
+  link.attrs.push({name: 'data-sale-href', value: `${sale[1]}?code=${sale[2]}`});
+  // With a Pay Later button beside it, the first button is the pay-in-full choice.
+  link.attrs.push({name: 'data-sale-label', value: later ? `Pay in full · ${sale[3]} off` : `${sale[3]} off until 30 November`});
+  // The cautious wording is the default. Where the members site lets this
+  // package's sale price be paid over time, the homepage script swaps in the
+  // second wording, the sale instalment and a Pay Later link that keeps the code.
+  const tier = later && attr(later, 'data-pay-later');
+  const both = tier ? ` data-sale-tier="${tier}" data-sale-code="${sale[2]}" data-sale-later-text="${sale[3]} off ends 30 November 2026. Pay in full or over time." data-sale-later-label="Pay over time · ${sale[3]} off"` : '';
+  const [note] = parseFragment(`<p class="esa-sale-note" data-sale-end="${blackFridayEnd}"${both} hidden>${sale[3]} off ends 30 November 2026 when you pay in full.${later ? ' Pay Later is at the full price.' : ''}</p>`).childNodes;
+  note.parentNode = link.parentNode;
+  siblings.splice(siblings.indexOf(later || link) + 1, 0, note);
 }
-const byId = id => node => node.attrs?.some(attr => attr.name === 'id' && attr.value === id);
-const main = find(document, byId('esa-content-home'));
-const offers = find(main, byId('esa-offers-home'));
-const strip = main.childNodes.find(node => node.attrs?.some(attr => attr.name === 'class' && attr.value === 'esa-value-strip'));
-if (!offers || !strip || offers.parentNode !== main) throw new Error('Missing homepage pricing position');
-// Keep visual, reading and keyboard order aligned: pricing follows the hero.
-main.childNodes.splice(main.childNodes.indexOf(offers), 1);
-main.childNodes.splice(main.childNodes.indexOf(strip) + 1, 0, offers);
+
 mkdirSync('public/esa/chrome', {recursive:true});
 writeFileSync('public/esa/chrome/home.txt', serialize(document));
 console.log('Built the chrome ESA homepage on the existing backend; payment routes unchanged.');

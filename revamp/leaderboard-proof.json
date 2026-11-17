@@ -1,0 +1,70 @@
+{
+  "checked": "2026-11-06",
+  "source": "ESA dashboard shopifyBoard; consented connected lifetime sales less refunds; ZAR",
+  "rows": [
+    {
+      "name": "Josh",
+      "sales": 586787.11,
+      "orders": 709,
+      "stores": 4,
+      "updated": "2026-11-06",
+      "role": "Founder"
+    },
+    {
+      "name": "Derik Bezuidenhout",
+      "sales": 551624.05,
+      "orders": 602,
+      "stores": 3,
+      "updated": "2026-09-18",
+      "role": "ESA operator"
+    },
+    {
+      "name": "Franz S",
+      "sales": 225314.4,
+      "orders": 299,
+      "stores": 1,
+      "updated": "2026-09-12",
+      "role": "Student"
+    },
+    {
+      "name": "Genevieve van der Merwe",
+      "sales": 155948.99,
+      "orders": 129,
+      "stores": 2,
+      "updated": "2026-10-21",
+      "role": "Student"
+    },
+    {
+      "name": "Conrad",
+      "sales": 44904.16,
+      "orders": 70,
+      "stores": 2,
+      "updated": "2026-10-05",
+      "role": "Student"
+    },
+    {
+      "name": "Ivan Bezuidenhout",
+      "sales": 9470.05,
+      "orders": 16,
+      "stores": 1,
+      "updated": "2026-10-19",
+      "role": "Student"
+    },
+    {
+      "name": "Fumani Baloyi",
+      "sales": 5142.75,
+      "orders": 9,
+      "stores": 1,
+      "updated": "2026-09-27",
+      "role": "Student"
+    },
+    {
+      "name": "Heinrich van der Merwe",
+      "sales": 10,
+      "orders": 2,
+      "stores": 1,
+      "updated": "2026-10-06",
+      "role": "Student"
+    }
+  ]
+}

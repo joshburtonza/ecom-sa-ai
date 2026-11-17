@@ -1,11 +1,11 @@
 {
   "store-review": {
     "eyebrow": "STORE REVIEW",
-    "headline": "Get a clearer view of what is holding your store back.",
-    "blurb": "Already launched but unsure what to improve? Get Josh to review your store and help you turn that uncertainty into practical next steps.",
+    "headline": "Reality Check — An honest look at your store.",
+    "blurb": "Already have a store? Get Josh’s eyes on it. One direct review, the issues that need attention and practical next steps — with WhatsApp contact for your review.",
     "sections": [
       {
-        "title": "What is included",
+        "title": "What you get",
         "items": [
           {
             "label": "One review of your existing store",
@@ -16,7 +16,7 @@
             "detail": ""
           },
           {
-            "label": "Clear next steps to improve your store",
+            "label": "Prioritised next steps so you know what to work on first",
             "detail": ""
           },
           {
@@ -30,18 +30,18 @@
   },
   "course": {
     "eyebrow": "DIGITAL COURSE",
-    "headline": "Learn the steps. Build at your own pace.",
-    "blurb": "A practical route from store setup to selling online. Work through the course in your own time, revisit the steps you need and apply them to your own store.",
+    "headline": "Playbook — The steps. The tools. Your work to do.",
+    "blurb": "Stop collecting courses. Start putting one to work. Follow our AI-assisted store-building lessons, use the prompts and get through the setup, product pages and ads at your own pace.",
     "sections": [
       {
-        "title": "What is included",
+        "title": "What you get",
         "items": [
           {
-            "label": "Self-paced video lessons in My Courses",
+            "label": "Self-paced course access: build alongside the video lessons",
             "detail": ""
           },
           {
-            "label": "Store setup, product pages and your customer journey",
+            "label": "Use AI to work through store setup, product pages and your customer journey",
             "detail": ""
           },
           {
@@ -67,18 +67,18 @@
   },
   "store": {
     "eyebrow": "STORE BUILD",
-    "headline": "Your Shopify store, built and handed over.",
-    "blurb": "Stop getting stuck in the setup. We build your Shopify store around your brand and products, then show you how to run it in your own account.",
+    "headline": "We Build It — Your store built. Three months of mentorship.",
+    "blurb": "Your store should be working, not sitting on your to-do list. Bring the products and brief. We handle the Shopify build with our AI-assisted workflow, then give you three months of mentorship to work on what comes next.",
     "sections": [
       {
-        "title": "What is included",
+        "title": "What you get",
         "items": [
           {
-            "label": "Shopify theme, pages and clear store navigation",
+            "label": "A Shopify storefront with clear pages, navigation and a mobile shopping journey",
             "detail": ""
           },
           {
-            "label": "Products loaded with pricing and written descriptions",
+            "label": "Your products loaded with pricing and descriptions that explain the offer",
             "detail": ""
           },
           {
@@ -104,11 +104,11 @@
   },
   "store-5000": {
     "eyebrow": "STORE + MANAGEMENT",
-    "headline": "A store build, with support through month one.",
-    "blurb": "Get your store built and help managing it through the first month. A single package for people who want support beyond the initial handover.",
+    "headline": "We Build It and More — The build, plus help running it.",
+    "blurb": "A store handed over with no help is another job on your plate. We build it, help manage it for 30 days and include a month of mentorship. Get the setup done and support while you learn to run it.",
     "sections": [
       {
-        "title": "What is included",
+        "title": "What you get",
         "items": [
           {
             "label": "Your Shopify store built from your brand and product brief",
@@ -119,7 +119,7 @@
             "detail": ""
           },
           {
-            "label": "1 month of store management",
+            "label": "30 days of management so support does not stop at handover",
             "detail": ""
           },
           {
@@ -137,11 +137,11 @@
   },
   "launch": {
     "eyebrow": "BUSINESS IN A BOX",
-    "headline": "Build the store. Get support for the next three months.",
-    "blurb": "For people ready to build a business but short on time to do every step alone. Bring together product research, a Shopify store build and three months of management and mentorship.",
+    "headline": "Full Make Over — A complete build with three months behind it.",
+    "blurb": "Get product research, the Shopify build and three months of management and mentorship in one package. We bring our AI-assisted workflow; you stay involved in the decisions and own the business.",
     "sections": [
       {
-        "title": "What is included",
+        "title": "What you get",
         "items": [
           {
             "label": "Product research to help you decide what to sell",
@@ -199,11 +199,11 @@
   },
   "store-management": {
     "eyebrow": "STORE MANAGEMENT",
-    "headline": "Keep your store moving, month after month.",
-    "blurb": "When work and family leave little room to manage your store, get ongoing help from the ESA team. Talk through your store, priorities and the monthly scope before starting.",
+    "headline": "We Run It — Your store. Our help running it.",
+    "blurb": "Work and family do not pause because you launched a store. Agree the priorities with us and get ongoing help with the work, while keeping ownership and visibility.",
     "sections": [
       {
-        "title": "What is included",
+        "title": "What you get",
         "items": [
           {
             "label": "Ongoing store management, billed monthly",
