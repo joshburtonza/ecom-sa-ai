@@ -1,12 +1,27 @@
 <!DOCTYPE html><html lang="en-ZA"><head><script data-esa-legacy-routing="">(() => {
-    const preserveLegacyRoute = () => {
+    const routes = {"home":"/","community":"/checkout/community/","membership":"/checkout/community/","checkout-community":"/checkout/community/","checkout-membership":"/checkout/community/","checkout-mentorship":"/checkout/community/","mastermind":"/mastermind/","masterclass":"/mastermind/","checkout-mastermind":"/checkout/mastermind/","checkout-masterclass":"/checkout/mastermind/","done-for-you":"/done-for-you","checkout-store":"/checkout/store/","checkout-complete":"/checkout/complete/","checkout-ads":"/checkout/ads/","contact":"/contact/","terms":"/terms/"};
+    const route = () => {
       const url = new URL(window.location.href);
-      if (!url.hash || url.hash === '#' || url.hash.startsWith('#esa-')) return;
-      url.searchParams.set('esa_legacy', '1');
-      window.location.replace(url.href);
+      const flagged = url.searchParams.has('esa_legacy');
+      url.searchParams.delete('esa_legacy');
+      const hash = url.hash.slice(1);
+      if (/^payment-(?:return|cancelled|failed)-/i.test(hash)) {
+        url.pathname = '/booked/';
+        window.location.replace(url.href);
+        return;
+      }
+      const path = Object.prototype.hasOwnProperty.call(routes, hash) ? routes[hash] : null;
+      if (path && path !== url.pathname) {
+        url.pathname = path;
+        url.hash = '';
+        window.location.replace(url.href);
+        return;
+      }
+      if (path) url.hash = '';
+      if ((path || flagged) && window.history && window.history.replaceState) window.history.replaceState(null, '', url.href);
     };
-    preserveLegacyRoute();
-    window.addEventListener('hashchange', preserveLegacyRoute);
+    route();
+    window.addEventListener('hashchange', route);
   })();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,12 +36,12 @@
 <meta property="og:title" content="Ecom SA | Build your online business">
 <meta property="og:description" content="Practical lessons, community support and done-for-you We Build Its for South Africans.">
 <meta property="og:image" content="https://ecomsa.store/og.png">
-<link rel="stylesheet" href="/esa/cached/esa-SBK54AGF.css">
+<link rel="stylesheet" href="/esa/cached/esa-ANFKB6SJ.css">
 
 
 
 
-<link data-esa-marketing="assets" rel="stylesheet" href="/esa/cached/proof-offer-Z6INOZIT.css"><script defer="" src="/esa/cached/nov2-countdown-615327634c2d8c36.js"></script><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-bricolage-latin-XV2ZJLIL.woff2" crossorigin=""><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-manrope-regular-Y44GZLNG.woff2" crossorigin=""><link rel="preconnect" href="https://members.joinecomsa.co.za" crossorigin=""><script src="/esa/cached/esa-485be021156906ff.js" defer=""></script><script src="/esa/cached/storefront-0adeba329a1b8fbf.js" defer=""></script><script data-esa-marketing="assets" src="/esa/cached/proof-offer-f4e43554f288a349.js" defer=""></script><script src="/esa/track.js?v=20260927" defer=""></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer=""></script></head>
+<link data-esa-marketing="assets" rel="stylesheet" href="/esa/cached/proof-offer-Z6INOZIT.css"><script defer="" src="/esa/cached/nov2-countdown-615327634c2d8c36.js"></script><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-bricolage-latin-XV2ZJLIL.woff2" crossorigin=""><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-manrope-regular-Y44GZLNG.woff2" crossorigin=""><link rel="preconnect" href="https://members.joinecomsa.co.za" crossorigin=""><script src="/esa/cached/esa-485be021156906ff.js" defer=""></script><script src="/esa/cached/storefront-0adeba329a1b8fbf.js" defer=""></script><script data-esa-marketing="assets" src="/esa/cached/proof-offer-f4e43554f288a349.js" defer=""></script><script src="/esa/track.js?v=20261117" defer=""></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer=""></script></head>
 <body data-esa-home="">
 <svg width="0" height="0" hidden="" aria-hidden="true">
   <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"></path></symbol>
@@ -60,6 +75,7 @@
         <a href="#esa-offers-home">Packages</a>
         <a href="#esa-results-home">Results</a>
         <a href="#esa-learning-home">What you get</a>
+        <a href="/webinar/">Free webinar</a>
       </nav>
       <div class="nav__end">
         <a class="nav__login" href="https://members.joinecomsa.co.za/">Member login</a>
@@ -71,6 +87,7 @@
       <a href="#esa-offers-home">Packages <svg class="i"><use href="#i-arrow-r"></use></svg></a>
       <a href="#esa-results-home">Results <svg class="i"><use href="#i-arrow-r"></use></svg></a>
       <a href="#esa-learning-home">What you get <svg class="i"><use href="#i-arrow-r"></use></svg></a>
+      <a href="/webinar/">Free webinar <svg class="i"><use href="#i-arrow-r"></use></svg></a>
       <a href="https://members.joinecomsa.co.za/">Member login <svg class="i"><use href="#i-arrow-ur"></use></svg></a>
     </nav>
   </div>
@@ -433,6 +450,7 @@
       </div>
       <nav class="footer__links" aria-label="Footer">
         <a href="https://members.joinecomsa.co.za/">Member login</a>
+        <a href="/webinar/">Free webinar</a>
         <a href="/terms/">Terms &amp; costs</a>
         <a href="/refund-policy/">Refund policy</a>
         <a href="https://members.joinecomsa.co.za/creators">Creator Program</a>

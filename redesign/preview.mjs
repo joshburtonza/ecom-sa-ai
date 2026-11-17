@@ -9,8 +9,8 @@
 //                                       (port 4175).
 //
 // The preview keeps test views out of the live systems: unknown paths are a
-// 404, the tracking scripts are replaced with empty files so nothing reaches
-// the ad pixels, and anything that is not a GET is dropped, so a payment form
+// 404, the ad pixels are replaced with stand-ins that only record (see
+// `recorder`), and anything that is not a GET is dropped, so a payment form
 // can never start a real checkout from here.
 // The only live data it reads is what every visitor's browser reads: the
 // public price list and the member count, fetched read-only.
@@ -46,16 +46,32 @@ const routes = {
   '/contact/': 'esa/contact.txt',
   '/terms/': 'esa/terms.txt',
   '/checkout/mastermind/': 'esa/checkout-mastermind.txt',
+  '/booked/': 'esa/booked.txt',
+  // On joinecomsa.co.za (ecomsa.store sends these two there).
+  '/webinar/': 'esa/growth/webinar.html',
+  '/growth-privacy/': 'esa/growth/privacy.html',
   '/start/': 'esa/identity/index.html',
 };
-const silenced = ['/esa/track.js', '/storefront-traffic.js'];
+// The members site's traffic counter is taken out of every page (below); the
+// site's own tracking script runs, but only ever into the stand-in pixels.
+const silenced = ['/storefront-traffic.js'];
 // What the preview changes in a page before sending it: tracking that loads
 // from another site is taken out, and with ?esa_quiet=1 in the address the quiz
 // popup is marked as already seen, for screenshots and reviews.
+//
+// It also puts stand-ins for the Meta and TikTok pixels at the top of every
+// page, before any page script runs. Every page script loads the real pixel
+// only when none is there yet, so a preview never sends an event to either
+// platform. The stand-ins write each event to window.__pixels, which is how
+// the pixel audit reads what a page would have sent.
+const recorder = `<script>(function(){var log=window.__pixels=[];
+var fbq=window.fbq=function(){log.push(['meta'].concat([].slice.call(arguments)));};fbq.queue=[];fbq.loaded=true;fbq.version='preview';window._fbq=fbq;
+var ttq=window.ttq=[];['page','track','identify','load','ready','instance'].forEach(function(m){ttq[m]=function(){log.push(['tiktok',m].concat([].slice.call(arguments)));return ttq;};});
+})();</script>`;
 const prepare = (html, url) => html
   .replace(/<script[^>]+src="https:\/\/members\.joinecomsa\.co\.za\/storefront-traffic\.js[^"]*"[^>]*><\/script>/g, '')
-  .replace(/<head>/, match => url.searchParams.has('esa_quiet')
-    ? `${match}<script>try{sessionStorage.setItem('esa-identity-welcome-seen','1')}catch(e){}</script>` : match);
+  .replace(/<head>/, match => match + recorder + (url.searchParams.has('esa_quiet')
+    ? `<script>try{sessionStorage.setItem('esa-identity-welcome-seen','1')}catch(e){}</script>` : ''));
 const members = 'https://members.joinecomsa.co.za';
 const readable = ['/api/buy', '/api/community-count'];
 
@@ -75,6 +91,15 @@ function find(pathname) {
 createServer((request, response) => {
   const url = new URL(request.url, 'http://localhost');
   if (built) {
+    // The webinar sign-up gets a stand-in answer, so its ticket can be seen.
+    // The request body is never read and nothing is saved anywhere.
+    if (request.method === 'POST' && url.pathname === '/api/sales-leads') {
+      const now = Date.now(), local = new Date(now + 2 * 3600e3);
+      let start = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate(), 17) + ((2 - local.getUTCDay() + 7) % 7) * 86400e3;
+      if (start <= now) start += 7 * 86400e3;
+      response.writeHead(201, {'content-type': 'application/json', 'cache-control': 'no-store'});
+      return response.end(JSON.stringify({id: '00000000-0000-4000-8000-0000000000aa', eventAt: new Date(start).toISOString(), seat: 37, message: 'Preview: nothing was saved.'}));
+    }
     if (request.method !== 'GET' && request.method !== 'HEAD') { response.writeHead(204); return response.end(); }
     if (silenced.includes(url.pathname)) {
       response.writeHead(200, {'content-type': types['.js'], 'cache-control': 'no-store'});
@@ -88,6 +113,25 @@ createServer((request, response) => {
     if (hashed) {
       const source = [`/esa/chrome/${hashed[1]}.${hashed[2]}`, `/esa/v2/${hashed[1]}.${hashed[2]}`].find(path => find(path));
       if (source) { response.writeHead(302, {location: source, 'cache-control': 'no-store'}); return response.end(); }
+    }
+    // Fixture answers for the booking confirmation, so every state of /booked/
+    // can be seen without a real payment. The order id picks the answer; any
+    // other id is "not this browser's order", as the live API would say.
+    if (url.pathname === '/api/payments/status') {
+      const fixtures = {
+        '00000000-0000-4000-8000-000000000001': {product: 'mastermind', state: 'paid', amount: 39900, mode: 'live', fulfilment: 'pending', bookingWhatsApp: 'https://chat.whatsapp.com/PreviewOnlyGroupLink'},
+        '00000000-0000-4000-8000-000000000002': {product: 'mastermind', state: 'paid', amount: 39900, mode: 'live', fulfilment: 'review-session'},
+        '00000000-0000-4000-8000-000000000003': {product: 'mastermind', state: 'pending', amount: 39900, mode: 'live', fulfilment: 'unpaid'},
+        '00000000-0000-4000-8000-000000000005': {product: 'mastermind', state: 'paid', amount: 39900, mode: 'test', fulfilment: 'pending'},
+        '00000000-0000-4000-8000-000000000006': {product: 'community', state: 'paid', amount: 84900, mode: 'live', fulfilment: 'pending'},
+      };
+      const id = url.searchParams.get('order') || '';
+      const row = fixtures[id];
+      const now = Date.now(), wednesday = new Date(now + 2 * 3600e3);
+      wednesday.setUTCDate(wednesday.getUTCDate() + ((3 - wednesday.getUTCDay() + 7) % 7 || 7));
+      const session = new Date(Date.UTC(wednesday.getUTCFullYear(), wednesday.getUTCMonth(), wednesday.getUTCDate()) - 2 * 3600e3).toISOString();
+      response.writeHead(row ? 200 : 404, {'content-type': 'application/json', 'cache-control': 'no-store'});
+      return response.end(JSON.stringify(row ? {...row, session} : {error: 'Order not found'}));
     }
     if (url.pathname.startsWith('/__members/')) {
       const target = url.pathname.slice('/__members'.length);

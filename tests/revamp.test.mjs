@@ -38,9 +38,11 @@ test('Preserved community-era page keeps live pricing and the Mastermind ad dest
   assert.ok(js.includes("home:['R849 once off','Get Community Access','checkout-community']"));
 });
 test('Historical links preserve campaign parameters and route to the new Mastermind',async()=>{
-  for(const path of ['/mastermind','/masterminds','/webinars']){
+  for(const path of ['/mastermind','/masterminds']){
     const r=await request(path+'?utm_source=fixture');assert.equal(r.status,308);assert.equal(r.headers.get('location'),'https://ecomsa.store/mastermind/?utm_source=fixture');
   }
+  // "Webinars" means the free Tuesday webinar, not the paid Mastermind.
+  const webinars=await request('/webinars?utm_source=fixture');assert.equal(webinars.status,308);assert.equal(webinars.headers.get('location'),'https://ecomsa.store/webinar/?utm_source=fixture');
   assert.equal((await request('/','POST')).status,405);
   assert.equal((await request('/','HEAD')).status,200);
 });

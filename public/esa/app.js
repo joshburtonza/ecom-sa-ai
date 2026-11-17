@@ -35,7 +35,7 @@ async function setupYocoCheckout(){
       const result=await r.json();
       if(!r.ok)throw new Error(result.error||'Checkout could not open. Try again.');
       if(!button.isConnected)return;
-      if(result.paid){location.hash='payment-return-'+result.orderId;return;}
+      if(result.paid){location.assign('/booked/#payment-return-'+result.orderId);return;}
       const target=new URL(result.redirectUrl);
       if(target.protocol!=='https:'||target.hostname!=='c.yoco.com'||target.username||target.password)throw new Error('Unexpected checkout destination.');
       location.assign(target.href);
@@ -869,4 +869,4 @@ render = function() {
 };
 
 window.addEventListener('hashchange',render);render();setInterval(tick,1000);
-if(!window.fbq){const n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments);};if(!window._fbq)window._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];const script=document.createElement('script');script.async=true;script.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(script);n('init','2082331702411905');n('track','PageView');}
+if(!window.fbq&&!/^(localhost|127\.0\.0\.1|\[::1\])$|\.(localhost|test)$/.test(location.hostname)){const n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments);};if(!window._fbq)window._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];const script=document.createElement('script');script.async=true;script.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(script);n('init','2082331702411905');n('track','PageView');}
