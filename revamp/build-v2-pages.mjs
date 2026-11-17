@@ -72,6 +72,7 @@ const footer = `<footer class="footer" data-dock-hide>
       </div>
       <nav class="footer__links" aria-label="Footer">
         <a href="https://members.joinecomsa.co.za/">Member login</a>
+        <a href="/webinar/">Free webinar</a>
         <a href="/terms/">Terms &amp; costs</a>
         <a href="/refund-policy/">Refund policy</a>
         <a href="https://members.joinecomsa.co.za/creators">Creator Program</a>
@@ -337,7 +338,7 @@ write('mastermind', page({
 }));
 
 // ---------------------------------------------------------------- /contact/
-const plainNav = header({links: [['Packages', '/buy/'], ['Results', '/#esa-results-home'], ['Mastermind', '/mastermind/']], cta: '/buy/'});
+const plainNav = header({links: [['Packages', '/buy/'], ['Results', '/#esa-results-home'], ['Mastermind', '/mastermind/'], ['Free webinar', '/webinar/']], cta: '/buy/'});
 
 write('contact', page({
   route: 'contact',

@@ -317,7 +317,9 @@ const worker = {
         headers.delete('content-disposition');
         return new Response(request.method === 'HEAD' ? null : asset.body,{status:asset.status,headers});
       }
-      if (url.hostname === 'ecomsa.store' && ['/store-build','/store-build/','/webinar','/webinar/','/growth-privacy/'].includes(url.pathname)) {
+      // The free webinar and its privacy notice are served on both domains (the
+      // growth pages below); the page's canonical address stays on joinecomsa.co.za.
+      if (url.hostname === 'ecomsa.store' && ['/store-build','/store-build/'].includes(url.pathname)) {
         return Response.redirect(new URL(url.pathname+url.search,'https://joinecomsa.co.za').href,307);
       }
     }
@@ -337,7 +339,7 @@ const worker = {
     if (env.ESA_REVAMP_ENABLED === 'true') {
       const pages: Record<string,string> = {'/':'home','/mastermind/':'mastermind','/community/':'community','/done-for-you':'done-for-you','/contact/':'contact','/terms/':'terms',
         '/checkout/mastermind/':'checkout-mastermind','/checkout/community/':'checkout-community','/checkout/mentorship/':'checkout-mentorship','/checkout/store/':'checkout-store','/checkout/complete/':'checkout-complete','/checkout/ads/':'checkout-ads'};
-      const aliases: Record<string,string> = {'/mastermind':'/mastermind/','/masterminds':'/mastermind/','/masterminds/':'/mastermind/','/webinars':'/mastermind/','/webinars/':'/mastermind/','/membership':'/community/','/community':'/community/','/done-for-you/':'/done-for-you','/contact':'/contact/','/terms':'/terms/','/mastermind/checkout':'/checkout/mastermind/'};
+      const aliases: Record<string,string> = {'/mastermind':'/mastermind/','/masterminds':'/mastermind/','/masterminds/':'/mastermind/','/webinars':'/webinar/','/webinars/':'/webinar/','/membership':'/community/','/community':'/community/','/done-for-you/':'/done-for-you','/contact':'/contact/','/terms':'/terms/','/mastermind/checkout':'/checkout/mastermind/'};
       if (aliases[url.pathname]) return Response.redirect(new URL(aliases[url.pathname]+url.search,url.origin).href,308);
       const page=pages[url.pathname];
       if (page) {

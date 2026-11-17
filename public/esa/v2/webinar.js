@@ -1,4 +1,4 @@
-// The free Tuesday webinar sign-up (/webinar/ on joinecomsa.co.za), in the
+// The free Tuesday webinar sign-up (/webinar/ on joinecomsa.co.za and ecomsa.store), in the
 // order the owner's webinar playbook uses:
 //   1. first name, surname, email, country (it sets the dialling code), WhatsApp
 //      number and permission to send the joining details. Checked here; nothing

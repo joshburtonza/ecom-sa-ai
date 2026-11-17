@@ -89,8 +89,9 @@ test('homepage is self-contained, indexable and linked to existing sales systems
   assert.doesNotMatch(html,/esa-recognition|You built the store\. It didn't sell\.|A Meta ads outage is outside your control|esa-principles/);
   assert.doesNotMatch(html,/Volume negates luck|Control the controllable/);
   assert.match(html,/rel="canonical" href="https:\/\/ecomsa.store\/"/);
-  assert.doesNotMatch(html,/noindex|myshopify\.com|cdn\.shopify|\{%|href="\.\/|free webinar/i);
-  for(const path of ['/checkout/community/','/done-for-you','/terms/','https://members.joinecomsa.co.za/']) assert.ok(html.includes(`href="${path}"`),path);
+  assert.doesNotMatch(html,/noindex|myshopify\.com|cdn\.shopify|\{%|href="\.\//i);
+  // The free webinar is served on ecomsa.store too (owner, 17 Nov 2026), so the home page links it.
+  for(const path of ['/checkout/community/','/done-for-you','/terms/','https://members.joinecomsa.co.za/','/webinar/']) assert.ok(html.includes(`href="${path}"`),path);
   assert.match(html,/\/esa\/track\.js/);
   assert.match(html,/storefront-traffic\.js/);
   assert.doesNotMatch(html,/src="\/esa\/app\.js/);

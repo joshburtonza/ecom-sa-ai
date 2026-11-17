@@ -343,3 +343,20 @@ test('every buying page loads the v2 stylesheet through the name the builders li
   // The old home script and the stylesheets the old purchase styles pulled in are gone.
   for (const file of ['esa-home.js', 'esa-home.css', 'esa-glass.css', 'policy.css', 'store-build.css']) assert.equal(existsSync('public/esa/chrome/' + file), false, file);
 });
+
+test('the main site menus and footers lead to the free webinar, the buying pages do not', () => {
+  const nav = html => html.slice(html.indexOf('<header class="nav"'), html.indexOf('</header>'));
+  const foot = html => html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
+  for (const file of ['public/esa/chrome/home.txt', 'public/esa/contact.txt', 'public/esa/terms.txt', 'public/esa/booked.txt']) {
+    const html = read(file);
+    if (file !== 'public/esa/booked.txt') {
+      // Desktop menu and phone menu.
+      assert.equal((nav(html).match(/<a href="\/webinar\/">Free webinar/g) || []).length, 2, file);
+    }
+    assert.match(foot(html), /<a href="\/webinar\/">Free webinar<\/a>/, file);
+  }
+  // Checkouts keep buyers on the purchase: no free alternative beside the pay button.
+  for (const file of ['public/esa/chrome/checkout-community.txt', 'public/esa/chrome/checkout-store.txt', 'public/esa/checkout-mastermind.txt']) {
+    if (existsSync(file)) assert.doesNotMatch(read(file), /href="[^"]*\/webinar\/"/, file);
+  }
+});
