@@ -18,9 +18,20 @@
  *
  * Tracking must never break the page. Every handler is wrapped so a failure
  * here costs a data point, not a sale.
+ *
+ * 17 Nov 2026: the Mastermind's own checkout (Yoco, on this site) and its
+ * confirmation page (/booked/) now report checkout and purchase; the discount
+ * quiz's events reach the pixel; films are named one by one.
  */
 (function () {
   'use strict';
+
+  // The discount quiz runs in a frame on top of the page that already loaded
+  // this file. Inside that frame it does nothing: the page around it reports
+  // the quiz's events (section 9), so nothing is counted twice.
+  try {
+    if (window.top && window.top !== window && /(?:^|[?&])embed=1(?:&|$)/.test(location.search.slice(1))) return;
+  } catch (e) { /* a cross-origin parent: carry on as a normal page */ }
 
   // Microsoft Clarity project id — heatmaps and session recordings. Public by
   // design (it appears in every page's source), not a secret. Empty = Clarity
@@ -75,10 +86,13 @@
   // Plumbing
 
   var pending = [];
-  function fb(kind, name, params) {
+  // An event id, when given, lets Meta pair this browser event with the same
+  // event sent from a server and count it once.
+  function fb(kind, name, params, eventId) {
     try {
-      if (typeof window.fbq === 'function') window.fbq(kind, name, params || {});
-      else pending.push([kind, name, params || {}]);
+      var call = eventId ? [kind, name, params || {}, { eventID: eventId }] : [kind, name, params || {}];
+      if (typeof window.fbq === 'function') window.fbq.apply(window, call);
+      else pending.push(call);
     } catch (e) { /* never let tracking throw */ }
   }
   // app.js normally defines fbq before this runs; this only covers the case
@@ -88,7 +102,7 @@
     if (typeof window.fbq === 'function') {
       while (pending.length) {
         var p = pending.shift();
-        try { window.fbq(p[0], p[1], p[2]); } catch (e) {}
+        try { window.fbq.apply(window, p); } catch (e) {}
       }
       return;
     }
@@ -97,8 +111,12 @@
 
   // TikTok standard events. Loaded below; calls before the loader finishes are
   // queued by TikTok's own stub.
-  function tt(name, params) {
-    try { if (TIKTOK_PIXEL_ID && window.ttq) window.ttq.track(name, params || {}); } catch (e) {}
+  function tt(name, params, eventId) {
+    try {
+      if (!TIKTOK_PIXEL_ID || !window.ttq) return;
+      if (eventId) window.ttq.track(name, params || {}, { event_id: eventId });
+      else window.ttq.track(name, params || {});
+    } catch (e) {}
   }
 
   function clarity() {
@@ -133,24 +151,46 @@
   // A page with the payment form is a checkout, whatever its URL. The tier is
   // the one the members API prices, so it is the name Meta sees on the
   // server-side InitiateCheckout and Purchase too.
+  //
+  // The Mastermind is the exception: it is paid through Yoco on this site, in a
+  // box rather than a form, and its button names the product.
+  function yocoButton() {
+    return document.querySelector('[data-yoco-product]');
+  }
   function checkoutForm() {
     return document.querySelector('form.member-payment-form');
   }
   function checkoutTier() {
     var form = checkoutForm();
-    return form ? (form.getAttribute('data-member-tier') || '') : '';
+    if (form) return form.getAttribute('data-member-tier') || '';
+    var yoco = yocoButton();
+    return yoco ? (yoco.getAttribute('data-yoco-product') || '') : '';
+  }
+  // The tier an offer page is about, when it has no checkout of its own.
+  function offerTier() {
+    return checkoutTier() || (pageName() === 'mastermind' ? 'mastermind' : '');
   }
 
   // The price the visitor is actually shown, in rand. Never hard-coded: prices
   // change with promotions and a stale value here misleads the ad platform.
+  function randOf(text) {
+    var m = (text || '').replace(/[\s\u00a0]/g, '').match(/^R(\d[\d,]*)(?:[.,](\d{2}))?$/);
+    if (!m) return 0;
+    var rand = parseInt(m[1].replace(/,/g, ''), 10);
+    return rand > 0 ? rand + (m[2] ? parseInt(m[2], 10) / 100 : 0) : 0;
+  }
   function shownPrice(tier) {
     var nodes = document.querySelectorAll('[data-tier-price]');
     for (var i = 0; i < nodes.length; i++) {
       if (tier && nodes[i].getAttribute('data-tier-price') !== tier) continue;
-      var m = (nodes[i].textContent || '').replace(/[\s\u00a0]/g, '').match(/^R(\d[\d,]*)(?:[.,](\d{2}))?$/);
-      if (!m) continue;
-      var rand = parseInt(m[1].replace(/,/g, ''), 10);
-      if (rand > 0) return rand + (m[2] ? parseInt(m[2], 10) / 100 : 0);
+      var rand = randOf(nodes[i].textContent);
+      if (rand) return rand;
+    }
+    // The Mastermind checkout: "Mastermind  R399" in the first summary row.
+    if (yocoButton()) {
+      var row = document.querySelector('.checkout-box .summary-row');
+      var strong = row ? row.querySelectorAll('strong') : [];
+      if (strong.length) return randOf(strong[strong.length - 1].textContent);
     }
     return 0;
   }
@@ -158,13 +198,13 @@
   // --------------------------------------------------------------------------
   // 1. Offer views — ViewContent, so Meta learns who reads the offer.
 
-  var OFFERS = { community: 1, 'done-for-you': 1, mastermind: 1, buy: 1 };
+  var OFFERS = { community: 1, 'done-for-you': 1, mastermind: 1, buy: 1, webinar: 1 };
   var loadedAt = Date.now();
 
   var viewedOffer = {};
   var offerView = safe(function () {
     var page = pageName();
-    var tier = checkoutTier();
+    var tier = offerTier();
     if (!(OFFERS[page] || tier) || viewedOffer[page]) return;
     // Prices arrive from the members API a moment after load. Wait briefly for
     // the real figure (the MutationObserver below re-runs this when it lands),
@@ -199,7 +239,7 @@
   var checkoutView = safe(function () {
     var page = pageName();
     var tier = checkoutTier();
-    if (!checkoutForm() || checkoutViewed[page]) return;
+    if (!(checkoutForm() || yocoButton()) || checkoutViewed[page]) return;
     checkoutViewed[page] = 1;
     fb('trackCustom', 'CheckoutView', { content_name: tier || page });
     clarity('set', 'checkout', tier);
@@ -209,15 +249,32 @@
   var formStarted = false;
   document.addEventListener('focusin', safe(function (e) {
     if (formStarted) return;
-    var form = e.target && e.target.closest && e.target.closest('form.member-payment-form');
+    var form = e.target && e.target.closest && e.target.closest('form.member-payment-form, .checkout-box');
     if (!form) return;
+    if (!form.matches('form') && !yocoButton()) return;
     formStarted = true;
-    var tier = form.getAttribute('data-member-tier') || '';
+    var tier = form.getAttribute('data-member-tier') || checkoutTier();
     fb('trackCustom', 'CheckoutFormStart', { content_name: tier });
     // TikTok has no server-side checkout event to collide with (unlike Meta,
     // see above), so its standard InitiateCheckout fires here, at real intent.
     tt('InitiateCheckout', { contents: [{ content_id: tier, content_type: 'product', content_name: tier }], currency: 'ZAR' });
     clarity('event', 'checkout_form_start');
+  }), true);
+
+  // The Mastermind is paid through Yoco on this site, so no server reports its
+  // checkouts to Meta. Its InitiateCheckout is sent here, once, when the buyer
+  // presses the (enabled) pay button with every field filled in.
+  var mastermindCheckout = false;
+  document.addEventListener('click', safe(function (e) {
+    var button = e.target && e.target.closest && e.target.closest('[data-yoco-product]');
+    if (!button || button.disabled || mastermindCheckout) return;
+    mastermindCheckout = true;
+    var tier = button.getAttribute('data-yoco-product') || 'mastermind';
+    var value = shownPrice(tier);
+    var params = { content_name: 'Ecom SA ' + tier, content_type: 'product', content_ids: [tier], num_items: 1 };
+    if (value) { params.value = value; params.currency = 'ZAR'; }
+    fb('track', 'InitiateCheckout', params);
+    clarity('event', 'checkout_submit');
   }), true);
 
   // Keep names, emails and phone numbers out of session recordings no matter
@@ -266,11 +323,25 @@
     if (v.getAttribute('data-esa-tracked')) return;
     v.setAttribute('data-esa-tracked', '1');
 
-    var name = v.hasAttribute('data-south-africa-video') ? 'south_africa'
-      : v.hasAttribute('data-intro-video') ? 'intro'
-      : (v.getAttribute('aria-label') || 'video').toLowerCase().replace(/\W+/g, '_');
-
+    // One player shows many films (the home page's playlist, the film dialog),
+    // so the name is read for the film playing now, and the count starts again
+    // when another film is loaded.
+    function filmName() {
+      if (v.hasAttribute('data-south-africa-video')) return 'south_africa';
+      if (v.hasAttribute('data-intro-video')) return 'intro';
+      var holder = v.closest && v.closest('[data-stories], [data-video-dialog], dialog');
+      var label = holder && holder.querySelector('[data-story-title], [data-video-label]');
+      var text = (label && label.textContent) || v.getAttribute('aria-label') || 'video';
+      return text.toLowerCase().replace(/[\u2019']/g, '').replace(/\W+/g, '_').replace(/^_+|_+$/g, '') || 'video';
+    }
+    var name = filmName(), source = '';
     var watched = 0, last = null, fired = {}, started = false;
+    v.addEventListener('loadstart', safe(function () {
+      var now = v.currentSrc || v.getAttribute('src') || '';
+      if (now === source) return;
+      source = now; name = filmName();
+      watched = 0; last = null; fired = {}; started = false;
+    }));
 
     v.addEventListener('timeupdate', safe(function () {
       var t = v.currentTime;
@@ -401,6 +472,100 @@
       ttq.page();
     })(window, document, 'ttq');
   }
+
+  // --------------------------------------------------------------------------
+  // 9. The discount quiz. Its page announces each step and choice; embedded as
+  //    the popup it posts them to this page, standalone (/start/) it raises them
+  //    on its own window. Its step views are custom events, never PageView, so a
+  //    visit that opens the quiz is still one page view.
+
+  var QUIZ = { PageView: 'IdentityStep', IdentityPick: 1, IdentityTilesSelected: 1, IdentityReviewed: 1, IdentityOfferView: 1, IdentityCheckoutClick: 1 };
+  var quizEvent = safe(function (name, detail) {
+    if (!QUIZ[name]) return;
+    var event = QUIZ[name] === 1 ? name : QUIZ[name];
+    var params = {};
+    for (var key in detail) {
+      if (Object.prototype.hasOwnProperty.call(detail, key) && key !== 'event' && /^[a-z_]+$/.test(key)) {
+        var value = detail[key];
+        if (typeof value === 'string' || typeof value === 'number') params[key] = value;
+      }
+    }
+    fb('trackCustom', event, params);
+    clarity('event', 'quiz_' + event);
+    if (name === 'IdentityCheckoutClick') {
+      tt('ClickButton', { contents: [{ content_id: String(params.tier || 'quiz'), content_type: 'product', content_name: 'quiz_offer' }],
+        value: Number(params.value) || 0, currency: 'ZAR' });
+    }
+  });
+  window.addEventListener('message', safe(function (e) {
+    var data = e.data;
+    if (e.origin !== location.origin || !data || data.type !== 'esa:identity:event' || typeof data.name !== 'string') return;
+    var frame = document.querySelector('[data-identity-frame]');
+    if (!frame || e.source !== frame.contentWindow) return;
+    quizEvent(data.name, data.detail || {});
+  }));
+  window.addEventListener('esa:identity', safe(function (e) {
+    var detail = (e && e.detail) || {};
+    if (typeof detail.event === 'string') quizEvent(detail.event, detail);
+  }));
+
+  // --------------------------------------------------------------------------
+  // 10. Purchase, on the Mastermind's confirmation page (/booked/). That page
+  //     asks this site's payment API about the order and announces a live,
+  //     paid one. Reported once per order per browser. The event id is the
+  //     order id, the same one the members site sends server-side, so Meta and
+  //     TikTok each count the sale once.
+
+  var reportPurchase = safe(function (sale) {
+    if (!sale || sale.mode !== 'live' || typeof sale.id !== 'string' || !/^[0-9a-f-]{36}$/i.test(sale.id)) return;
+    var key = 'esa-purchase-' + sale.id;
+    try { if (localStorage.getItem(key)) return; localStorage.setItem(key, String(Date.now())); } catch (e) {}
+    var product = String(sale.product || 'mastermind');
+    var value = Number(sale.amount) > 0 ? Number(sale.amount) / 100 : 0;
+    fb('track', 'Purchase', {
+      content_name: 'Ecom SA ' + product, content_type: 'product', content_ids: [product], num_items: 1,
+      value: value, currency: 'ZAR', order_id: sale.id,
+    }, sale.id);
+    tt('CompletePayment', {
+      contents: [{ content_id: product, content_type: 'product', content_name: product, quantity: 1, price: value }],
+      value: value, currency: 'ZAR',
+    }, sale.id);
+    clarity('event', 'purchase');
+    clarity('upgrade', 'purchase');
+  });
+  if (window.esaPurchase) reportPurchase(window.esaPurchase);
+  document.addEventListener('esa:purchase', function (e) { reportPurchase(e && e.detail); });
+
+  // --------------------------------------------------------------------------
+  // 11. The free webinar sign-up (/webinar/). Reaching the questions is a
+  //     funnel step; a saved seat is a registration and a lead. Someone who
+  //     says they are open to paying for help and want to start this week is
+  //     also a QualifiedLead, so the ads can be set to look for more people
+  //     like them rather than for anyone who signs up for something free.
+  //     Event ids come from the saved registration, ready for a server copy.
+
+  document.addEventListener('esa:lead-step', safe(function (e) {
+    var step = e && e.detail && Number(e.detail.step);
+    if (step === 2) {
+      fb('trackCustom', 'WebinarDetails', { content_name: 'webinar' });
+      clarity('event', 'webinar_details');
+    }
+  }));
+  var leadsSent = {};
+  document.addEventListener('esa:lead', safe(function (e) {
+    var lead = (e && e.detail) || {};
+    if (lead.kind !== 'webinar') return;
+    var id = typeof lead.id === 'string' && /^[0-9a-f-]{36}$/i.test(lead.id) ? lead.id : '';
+    if (leadsSent[id || 'seat']) return;
+    leadsSent[id || 'seat'] = 1;
+    var params = { content_name: 'webinar', content_category: 'webinar' };
+    fb('track', 'CompleteRegistration', params, id ? 'reg-' + id : '');
+    fb('track', 'Lead', params, id ? 'lead-' + id : '');
+    if (lead.qualified) fb('trackCustom', 'QualifiedLead', params, id ? 'ql-' + id : '');
+    tt('CompleteRegistration', { contents: [{ content_id: 'webinar', content_type: 'product', content_name: 'webinar' }] }, id ? 'reg-' + id : '');
+    clarity('event', 'webinar_registered');
+    clarity('upgrade', 'webinar_registered');
+  }));
 
   // --------------------------------------------------------------------------
   // Run on load, and again whenever the SPA re-renders.

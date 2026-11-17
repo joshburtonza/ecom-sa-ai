@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en-ZA"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Your Mastermind booking."><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F3F5F6">
+<title>You're in | Ecom SA</title>
+<style>html{background:#F3F5F6}</style>
+<link rel="canonical" href="https://joinecomsa.co.za/booked/">
+<link rel="icon" href="/favicon.png">
+<meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b">
+<meta property="og:title" content="You're in | Ecom SA">
+<meta property="og:image" content="https://joinecomsa.co.za/og.png">
+<link rel="stylesheet" href="/esa/cached/esa-UNDVP5YJ.css">
+
+
+
+<script defer="" src="/esa/cached/nov2-countdown-615327634c2d8c36.js"></script><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-bricolage-latin-XV2ZJLIL.woff2" crossorigin=""><link rel="preload" as="font" type="font/woff2" href="/esa/cached/esa-manrope-regular-Y44GZLNG.woff2" crossorigin=""><link rel="preconnect" href="https://members.joinecomsa.co.za" crossorigin=""><script src="/esa/cached/esa-485be021156906ff.js" defer=""></script><script src="/esa/cached/booked-465dbaf51654ec95.js" defer=""></script><script src="/esa/track.js?v=20261117" defer=""></script><script src="https://members.joinecomsa.co.za/storefront-traffic.js?v=20260929" defer=""></script></head>
+<body>
+<svg width="0" height="0" hidden="" aria-hidden="true">
+  <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"></path></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></symbol>
+  <symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"></path></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"></path></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"></path></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"></path></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"></path></symbol>
+  <symbol id="note" viewBox="0 0 120 58">
+    <rect x="1" y="1" width="118" height="56" rx="7" fill="#F3FBF6" stroke="#167648" stroke-opacity="0.42"></rect>
+    <rect x="7" y="7" width="106" height="44" rx="4" fill="none" stroke="#167648" stroke-opacity="0.24"></rect>
+    <circle cx="60" cy="29" r="14" fill="#E3F6EB" stroke="#167648" stroke-opacity="0.4"></circle>
+    <path d="M54.5 37V21h6.2c3.1 0 5 1.9 5 4.6 0 2.2-1.3 3.8-3.4 4.3l4 7.1h-3.4l-3.6-6.7h-2V37z M57.3 27.9h3.1c1.5 0 2.4-.9 2.4-2.2s-.9-2.2-2.4-2.2h-3.1z" fill="#167648" fill-opacity="0.62" fill-rule="evenodd"></path>
+    <circle cx="22" cy="29" r="4.5" fill="none" stroke="#167648" stroke-opacity="0.3"></circle>
+    <circle cx="98" cy="29" r="4.5" fill="none" stroke="#167648" stroke-opacity="0.3"></circle>
+    <path d="M12 13h14M94 45h14" stroke="#167648" stroke-opacity="0.3" stroke-linecap="round"></path>
+  </symbol>
+</svg>
+<a class="skip" href="#content">Skip to content</a>
+<header class="nav" data-nav="">
+  <div class="wrap">
+    <div class="nav__bar">
+      <a class="logo" href="/" aria-label="Ecom SA home">ECOM<b>SA</b><svg class="i" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+      <div class="nav__end">
+        <a class="nav__login" href="https://members.joinecomsa.co.za/">Member login</a>
+        <a class="btn btn--chrome btn--sm" href="https://wa.me/27812705358" target="_blank" rel="noopener noreferrer">Questions? <svg class="i" aria-hidden="true"><use href="#i-chat"></use></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="content" tabindex="-1" data-booked="" data-state="checking">
+  <ol class="funnel-steps" aria-label="Booking steps"><li class="is-done"><a href="/mastermind/">Your class</a></li><li class="is-done">Your details</li><li aria-current="step">You're in</li></ol>
+
+  <section class="hero hero--event hero--booked" aria-live="polite">
+    <div class="hero__notes" aria-hidden="true">
+      <span class="note" style="--x:5%;--s:1;--d:23s;--delay:-4s;--r:-22deg;--spin:70deg;--drift:40px;--o:0.75"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:17%;--s:0.74;--d:27s;--delay:-16s;--r:16deg;--spin:-60deg;--drift:-28px;--o:0.6"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:29%;--s:1.15;--d:20s;--delay:-10s;--r:-8deg;--spin:100deg;--drift:34px;--o:0.8"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:43%;--s:0.8;--d:25s;--delay:-21s;--r:28deg;--spin:-80deg;--drift:-40px;--o:0.6"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:57%;--s:0.95;--d:22s;--delay:-2s;--r:-34deg;--spin:64deg;--drift:26px;--o:0.7"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:69%;--s:0.72;--d:28s;--delay:-13s;--r:12deg;--spin:-96deg;--drift:-34px;--o:0.55"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:81%;--s:1.1;--d:21s;--delay:-18s;--r:-16deg;--spin:84deg;--drift:46px;--o:0.8"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+      <span class="note" style="--x:92%;--s:0.82;--d:26s;--delay:-7s;--r:24deg;--spin:-58deg;--drift:-24px;--o:0.6"><svg viewBox="0 0 120 58"><use href="#note"></use></svg></span>
+    </div>
+    <div class="wrap">
+
+      <!-- The payment has not been confirmed yet -->
+      <div class="booked__state booked__state--center" data-when="checking">
+        <span class="booked__pulse" aria-hidden="true"></span>
+        <p class="eyebrow">One moment</p>
+        <h1 class="display"><span>Confirming</span><span class="grad">your seat.</span></h1>
+        <p class="lead">We're checking your payment with Yoco. This usually takes a few seconds.</p>
+        <p class="booked__ref">Payment reference <code data-booked-ref="">…</code></p>
+      </div>
+
+      <!-- Paid: booked for the Wednesday on the order -->
+      <div class="event" data-when="paid review" hidden="">
+        <div class="event__copy">
+          <p class="live live--plain"><span class="live__dot" aria-hidden="true"></span><span><strong>You're in</strong> · payment confirmed</span></p>
+          <div data-when="paid" hidden="">
+            <h1 class="display"><span>Your seat is saved.</span><span class="grad">See you on Wednesday.</span></h1>
+            <p class="lead">Your Mastermind is <strong data-booked-date="">on Wednesday</strong>, 19:00 to 21:00 SAST, live on Zoom. Bring the question that is stopping you.</p>
+          </div>
+          <div data-when="review" hidden="">
+            <h1 class="display"><span>You're paid up.</span><span class="grad">We'll confirm your date.</span></h1>
+            <p class="lead">Your payment came in after Tuesday's 22:00 booking cutoff, so the team will confirm which Wednesday your seat is for. Message us on WhatsApp with your reference to sort it out sooner.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn--primary" data-booked-whatsapp="" href="https://wa.me/27812705358" target="_blank" rel="noopener noreferrer" hidden="">Join the class WhatsApp group <svg class="i" aria-hidden="true"><use href="#i-chat"></use></svg></a>
+            <a class="btn btn--chrome" data-booked-google="" href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer" data-when="paid" hidden="">Add to Google Calendar <svg class="i" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+            <a class="btn btn--chrome" data-booked-wa-ref="" href="https://wa.me/27812705358" target="_blank" rel="noopener noreferrer" data-when="review" hidden="">Message us your reference <svg class="i" aria-hidden="true"><use href="#i-chat"></use></svg></a>
+          </div>
+          <p class="fine" data-booked-test="" hidden="">Test payment: this was not a live booking.</p>
+        </div>
+        <aside class="ticket green" aria-label="Your seat">
+          <div class="ticket__head"><p class="eyebrow">Your seat · live on Zoom</p><span class="ticket__mark" aria-hidden="true">ESA</span></div>
+          <h2 class="ticket__date" data-booked-date="">Your Wednesday</h2>
+          <p class="ticket__meta">19:00–21:00 SAST · 2 hours on Zoom</p>
+          <div class="ticket__tear" aria-hidden="true"></div>
+          <p class="ticket__price"><strong data-booked-amount="">R399</strong><span>Paid once.<br>No subscription.</span></p>
+          <p class="ticket__label">Payment reference</p>
+          <p class="ticket__ref"><code data-booked-ref="">…</code></p>
+          <p class="fine">Keep this reference. It is how the team finds your booking.</p>
+        </aside>
+      </div>
+
+      <!-- Cancelled, failed, or not confirmed -->
+      <div class="booked__state booked__state--center" data-when="unpaid" hidden="">
+        <p class="eyebrow">Not booked yet</p>
+        <h1 class="display"><span>Your seat isn't</span><span class="grad">booked yet.</span></h1>
+        <p class="lead">We haven't received a payment for this booking. If you cancelled or the payment didn't go through, nothing was booked.</p>
+        <div class="actions actions--center">
+          <a class="btn btn--primary" data-booked-retry-link="" href="/checkout/mastermind/">Try again · R399 <svg class="i" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+          <button class="btn btn--chrome" type="button" data-booked-retry="">Check again</button>
+        </div>
+        <p class="fine">Paid already? <a data-booked-wa-ref="" href="https://wa.me/27812705358" target="_blank" rel="noopener noreferrer">Send us your reference on WhatsApp</a> and we'll check it.</p>
+        <p class="booked__ref">Payment reference <code data-booked-ref="">…</code></p>
+      </div>
+
+      <!-- This browser cannot be matched to the order, or the check failed -->
+      <div class="booked__state booked__state--center" data-when="unknown" hidden="">
+        <p class="eyebrow">Your booking</p>
+        <h1 class="display"><span>We can't confirm</span><span class="grad">this booking here.</span></h1>
+        <p class="lead">A payment can only be checked on the device and browser you booked with. Open this page there, or send us your reference on WhatsApp and we'll confirm your seat.</p>
+        <div class="actions actions--center">
+          <a class="btn btn--primary" data-booked-wa-ref="" href="https://wa.me/27812705358" target="_blank" rel="noopener noreferrer">Send us your reference <svg class="i" aria-hidden="true"><use href="#i-chat"></use></svg></a>
+          <button class="btn btn--chrome" type="button" data-booked-retry="">Check again</button>
+        </div>
+        <p class="booked__ref">Payment reference <code data-booked-ref="">…</code></p>
+      </div>
+
+      <!-- Any other paid order: Yoco took community payments before Stitch did -->
+      <div class="booked__state booked__state--center" data-when="other" hidden="">
+        <p class="live live--plain"><span class="live__dot" aria-hidden="true"></span><span><strong>Payment confirmed</strong></span></p>
+        <h1 class="display"><span>You're in.</span><span class="grad">Welcome to Ecom SA.</span></h1>
+        <p class="lead">Your payment of <strong data-booked-amount="">your order</strong> is confirmed. Sign in to the members area with the email you paid with.</p>
+        <div class="actions actions--center">
+          <a class="btn btn--primary" href="https://members.joinecomsa.co.za/">Go to the members area <svg class="i" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+          <a class="btn btn--chrome" data-booked-access-whatsapp="" href="https://wa.me/27812705358" target="_blank" rel="noopener noreferrer" hidden="">Join WhatsApp <svg class="i" aria-hidden="true"><use href="#i-chat"></use></svg></a>
+          <a class="btn btn--chrome" data-booked-access-discord="" href="https://discord.gg/" target="_blank" rel="noopener noreferrer" hidden="">Join Discord <svg class="i" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+        </div>
+        <p class="fine" data-booked-test="" hidden="">Test payment: this was not a live purchase.</p>
+        <p class="fine">Anything missing? <a data-booked-wa-ref="" href="https://wa.me/27812705358" target="_blank" rel="noopener noreferrer">Send us your reference on WhatsApp</a>.</p>
+        <p class="booked__ref">Payment reference <code data-booked-ref="">…</code></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before Wednesday: what to do now that the seat is saved -->
+  <section class="section section--tight" data-when="paid review" hidden="" aria-labelledby="next-title">
+    <div class="wrap">
+      <div class="head head--center">
+        <p class="eyebrow">Before Wednesday</p>
+        <h2 class="title" id="next-title"><span>Three things to do</span><span>while you wait.</span></h2>
+      </div>
+      <ol class="grid-3">
+        <li class="stepcard chrome">
+          <p class="eyebrow">01</p><h3>Join the group</h3>
+          <p data-booked-no-group="" hidden="">We send your Mastermind details before the class.</p>
+          <p data-booked-whatsapp="" hidden="">Session updates and your Mastermind details go to the class WhatsApp group.</p>
+          <a class="link" data-booked-whatsapp="" href="https://wa.me/27812705358" target="_blank" rel="noopener noreferrer" hidden="">Join the WhatsApp group <svg class="i" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+        </li>
+        <li class="stepcard chrome">
+          <p class="eyebrow">02</p><h3>Save the date</h3>
+          <p>There is no replay, so put the two hours in your calendar now.</p>
+          <p class="booked__links"><a class="link" data-booked-google="" href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer">Google Calendar <svg class="i" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a><a class="link" data-booked-ics="" href="#" download="ecom-sa-mastermind.ics">Apple or Outlook <svg class="i" aria-hidden="true"><use href="#i-arrow-d"></use></svg></a></p>
+        </li>
+        <li class="stepcard chrome">
+          <p class="eyebrow">03</p><h3>Bring your question</h3>
+          <p>Your questions are part of the class. Send yours now, so it's ready for Wednesday.</p>
+          <a class="link" href="https://wa.me/27812705358?text=Hi%20Josh%2C%20I've%20booked%20the%20Mastermind.%20My%20question%20for%20Wednesday%20is%3A%20" target="_blank" rel="noopener noreferrer">Send my question <svg class="i" aria-hidden="true"><use href="#i-chat"></use></svg></a>
+        </li>
+      </ol>
+      <div class="meet booked__meet">
+        <div class="meet__copy">
+          <p class="eyebrow">While you wait</p>
+          <h2 class="title"><span>Meet Joshua first.</span></h2>
+          <p class="lead">Three minutes on who he is, what Ecom SA does and how he works.</p>
+        </div>
+        <div>
+          <button class="watch" type="button" data-video-open="" data-video-url="/esa/media/ecom-sa-intro-light.mp4" data-video-title="Meet Joshua" aria-label="Play Meet Joshua, the ESA introduction">
+            <img src="/esa/cached/esa-joshua-clean-1280-a128d546f0ac9045.webp" width="960" height="540" loading="lazy" alt="Meet Joshua" srcset="/esa/cached/esa-joshua-clean-480-c7b6794e57e3d9e4.webp 480w, /esa/cached/esa-joshua-clean-960-0942f73350c36cdb.webp 960w, /esa/cached/esa-joshua-clean-1280-a128d546f0ac9045.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), 680px" decoding="async">
+            <span class="player__play"><svg class="i" aria-hidden="true"><use href="#i-play"></use></svg></span>
+          </button>
+          <p class="caption">Meet Joshua. The ESA introduction, 3:12.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" data-dock-hide="">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="logo" href="/" aria-label="Ecom SA home">ECOM<b>SA</b><svg class="i" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+        <p>South African e-commerce education &amp; support.</p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="https://members.joinecomsa.co.za/">Member login</a>
+        <a href="/terms/">Terms &amp; costs</a>
+        <a href="/refund-policy/">Refund policy</a>
+        <a href="https://members.joinecomsa.co.za/creators">Creator Program</a>
+        <a href="https://joinecomsa.co.za/growth-privacy/">Privacy</a>
+        <a href="https://wa.me/27812705358">Contact</a>
+      </nav>
+    </div>
+    <p class="footer__legal">Prices in ZAR. Your business, your decisions. Results are not guaranteed.</p>
+  </div>
+</footer>
+<dialog class="modal" data-video-dialog="" aria-label="Film">
+  <div class="modal__bar"><span data-video-label="">Film</span><button class="modal__close" type="button" data-dialog-close="" aria-label="Close video"><svg class="i" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+  <video controls="" playsinline="" preload="none"></video>
+  <p class="modal__note" data-video-error="" hidden="">Video not loading? <a href="/esa/media/ecom-sa-intro-light.mp4" target="_blank" rel="noopener">Open the video directly</a>.</p>
+</dialog>
+
+
+
+</body></html>

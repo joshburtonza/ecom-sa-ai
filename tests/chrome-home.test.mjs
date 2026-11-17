@@ -4,37 +4,64 @@ import {readFileSync, existsSync, statSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {legacyHomeScript, shouldServeChromeHome} from '../worker/chrome-home.ts';
 
-test('chrome design replaces only the existing ecomsa homepage', () => {
-  assert.equal(shouldServeChromeHome(new URL('https://ecomsa.store/?utm_source=fb')),true);
-  for(const url of ['https://ecomsa.store/?esa_legacy=1','https://joinecomsa.co.za/','https://members.joinecomsa.co.za/','https://www.ecomsa.store/','https://ecomsa.store/checkout/community/','https://ecomsa.store/api/payments/yoco-webhook']) {
+test('the current home page answers every ecomsa.store home address, including the retired old-app flag', () => {
+  for(const url of ['https://ecomsa.store/?utm_source=fb','https://ecomsa.store/?esa_legacy=1']) assert.equal(shouldServeChromeHome(new URL(url)),true,url);
+  for(const url of ['https://joinecomsa.co.za/','https://members.joinecomsa.co.za/','https://www.ecomsa.store/','https://ecomsa.store/checkout/community/','https://ecomsa.store/api/payments/yoco-webhook']) {
     assert.equal(shouldServeChromeHome(new URL(url)),false,url);
   }
 });
 
-test('legacy hashes retain their origin, query, order and session', () => {
-  for(const hash of ['#payment-return-11111111-1111-4111-8111-111111111111','#payment-cancelled-fixture','#payment-failed-fixture','#checkout-community','#community','#mastermind']) {
-    let destination;
-    runInNewContext(legacyHomeScript(),{URL,window:{location:{href:'https://ecomsa.store/?utm_source=fb&code=ESA799'+hash,replace(value){destination=value;}},addEventListener(){}}});
-    const result=new URL(destination);
-    assert.equal(result.origin,'https://ecomsa.store');
-    assert.equal(result.pathname,'/');
-    assert.equal(result.hash,hash);
-    assert.equal(result.searchParams.get('esa_legacy'),'1');
-    assert.equal(result.searchParams.get('utm_source'),'fb');
-    assert.equal(result.searchParams.get('code'),'ESA799');
+// The old single-page app is retired. Its hash links (old ads, bio links,
+// bookmarks) open the same page in the current design, on the same origin
+// (where a buyer's payment cookie lives), with the campaign tags and code kept.
+function follow(href){
+  let destination=null,replaced=null;
+  const window={location:{href,replace(value){destination=value;}},history:{replaceState(_,__,value){replaced=value;}},addEventListener(){}};
+  runInNewContext(legacyHomeScript(),{URL,window});
+  return {destination,replaced};
+}
+
+test('a buyer coming back from Yoco goes to the booking confirmation with the order kept', () => {
+  for(const hash of ['#payment-return-11111111-1111-4111-8111-111111111111','#payment-cancelled-fixture','#payment-failed-fixture']) {
+    for(const prefix of ['https://ecomsa.store/?utm_source=fb&code=ESA799','https://ecomsa.store/?esa_legacy=1&utm_source=fb&code=ESA799']) {
+      const result=new URL(follow(prefix+hash).destination);
+      assert.equal(result.origin,'https://ecomsa.store');
+      assert.equal(result.pathname,'/booked/');
+      assert.equal(result.hash,hash);
+      assert.equal(result.searchParams.has('esa_legacy'),false);
+      assert.equal(result.searchParams.get('utm_source'),'fb');
+      assert.equal(result.searchParams.get('code'),'ESA799');
+    }
   }
 });
 
-test('new homepage anchors stay on the new design and hash changes preserve legacy links', () => {
-  for(const hash of ['', '#', '#esa-offers-home', '#esa-results-home', '#esa-content-home']) {
+test('old app links open their page in the current design', () => {
+  const expected={'#checkout-community':'/checkout/community/','#community':'/checkout/community/','#membership':'/checkout/community/','#checkout-mentorship':'/checkout/community/',
+    '#mastermind':'/mastermind/','#masterclass':'/mastermind/','#checkout-mastermind':'/checkout/mastermind/','#done-for-you':'/done-for-you',
+    '#checkout-store':'/checkout/store/','#checkout-complete':'/checkout/complete/','#checkout-ads':'/checkout/ads/','#contact':'/contact/','#terms':'/terms/'};
+  for(const [hash,path] of Object.entries(expected)) {
+    const result=new URL(follow('https://ecomsa.store/?esa_legacy=1&utm_source=fb&code=YOURNEXT40'+hash).destination);
+    assert.equal(result.origin+result.pathname,'https://ecomsa.store'+path,hash);
+    assert.equal(result.hash,'',hash);
+    assert.equal(result.searchParams.has('esa_legacy'),false,hash);
+    assert.equal(result.searchParams.get('code'),'YOURNEXT40',hash);
+  }
+  // #home is already this page: the address is tidied, nothing reloads.
+  const home=follow('https://ecomsa.store/?esa_legacy=1#home');
+  assert.equal(home.destination,null);
+  assert.equal(home.replaced,'https://ecomsa.store/');
+});
+
+test('new homepage anchors stay put, and a later Yoco hash still goes to the confirmation', () => {
+  for(const hash of ['', '#', '#esa-offers-home', '#esa-results-home', '#esa-content-home', '#something-else']) {
     const location={href:'https://ecomsa.store/'+hash,replace(){throw Error('unexpected navigation');}};
     let onHash;
-    runInNewContext(legacyHomeScript(),{URL,window:{location,addEventListener(name,fn){assert.equal(name,'hashchange');onHash=fn;}}});
+    runInNewContext(legacyHomeScript(),{URL,window:{location,history:{replaceState(){throw Error('unexpected rewrite');}},addEventListener(name,fn){assert.equal(name,'hashchange');onHash=fn;}}});
     let target;
     location.href='https://ecomsa.store/#payment-return-fixture';
     location.replace=value=>{target=value;};
     onHash();
-    assert.equal(target,'https://ecomsa.store/?esa_legacy=1#payment-return-fixture');
+    assert.equal(target,'https://ecomsa.store/booked/#payment-return-fixture');
   }
 });
 

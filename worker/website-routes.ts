@@ -13,7 +13,7 @@ export function affordablePage(url: URL): string | undefined {
 }
 
 const previousAffordablePages: Record<string, string> = {
-  '/': 'home', '/community/': 'community', '/mastermind/': 'mastermind',
+  '/': 'home', '/community/': 'community', '/mastermind/': 'mastermind', '/booked/': 'booked',
   '/done-for-you': 'done-for-you', '/contact/': 'contact', '/terms/': 'terms',
   '/checkout/community/': 'checkout-community', '/checkout/mastermind/': 'checkout-mastermind',
   '/checkout/mentorship/': 'checkout-mentorship', '/checkout/store/': 'checkout-store',

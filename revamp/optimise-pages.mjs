@@ -162,7 +162,7 @@ for (const directory of ['esa/chrome','esa/growth','esa/affordable']) {
 // The v2 document pages (revamp/build-v2-pages.mjs) and the copies
 // build-fast-pages makes of them. They are rebuilt from source on every build,
 // so their links always start as source paths.
-for (const page of ['esa/mastermind.txt','esa/contact.txt','esa/terms.txt','esa/checkout-mastermind.txt','mastermind/index.html','contact/index.html','terms/index.html','checkout/mastermind/index.html']) {
+for (const page of ['esa/mastermind.txt','esa/contact.txt','esa/terms.txt','esa/checkout-mastermind.txt','esa/booked.txt','mastermind/index.html','contact/index.html','terms/index.html','checkout/mastermind/index.html','webinar/index.html','growth-privacy/index.html']) {
   await optimise(resolve(publicRoot,page));
 }
 mkdirSync('outputs',{recursive:true});

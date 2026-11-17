@@ -21,6 +21,11 @@ script=stitchForm(script);
 script=script.replace('data-yoco-product="${key}" aria-describedby="purchase-acceptance-note payment-message">Continue to Stitch ${arrow}','data-yoco-product="${key}" aria-describedby="purchase-acceptance-note payment-message">Continue to Yoco ${arrow}');
 if(!script.includes("main.dataset.staticRoute!==route"))script=script.replace('main.innerHTML=paymentReturn?',"if(!initial||main.dataset.staticRoute!==route)main.innerHTML=paymentReturn?");
 script=script.replaceAll('preload="metadata"','preload="none"');
+// Local previews must not write into the production dataset (as track.js and
+// chrome/storefront.js already guard).
+script=script.replace("if(!window.fbq){const n=window.fbq=","if(!window.fbq&&!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$|\\.(localhost|test)$/.test(location.hostname)){const n=window.fbq=");
+// A booking that is already paid opens its confirmation page.
+script=script.replace("if(result.paid){location.hash='payment-return-'+result.orderId;return;}","if(result.paid){location.assign('/booked/#payment-return-'+result.orderId);return;}");
 writeFileSync(scriptPath,script);
 let css=['style.css','storefront.css','mobile.css'].map(file=>readFileSync('public/esa/'+file,'utf8')).join('\n').replaceAll("url('assets/", "url('/esa/assets/");
 // Keep fonts reusable across pages instead of embedding them in every document.

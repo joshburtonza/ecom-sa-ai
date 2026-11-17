@@ -9,7 +9,7 @@ import {runInNewContext} from 'node:vm';
 // the old app's payment form, and the talk-first order on the bigger packages.
 const read = path => readFileSync(path, 'utf8');
 const text = html => html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ')
-  .replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+  .replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&#39;/g, "'").replace(/\s+/g, ' ').replace(/ ([.,;:])/g, '$1').trim();
 
 test('mastermind, contact and terms are v2 pages that no longer load the old app', () => {
   for (const page of ['mastermind', 'contact', 'terms']) {
@@ -230,6 +230,110 @@ test('the falling notes and hero glow paint in front of the page background', ()
   }
   // Reduced motion still switches them off.
   assert.match(css.slice(css.lastIndexOf('@media (prefers-reduced-motion: reduce)')), /\.hero__notes \{ display: none; \}/);
+});
+
+test('the booking confirmation is a private page with a block for every answer the payment API can give', () => {
+  const html = read('public/esa/booked.txt');
+  assert.match(html, /<meta name="robots" content="noindex,nofollow">/);
+  assert.match(html, /<main id="content" tabindex="-1" data-booked="" data-state="checking">/);
+  for (const when of ['checking', 'paid review', 'paid', 'review', 'other', 'unpaid', 'unknown']) assert.ok(html.includes(`data-when="${when}"`), when);
+  // Every block but "checking" starts hidden: nothing says paid before the API does.
+  for (const [, when, rest] of html.matchAll(/data-when="([a-z ]+)"([^>]*)>/g)) if (when !== 'checking') assert.match(rest, /hidden/, when);
+  assert.match(html, /<ol class="funnel-steps" aria-label="Booking steps"><li class="is-done"><a href="\/mastermind\/">Your class<\/a><\/li><li class="is-done">Your details<\/li><li aria-current="step">You're in<\/li><\/ol>/);
+  assert.match(html, /src="\/esa\/cached\/booked-[a-f0-9]+\.js"/);
+  assert.match(html, /\/esa\/track\.js\?v=20261117/);
+  // The facts it states are the site's own: Wednesday 19:00 to 21:00 SAST on Zoom, details sent before, no replay.
+  const page = text(html);
+  for (const fact of ['19:00 to 21:00 SAST, live on Zoom', 'We send your Mastermind details before the class.', 'There is no replay', "Your payment came in after Tuesday's 22:00 booking cutoff"]) assert.ok(page.includes(fact), fact);
+  assert.doesNotMatch(html, /esa_legacy/);
+});
+
+test('the free webinar sign-up keeps the facts and consent lines of the page it replaces', () => {
+  for (const file of ['public/esa/growth/webinar.html', 'public/webinar/index.html']) {
+    const html = read(file), page = text(html);
+    assert.match(html, /<link rel="stylesheet" href="\/esa\/cached\/esa-[A-Z0-9]+\.css">/, file);
+    assert.match(html, /src="\/esa\/cached\/webinar-[a-f0-9]+\.js"/, file);
+    assert.doesNotMatch(html, /\/esa\/growth\/site\.js|site-[A-Z0-9]+\.css/, file);
+    for (const fact of ['every Tuesday, 19:00 SAST', '19:00–21:00 SAST', "Free. At the end we show ESA's offers, with no obligation to buy.",
+      'The ESA team sends the joining details before the session.', 'No charge. No purchase required. Joining details will be sent by the ESA team before the session.',
+      'Bring a buddy: ask them to book their own seat, so they get the joining details too.',
+      'Webinar registrations do not add you automatically to a WhatsApp group.']) assert.ok(page.includes(fact), fact);
+    // The two consent lines, word for word.
+    assert.ok(page.includes('ESA may email or WhatsApp me the webinar joining details and reminders. Privacy details.'));
+    assert.ok(page.includes('Also send me ESA tips, future events and offers. Optional; I can opt out at any time.'));
+    assert.match(html, /<input name="contactConsent" type="checkbox" required="">/);
+    assert.match(html, /<input name="marketingConsent" type="checkbox">/);
+    // The details the lead API needs (the script joins first name and surname
+    // into its name, and puts the country's dialling code on the number), and its spam trap.
+    for (const field of ['name="firstName"', 'name="surname"', 'name="email"', 'name="country"', 'name="phone"', 'name="website"']) assert.ok(html.includes(field), field);
+    // The countdown has its own hooks, so the Mastermind clock never fills it.
+    assert.doesNotMatch(html, /data-session-long|data-days/);
+    assert.equal((html.match(/data-wd=""/g) || []).length, 2);
+    // No income figures or promises on a page that ads point at (the shared
+    // footer's "Results are not guaranteed" is a disclaimer, not a promise).
+    const content = text(html.slice(html.indexOf('<main'), html.indexOf('</main>')));
+    assert.doesNotMatch(content, /R1\.7m|R400k|R225|R103|\bearn|guarantee|income/i);
+  }
+});
+
+test('the webinar page has one job: the form on the first screen, no navigation away and no WhatsApp', () => {
+  const html = read('public/esa/growth/webinar.html');
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  // The form sits in the hero, beside the title and the one example photo.
+  const hero = main.slice(0, main.indexOf('</section>'));
+  assert.match(hero, /<h1 class="display" id="webinar-title">/);
+  assert.match(hero, /id="register"/);
+  assert.match(hero, /<form data-webinar-form(?:="")? novalidate(?:="")?>/);
+  assert.equal((hero.match(/<figure class="example">/g) || []).length, 1);
+  // The build serves it in phone and desktop sizes.
+  assert.match(hero, /<img src="\/esa\/cached\/esa-webinar-parcels-\d+-[a-f0-9]+\.webp"[^>]* srcset="[^"]*480w/);
+  // No site navigation, member login or WhatsApp anywhere on the page: people message instead of booking.
+  assert.doesNotMatch(html, /nav__links|nav__login|nav__toggle|dock__wa/);
+  assert.doesNotMatch(html, /wa\.me|chat\.whatsapp|081 270 5358|27812705358/);
+  // Step 2's chip questions; the start question waits for "open to paying".
+  for (const name of ['selling', 'store', 'doing', 'work', 'sell', 'where', 'now', 'goal', 'age', 'open', 'start', 'pay']) assert.ok(html.includes(`data-question="${name}"`), name);
+  assert.match(html, /data-question="start" data-note="Would start" data-start-when="" hidden=""/);
+  assert.ok(text(html).includes('About a minute of taps. Your seat is booked when you finish.'));
+  // The Unlock's price in the question is the catalogue price, the same as in the offer below.
+  const unlock = `R${(JSON.parse(read('revamp/prices.json')).community / 100).toLocaleString('en-US')}`;
+  assert.ok(text(html).includes(`Would you pay ${unlock} for The Unlock`));
+  assert.match(html, new RegExp(`data-tier-price="community">${unlock}<`));
+  // The ticket has a place for the seat number the server counts.
+  assert.match(html, /data-ticket-seat-row="" hidden=""/);
+});
+
+test('the sign-up privacy notice is the same text, in the current design', () => {
+  const page = text(read('public/esa/growth/privacy.html'));
+  for (const line of [
+    'ESA records your name, email, phone number and the details you submit so we can respond to your build enquiry or organise your webinar attendance.',
+    'Webinar registrants receive joining details and event reminders. Build applicants receive follow-up about their request. These messages are handled by the ESA team; this form does not guarantee an immediate email or a booked consultation.',
+    'Tips, future events and offers require the separate optional checkbox. You can withdraw that permission by replying STOP or contacting ESA. Declining marketing does not prevent you from registering or requesting a consultation.',
+    'Submitted information is stored with our hosting provider, Cloudflare. Campaign identifiers help us understand where enquiries come from. A daily hashed network identifier helps limit abusive submissions. We use Meta and TikTok advertising measurement and our existing website traffic analytics.',
+    'To request access, correction, deletion or withdrawal of consent, contact ESA on WhatsApp: 081 270 5358. Webinar registrations do not add you automatically to a WhatsApp group.',
+  ]) assert.ok(page.includes(line), line.slice(0, 60));
+  assert.match(read('public/growth-privacy/index.html'), /\/esa\/cached\/esa-[A-Z0-9]+\.css/);
+});
+
+test('the old app keeps the pixel off local previews and sends a paid booking to its confirmation', () => {
+  const app = read('public/esa/app.js');
+  assert.ok(app.includes("if(!window.fbq&&!/^(localhost|127\\.0\\.0\\.1|\\[::1\\])$|\\.(localhost|test)$/.test(location.hostname)){const n=window.fbq="));
+  assert.ok(app.includes("if(result.paid){location.assign('/booked/#payment-return-'+result.orderId);return;}"));
+  assert.doesNotMatch(app, /location\.hash='payment-return-'\+result\.orderId/);
+});
+
+test('the quiz posts its events to the page around it and loads the pixel only on its own page', () => {
+  const quiz = read('public/esa/identity/app.js');
+  assert.ok(quiz.includes("parent.postMessage({type:'esa:identity:event',name,detail},location.origin)"));
+  assert.doesNotMatch(quiz, /window\.fbq\(/);
+  assert.match(read('public/esa/identity/index.html'), /<script src="\/esa\/track\.js\?v=20261117" defer(?:="")?><\/script><script type="module" src="\/esa\/identity\/app\.js\?v=20261117"><\/script>/);
+});
+
+test('every page asks for the current tracking script', () => {
+  for (const [page] of [['public/esa/chrome/home.txt'], ['public/esa/mastermind.txt'], ['public/esa/booked.txt'], ['public/esa/growth/webinar.html'], ['public/buy/index.html'], ['public/esa/chrome/checkout-community.txt']]) {
+    const html = read(page);
+    assert.match(html, /\/esa\/track\.js\?v=20261117/, page);
+    assert.doesNotMatch(html, /track\.js\?v=20260927/, page);
+  }
 });
 
 test('every buying page loads the v2 stylesheet through the name the builders link to', () => {

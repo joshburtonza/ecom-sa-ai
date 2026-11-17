@@ -355,6 +355,119 @@ details[open] > summary .qa__icon { transform: rotate(45deg); }
 .closing .count { width: min(100%, 420px); margin: 0; }
 .closing .lead strong { color: var(--chrome-0); }
 
+/* ---------- booking confirmation (/booked/) ---------- */
+.hero--booked { min-height: min(72vh, 680px); padding-top: var(--s-6); }
+/* The notes fall only once the seat is confirmed. */
+[data-booked]:not([data-state="paid"]):not([data-state="review"]) .hero__notes { display: none; }
+.booked__state { display: grid; gap: var(--s-5); }
+.booked__state--center { justify-items: center; text-align: center; max-width: 40rem; margin-inline: auto; }
+.booked__state--center .grad { margin-inline: auto; }
+.booked__ref { font-size: var(--t-small); color: var(--ink-3); }
+.booked__ref code, .ticket__ref code { font: 700 var(--t-small)/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: 0.02em; overflow-wrap: anywhere; }
+.booked__ref code { color: var(--ink-2); }
+.ticket__ref { padding: var(--s-3); border-radius: var(--r-sm); background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.18); }
+.booked__pulse { width: 14px; height: 14px; border-radius: 50%; background: var(--green-500); box-shadow: 0 0 0 0 rgb(30 154 94 / 0.5); animation: booked-pulse 1.6s var(--ease) infinite; }
+@keyframes booked-pulse { 70% { box-shadow: 0 0 0 16px rgb(30 154 94 / 0); } 100% { box-shadow: 0 0 0 0 rgb(30 154 94 / 0); } }
+.booked__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+.booked__meet { margin-top: var(--s-8); }
+.stepcard .link { justify-self: start; }
+
+/* ---------- webinar sign-up (/webinar/) ---------- */
+.register { display: grid; gap: var(--s-6); align-items: start; }
+.register__copy { display: grid; gap: var(--s-4); justify-items: start; }
+.register__copy .signals { justify-content: flex-start; flex-direction: column; align-items: flex-start; }
+.register__card { padding: var(--s-5); box-shadow: var(--edge), var(--float); scroll-margin-top: 96px; }
+.register__card form, .register__card fieldset { display: grid; gap: var(--s-4); }
+.register__card fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.register__card h3, .register__title { font: 700 var(--t-h2)/1.15 var(--display); letter-spacing: -0.025em; outline: none; }
+.register__card label { display: grid; gap: 6px; font-weight: 700; font-size: var(--t-small); }
+.register__card input[type="text"], .register__card input:not([type]), .register__card input[type="email"], .register__card input[type="tel"], .register__card textarea {
+  width: 100%; min-height: 50px; padding: 0 var(--s-4); font: 400 1rem/1.4 var(--body); color: var(--ink);
+  background: var(--chrome-1); border: 1px solid var(--line-strong); border-radius: var(--r-sm); }
+.register__card textarea { padding-block: var(--s-3); resize: vertical; }
+.register__card input:focus-visible, .register__card textarea:focus-visible { outline: none; background: var(--chrome-0); border-color: var(--green-600); box-shadow: 0 0 0 3px rgb(22 118 72 / 0.18); }
+.register__card .honey { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.register__card .purchase-consent, .register__card .consent-optional { display: grid; grid-template-columns: 24px 1fr; gap: var(--s-3); align-items: start; font-weight: 400; color: var(--ink-2); }
+.register__card .purchase-consent { padding: var(--s-3); border-radius: var(--r-sm); border: 1px solid var(--line-strong); }
+.register__card .purchase-consent:has(input:not(:checked)) { background: rgb(220 250 176 / 0.4); border-color: var(--green-500); }
+.register__card .consent-optional { padding-inline: var(--s-3); }
+.register__card input[type="checkbox"] { width: 22px; height: 22px; margin: 0; accent-color: var(--green-600); }
+.register__card .purchase-consent a { font-weight: 700; color: var(--green-700); }
+.register__card .optional { font-weight: 400; color: var(--ink-3); }
+.form-steps { counter-reset: form-step; display: flex; gap: var(--s-2); padding: 0; margin: 0; list-style: none; }
+.form-steps li { counter-increment: form-step; flex: 1; display: flex; align-items: center; gap: var(--s-2); padding-top: var(--s-2); border-top: 3px solid var(--chrome-3); font: 700 var(--t-small)/1.3 var(--body); color: var(--ink-3); }
+.form-steps li::before { content: counter(form-step); display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; font-size: 0.75rem; background: var(--chrome-2); border: 1px solid var(--line-strong); }
+.form-steps li[aria-current="step"], .form-steps li.is-done { border-color: var(--green-600); color: var(--ink); }
+.form-steps li[aria-current="step"]::before, .form-steps li.is-done::before { color: var(--chrome-0); background: var(--g-action); border-color: transparent; }
+.form-steps li.is-done::before { content: "✓"; }
+.choices { display: grid; gap: var(--s-2); border: 0; padding: 0; margin: 0; }
+.choices legend { padding: 0; margin-bottom: var(--s-2); font-weight: 700; font-size: 0.9375rem; }
+.choices > div { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.choice { position: relative; display: inline-flex !important; }
+.choice input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.choice span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4); border-radius: var(--pill); font: 700 var(--t-small)/1.2 var(--body); color: var(--ink-2); background: var(--g-chrome); border: 1px solid var(--line-strong); box-shadow: var(--edge); transition: background var(--fast) var(--ease), color var(--fast) var(--ease), border-color var(--fast) var(--ease); }
+.choice input:checked + span { color: var(--chrome-0); background: var(--g-action); border-color: transparent; }
+.choice input:focus-visible + span { outline: 3px solid var(--green-500); outline-offset: 2px; }
+.form-actions { display: flex; justify-content: space-between; gap: var(--s-4); }
+.form-message { font-size: var(--t-small); font-weight: 700; color: var(--green-700); }
+.form-message:empty { display: none; }
+.form-message.is-error { color: #A4342C; }
+.webinar-ticket { display: grid; gap: var(--s-3); margin: calc(var(--s-5) * -1); padding: var(--s-6) var(--s-5); outline: none; --ticket-pad: var(--s-5); }
+.webinar-ticket .booked__links { margin-top: var(--s-2); }
+.offers-end { max-width: 880px; margin-inline: auto; }
+.offers-end__price { color: var(--ink-3); }
+.offers-end__price strong { font: 700 var(--t-h2)/1 var(--display); letter-spacing: -0.03em; color: var(--ink); }
+@media (min-width: 990px) {
+  .register { grid-template-columns: minmax(0, 0.9fr) minmax(380px, 1.1fr); gap: var(--s-9); }
+  .register__card { padding: var(--s-6); }
+  .webinar-ticket { margin: calc(var(--s-6) * -1); padding: var(--s-7) var(--s-6); --ticket-pad: var(--s-6); }
+}
+
+/* the webinar page has one job: the form sits on the first screen */
+.nav--focus .logo { cursor: default; }
+.hero--webinar { padding-top: clamp(24px, 4vw, 56px); }
+.webinar-hero { display: grid; gap: var(--s-6); align-items: start; }
+.webinar-hero .event__copy { gap: var(--s-4); }
+.webinar-hero .lead { max-width: 34rem; }
+.when { display: grid; gap: var(--s-3); width: 100%; padding: var(--s-4); border-radius: var(--r); box-shadow: var(--float); }
+.when p { display: grid; gap: 2px; }
+.when strong { font: 700 clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem)/1.15 var(--display); letter-spacing: -0.02em; }
+.when p span { font-size: var(--t-small); color: rgb(255 255 255 / 0.8); }
+.when .count { margin: 0; }
+.when .count b { font-size: 1.5rem; }
+.when .count div { padding: var(--s-2) var(--s-1); }
+.example { display: grid; gap: var(--s-2); width: 100%; margin: 0; }
+.example img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: var(--r); box-shadow: var(--edge), var(--float); background: var(--green-950); }
+.example figcaption { font-size: var(--t-small); color: var(--ink-3); }
+.webinar-hero .register__card, .webinar-hero .register__card form, .webinar-ticket { scroll-margin-top: 88px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-3); }
+.register__card select { width: 100%; min-height: 50px; padding: 0 var(--s-4); font: 400 1rem/1.4 var(--body); color: var(--ink); background: var(--chrome-1); border: 1px solid var(--line-strong); border-radius: var(--r-sm); }
+.register__card select:focus-visible { outline: none; background: var(--chrome-0); border-color: var(--green-600); box-shadow: 0 0 0 3px rgb(22 118 72 / 0.18); }
+.tel { display: flex; align-items: stretch; background: var(--chrome-1); border: 1px solid var(--line-strong); border-radius: var(--r-sm); }
+.tel:focus-within { background: var(--chrome-0); border-color: var(--green-600); box-shadow: 0 0 0 3px rgb(22 118 72 / 0.18); }
+.tel__code { display: flex; align-items: center; padding-left: var(--s-4); font: 700 1rem/1 var(--body); color: var(--ink-2); }
+.tel__code[hidden] { display: none; }
+.register__card .tel input, .register__card .tel input:focus-visible { min-width: 0; padding-left: var(--s-2); background: transparent; border: 0; box-shadow: none; }
+.tel__code[hidden] + input { padding-left: var(--s-4) !important; }
+.choices legend .optional { display: block; margin-top: 2px; font-size: var(--t-small); }
+.choices[hidden] { display: none; }
+.choices.is-missing legend { color: #A4342C; }
+.choices.is-missing .choice span { border-color: #C9776F; }
+.seat { display: flex; align-items: baseline; gap: var(--s-3); }
+.seat span { font: 700 var(--t-eyebrow)/1.3 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--lime); }
+.seat b { font: 700 clamp(2.75rem, 2rem + 3vw, 3.75rem)/1 var(--display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.seat .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.register__card:has(.after-book:not([hidden])) .webinar-ticket { margin-bottom: 0; }
+.after-book { display: grid; margin-top: var(--s-5); }
+@media (min-width: 1100px) {
+  .webinar-hero { grid-template-columns: minmax(0, 1fr) minmax(400px, 460px); gap: var(--s-7); }
+  .when { grid-template-columns: minmax(0, 1fr) minmax(260px, 300px); align-items: center; padding: var(--s-4) var(--s-5); }
+}
+/* Beside the long step 2, the title, date and photo stay in view (on screens tall enough to hold them). */
+@media (min-width: 1100px) and (min-height: 820px) {
+  .webinar-hero .event__copy { position: sticky; top: 96px; }
+}
+
 /* ---------- plain pages: contact, terms, refund policy ---------- */
 .hero--contact { display: grid; align-content: center; min-height: min(72vh, 680px); }
 .prose { max-width: 46rem; padding-block: var(--s-7) var(--section); }
@@ -410,4 +523,5 @@ details[open] > summary .qa__icon { transform: rotate(45deg); }
   .js .reveal { opacity: 1; transform: none; }
   .btn--primary, .btn--light { animation: none; }
   .hero__notes { display: none; }
+  .booked__pulse { animation: none; }
 }

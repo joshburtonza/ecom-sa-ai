@@ -8,14 +8,14 @@ test('all approved routes have direct asset copies, with tracking, prices and pa
   if(['home','done-for-you'].includes(name)){
    assert.match(fast,/\/esa\/growth\/site.js\?v=20261002-enquiry/);
    assert.match(fast,/R15,000/);assert.match(fast,/\/webinar\//);
-   assert.match(fast,/<script src="\/esa\/track.js\?v=20260927" defer>/);
+   assert.match(fast,/<script src="\/esa\/track.js\?v=20261117" defer>/);
    assert.doesNotMatch(fast,/<link rel="stylesheet"/);
    continue;
   }
   assert.match(fast,new RegExp(`data-static-route="${name}"`));
   assert.match(fast,/<style data-esa-critical>/);
   assert.doesNotMatch(fast,/<link rel="stylesheet"/);
-  assert.match(fast,/<script src="\/esa\/track.js\?v=20260927" defer>/);
+  assert.match(fast,/<script src="\/esa\/track.js\?v=20261117" defer>/);
   assert.equal((fast.match(/\/esa\/track.js/g)||[]).length,1);
   for(const url of [...original.matchAll(/href="([^\"]+)"/g)].map(m=>m[1]).filter(p=>!p.startsWith('/esa/')&&p!=='/favicon.png'))assert.ok(fast.includes(`href="${url}"`),`${name}: ${url}`);
   assert.equal((fast.match(/data-tier-price=/g)||[]).length,(original.match(/data-tier-price=/g)||[]).length);

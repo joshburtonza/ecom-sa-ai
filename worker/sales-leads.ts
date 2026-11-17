@@ -7,6 +7,21 @@ export function nextWebinar(now = new Date()) {
   if (day.getTime() <= now.getTime()) day.setUTCDate(day.getUTCDate() + 7);
   return day.toISOString();
 }
+// A webinar seat number is the order people booked in for that session: the
+// number of different email addresses registered for it up to this person's
+// first registration, so booking twice keeps the same seat. It is only shown on
+// the ticket; if it cannot be counted the registration still succeeds without one.
+export async function webinarSeat(db: D1Database, eventAt: string, email: string): Promise<number | null> {
+  try {
+    const row = await db.prepare(`SELECT COUNT(DISTINCT email) AS seat FROM esa_sales_leads
+      WHERE kind='webinar' AND event_at=? AND rowid <= (SELECT MIN(rowid) FROM esa_sales_leads WHERE kind='webinar' AND event_at=? AND email=?)`)
+      .bind(eventAt, eventAt, email).first<{ seat: number }>();
+    const seat = Number(row?.seat);
+    return Number.isSafeInteger(seat) && seat > 0 ? seat : null;
+  } catch {
+    return null;
+  }
+}
 const json = (value: unknown, status = 200) => new Response(JSON.stringify(value), {
   status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
 });
@@ -53,7 +68,8 @@ export async function handleSalesLead(request: Request, db: D1Database) {
       WHERE (SELECT COUNT(*) FROM esa_sales_leads WHERE ip_hash=? AND created_at>?) < 8`)
       .bind(id,kind,name,email,phone,stage,budget,notes,value.marketingConsent === true ? 1 : 0,'2026-10-01',eventAt,JSON.stringify(attribution),ipHash,now,ipHash,now-3600_000).run();
     if (!saved.meta.changes) return json({ error: 'Too many requests. Please try again later or contact us on WhatsApp.' }, 429);
-    return json({ id, eventAt, message: kind === 'webinar' ? 'Your registration is saved.' : 'Your enquiry is saved. ESA will contact you to discuss fit, scope and the next step.' }, 201);
+    if (kind !== 'webinar') return json({ id, eventAt, message: 'Your enquiry is saved. ESA will contact you to discuss fit, scope and the next step.' }, 201);
+    return json({ id, eventAt, seat: await webinarSeat(db, eventAt as string, email), message: 'Your registration is saved.' }, 201);
   } catch (error) {
     if (error instanceof SyntaxError) return json({ error: 'Invalid form submission.' }, 400);
     console.error('ESA lead registration unavailable');

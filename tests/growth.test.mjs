@@ -18,6 +18,9 @@ const db = {
       const r = database.prepare(sql).run(...values);
       return {meta:{changes:Number(r.changes)}};
      },
+     async first() {
+      return database.prepare(sql).get(...values) ?? null;
+     },
     };
    },
   };
@@ -38,6 +41,19 @@ test('Consultation saves a durable enquiry, optional marketing and bounded campa
 });
 test('Webinar registration stores a session and explicit opt-in without requiring a build budget',async()=>{
  const r=await handleSalesLead(request({...payload,kind:'webinar',stage:'',budget:'',marketingConsent:true}),db);assert.equal(r.status,201);const value=await r.json();assert.ok(value.eventAt);assert.equal(database.prepare('SELECT marketing_consent FROM esa_sales_leads WHERE id=?').get(value.id).marketing_consent,1);
+});
+test('Each webinar sign-up gets the next seat for its session, and booking twice keeps the seat',async()=>{
+ const book=async(email,ip)=>(await handleSalesLead(request({...payload,kind:'webinar',stage:'',budget:'',email},'https://joinecomsa.co.za',ip),db)).json();
+ const first=await book('seat-a@example.test','seat-1'),second=await book('seat-b@example.test','seat-2'),again=await book('SEAT-A@example.test','seat-3');
+ assert.ok(Number.isInteger(first.seat)&&first.seat>0);
+ assert.equal(second.seat,first.seat+1);
+ assert.equal(again.seat,first.seat);
+ assert.equal(again.eventAt,first.eventAt);
+});
+test('A seat that cannot be counted never stops the registration',async()=>{
+ const noCount={prepare(sql){const real=db.prepare(sql);return{bind(...values){const bound=real.bind(...values);return{run:bound.run,async first(){throw new Error('unavailable');}};}};}};
+ const r=await handleSalesLead(request({...payload,kind:'webinar',stage:'',budget:'',email:'seat-c@example.test'},'https://joinecomsa.co.za','seat-4'),noCount);
+ assert.equal(r.status,201);assert.equal((await r.json()).seat,null);
 });
 test('Bad origin, missing consent, invalid inputs, oversized bodies and honeypots are rejected',async()=>{
  assert.equal((await handleSalesLead(request(payload,'https://evil.test'),db)).status,403);
