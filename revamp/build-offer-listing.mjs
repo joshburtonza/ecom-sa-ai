@@ -35,17 +35,15 @@ const card=tier=>{
  const actions=first?`<a class="purchase-button purchase-talk" href="${esc(talk(o.name))}">Talk to Josh first</a><p class="purchase-talk-note">A quick chat on WhatsApp. Ask anything before you pay.</p>${buy}`:buy;
  return `<li class="purchase-offer ${tier==='community'?'offer-community':''}"><div class="purchase-offer-top"><span>${esc(o.label)}</span>${tier==='community'?'<em class="offer-badge">Start here</em>':''}</div><h2>${esc(o.name)}</h2><p class="purchase-offer-description">${esc(o.description)}</p><p class="purchase-offer-price"><strong ${tier==='store-management'?'data-service-price':'data-tier-price'}="${tier}">R${(prices[tier]/100).toLocaleString('en-US')}</strong></p><p class="purchase-period">${esc(o.period)}</p>${tier==='store-management'?'':`<p class="purchase-pay-later" data-pay-later="${tier}" hidden><span class="stitch-badge"><span class="stitch-mark"><img src="/esa/chrome/stitch-logo-white.png" alt="Stitch" width="84" height="16"></span><span class="stitch-terms">Split your purchase with interest-free payments from <strong><span data-pay-later-example="${tier}"></span>/m</strong></span></span></p>`}<ul class="purchase-points">${o.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${actions}<p class="offer-scope">${esc(o.scope)}</p></li>`;
 };
-const groups=[
- ['learn','Learn your way. Build with confidence.','Choose the digital course on its own, or community access with lessons, store tools and people to ask.',card('community')+card('course')],
- ['build','Get your store built. Choose your support.','These are bigger decisions, so talk to Josh first. Ask anything, get a straight answer, then choose.',card('store')+card('launch')+card('store-5000')],
- ['improve','Get clarity. Keep your store moving.','A focused review for your next steps, or ongoing management for an existing store.',card('store-review')+card('store-management')]
-];
-const groupsHtml=groups.map(([id,title,description,cards])=>`<section class="offer-group" id="${id}" aria-labelledby="${id}-title"><div class="offer-group-heading"><h2 id="${id}-title">${title}</h2><p>${description}</p></div><ul class="purchase-offers">${cards}</ul></section>`).join('');
+const tiers = offers.map(o => o.tier).sort((a, b) => prices[b] - prices[a]);
+const anchorTier = { 'store-5000': 'build', community: 'learn', 'store-management': 'improve' };
+const cards = tiers.map(tier => card(tier).replace('<li class=', `<li${anchorTier[tier] ? ` id="${anchorTier[tier]}"` : ''} class=`)).join('');
+const groupsHtml = `<section class="offer-group" id="packages" aria-labelledby="packages-title"><div class="offer-group-heading"><h2 id="packages-title">All packages, highest price first.</h2><p>Compare what is included and choose the help you need. We Run It is billed monthly; the other packages are once off.</p></div><ul class="purchase-offers">${cards}</ul></section>`;
 catalog.childNodes=catalog.childNodes.filter(n=>!(n.tagName==='ul'&&hasClass(n,'purchase-offers'))&&!hasClass(n,'offer-group'));
 const sections=parseFragment(groupsHtml).childNodes;sections.forEach(n=>n.parentNode=catalog);catalog.childNodes.unshift(...sections);
 const intro=nodes.find(n=>hasClass(n,'purchase-intro'));
 intro.childNodes=intro.childNodes.filter(n=>!hasClass(n,'offer-shortcuts'));
-const shortcuts=parseFragment('<nav class="offer-shortcuts" aria-label="Find a package"><a href="#learn">Learn &amp; get support</a><a href="#build">Get a store built</a><a href="#improve">Review &amp; manage</a></nav>').childNodes;shortcuts.forEach(n=>n.parentNode=intro);intro.childNodes.push(...shortcuts);
+const shortcuts=parseFragment('<nav class="offer-shortcuts" aria-label="Find a package"><a href="#packages">All packages</a><a href="#learn">Lessons &amp; community</a><a href="#improve">Management &amp; reviews</a></nav>').childNodes;shortcuts.forEach(n=>n.parentNode=intro);intro.childNodes.push(...shortcuts);
 const head=nodes.find(n=>n.tagName==='head');
 for(const node of nodes)if(node.tagName==='link'&&/\/esa\/cached\/offers-[a-zA-Z0-9]+\.css/.test(attr(node,'href')||''))node.attrs.find(a=>a.name==='href').value='/esa/chrome/offers.css?v=20261104-offers';
 if(!nodes.some(n=>attr(n,'href')?.includes('/esa/chrome/offers.css'))) {

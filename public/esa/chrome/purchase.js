@@ -4,7 +4,7 @@ const MEMBERS_BUY_URL = 'https://members.joinecomsa.co.za/api/buy';
 const rand = cents => 'R' + (cents / 100).toLocaleString('en-ZA', {minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2}).replace(/\s/g, ',');
 const payLaterFrom = cents => { const each = Math.ceil(cents / 6); return 'R' + Math.floor(each / 100).toLocaleString('en-US') + (each % 100 ? '.' + String(each % 100).padStart(2, '0') : ''); };
 const escapeCopy = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DISPLAY_PRICES = {"community":300000,"store":875000,"store-express":975000,"complete":600000,"complete-express":700000,"store-5000":1875000,"launch":1500000,"store-management":189900,"mastermind":39900,"store-review":30000,"ads":100000,"course":84900,"mentorship":104900,"mentorship-1":104900,"mentorship-2":189900,"mentorship-3":249900};
+const DISPLAY_PRICES = {"community":299900,"store":874900,"store-express":975000,"complete":600000,"complete-express":700000,"store-5000":1874900,"launch":1500000,"store-management":189900,"mastermind":39900,"store-review":30000,"ads":100000,"course":84900,"mentorship":104900,"mentorship-1":104900,"mentorship-2":189900,"mentorship-3":249900};
 const priceSpan = tier => `<span data-tier-price="${tier}">${rand(DISPLAY_PRICES[tier])}</span>`;
 const priceRise = () => '';
 

@@ -98,23 +98,23 @@ test('homepage reads the founder, the packages, the proof, then how it works', (
   assert.match(html,/data-sale-prefix="Ready now\? " href="\/buy\/store\/" data-sale-href="\/buy\/store\/\?code=BUILDFOR60" data-sale-label="Ready now\? Claim 60% off · Pay in full">Ready now\? Pay in full /);
   // The sale is a button label and one line, not a separate coloured box on the card.
   assert.doesNotMatch(html,/esa-sale-tag/);
-  assert.equal((html.match(/class="fine esa-sale-note"/g)||[]).length,2);
+  assert.equal((html.match(/class="fine esa-sale-note"/g)||[]).length,3);
   // The card's default is the cautious one. It names the package and code the
   // page script asks the members site about before saying anything more.
   assert.match(html,/<p class="fine esa-sale-note" data-sale-end="\d+" data-sale-tier="store" data-sale-code="BUILDFOR60" data-sale-later-text="60% off ends 30 November 2026\. Pay in full or over time\." data-sale-later-label="Pay over time · 60% off" hidden="">60% off ends 30 November 2026 when you pay in full\. Pay Later is at the full price\.<\/p>/);
-  // Two packages on the homepage, as the owner asked; the rest are named with
-  // their live prices and live on /buy/. The course-only Playbook stays there too.
-  assert.equal((html.match(/<article class="plan /g)||[]).length,2);
+  // Three homepage packages, highest price first. All other options live on /buy/.
+  assert.equal((html.match(/<article class="plan /g)||[]).length,3);
   assert.doesNotMatch(html,/esa-course-offer|data-tier-price="course"/);
-  for(const tier of ['community','store','launch','store-5000','store-review']) assert.ok(html.includes(`data-tier-price="${tier}"`),tier);
+  assert.deepEqual([...html.matchAll(/data-plan="([^"]+)"/g)].map(m=>m[1]),['store-5000','store','community']);
+  for(const tier of ['community','store','store-5000']) assert.ok(html.includes(`data-tier-price="${tier}"`),tier);
   // The bigger package starts with a conversation; paying straight away comes second.
   const store=html.slice(at('data-plan="store"'),at('class="plans__foot'));
   assert.ok(store.indexOf('Talk to Josh first')<store.indexOf('data-buy'));
   assert.match(store,/<a class="btn btn--primary btn--block" href="https:\/\/wa\.me\/27812705358\?text=/);
   // Pay Later sits beside the price, in Stitch's own wording, hidden until the price service confirms it.
-  assert.equal((html.match(/class="plan__later" data-pay-later="(?:community|store)" hidden=""/g)||[]).length,2);
+  assert.equal((html.match(/class="plan__later" data-pay-later="(?:community|store|store-5000)" hidden=""/g)||[]).length,3);
   assert.match(html,/Split your purchase with interest-free payments from <strong><span data-pay-later-example="community"><\/span>\/m<\/strong>/);
-  assert.equal((html.match(/class="link esa-pay-later-button" data-pay-later="(?:community|store)" hidden=""/g)||[]).length,2);
+  assert.equal((html.match(/class="link esa-pay-later-button" data-pay-later="(?:community|store|store-5000)" hidden=""/g)||[]).length,3);
   // The journey after paying, for each way of joining, in the site's own post-payment steps.
   assert.match(html,/<span>What happens<\/span><span>after you pay\.<\/span>/);
   assert.equal((html.match(/class="journey chrome reveal"/g)||[]).length,2);
@@ -155,7 +155,7 @@ test('homepage offers independent videos', () => {
   assert.ok(statSync('public'+film).size<25*1024*1024);
   const pricing=html.indexOf('id="esa-offers-home"');
   assert.ok(html.indexOf('data-stories')<pricing);
-  assert.match(html,/href="\/buy\/">See all packages/);
+  assert.match(html,/href="\/buy\/">Compare all packages &amp; prices/);
   for(const video of html.match(/<video[^>]*>/g)) assert.match(video,/^<video controls="" playsinline="" preload="none"/);
 });
 

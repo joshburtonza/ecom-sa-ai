@@ -6,7 +6,7 @@ const descendants = node => [node, ...(node.childNodes || []).flatMap(descendant
 export function storeBuildPage(icon, refundNotice) {
   // Reuse the approved catalog cards rather than maintain a second package list.
   const catalog = descendants(parse(readFileSync('public/buy/index.html', 'utf8')));
-  const cards = ['store', 'launch', 'store-5000'].map(tier => {
+  const cards = ['store-5000', 'launch', 'store'].map(tier => {
     const card = catalog.find(node => node.tagName === 'li' && descendants(node).some(child =>
       child.tagName === 'a' && child.attrs?.some(attr => attr.name === 'href' && attr.value === `/buy/${tier}/`)));
     if (!card) throw new Error(`Missing approved store package: ${tier}`);

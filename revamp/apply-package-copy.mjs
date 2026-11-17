@@ -22,7 +22,7 @@ for(const offer of offers){
  }
 }
 const home='revamp/chrome/home.html',doc=parse(readFileSync(home,'utf8')),nodes=all(doc);
-for(const tier of ['course','community','store']){
+for(const tier of ['course','community','store','store-5000']){
  const price=nodes.find(n=>attr(n,'data-tier-price')===tier);
  let card=price;while(card&&card.tagName!=='article')card=card.parentNode;
  if(!card){if(tier==='course')continue;throw Error('Missing home card '+tier);} // Playbook left the homepage on 10 Nov 2026.

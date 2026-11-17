@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {parse} from 'parse5';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
@@ -164,24 +165,19 @@ test('the mastermind checkout keeps the old app form inside the v2 shell', () =>
 
 test('bigger packages start with a conversation, in order of price', () => {
   const listing = read('public/buy/index.html');
-  const build = listing.slice(listing.indexOf('id="build"'), listing.indexOf('id="improve"'));
-  // Cheapest first: We Build It, Full Make Over, We Build It and More.
-  const order = ['/buy/store/', '/buy/launch/', '/buy/store-5000/'].map(path => build.indexOf(`href="${path}"`));
-  assert.ok(order.every(at => at >= 0));
-  assert.deepEqual(order, [...order].sort((a, b) => a - b));
-  const cards = build.split('<li class="purchase-offer').slice(1);
-  assert.equal(cards.length, 3);
-  for (const card of cards) {
-    const talk = card.indexOf('class="purchase-button purchase-talk" href="https://wa.me/27812705358?text=');
-    const buy = card.indexOf('class="purchase-button purchase-button--quiet" href="/buy/');
-    assert.ok(talk >= 0 && buy > talk);
-    assert.match(card, />Talk to Josh first<\/a><p class="purchase-talk-note">A quick chat on WhatsApp\. Ask anything before you pay\.<\/p>/);
-    assert.match(card, />Ready now\? Go to checkout /);
+  const walk = n => [n, ...(n.childNodes || []).flatMap(walk)];
+  const attr = (n,k) => n.attrs?.find(a => a.name === k)?.value;
+  const cards = walk(parse(listing)).filter(n => n.tagName === 'li' && (attr(n,'class') || '').split(' ').includes('purchase-offer'));
+  const tiers = cards.map(card => walk(card).find(n => attr(n,'data-tier-price') || attr(n,'data-service-price'))).map(n => attr(n,'data-tier-price') || attr(n,'data-service-price'));
+  assert.deepEqual(tiers, ['store-5000','launch','store','community','store-management','course','store-review']);
+  const prices = JSON.parse(read('revamp/prices.json'));
+  assert.deepEqual(tiers.map(t => prices[t]), [...tiers.map(t => prices[t])].sort((a,b) => b-a));
+  for (const card of cards.slice(0,3)) {
+    const actions = walk(card).filter(n => n.tagName === 'a');
+    assert.match(attr(actions[0],'href'), /^https:\/\/wa\.me\/27812705358\?text=/);
+    assert.match(attr(actions[1],'href'), /^\/buy\//);
   }
-  // The Unlock and the smaller packages keep one direct button.
-  const learn = listing.slice(listing.indexOf('id="learn"'), listing.indexOf('id="build"'));
-  assert.doesNotMatch(learn, /purchase-talk/);
-  assert.match(learn, /<em class="offer-badge">Start here<\/em>/);
+  for (const card of cards.slice(3)) assert.ok(!walk(card).some(n => (attr(n,'class') || '').includes('purchase-talk')));
   // The done-for-you page leads with the same conversation and reuses the same three cards.
   const dfy = read('public/esa/chrome/done-for-you.txt');
   assert.match(dfy, /<div class="dfy-actions"><a class="purchase-button" href="https:\/\/wa\.me\/27812705358\?text=[^"]+">Talk to Josh first<\/a><a class="dfy-text-link" href="#store-packages">Compare store packages/);

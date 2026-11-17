@@ -161,8 +161,13 @@
 .plan--featured .checks .i, .plan--featured .link { color: var(--lime); }
 .badge { justify-self: start; display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--s-3); border-radius: var(--pill); font: 700 0.75rem/1 var(--body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--green-950); background: var(--lime); }
 @media (min-width: 750px) {
-  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); align-items: stretch; max-width: 1040px; margin-inline: auto; }
+  .plans { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); align-items: stretch; max-width: 680px; margin-inline: auto; }
   .plan { padding: var(--s-7) var(--s-6); }
+}
+@media (min-width: 1100px) {
+  .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+  .plan { padding: var(--s-6) var(--s-5); }
+  .plan__name { font-size: clamp(1.75rem, 2.25vw, 2.25rem); }
 }
 .plans__foot { margin-top: var(--s-7); display: grid; gap: var(--s-4); justify-items: center; text-align: center; }
 .more { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align-items: center; justify-content: center; padding: var(--s-4) var(--s-5); }

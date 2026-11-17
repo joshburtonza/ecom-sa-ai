@@ -19,7 +19,7 @@ const offers = walk(main).find(node => attr(node, 'id') === 'esa-offers-home');
 if (!offers || offers.parentNode !== main) throw new Error('Missing homepage offers');
 
 // The order the owner set on 17 Nov 2026: who he is and the films in the hero,
-// the two packages, the students' results, what happens after paying, the
+// the three packages, the students' results, what happens after paying, the
 // person behind it, then the reasons, the questions and the refund notice.
 // Each section of the page names itself with data-section, so this check does
 // not depend on how a section is styled.

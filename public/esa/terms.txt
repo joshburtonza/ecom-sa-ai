@@ -10,7 +10,7 @@
 <meta name="facebook-domain-verification" content="0msmmw8u8vxii731odsezg77r9om7b">
 <meta property="og:title" content="Purchase terms | Ecom SA">
 <meta property="og:image" content="https://joinecomsa.co.za/og.png">
-<link rel="stylesheet" href="/esa/cached/esa-OMWC25DL.css">
+<link rel="stylesheet" href="/esa/cached/esa-SBK54AGF.css">
 
 
 
@@ -67,7 +67,7 @@
     <h2>Mastermind — R399 once off</h2>
     <p>A two-hour live class on the Wednesday shown at checkout, 19:00–21:00 SAST. Includes live questions, the Brand Startup Checklist and WhatsApp The Unlock. No replay.</p>
     <p>Bookings close Tuesday at 22:00 SAST, then move to the following Wednesday. Contact us before buying if you cannot attend. A payment received after the cutoff needs a session review by the team.</p>
-    <h2>The Unlock — <span data-tier-price="community">R3,000</span> once off</h2>
+    <h2>The Unlock — <span data-tier-price="community">R2,999</span> once off</h2>
     <p>One payment for the listed store-building lessons, guided build plan, AI prompts, Meta Ads training and The Unlock.</p>
     <p>After verified payment, we activate dashboard membership for your checkout email and send a welcome email. Sign in with that same email address to receive your login code.</p>
     <p>Use the confirmation page to join WhatsApp and Discord. Save the groups in your apps. If you lose the confirmation page or need help joining, contact the team with your payment reference.</p>

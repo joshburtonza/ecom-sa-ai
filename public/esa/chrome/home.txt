@@ -21,7 +21,7 @@
 <meta property="og:title" content="Ecom SA | Build your online business">
 <meta property="og:description" content="Practical lessons, community support and done-for-you We Build Its for South Africans.">
 <meta property="og:image" content="https://ecomsa.store/og.png">
-<link rel="stylesheet" href="/esa/cached/esa-OMWC25DL.css">
+<link rel="stylesheet" href="/esa/cached/esa-SBK54AGF.css">
 
 
 
@@ -129,37 +129,36 @@
     </div>
   </section>
 
-  <!-- 2. Two packages, straight to checkout -->
+  <!-- 2. Three packages, highest price first -->
   <section class="section section--tight" id="esa-offers-home" data-section="offers" aria-labelledby="esa-offer-title-home" data-dock-hide="">
     <div class="wrap"><section class="esa-black-friday" data-esa-marketing="black-friday" data-sale-end="1796076000000" hidden="" aria-label="Black Friday offers"><p>ECOM SA · BLACK FRIDAY</p><h2>Up to 60% off</h2><p>Ends 30 November 2026, South African time. Full Make Over excluded.</p><a class="esa-bf-cta" href="/buy/#black-friday">See all Black Friday offers ↗</a></section>
       <div class="head head--center reveal">
         <p class="eyebrow">Your first win starts here</p>
         <h2 class="title" id="esa-offer-title-home"><span>Build it with us.</span><span>Or we build it for you.</span></h2>
-        <p class="lead">Two ways in, and you are not alone in either. Build it yourself with lessons and a community, or get a finished store with three months of mentorship.</p>
+        <p class="lead">Choose the help that fits: a store built and managed for you, a build with mentorship, or lessons and community to build it yourself.</p>
       </div>
 
       <div class="plans">
         <!-- data-copy marks what revamp/apply-package-copy.mjs fills from package-offers.json;
              data-buy marks the links revamp/build-chrome-home.mjs gives the sale code and label. -->
-        <article class="plan plan--featured green reveal" id="esa-unlock-home" data-plan="community">
+        <article class="plan chrome reveal" data-plan="store-5000">
           <div class="plan__top">
-            <span class="badge">Start here</span>
-            <p class="plan__tag" data-copy="label">Build it with us.</p>
-            <h3 class="plan__name">The Unlock</h3>
-            <p class="plan__desc" data-copy="description">Build your store properly this time, with people to ask when you get stuck.</p>
+            <p class="plan__tag" data-copy="label">The build, plus help running it.</p>
+            <h3 class="plan__name">We Build It and More</h3>
+            <p class="plan__desc" data-copy="description">We build your store, manage it for 30 days and mentor you for a month.</p>
           </div>
           <div>
-            <p class="plan__price"><span class="plan__amount" data-tier-price="community">R3,000</span><span class="plan__meta">once off</span></p>
-            <p class="plan__meta" data-copy="period">Once off. No monthly fee.</p>
+            <p class="plan__price"><span class="plan__amount" data-tier-price="store-5000">R18,749</span><span class="plan__meta">once off</span></p>
+            <p class="plan__meta" data-copy="period">Once off.</p>
           </div>
-          <p class="plan__later" data-pay-later="community" hidden=""><span class="stitch"><img src="/esa/cached/stitch-logo-white-288-2e2dd6d4e9ab2274.webp" width="84" height="16" alt="Stitch" srcset="/esa/cached/stitch-logo-white-192-6d2dac70c74fdeb9.webp 192w, /esa/cached/stitch-logo-white-288-2e2dd6d4e9ab2274.webp 288w" sizes="84px" decoding="async"></span><span>Split your purchase with interest-free payments from <strong><span data-pay-later-example="community"></span>/m</strong></span></p>
-          <ul class="checks" data-copy="points"><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Step-by-step lessons to build your store with AI</li><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Discord and WhatsApp for when you are stuck. Replies in about 15 minutes on average</li><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Reviews of student stores, and feedback on your ads</li><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Your orders, stock and sales in one dashboard</li></ul>
+          <p class="plan__later" data-pay-later="store-5000" hidden=""><span class="stitch"><img src="/esa/cached/stitch-logo-white-288-2e2dd6d4e9ab2274.webp" width="84" height="16" alt="Stitch" srcset="/esa/cached/stitch-logo-white-192-6d2dac70c74fdeb9.webp 192w, /esa/cached/stitch-logo-white-288-2e2dd6d4e9ab2274.webp 288w" sizes="84px" decoding="async"></span><span>Split your purchase with interest-free payments from <strong><span data-pay-later-example="store-5000"></span>/m</strong></span></p>
+          <ul class="checks" data-copy="points"><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Your Shopify store built from your brief</li><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>30 days of store management</li><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>1 month of mentorship and member dashboard access</li></ul>
           <div class="plan__cta">
-            <a class="btn btn--light btn--block" data-buy="" href="/checkout/community/" data-sale-href="/checkout/community/?code=YOURNEXT40" data-sale-label="Claim 40% off · Pay in full">Unlock my store <svg class="i" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
-            <a class="link esa-pay-later-button" data-pay-later="community" hidden="" href="/checkout/community/?payment=pay-later">Pay over time <svg class="i" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a><p class="fine esa-sale-note" data-sale-end="1796076000000" data-sale-tier="community" data-sale-code="YOURNEXT40" data-sale-later-text="40% off ends 30 November 2026. Pay in full or over time." data-sale-later-label="Pay over time · 40% off" hidden="">40% off ends 30 November 2026 when you pay in full. Pay Later is at the full price.</p>
-            <p class="plan__win"><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Your access email arrives straight after you pay.</p>
-            <a class="link" href="https://wa.me/27812705358?text=Hi%20Josh%2C%20I'd%20like%20to%20talk%20about%20The%20Unlock%20before%20I%20buy.">Rather talk first? WhatsApp Josh <svg class="i" aria-hidden="true"><use href="#i-chat"></use></svg></a>
-            <p class="fine" data-copy="scope">No done-for-you build or private mentorship. Want it built for you? See We Build It.</p>
+            <a class="btn btn--primary btn--block" href="https://wa.me/27812705358?text=Hi%20Josh%2C%20I'd%20like%20to%20talk%20about%20We%20Build%20It%20and%20More%20before%20I%20buy.">Talk to Josh first <svg class="i" aria-hidden="true"><use href="#i-chat"></use></svg></a>
+            <p class="plan__talk">A quick chat on WhatsApp. Ask anything before you pay.</p>
+            <a class="link" data-buy="" data-sale-prefix="Ready now? " href="/buy/store-5000/" data-sale-href="/buy/store-5000/?code=BUILDFOR60" data-sale-label="Ready now? Claim 60% off · Pay in full">Ready now? Pay in full <svg class="i" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a>
+            <a class="link esa-pay-later-button" data-pay-later="store-5000" hidden="" href="/buy/store-5000/?payment=pay-later">Pay over time <svg class="i" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a><p class="fine esa-sale-note" data-sale-end="1796076000000" data-sale-tier="store-5000" data-sale-code="BUILDFOR60" data-sale-later-text="60% off ends 30 November 2026. Pay in full or over time." data-sale-later-label="Pay over time · 60% off" hidden="">60% off ends 30 November 2026 when you pay in full. Pay Later is at the full price.</p>
+            <p class="fine" data-copy="scope">Continued management is agreed separately.</p>
           </div>
         </article>
 
@@ -170,7 +169,7 @@
             <p class="plan__desc" data-copy="description">Send us your products and brief. We build your Shopify store, then mentor you for three months.</p>
           </div>
           <div>
-            <p class="plan__price"><span class="plan__amount" data-tier-price="store">R8,750</span><span class="plan__meta">once off</span></p>
+            <p class="plan__price"><span class="plan__amount" data-tier-price="store">R8,749</span><span class="plan__meta">once off</span></p>
             <p class="plan__meta" data-copy="period">Once off. No deposit.</p>
           </div>
           <p class="plan__later" data-pay-later="store" hidden=""><span class="stitch"><img src="/esa/cached/stitch-logo-white-288-2e2dd6d4e9ab2274.webp" width="84" height="16" alt="Stitch" srcset="/esa/cached/stitch-logo-white-192-6d2dac70c74fdeb9.webp 192w, /esa/cached/stitch-logo-white-288-2e2dd6d4e9ab2274.webp 288w" sizes="84px" decoding="async"></span><span>Split your purchase with interest-free payments from <strong><span data-pay-later-example="store"></span>/m</strong></span></p>
@@ -183,13 +182,34 @@
             <p class="fine" data-copy="scope">We start once we have your brief and Shopify access.</p>
           </div>
         </article>
+
+        <article class="plan plan--featured green reveal" id="esa-unlock-home" data-plan="community">
+          <div class="plan__top">
+            <span class="badge">Start here</span>
+            <p class="plan__tag" data-copy="label">Build it with us.</p>
+            <h3 class="plan__name">The Unlock</h3>
+            <p class="plan__desc" data-copy="description">Build your store properly this time, with people to ask when you get stuck.</p>
+          </div>
+          <div>
+            <p class="plan__price"><span class="plan__amount" data-tier-price="community">R2,999</span><span class="plan__meta">once off</span></p>
+            <p class="plan__meta" data-copy="period">Once off. No monthly fee.</p>
+          </div>
+          <p class="plan__later" data-pay-later="community" hidden=""><span class="stitch"><img src="/esa/cached/stitch-logo-white-288-2e2dd6d4e9ab2274.webp" width="84" height="16" alt="Stitch" srcset="/esa/cached/stitch-logo-white-192-6d2dac70c74fdeb9.webp 192w, /esa/cached/stitch-logo-white-288-2e2dd6d4e9ab2274.webp 288w" sizes="84px" decoding="async"></span><span>Split your purchase with interest-free payments from <strong><span data-pay-later-example="community"></span>/m</strong></span></p>
+          <ul class="checks" data-copy="points"><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Step-by-step lessons to build your store with AI</li><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Discord and WhatsApp for when you are stuck. Replies in about 15 minutes on average</li><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Reviews of student stores, and feedback on your ads</li><li><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Your orders, stock and sales in one dashboard</li></ul>
+          <div class="plan__cta">
+            <a class="btn btn--light btn--block" data-buy="" href="/checkout/community/" data-sale-href="/checkout/community/?code=YOURNEXT40" data-sale-label="Claim 40% off · Pay in full">Unlock my store <svg class="i" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+            <a class="link esa-pay-later-button" data-pay-later="community" hidden="" href="/checkout/community/?payment=pay-later">Pay over time <svg class="i" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a><p class="fine esa-sale-note" data-sale-end="1796076000000" data-sale-tier="community" data-sale-code="YOURNEXT40" data-sale-later-text="40% off ends 30 November 2026. Pay in full or over time." data-sale-later-label="Pay over time · 40% off" hidden="">40% off ends 30 November 2026 when you pay in full. Pay Later is at the full price.</p>
+            <p class="plan__win"><svg class="i" aria-hidden="true"><use href="#i-check"></use></svg>Your access email arrives straight after you pay.</p>
+            <a class="link" href="https://wa.me/27812705358?text=Hi%20Josh%2C%20I'd%20like%20to%20talk%20about%20The%20Unlock%20before%20I%20buy.">Rather talk first? WhatsApp Josh <svg class="i" aria-hidden="true"><use href="#i-chat"></use></svg></a>
+            <p class="fine" data-copy="scope">No done-for-you build or private mentorship. Want it built for you? See We Build It.</p>
+          </div>
+        </article>
       </div>
 
       <div class="plans__foot reveal">
         <button class="link" type="button" data-esa-offer-open="">Not sure which one? Find my next step <svg class="i" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></button>
-        <p class="more chrome"><span>Need more hands on it?</span><span>Full Make Over <strong data-tier-price="launch">R15,000</strong></span><span>We Build It and More <strong data-tier-price="store-5000">R18,750</strong></span><a class="link" href="/buy/#build">Compare, then talk to Josh <svg class="i" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a></p>
-        <p class="fine">Already have a store? A once-off <a href="/buy/store-review/">Reality Check</a> is <span data-tier-price="store-review">R300</span>. Shopify, your web address, paid apps, products, packing, delivery and ads cost extra. We don't promise sales or profit.</p>
-        <a class="link" href="/buy/">See all packages <svg class="i" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a>
+        <p class="fine">Shopify, your web address, paid apps, products, packing, delivery and ads cost extra. We don’t promise sales or profit.</p>
+        <a class="btn btn--primary" href="/buy/">Compare all packages &amp; prices <svg class="i" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a>
       </div>
     </div>
   <p class="esa-pay-later-terms" data-esa-marketing="bnpl">Pay Later is provided by Stitch and subject to approval. Payments stay due whether or not your store makes sales.</p></section>
